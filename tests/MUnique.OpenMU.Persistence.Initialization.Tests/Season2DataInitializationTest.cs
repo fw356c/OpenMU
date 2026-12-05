@@ -63,16 +63,20 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that the client definition is the one of Season 2.
+    /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
+    /// the one of Season 2 on port 44405.
     /// </summary>
     [Test]
-    public async Task ClientDefinitionIsSeason2Async()
+    public async Task ClientsOfSeason2AndSeason6AreSupportedAsync()
     {
         using var context = this._contextProvider.CreateNewContext();
         var clients = (await context.GetAsync<GameClientDefinition>().ConfigureAwait(false)).ToList();
-        Assert.That(clients, Has.Count.EqualTo(1));
-        Assert.That(clients[0].Season, Is.EqualTo(2));
-        Assert.That(clients[0].Episode, Is.EqualTo(0));
+        Assert.That(clients.Select(c => (c.Season, c.Episode)), Is.EquivalentTo(new (byte, byte)[] { (2, 0), (6, 3), (106, 3) }));
+
+        var connectServers = (await context.GetAsync<ConnectServerDefinition>().ConfigureAwait(false)).ToList();
+        Assert.That(connectServers, Has.Count.EqualTo(clients.Count));
+        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44405).Client!.Season, Is.EqualTo(2));
+        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44406).Client!.Season, Is.EqualTo(6));
     }
 
     /// <summary>

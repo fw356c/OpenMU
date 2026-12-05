@@ -43,8 +43,16 @@ public class DataInitialization : VersionSeasonSix.DataInitialization
     protected override IInitializer GameConfigurationInitializer => new GameConfigurationInitializer(this.Context, this.GameConfiguration);
 
     /// <inheritdoc />
+    /// <remarks>
+    /// Besides the client of Season 2, the clients of Season 6 are supported, too. The game content stays restricted
+    /// to Season 2, so a Season 6 client can be used to play it until a 1.02c client is available.
+    /// The connect servers are created in the order of the season, so the one of the Season 2 client listens on port 44405,
+    /// the one of the Season 6 client on port 44406 and the one of the open source client on port 44407.
+    /// </remarks>
     protected override void CreateGameClientDefinition()
     {
+        base.CreateGameClientDefinition();
+
         var season2Client = this.Context.CreateNew<GameClientDefinition>();
         season2Client.SetGuid(0x102C);
         season2Client.Season = 2;
