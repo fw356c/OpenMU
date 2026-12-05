@@ -67,5 +67,15 @@ public static class ClientVersionResolver
         return DefaultVersion;
     }
 
+    /// <summary>
+    /// Determines whether the specified version bytes belong to a registered client version.
+    /// </summary>
+    /// <param name="version">The version bytes.</param>
+    /// <returns><c>true</c>, if the version bytes are registered; Otherwise, <c>false</c>.</returns>
+    public static bool IsKnown(Span<byte> version)
+    {
+        return version.Length >= 5 && Versions.ContainsKey(CalculateVersionValue(version));
+    }
+
     private static long CalculateVersionValue(Span<byte> versionBytes) => (versionBytes.MakeDwordSmallEndian(0) * 0x100L) + versionBytes[4];
 }

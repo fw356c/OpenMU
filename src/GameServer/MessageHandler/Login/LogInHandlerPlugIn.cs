@@ -43,20 +43,31 @@ public class LogInHandlerPlugIn : ISubPacketHandlerPlugIn
             if (packet.Length > 28 + 3)
             {
                 LoginShortPassword message = packet;
-                await this.HandleLoginAsync(player, this.Decrypt(message.Username), this.Decrypt(message.Password), message.TickCount, ClientVersionResolver.Resolve(message.ClientVersion)).ConfigureAwait(false);
+                await this.HandleLoginAsync(player, this.Decrypt(message.Username), this.Decrypt(message.Password), message.TickCount, ResolveVersion(player, message.ClientVersion)).ConfigureAwait(false);
             }
             else
             {
                 // we have some version like 0.75 which just uses three bytes as version identifier
                 Login075 message = packet;
-                await this.HandleLoginAsync(player, this.Decrypt(message.Username), this.Decrypt(message.Password), message.TickCount, ClientVersionResolver.Resolve(message.ClientVersion)).ConfigureAwait(false);
+                await this.HandleLoginAsync(player, this.Decrypt(message.Username), this.Decrypt(message.Password), message.TickCount, ResolveVersion(player, message.ClientVersion)).ConfigureAwait(false);
             }
         }
         else
         {
             LoginLongPassword message = packet;
-            await this.HandleLoginAsync(player, this.Decrypt(message.Username), this.Decrypt(message.Password), message.TickCount, ClientVersionResolver.Resolve(message.ClientVersion)).ConfigureAwait(false);
+            await this.HandleLoginAsync(player, this.Decrypt(message.Username), this.Decrypt(message.Password), message.TickCount, ResolveVersion(player, message.ClientVersion)).ConfigureAwait(false);
         }
+    }
+
+    private static ClientVersion ResolveVersion(Player player, Span<byte> versionBytes)
+    {
+        var version = ClientVersionResolver.Resolve(versionBytes);
+        if (!ClientVersionResolver.IsKnown(versionBytes))
+        {
+            player.Logger.LogWarning("The client sent the unknown version {VersionBytes}, so it's handled as {Version}. To support it, enter these bytes as version of its game client definition.", Convert.ToHexString(versionBytes), version);
+        }
+
+        return version;
     }
 
     private string Decrypt(Span<byte> stringSpan)
