@@ -8285,5 +8285,95 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("WhisperedChatMessageHandlerPlugIn_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the character information to game clients of season 2 (1.02c)..
+        /// </summary>
+        public static string UpdateCharacterStatsPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("UpdateCharacterStatsPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Character Stats (Season 2).
+        /// </summary>
+        public static string UpdateCharacterStatsPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("UpdateCharacterStatsPlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the character list to game clients of season 2 (1.02c)..
+        /// </summary>
+        public static string ShowCharacterListPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("ShowCharacterListPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Character List (Season 2).
+        /// </summary>
+        public static string ShowCharacterListPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("ShowCharacterListPlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The appearance serializer for game clients of season 2 up to season 4, which use the same 18 bytes as season 6..
+        /// </summary>
+        public static string AppearanceSerializerSeason2_Description {
+            get {
+                return ResourceManager.GetString("AppearanceSerializerSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance Serializer (Season 2).
+        /// </summary>
+        public static string AppearanceSerializerSeason2_Name {
+            get {
+                return ResourceManager.GetString("AppearanceSerializerSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends new players in scope to game clients of season 2 (1.02c)..
+        /// </summary>
+        public static string NewPlayersInScopePlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("NewPlayersInScopePlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Players In Scope (Season 2).
+        /// </summary>
+        public static string NewPlayersInScopePlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("NewPlayersInScopePlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends new NPCs in scope to game clients of season 2 (1.02c)..
+        /// </summary>
+        public static string NewNpcsInScopePlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("NewNpcsInScopePlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New NPCs In Scope (Season 2).
+        /// </summary>
+        public static string NewNpcsInScopePlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("NewNpcsInScopePlugInSeason2_Name", resourceCulture);
+            }
+        }
     }
 }

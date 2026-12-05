@@ -2855,4 +2855,34 @@
   <data name="InventoryItemUseChangedPlugIn_Description" xml:space="preserve">
     <value>The default implementation of the IInventoryItemUseChangedPlugIn which is forwarding everything to the game client with specific data packets.</value>
   </data>
+  <data name="UpdateCharacterStatsPlugInSeason2_Name" xml:space="preserve">
+    <value>Update Character Stats (Season 2)</value>
+  </data>
+  <data name="UpdateCharacterStatsPlugInSeason2_Description" xml:space="preserve">
+    <value>Sends the character information to game clients of season 2 (1.02c).</value>
+  </data>
+  <data name="ShowCharacterListPlugInSeason2_Name" xml:space="preserve">
+    <value>Show Character List (Season 2)</value>
+  </data>
+  <data name="ShowCharacterListPlugInSeason2_Description" xml:space="preserve">
+    <value>Sends the character list to game clients of season 2 (1.02c).</value>
+  </data>
+  <data name="AppearanceSerializerSeason2_Name" xml:space="preserve">
+    <value>Appearance Serializer (Season 2)</value>
+  </data>
+  <data name="AppearanceSerializerSeason2_Description" xml:space="preserve">
+    <value>The appearance serializer for game clients of season 2 up to season 4, which use the same 18 bytes as season 6.</value>
+  </data>
+  <data name="NewPlayersInScopePlugInSeason2_Name" xml:space="preserve">
+    <value>New Players In Scope (Season 2)</value>
+  </data>
+  <data name="NewPlayersInScopePlugInSeason2_Description" xml:space="preserve">
+    <value>Sends new players in scope to game clients of season 2 (1.02c).</value>
+  </data>
+  <data name="NewNpcsInScopePlugInSeason2_Name" xml:space="preserve">
+    <value>New NPCs In Scope (Season 2)</value>
+  </data>
+  <data name="NewNpcsInScopePlugInSeason2_Description" xml:space="preserve">
+    <value>Sends new NPCs in scope to game clients of season 2 (1.02c).</value>
+  </data>
 </root>

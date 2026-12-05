@@ -1815,6 +1815,231 @@ public readonly struct CharacterData
 
 
 /// <summary>
+/// Is sent by the server when: One or more character got into the observed scope of the player. This is the variant for season 2 clients (1.02c).
+/// Causes reaction on client side: The client adds the character to the shown map.
+/// </summary>
+public readonly struct AddCharactersToScopeSeason2
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AddCharactersToScopeSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public AddCharactersToScopeSeason2(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AddCharactersToScopeSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private AddCharactersToScopeSeason2(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0x12;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2Header Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the character count.
+    /// </summary>
+    public byte CharacterCount
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CharacterData"/> of the specified index.
+    /// </summary>
+        public CharacterData this[int index] => new (this._data.Slice(5 + index * CharacterData.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="AddCharactersToScopeSeason2"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator AddCharactersToScopeSeason2(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="AddCharactersToScopeSeason2"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(AddCharactersToScopeSeason2 packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="CharacterData"/>.
+    /// </summary>
+    /// <param name="charactersCount">The count of <see cref="CharacterData"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int charactersCount) => charactersCount * CharacterData.Length + 5;
+
+
+/// <summary>
+/// Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list..
+/// </summary>
+public readonly struct CharacterData
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterData"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CharacterData(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 39;
+
+    /// <summary>
+    /// Gets or sets the id.
+    /// </summary>
+    public ushort Id
+    {
+        get => ReadUInt16BigEndian(this._data.Span);
+        set => WriteUInt16BigEndian(this._data.Span, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the current position x.
+    /// </summary>
+    public byte CurrentPositionX
+    {
+        get => this._data.Span[2];
+        set => this._data.Span[2] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the current position y.
+    /// </summary>
+    public byte CurrentPositionY
+    {
+        get => this._data.Span[3];
+        set => this._data.Span[3] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the appearance.
+    /// </summary>
+    public Span<byte> Appearance
+    {
+        get => this._data.Slice(4, 18).Span;
+    }
+
+    /// <summary>
+    /// Gets or sets the is poisoned.
+    /// </summary>
+    public bool IsPoisoned
+    {
+        get => this._data.Span[22..].GetBoolean(0);
+        set => this._data.Span[22..].SetBoolean(value, 0);
+    }
+
+    /// <summary>
+    /// Gets or sets the is iced.
+    /// </summary>
+    public bool IsIced
+    {
+        get => this._data.Span[22..].GetBoolean(1);
+        set => this._data.Span[22..].SetBoolean(value, 1);
+    }
+
+    /// <summary>
+    /// Gets or sets the is damage buffed.
+    /// </summary>
+    public bool IsDamageBuffed
+    {
+        get => this._data.Span[22..].GetBoolean(2);
+        set => this._data.Span[22..].SetBoolean(value, 2);
+    }
+
+    /// <summary>
+    /// Gets or sets the is defense buffed.
+    /// </summary>
+    public bool IsDefenseBuffed
+    {
+        get => this._data.Span[22..].GetBoolean(3);
+        set => this._data.Span[22..].SetBoolean(value, 3);
+    }
+
+    /// <summary>
+    /// Gets or sets the name.
+    /// </summary>
+    public string Name
+    {
+        get => this._data.Span.ExtractString(26, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(26, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the target position x.
+    /// </summary>
+    public byte TargetPositionX
+    {
+        get => this._data.Span[36];
+        set => this._data.Span[36] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the target position y.
+    /// </summary>
+    public byte TargetPositionY
+    {
+        get => this._data.Span[37];
+        set => this._data.Span[37] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the rotation.
+    /// </summary>
+    public byte Rotation
+    {
+        get => this._data.Span[38..].GetByteValue(4, 4);
+        set => this._data.Span[38..].SetByteValue(value, 4, 4);
+    }
+
+    /// <summary>
+    /// Gets or sets the hero state.
+    /// </summary>
+    public CharacterHeroState HeroState
+    {
+        get => (CharacterHeroState)this._data.Span[38..].GetByteValue(4, 0);
+        set => this._data.Span[38..].SetByteValue((byte)value, 4, 0);
+    }
+}
+}
+
+
+/// <summary>
 /// Is sent by the server when: One or more NPCs got into the observed scope of the player.
 /// Causes reaction on client side: The client adds the NPCs to the shown map.
 /// </summary>
@@ -2406,6 +2631,214 @@ public readonly struct NpcData
     {
         get => this._data.Span[10..].GetByteValue(4, 4);
         set => this._data.Span[10..].SetByteValue(value, 4, 4);
+    }
+}
+}
+
+
+/// <summary>
+/// Is sent by the server when: One or more NPCs got into the observed scope of the player. This is the variant for season 2 clients (1.02c).
+/// Causes reaction on client side: The client adds the NPCs to the shown map.
+/// </summary>
+public readonly struct AddNpcsToScopeSeason2
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AddNpcsToScopeSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public AddNpcsToScopeSeason2(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AddNpcsToScopeSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private AddNpcsToScopeSeason2(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0x13;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2Header Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the npc count.
+    /// </summary>
+    public byte NpcCount
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="NpcData"/> of the specified index.
+    /// </summary>
+        public NpcData this[int index] => new (this._data.Slice(5 + index * NpcData.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="AddNpcsToScopeSeason2"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator AddNpcsToScopeSeason2(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="AddNpcsToScopeSeason2"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(AddNpcsToScopeSeason2 packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="NpcData"/>.
+    /// </summary>
+    /// <param name="nPCsCount">The count of <see cref="NpcData"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int nPCsCount) => nPCsCount * NpcData.Length + 5;
+
+
+/// <summary>
+/// Contains the data of an NPC. The effects are sent as flags of a 4-byte state field..
+/// </summary>
+public readonly struct NpcData
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NpcData"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public NpcData(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 13;
+
+    /// <summary>
+    /// Gets or sets the id.
+    /// </summary>
+    public ushort Id
+    {
+        get => ReadUInt16BigEndian(this._data.Span);
+        set => WriteUInt16BigEndian(this._data.Span, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the type number.
+    /// </summary>
+    public ushort TypeNumber
+    {
+        get => ReadUInt16BigEndian(this._data.Span[2..]);
+        set => WriteUInt16BigEndian(this._data.Span[2..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the is poisoned.
+    /// </summary>
+    public bool IsPoisoned
+    {
+        get => this._data.Span[4..].GetBoolean(0);
+        set => this._data.Span[4..].SetBoolean(value, 0);
+    }
+
+    /// <summary>
+    /// Gets or sets the is iced.
+    /// </summary>
+    public bool IsIced
+    {
+        get => this._data.Span[4..].GetBoolean(1);
+        set => this._data.Span[4..].SetBoolean(value, 1);
+    }
+
+    /// <summary>
+    /// Gets or sets the is damage buffed.
+    /// </summary>
+    public bool IsDamageBuffed
+    {
+        get => this._data.Span[4..].GetBoolean(2);
+        set => this._data.Span[4..].SetBoolean(value, 2);
+    }
+
+    /// <summary>
+    /// Gets or sets the is defense buffed.
+    /// </summary>
+    public bool IsDefenseBuffed
+    {
+        get => this._data.Span[4..].GetBoolean(3);
+        set => this._data.Span[4..].SetBoolean(value, 3);
+    }
+
+    /// <summary>
+    /// Gets or sets the current position x.
+    /// </summary>
+    public byte CurrentPositionX
+    {
+        get => this._data.Span[8];
+        set => this._data.Span[8] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the current position y.
+    /// </summary>
+    public byte CurrentPositionY
+    {
+        get => this._data.Span[9];
+        set => this._data.Span[9] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the target position x.
+    /// </summary>
+    public byte TargetPositionX
+    {
+        get => this._data.Span[10];
+        set => this._data.Span[10] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the target position y.
+    /// </summary>
+    public byte TargetPositionY
+    {
+        get => this._data.Span[11];
+        set => this._data.Span[11] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the rotation.
+    /// </summary>
+    public byte Rotation
+    {
+        get => this._data.Span[12..].GetByteValue(4, 4);
+        set => this._data.Span[12..].SetByteValue(value, 4, 4);
     }
 }
 }
@@ -14657,6 +15090,202 @@ public readonly struct CharacterData
 
 
 /// <summary>
+/// Is sent by the server when: After the game client requested it, usually after a successful login. This is the variant for season 2 clients (1.02c), which have no flag for an extended vault.
+/// Causes reaction on client side: The game client shows the available characters of the account.
+/// </summary>
+public readonly struct CharacterListSeason2
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterListSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CharacterListSeason2(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterListSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CharacterListSeason2(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF3;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x00;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the unlock flags.
+    /// </summary>
+    public CharacterCreationUnlockFlags UnlockFlags
+    {
+        get => (CharacterCreationUnlockFlags)this._data.Span[4];
+        set => this._data.Span[4] = (byte)value;
+    }
+
+    /// <summary>
+    /// Gets or sets the move cnt.
+    /// </summary>
+    public byte MoveCnt
+    {
+        get => this._data.Span[5];
+        set => this._data.Span[5] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the character count.
+    /// </summary>
+    public byte CharacterCount
+    {
+        get => this._data.Span[6];
+        set => this._data.Span[6] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CharacterData"/> of the specified index.
+    /// </summary>
+        public CharacterData this[int index] => new (this._data.Slice(7 + index * CharacterData.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CharacterListSeason2"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CharacterListSeason2(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CharacterListSeason2"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CharacterListSeason2 packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="CharacterData"/>.
+    /// </summary>
+    /// <param name="charactersCount">The count of <see cref="CharacterData"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int charactersCount) => charactersCount * CharacterData.Length + 7;
+
+
+/// <summary>
+/// Data of one character in the list..
+/// </summary>
+public readonly struct CharacterData
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterData"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CharacterData(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 34;
+
+    /// <summary>
+    /// Gets or sets the slot index.
+    /// </summary>
+    public byte SlotIndex
+    {
+        get => this._data.Span[0];
+        set => this._data.Span[0] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the name.
+    /// </summary>
+    public string Name
+    {
+        get => this._data.Span.ExtractString(1, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(1, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the level.
+    /// </summary>
+    public ushort Level
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[12..]);
+        set => WriteUInt16LittleEndian(this._data.Span[12..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the status.
+    /// </summary>
+    public CharacterStatus Status
+    {
+        get => (CharacterStatus)this._data.Span[14..].GetByteValue(4, 0);
+        set => this._data.Span[14..].SetByteValue((byte)value, 4, 0);
+    }
+
+    /// <summary>
+    /// Gets or sets the is item block active.
+    /// </summary>
+    public bool IsItemBlockActive
+    {
+        get => this._data.Span[14..].GetBoolean(4);
+        set => this._data.Span[14..].SetBoolean(value, 4);
+    }
+
+    /// <summary>
+    /// Gets or sets the appearance.
+    /// </summary>
+    public Span<byte> Appearance
+    {
+        get => this._data.Slice(15, 18).Span;
+    }
+
+    /// <summary>
+    /// Gets or sets the guild position.
+    /// </summary>
+    public GuildMemberRole GuildPosition
+    {
+        get => (GuildMemberRole)this._data.Span[33];
+        set => this._data.Span[33] = (byte)value;
+    }
+}
+}
+
+
+/// <summary>
 /// Is sent by the server when: After the server successfully processed a character creation request.
 /// Causes reaction on client side: The new character is shown in the character list
 /// </summary>
@@ -18643,6 +19272,327 @@ public readonly struct CharacterInformation097
     /// <param name="packet">The packet as struct.</param>
     /// <returns>The packet as byte span.</returns>
     public static implicit operator Memory<byte>(CharacterInformation097 packet) => packet._data; 
+}
+
+
+/// <summary>
+/// Is sent by the server when: After the character was selected by the player and entered the game. This is the variant for season 2 clients (1.02c), which have 32-bit experience values.
+/// Causes reaction on client side: The characters enters the game world.
+/// </summary>
+public readonly struct CharacterInformationSeason2
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterInformationSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CharacterInformationSeason2(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CharacterInformationSeason2"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CharacterInformationSeason2(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+            this.Direction = 0;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC3;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF3;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x03;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 60;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C3HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the x.
+    /// </summary>
+    public byte X
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the y.
+    /// </summary>
+    public byte Y
+    {
+        get => this._data.Span[5];
+        set => this._data.Span[5] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the map id.
+    /// </summary>
+    public byte MapId
+    {
+        get => this._data.Span[6];
+        set => this._data.Span[6] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the direction the character faces (the client rotates by (Direction - 1) * 45 degrees).
+    /// </summary>
+    public byte Direction
+    {
+        get => this._data.Span[7];
+        set => this._data.Span[7] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the current experience.
+    /// </summary>
+    public uint CurrentExperience
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[8..]);
+        set => WriteUInt32LittleEndian(this._data.Span[8..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the experience for next level.
+    /// </summary>
+    public uint ExperienceForNextLevel
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[12..]);
+        set => WriteUInt32LittleEndian(this._data.Span[12..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the level up points.
+    /// </summary>
+    public ushort LevelUpPoints
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[16..]);
+        set => WriteUInt16LittleEndian(this._data.Span[16..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the strength.
+    /// </summary>
+    public ushort Strength
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[18..]);
+        set => WriteUInt16LittleEndian(this._data.Span[18..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the agility.
+    /// </summary>
+    public ushort Agility
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[20..]);
+        set => WriteUInt16LittleEndian(this._data.Span[20..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the vitality.
+    /// </summary>
+    public ushort Vitality
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[22..]);
+        set => WriteUInt16LittleEndian(this._data.Span[22..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the energy.
+    /// </summary>
+    public ushort Energy
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[24..]);
+        set => WriteUInt16LittleEndian(this._data.Span[24..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the current health.
+    /// </summary>
+    public ushort CurrentHealth
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[26..]);
+        set => WriteUInt16LittleEndian(this._data.Span[26..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum health.
+    /// </summary>
+    public ushort MaximumHealth
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[28..]);
+        set => WriteUInt16LittleEndian(this._data.Span[28..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the current mana.
+    /// </summary>
+    public ushort CurrentMana
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[30..]);
+        set => WriteUInt16LittleEndian(this._data.Span[30..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum mana.
+    /// </summary>
+    public ushort MaximumMana
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[32..]);
+        set => WriteUInt16LittleEndian(this._data.Span[32..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the current shield.
+    /// </summary>
+    public ushort CurrentShield
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[34..]);
+        set => WriteUInt16LittleEndian(this._data.Span[34..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum shield.
+    /// </summary>
+    public ushort MaximumShield
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[36..]);
+        set => WriteUInt16LittleEndian(this._data.Span[36..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the current ability.
+    /// </summary>
+    public ushort CurrentAbility
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[38..]);
+        set => WriteUInt16LittleEndian(this._data.Span[38..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum ability.
+    /// </summary>
+    public ushort MaximumAbility
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[40..]);
+        set => WriteUInt16LittleEndian(this._data.Span[40..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the money.
+    /// </summary>
+    public uint Money
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[44..]);
+        set => WriteUInt32LittleEndian(this._data.Span[44..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the hero state.
+    /// </summary>
+    public CharacterHeroState HeroState
+    {
+        get => (CharacterHeroState)this._data.Span[48];
+        set => this._data.Span[48] = (byte)value;
+    }
+
+    /// <summary>
+    /// Gets or sets the status.
+    /// </summary>
+    public CharacterStatus Status
+    {
+        get => (CharacterStatus)this._data.Span[49];
+        set => this._data.Span[49] = (byte)value;
+    }
+
+    /// <summary>
+    /// Gets or sets the used fruit points.
+    /// </summary>
+    public ushort UsedFruitPoints
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[50..]);
+        set => WriteUInt16LittleEndian(this._data.Span[50..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the max fruit points.
+    /// </summary>
+    public ushort MaxFruitPoints
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[52..]);
+        set => WriteUInt16LittleEndian(this._data.Span[52..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the leadership.
+    /// </summary>
+    public ushort Leadership
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[54..]);
+        set => WriteUInt16LittleEndian(this._data.Span[54..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the used negative fruit points.
+    /// </summary>
+    public ushort UsedNegativeFruitPoints
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[56..]);
+        set => WriteUInt16LittleEndian(this._data.Span[56..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the max negative fruit points.
+    /// </summary>
+    public ushort MaxNegativeFruitPoints
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[58..]);
+        set => WriteUInt16LittleEndian(this._data.Span[58..], value);
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CharacterInformationSeason2"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CharacterInformationSeason2(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CharacterInformationSeason2"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CharacterInformationSeason2 packet) => packet._data; 
 }
 
 

@@ -399,6 +399,20 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for AddCharactersToScopeSeason2.
+    /// </summary>
+    [Test]
+    public void AddCharactersToScopeSeason2_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'CharacterCount' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'CharacterCount' has invalid negative index");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for AddNpcsToScope.
     /// </summary>
     [Test]
@@ -431,6 +445,20 @@ public class PacketStructureTests
     /// </summary>
     [Test]
     public void AddNpcsToScope095_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'NpcCount' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'NpcCount' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for AddNpcsToScopeSeason2.
+    /// </summary>
+    [Test]
+    public void AddNpcsToScopeSeason2_PacketSizeValidation()
     {
         // Basic packet validation
         // Validate header type and field boundaries
@@ -2711,6 +2739,28 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for CharacterListSeason2.
+    /// </summary>
+    [Test]
+    public void CharacterListSeason2_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'UnlockFlags' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'UnlockFlags' has invalid negative index");
+        
+        // Field 'MoveCnt' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'MoveCnt' has invalid negative index");
+        
+        // Field 'CharacterCount' starts at index 6 with size 1
+        Assert.That(6, Is.GreaterThanOrEqualTo(0), 
+            "Field 'CharacterCount' has invalid negative index");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for CharacterCreationSuccessful.
     /// </summary>
     [Test]
@@ -3858,6 +3908,128 @@ public class PacketStructureTests
         // Validate field 'Leadership' boundary
         Assert.That(50 + 2, Is.LessThanOrEqualTo(expectedLength), 
             "Field 'Leadership' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for CharacterInformationSeason2.
+    /// </summary>
+    [Test]
+    public void CharacterInformationSeason2_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 60;
+        var actualLength = CharacterInformationSeason2Ref.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'X' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'X' exceeds packet boundary");
+        
+        // Validate field 'Y' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Y' exceeds packet boundary");
+        
+        // Validate field 'MapId' boundary
+        Assert.That(6 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MapId' exceeds packet boundary");
+        
+        // Validate field 'Direction' boundary
+        Assert.That(7 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Direction' exceeds packet boundary");
+        
+        // Validate field 'CurrentExperience' boundary
+        Assert.That(8 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CurrentExperience' exceeds packet boundary");
+        
+        // Validate field 'ExperienceForNextLevel' boundary
+        Assert.That(12 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ExperienceForNextLevel' exceeds packet boundary");
+        
+        // Validate field 'LevelUpPoints' boundary
+        Assert.That(16 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'LevelUpPoints' exceeds packet boundary");
+        
+        // Validate field 'Strength' boundary
+        Assert.That(18 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Strength' exceeds packet boundary");
+        
+        // Validate field 'Agility' boundary
+        Assert.That(20 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Agility' exceeds packet boundary");
+        
+        // Validate field 'Vitality' boundary
+        Assert.That(22 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Vitality' exceeds packet boundary");
+        
+        // Validate field 'Energy' boundary
+        Assert.That(24 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Energy' exceeds packet boundary");
+        
+        // Validate field 'CurrentHealth' boundary
+        Assert.That(26 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CurrentHealth' exceeds packet boundary");
+        
+        // Validate field 'MaximumHealth' boundary
+        Assert.That(28 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumHealth' exceeds packet boundary");
+        
+        // Validate field 'CurrentMana' boundary
+        Assert.That(30 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CurrentMana' exceeds packet boundary");
+        
+        // Validate field 'MaximumMana' boundary
+        Assert.That(32 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumMana' exceeds packet boundary");
+        
+        // Validate field 'CurrentShield' boundary
+        Assert.That(34 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CurrentShield' exceeds packet boundary");
+        
+        // Validate field 'MaximumShield' boundary
+        Assert.That(36 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumShield' exceeds packet boundary");
+        
+        // Validate field 'CurrentAbility' boundary
+        Assert.That(38 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CurrentAbility' exceeds packet boundary");
+        
+        // Validate field 'MaximumAbility' boundary
+        Assert.That(40 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaximumAbility' exceeds packet boundary");
+        
+        // Validate field 'Money' boundary
+        Assert.That(44 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Money' exceeds packet boundary");
+        
+        // Validate field 'HeroState' boundary
+        Assert.That(48 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'HeroState' exceeds packet boundary");
+        
+        // Validate field 'Status' boundary
+        Assert.That(49 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Status' exceeds packet boundary");
+        
+        // Validate field 'UsedFruitPoints' boundary
+        Assert.That(50 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'UsedFruitPoints' exceeds packet boundary");
+        
+        // Validate field 'MaxFruitPoints' boundary
+        Assert.That(52 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaxFruitPoints' exceeds packet boundary");
+        
+        // Validate field 'Leadership' boundary
+        Assert.That(54 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Leadership' exceeds packet boundary");
+        
+        // Validate field 'UsedNegativeFruitPoints' boundary
+        Assert.That(56 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'UsedNegativeFruitPoints' exceeds packet boundary");
+        
+        // Validate field 'MaxNegativeFruitPoints' boundary
+        Assert.That(58 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'MaxNegativeFruitPoints' exceeds packet boundary");
     }
 
     /// <summary>
