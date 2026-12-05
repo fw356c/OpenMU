@@ -3985,6 +3985,24 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The item serializer for the game clients of season 1 up to season 4, which use items of 7 bytes..
+        /// </summary>
+        public static string ItemSerializer7Bytes_Description {
+            get {
+                return ResourceManager.GetString("ItemSerializer7Bytes_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item Serializer (7 bytes).
+        /// </summary>
+        public static string ItemSerializer7Bytes_Name {
+            get {
+                return ResourceManager.GetString("ItemSerializer7Bytes_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The item serializer for game client version 0.95.
         /// </summary>
         public static string ItemSerializer095_Description {

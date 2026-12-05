@@ -339,6 +339,12 @@
   <data name="ItemSerializer095_Description" xml:space="preserve">
     <value>The item serializer for game client version 0.95</value>
   </data>
+  <data name="ItemSerializer7Bytes_Name" xml:space="preserve">
+    <value>Item Serializer (7 bytes)</value>
+  </data>
+  <data name="ItemSerializer7Bytes_Description" xml:space="preserve">
+    <value>The item serializer for the game clients of season 1 up to season 4, which use items of 7 bytes.</value>
+  </data>
   <data name="ItemSerializerExtended_Name" xml:space="preserve">
     <value>Item Serializer</value>
   </data>
