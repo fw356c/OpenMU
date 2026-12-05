@@ -20,9 +20,9 @@ The client adds the character to the shown map.
 
 ### CharacterData Structure
 
-Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list.
+Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list. Like the original server, the structure is aligned to 4 bytes, so there are 2 unused bytes before the state field and 3 at the end.
 
-Length: 39 Bytes
+Length: 44 Bytes
 
 | Index | Length | Data Type | Value | Description |
 |-------|--------|-----------|-------|-------------|
@@ -30,15 +30,15 @@ Length: 39 Bytes
 | 2 | 1 | Byte |  | CurrentPositionX |
 | 3 | 1 | Byte |  | CurrentPositionY |
 | 4 | 18 | Binary |  | Appearance |
-| 22 << 0 | 1 bit | Boolean |  | IsPoisoned |
-| 22 << 1 | 1 bit | Boolean |  | IsIced |
-| 22 << 2 | 1 bit | Boolean |  | IsDamageBuffed |
-| 22 << 3 | 1 bit | Boolean |  | IsDefenseBuffed |
-| 26 | 10 | String |  | Name |
-| 36 | 1 | Byte |  | TargetPositionX |
-| 37 | 1 | Byte |  | TargetPositionY |
-| 38 | 4 bit | Byte |  | Rotation |
-| 38 << 0 | 4 bit | CharacterHeroState |  | HeroState |
+| 24 << 0 | 1 bit | Boolean |  | IsPoisoned |
+| 24 << 1 | 1 bit | Boolean |  | IsIced |
+| 24 << 2 | 1 bit | Boolean |  | IsDamageBuffed |
+| 24 << 3 | 1 bit | Boolean |  | IsDefenseBuffed |
+| 28 | 10 | String |  | Name |
+| 38 | 1 | Byte |  | TargetPositionX |
+| 39 | 1 | Byte |  | TargetPositionY |
+| 40 | 4 bit | Byte |  | Rotation |
+| 40 << 0 | 4 bit | CharacterHeroState |  | HeroState |
 
 ### CharacterHeroState Enum
 

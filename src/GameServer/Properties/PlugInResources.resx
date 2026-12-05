@@ -2871,7 +2871,7 @@
     <value>Appearance Serializer (Season 2)</value>
   </data>
   <data name="AppearanceSerializerSeason2_Description" xml:space="preserve">
-    <value>The appearance serializer for game clients of season 2 up to season 4, which use the same 18 bytes as season 6.</value>
+    <value>The appearance serializer for game clients of season 2 up to season 4, which use 18 bytes like season 6, but code the wings like older versions.</value>
   </data>
   <data name="NewPlayersInScopePlugInSeason2_Name" xml:space="preserve">
     <value>New Players In Scope (Season 2)</value>

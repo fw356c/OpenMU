@@ -20,9 +20,9 @@ The client adds the NPCs to the shown map.
 
 ### NpcData Structure
 
-Contains the data of an NPC. The effects are sent as flags of a 4-byte state field.
+Contains the data of an NPC. The effects are sent as flags of a 4-byte state field. Like the original server, the structure is aligned to 4 bytes, so there are 3 unused bytes at the end.
 
-Length: 13 Bytes
+Length: 16 Bytes
 
 | Index | Length | Data Type | Value | Description |
 |-------|--------|-----------|-------|-------------|

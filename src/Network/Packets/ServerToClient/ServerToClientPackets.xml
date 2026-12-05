@@ -833,8 +833,8 @@
       <Structures>
         <Structure>
           <Name>CharacterData</Name>
-          <Description>Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list.</Description>
-          <Length>39</Length>
+          <Description>Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list. Like the original server, the structure is aligned to 4 bytes, so there are 2 unused bytes before the state field and 3 at the end.</Description>
+          <Length>44</Length>
           <Fields>
             <Field>
               <Index>0</Index>
@@ -858,54 +858,54 @@
               <Length>18</Length>
             </Field>
             <Field>
-              <Index>22</Index>
+              <Index>24</Index>
               <LeftShifted>0</LeftShifted>
               <Type>Boolean</Type>
               <Name>IsPoisoned</Name>
             </Field>
             <Field>
-              <Index>22</Index>
+              <Index>24</Index>
               <LeftShifted>1</LeftShifted>
               <Type>Boolean</Type>
               <Name>IsIced</Name>
             </Field>
             <Field>
-              <Index>22</Index>
+              <Index>24</Index>
               <LeftShifted>2</LeftShifted>
               <Type>Boolean</Type>
               <Name>IsDamageBuffed</Name>
             </Field>
             <Field>
-              <Index>22</Index>
+              <Index>24</Index>
               <LeftShifted>3</LeftShifted>
               <Type>Boolean</Type>
               <Name>IsDefenseBuffed</Name>
             </Field>
             <Field>
-              <Index>26</Index>
+              <Index>28</Index>
               <Type>String</Type>
               <Name>Name</Name>
               <Length>10</Length>
             </Field>
             <Field>
-              <Index>36</Index>
+              <Index>38</Index>
               <Type>Byte</Type>
               <Name>TargetPositionX</Name>
             </Field>
             <Field>
-              <Index>37</Index>
+              <Index>39</Index>
               <Type>Byte</Type>
               <Name>TargetPositionY</Name>
             </Field>
             <Field>
-              <Index>38</Index>
+              <Index>40</Index>
               <LeftShifted>4</LeftShifted>
               <Type>Byte</Type>
               <Name>Rotation</Name>
               <Length>4</Length>
             </Field>
             <Field>
-              <Index>38</Index>
+              <Index>40</Index>
               <LeftShifted>0</LeftShifted>
               <Type>Enum</Type>
               <TypeName>CharacterHeroState</TypeName>
@@ -1198,8 +1198,8 @@
       <Structures>
         <Structure>
           <Name>NpcData</Name>
-          <Description>Contains the data of an NPC. The effects are sent as flags of a 4-byte state field.</Description>
-          <Length>13</Length>
+          <Description>Contains the data of an NPC. The effects are sent as flags of a 4-byte state field. Like the original server, the structure is aligned to 4 bytes, so there are 3 unused bytes at the end.</Description>
+          <Length>16</Length>
           <Fields>
             <Field>
               <Index>0</Index>

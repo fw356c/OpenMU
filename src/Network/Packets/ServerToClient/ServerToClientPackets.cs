@@ -1900,7 +1900,7 @@ public readonly struct AddCharactersToScopeSeason2
 
 
 /// <summary>
-/// Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list..
+/// Contains the data of a character. The effects are sent as flags of a 4-byte state field instead of a list. Like the original server, the structure is aligned to 4 bytes, so there are 2 unused bytes before the state field and 3 at the end..
 /// </summary>
 public readonly struct CharacterData
 {
@@ -1918,7 +1918,7 @@ public readonly struct CharacterData
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 39;
+    public static int Length => 44;
 
     /// <summary>
     /// Gets or sets the id.
@@ -1960,8 +1960,8 @@ public readonly struct CharacterData
     /// </summary>
     public bool IsPoisoned
     {
-        get => this._data.Span[22..].GetBoolean(0);
-        set => this._data.Span[22..].SetBoolean(value, 0);
+        get => this._data.Span[24..].GetBoolean(0);
+        set => this._data.Span[24..].SetBoolean(value, 0);
     }
 
     /// <summary>
@@ -1969,8 +1969,8 @@ public readonly struct CharacterData
     /// </summary>
     public bool IsIced
     {
-        get => this._data.Span[22..].GetBoolean(1);
-        set => this._data.Span[22..].SetBoolean(value, 1);
+        get => this._data.Span[24..].GetBoolean(1);
+        set => this._data.Span[24..].SetBoolean(value, 1);
     }
 
     /// <summary>
@@ -1978,8 +1978,8 @@ public readonly struct CharacterData
     /// </summary>
     public bool IsDamageBuffed
     {
-        get => this._data.Span[22..].GetBoolean(2);
-        set => this._data.Span[22..].SetBoolean(value, 2);
+        get => this._data.Span[24..].GetBoolean(2);
+        set => this._data.Span[24..].SetBoolean(value, 2);
     }
 
     /// <summary>
@@ -1987,8 +1987,8 @@ public readonly struct CharacterData
     /// </summary>
     public bool IsDefenseBuffed
     {
-        get => this._data.Span[22..].GetBoolean(3);
-        set => this._data.Span[22..].SetBoolean(value, 3);
+        get => this._data.Span[24..].GetBoolean(3);
+        set => this._data.Span[24..].SetBoolean(value, 3);
     }
 
     /// <summary>
@@ -1996,8 +1996,8 @@ public readonly struct CharacterData
     /// </summary>
     public string Name
     {
-        get => this._data.Span.ExtractString(26, 10, System.Text.Encoding.UTF8);
-        set => this._data.Slice(26, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
+        get => this._data.Span.ExtractString(28, 10, System.Text.Encoding.UTF8);
+        set => this._data.Slice(28, 10).Span.WriteString(value, System.Text.Encoding.UTF8);
     }
 
     /// <summary>
@@ -2005,8 +2005,8 @@ public readonly struct CharacterData
     /// </summary>
     public byte TargetPositionX
     {
-        get => this._data.Span[36];
-        set => this._data.Span[36] = value;
+        get => this._data.Span[38];
+        set => this._data.Span[38] = value;
     }
 
     /// <summary>
@@ -2014,8 +2014,8 @@ public readonly struct CharacterData
     /// </summary>
     public byte TargetPositionY
     {
-        get => this._data.Span[37];
-        set => this._data.Span[37] = value;
+        get => this._data.Span[39];
+        set => this._data.Span[39] = value;
     }
 
     /// <summary>
@@ -2023,8 +2023,8 @@ public readonly struct CharacterData
     /// </summary>
     public byte Rotation
     {
-        get => this._data.Span[38..].GetByteValue(4, 4);
-        set => this._data.Span[38..].SetByteValue(value, 4, 4);
+        get => this._data.Span[40..].GetByteValue(4, 4);
+        set => this._data.Span[40..].SetByteValue(value, 4, 4);
     }
 
     /// <summary>
@@ -2032,8 +2032,8 @@ public readonly struct CharacterData
     /// </summary>
     public CharacterHeroState HeroState
     {
-        get => (CharacterHeroState)this._data.Span[38..].GetByteValue(4, 0);
-        set => this._data.Span[38..].SetByteValue((byte)value, 4, 0);
+        get => (CharacterHeroState)this._data.Span[40..].GetByteValue(4, 0);
+        set => this._data.Span[40..].SetByteValue((byte)value, 4, 0);
     }
 }
 }
@@ -2722,7 +2722,7 @@ public readonly struct AddNpcsToScopeSeason2
 
 
 /// <summary>
-/// Contains the data of an NPC. The effects are sent as flags of a 4-byte state field..
+/// Contains the data of an NPC. The effects are sent as flags of a 4-byte state field. Like the original server, the structure is aligned to 4 bytes, so there are 3 unused bytes at the end..
 /// </summary>
 public readonly struct NpcData
 {
@@ -2740,7 +2740,7 @@ public readonly struct NpcData
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 13;
+    public static int Length => 16;
 
     /// <summary>
     /// Gets or sets the id.

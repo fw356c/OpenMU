@@ -8323,7 +8323,7 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The appearance serializer for game clients of season 2 up to season 4, which use the same 18 bytes as season 6..
+        ///   Looks up a localized string similar to The appearance serializer for game clients of season 2 up to season 4, which use 18 bytes like season 6, but code the wings like older versions..
         /// </summary>
         public static string AppearanceSerializerSeason2_Description {
             get {
