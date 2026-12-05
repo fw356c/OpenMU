@@ -1546,6 +1546,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provides initial data for Season 2 (client 1.02c), based on the data of Season 6 with the content of later versions deactivated..
+        /// </summary>
+        public static string DataInitializationSeason2_Description {
+            get {
+                return ResourceManager.GetString("DataInitializationSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Season 2 Initialization.
+        /// </summary>
+        public static string DataInitializationSeason2_Name {
+            get {
+                return ResourceManager.GetString("DataInitializationSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Season 6 Episode 3 Initialization.
         /// </summary>
         public static string DataInitialization_Name {

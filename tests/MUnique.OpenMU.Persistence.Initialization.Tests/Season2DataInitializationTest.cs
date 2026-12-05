@@ -1,0 +1,86 @@
+﻿// <copyright file="Season2DataInitializationTest.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Persistence.Initialization.Tests;
+
+using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.Persistence.InMemory;
+
+/// <summary>
+/// Tests the data initialization of Season 2.
+/// </summary>
+[TestFixture]
+internal class Season2DataInitializationTest
+{
+    private GameConfiguration _gameConfiguration = null!;
+
+    private InMemoryPersistenceContextProvider _contextProvider = null!;
+
+    /// <summary>
+    /// Creates the initial data of Season 2 once for all tests.
+    /// </summary>
+    [OneTimeSetUp]
+    public async Task SetUpAsync()
+    {
+        this._contextProvider = new InMemoryPersistenceContextProvider();
+        var dataInitialization = new VersionSeason2.DataInitialization(this._contextProvider, new NullLoggerFactory());
+        await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
+        using var context = this._contextProvider.CreateNewContext();
+        this._gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+    }
+
+    /// <summary>
+    /// Tests that no content which was introduced after Season 2 is active.
+    /// </summary>
+    [Test]
+    public void ContentOfLaterVersionsIsInactive()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.CharacterClasses.Where(c => c.IsActive && c.IntroducedIn > GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Designation.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2).Select(i => i.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
+        });
+    }
+
+    /// <summary>
+    /// Tests that the content of Season 2 and of earlier versions stays active.
+    /// </summary>
+    [Test]
+    public void ContentUpToSeason2IsActive()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(this._gameConfiguration.Maps.Where(m => !m.IsActive && m.IntroducedIn is > GameVersion.Unknown and <= GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.CharacterClasses.Where(c => !c.IsActive && c.IntroducedIn is > GameVersion.Unknown and <= GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Maps.Single(m => m.Number == 37).IsActive, Is.True, "Kanturu was introduced in Season 2.");
+            Assert.That(this._gameConfiguration.CharacterClasses.Single(c => c.Number == 20).IsActive, Is.False, "The summoner was introduced in Season 3.");
+        });
+    }
+
+    /// <summary>
+    /// Tests that the client definition is the one of Season 2.
+    /// </summary>
+    [Test]
+    public async Task ClientDefinitionIsSeason2Async()
+    {
+        using var context = this._contextProvider.CreateNewContext();
+        var clients = (await context.GetAsync<GameClientDefinition>().ConfigureAwait(false)).ToList();
+        Assert.That(clients, Has.Count.EqualTo(1));
+        Assert.That(clients[0].Season, Is.EqualTo(2));
+        Assert.That(clients[0].Episode, Is.EqualTo(0));
+    }
+
+    /// <summary>
+    /// Tests that the maximum level is 400, like in the original Season 2.
+    /// </summary>
+    [Test]
+    public void MaximumLevelIs400()
+    {
+        Assert.That(this._gameConfiguration.MaximumLevel, Is.EqualTo(400));
+    }
+}

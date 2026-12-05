@@ -116,6 +116,12 @@
   <data name="DataInitialization_Description" xml:space="preserve">
     <value>Provides initial data for Season 6 Episode 3.</value>
   </data>
+  <data name="DataInitializationSeason2_Name" xml:space="preserve">
+    <value>Season 2 Initialization</value>
+  </data>
+  <data name="DataInitializationSeason2_Description" xml:space="preserve">
+    <value>Provides initial data for Season 2 (client 1.02c), based on the data of Season 6 with the content of later versions deactivated.</value>
+  </data>
   <data name="AddArrowsForFairyElf_Name" xml:space="preserve">
     <value>AddArrowsForFairyElf</value>
   </data>
