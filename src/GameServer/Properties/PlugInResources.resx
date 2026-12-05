@@ -2885,4 +2885,10 @@
   <data name="NewNpcsInScopePlugInSeason2_Description" xml:space="preserve">
     <value>Sends new NPCs in scope to game clients of season 2 (1.02c).</value>
   </data>
+  <data name="SkillListViewPlugInSeason2_Name" xml:space="preserve">
+    <value>Skill List (Season 2)</value>
+  </data>
+  <data name="SkillListViewPlugInSeason2_Description" xml:space="preserve">
+    <value>Sends the skill list to game clients of season 2 (1.02c).</value>
+  </data>
 </root>

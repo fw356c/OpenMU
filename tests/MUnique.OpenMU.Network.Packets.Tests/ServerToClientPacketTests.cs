@@ -3239,6 +3239,84 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for SkillAddedSeason2.
+    /// </summary>
+    [Test]
+    public void SkillAddedSeason2_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 9;
+        var actualLength = SkillAddedSeason2Ref.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Flag' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Flag' exceeds packet boundary");
+        
+        // Validate field 'ListType' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ListType' exceeds packet boundary");
+        
+        // Validate field 'SkillIndex' boundary
+        Assert.That(6 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'SkillIndex' exceeds packet boundary");
+        
+        // Validate field 'SkillNumberAndLevel' boundary
+        Assert.That(7 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'SkillNumberAndLevel' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for SkillRemovedSeason2.
+    /// </summary>
+    [Test]
+    public void SkillRemovedSeason2_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 9;
+        var actualLength = SkillRemovedSeason2Ref.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Flag' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Flag' exceeds packet boundary");
+        
+        // Validate field 'ListType' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'ListType' exceeds packet boundary");
+        
+        // Validate field 'SkillIndex' boundary
+        Assert.That(6 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'SkillIndex' exceeds packet boundary");
+        
+        // Validate field 'SkillNumberAndLevel' boundary
+        Assert.That(7 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'SkillNumberAndLevel' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for SkillListUpdateSeason2.
+    /// </summary>
+    [Test]
+    public void SkillListUpdateSeason2_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Count' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Count' has invalid negative index");
+        
+        // Field 'ListType' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'ListType' has invalid negative index");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for CharacterFocused.
     /// </summary>
     [Test]

@@ -3140,6 +3140,74 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="SkillAddedSeason2" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="listType">The list type.</param>
+    /// <param name="skillIndex">The skill index.</param>
+    /// <param name="skillNumberAndLevel">The skill number and level.</param>
+    /// <param name="flag">The flag.</param>
+    /// <remarks>
+    /// Is sent by the server when: After a skill got added to the skill list, e.g. by equipping an item or learning a skill. This is the variant for season 2 clients (1.02c).
+    /// Causes reaction on client side: The skill is added to the skill list on client side.
+    /// </remarks>
+    public static async ValueTask SendSkillAddedSeason2Async(this IConnection? connection, byte @listType, byte @skillIndex, ushort @skillNumberAndLevel, byte @flag = 0xFE)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = SkillAddedSeason2Ref.Length;
+            var packet = new SkillAddedSeason2Ref(connection.Output.GetSpan(length)[..length]);
+            packet.Flag = @flag;
+            packet.ListType = @listType;
+            packet.SkillIndex = @skillIndex;
+            packet.SkillNumberAndLevel = @skillNumberAndLevel;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="SkillRemovedSeason2" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="listType">The list type.</param>
+    /// <param name="skillIndex">The skill index.</param>
+    /// <param name="skillNumberAndLevel">The skill number and level.</param>
+    /// <param name="flag">The flag.</param>
+    /// <remarks>
+    /// Is sent by the server when: After a skill got removed from the skill list, e.g. by removing an equipped item. This is the variant for season 2 clients (1.02c).
+    /// Causes reaction on client side: The skill is removed from the skill list on client side.
+    /// </remarks>
+    public static async ValueTask SendSkillRemovedSeason2Async(this IConnection? connection, byte @listType, byte @skillIndex, ushort @skillNumberAndLevel, byte @flag = 0xFF)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = SkillRemovedSeason2Ref.Length;
+            var packet = new SkillRemovedSeason2Ref(connection.Output.GetSpan(length)[..length]);
+            packet.Flag = @flag;
+            packet.ListType = @listType;
+            packet.SkillIndex = @skillIndex;
+            packet.SkillNumberAndLevel = @skillNumberAndLevel;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="CharacterFocused" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

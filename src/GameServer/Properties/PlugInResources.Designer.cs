@@ -8375,5 +8375,23 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("NewNpcsInScopePlugInSeason2_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the skill list to game clients of season 2 (1.02c)..
+        /// </summary>
+        public static string SkillListViewPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("SkillListViewPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skill List (Season 2).
+        /// </summary>
+        public static string SkillListViewPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("SkillListViewPlugInSeason2_Name", resourceCulture);
+            }
+        }
     }
 }

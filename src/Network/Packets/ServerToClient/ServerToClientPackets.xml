@@ -6486,6 +6486,119 @@
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>F3</Code>
+      <SubCode>11</SubCode>
+      <Name>SkillAddedSeason2</Name>
+      <Length>9</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After a skill got added to the skill list, e.g. by equipping an item or learning a skill. This is the variant for season 2 clients (1.02c).</SentWhen>
+      <CausedReaction>The skill is added to the skill list on client side.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Flag</Name>
+          <DefaultValue>0xFE</DefaultValue>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>ListType</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Byte</Type>
+          <Name>SkillIndex</Name>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>ShortBigEndian</Type>
+          <Name>SkillNumberAndLevel</Name>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F3</Code>
+      <SubCode>11</SubCode>
+      <Name>SkillRemovedSeason2</Name>
+      <Length>9</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>After a skill got removed from the skill list, e.g. by removing an equipped item. This is the variant for season 2 clients (1.02c).</SentWhen>
+      <CausedReaction>The skill is removed from the skill list on client side.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Flag</Name>
+          <DefaultValue>0xFF</DefaultValue>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>ListType</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Byte</Type>
+          <Name>SkillIndex</Name>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>ShortBigEndian</Type>
+          <Name>SkillNumberAndLevel</Name>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F3</Code>
+      <SubCode>11</SubCode>
+      <Name>SkillListUpdateSeason2</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>Usually, when the player entered the game with a character. This is the variant for season 2 clients (1.02c), which have a list type after the count.</SentWhen>
+      <CausedReaction>The skill list gets initialized.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Count</Name>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>ListType</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Structure[]</Type>
+          <TypeName>SkillEntry</TypeName>
+          <Name>Skills</Name>
+          <ItemCountField>Count</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>SkillEntry</Name>
+          <Description>Structure for a skill entry of the skill list.</Description>
+          <Length>3</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Byte</Type>
+              <Name>SkillIndex</Name>
+            </Field>
+            <Field>
+              <Index>1</Index>
+              <Type>ShortBigEndian</Type>
+              <Name>SkillNumberAndLevel</Name>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F3</Code>
       <SubCode>15</SubCode>
       <Name>CharacterFocused</Name>
       <Length>15</Length>

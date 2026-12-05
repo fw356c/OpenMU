@@ -112,7 +112,8 @@ public class PacketHandlerPlugInContainer<THandler> : StrategyPlugInProvider<byt
     {
         if (handler is null)
         {
-            // unknown packet
+            // Unknown packets are logged, so that missing handlers of a client version can be found.
+            this.Logger.LogWarning("Packet is unknown for the client version {ClientVersion} and will not be handled: {Packet}", this._clientVersionProvider.ClientVersion, packet.Span.AsString());
             return;
         }
 
