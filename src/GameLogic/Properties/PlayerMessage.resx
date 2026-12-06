@@ -1255,4 +1255,16 @@ Inventory Extensions: {18}</value>
   <data name="MossMerchantRareReward" xml:space="preserve">
     <value>{0} won a rare item from Moss the Gambler!</value>
   </data>
+  <data name="VipGranted" xml:space="preserve">
+    <value>{0} is VIP until {1}.</value>
+  </data>
+  <data name="VipStatus" xml:space="preserve">
+    <value>Your VIP status is valid until {0}.</value>
+  </data>
+  <data name="NotVip" xml:space="preserve">
+    <value>Your account is not VIP.</value>
+  </data>
+  <data name="InvalidVipDays" xml:space="preserve">
+    <value>The number of days must be at least 1.</value>
+  </data>
 </root>

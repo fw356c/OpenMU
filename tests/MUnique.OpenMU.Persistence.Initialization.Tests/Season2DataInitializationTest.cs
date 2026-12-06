@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
@@ -139,5 +140,41 @@ internal class Season2DataInitializationTest
         Assert.That(configuration!.CostPerStage, Is.Empty);
         Assert.That(configuration.MinLevel, Is.EqualTo(1));
         Assert.That(configuration.MaxLevel, Is.EqualTo(400));
+    }
+
+    /// <summary>
+    /// Tests that the reset is active and requires level 350.
+    /// </summary>
+    [Test]
+    public void ResetRequiresLevel350()
+    {
+        var plugIn = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Resets.ResetFeaturePlugIn).GUID);
+        var configuration = MUnique.OpenMU.PlugIns.PlugInConfigurationExtensions.GetConfiguration<MUnique.OpenMU.GameLogic.Resets.ResetConfiguration>(plugIn, null);
+        Assert.That(plugIn.IsActive, Is.True);
+        Assert.That(configuration!.RequiredLevel, Is.EqualTo(350));
+    }
+
+    /// <summary>
+    /// Tests that the VIP status of the account gives 30 % more experience and 20 % more item drops.
+    /// </summary>
+    [Test]
+    public void VipGivesExperienceAndDropBonus()
+    {
+        var characterClass = this._gameConfiguration.CharacterClasses.First(c => c.Number == 0);
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var character = context.CreateNew<Character>();
+        MUnique.OpenMU.GameLogic.CharacterInitialization.InitializeNewCharacter(context, character, characterClass);
+        var account = context.CreateNew<Account>();
+        var attributes = new MUnique.OpenMU.GameLogic.Attributes.ItemAwareAttributeSystem(account, character, this._gameConfiguration);
+
+        Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusExperienceRate], Is.EqualTo(0).Within(0.001));
+
+        attributes.AddElement(new MUnique.OpenMU.AttributeSystem.SimpleElement(1, MUnique.OpenMU.AttributeSystem.AggregateType.AddRaw), MUnique.OpenMU.GameLogic.Attributes.Stats.IsVip);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusExperienceRate], Is.EqualTo(0.3).Within(0.001));
+            Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusItemDropRate], Is.EqualTo(0.2).Within(0.001));
+        });
     }
 }

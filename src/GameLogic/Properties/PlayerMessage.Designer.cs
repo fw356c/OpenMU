@@ -3393,5 +3393,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized MossMerchantRareReward text.</summary>
         public static string MossMerchantRareReward => ResourceManager.GetString("MossMerchantRareReward", resourceCulture)!;
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is VIP until {1}..
+        /// </summary>
+        public static string VipGranted {
+            get {
+                return ResourceManager.GetString("VipGranted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your VIP status is valid until {0}..
+        /// </summary>
+        public static string VipStatus {
+            get {
+                return ResourceManager.GetString("VipStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your account is not VIP..
+        /// </summary>
+        public static string NotVip {
+            get {
+                return ResourceManager.GetString("NotVip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The number of days must be at least 1..
+        /// </summary>
+        public static string InvalidVipDays {
+            get {
+                return ResourceManager.GetString("InvalidVipDays", resourceCulture);
+            }
+        }
     }
 }

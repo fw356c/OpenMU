@@ -2477,4 +2477,16 @@
   <data name="WarpChatCommandPlugIn_Description" xml:space="preserve">
     <value>Warps the character to a map, like /move. The move window (key M) of season 2 clients sends this command.</value>
   </data>
+  <data name="SetVipChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /setvip</value>
+  </data>
+  <data name="SetVipChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Grants the VIP status to the account of a character for a number of days, e.g. /setvip Name 30.</value>
+  </data>
+  <data name="VipChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /vip</value>
+  </data>
+  <data name="VipChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Shows until when the VIP status of the account is valid.</value>
+  </data>
 </root>

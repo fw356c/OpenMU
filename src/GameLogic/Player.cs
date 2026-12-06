@@ -1001,6 +1001,17 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public ValueTask ClientReadyAfterMapChangeAsync() => this._mapTransitions.ClientReadyAfterMapChangeAsync();
 
     /// <summary>
+    /// Applies the valid <see cref="Account.AttributeGrants"/> of the account again, e.g. after a grant was added while the character is online.
+    /// </summary>
+    public void RefreshAccountAttributeGrants()
+    {
+        if (this.Account is { } account && this.Attributes is { } attributes)
+        {
+            this._accountAttributeGrantPowerUps.Apply(account, attributes);
+        }
+    }
+
+    /// <summary>
     /// Adds experience points after killing the target object.
     /// </summary>
     /// <param name="killedObject">The killed object.</param>

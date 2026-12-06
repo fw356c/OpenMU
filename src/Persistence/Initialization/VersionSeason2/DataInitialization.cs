@@ -14,6 +14,7 @@ using MUnique.OpenMU.GameLogic.MiniGames.Doppelganger;
 using MUnique.OpenMU.GameLogic.MiniGames.ImperialGuardian;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
+using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.PlugIns;
 
@@ -36,6 +37,11 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         typeof(AddEnergyStatChatCommandPlugIn),
         typeof(AddCommandStatChatCommandPlugIn),
     ];
+
+    /// <summary>
+    /// The level which is required for a reset on this server.
+    /// </summary>
+    private const int ResetLevel = 350;
 
     /// <summary>
     /// The features which were introduced after season 2. The season 6 client shows them, but a season 2 server doesn't offer them.
@@ -148,7 +154,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         }
 
         var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Select(type => type.GUID).ToHashSet();
+        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Select(type => type.GUID).ToHashSet();
         var inactivePlugIns = FeaturesOfLaterSeasons.Select(type => type.GUID).ToHashSet();
         foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations)
         {
@@ -175,6 +181,10 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
             MaxLevel = gameConfiguration.MaximumLevel,
         };
         muHelperPlugIn.SetConfiguration(muHelperConfiguration, null);
+
+        // The reset is available from level 350 on; the other values are the defaults of the reset feature.
+        var resetPlugIn = gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(ResetFeaturePlugIn).GUID);
+        resetPlugIn.SetConfiguration(new ResetConfiguration { RequiredLevel = ResetLevel }, null);
 
         await context.SaveChangesAsync().ConfigureAwait(false);
     }

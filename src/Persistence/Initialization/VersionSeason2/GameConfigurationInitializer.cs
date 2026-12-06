@@ -5,7 +5,9 @@
 namespace MUnique.OpenMU.Persistence.Initialization.VersionSeason2;
 
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
+using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 
 /// <summary>
 /// Initializes the game configuration for Season 2.
@@ -17,6 +19,16 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 /// </remarks>
 public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationInitializer
 {
+    /// <summary>
+    /// The experience bonus of a VIP account: 30 %.
+    /// </summary>
+    private const float VipExperienceBonus = 0.3f;
+
+    /// <summary>
+    /// The item drop bonus of a VIP account: 20 %.
+    /// </summary>
+    private const float VipItemDropBonus = 0.2f;
+
     /// <summary>
     /// The success rate of the chaos weapon crafting with an item of level 4.
     /// </summary>
@@ -60,6 +72,20 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // The master level was introduced in season 3.
         this.GameConfiguration.MaximumMasterLevel = 0;
         this.UseItemLevelForChaosWeaponCrafting();
+        this.AddVipBonuses();
+    }
+
+    /// <summary>
+    /// Adds the bonuses of a VIP account to all character classes. The VIP status is granted as attribute
+    /// <see cref="Stats.IsVip"/> to the account, e.g. by the chat command /setvip.
+    /// </summary>
+    private void AddVipBonuses()
+    {
+        foreach (var characterClass in this.GameConfiguration.CharacterClasses)
+        {
+            characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusExperienceRate, VipExperienceBonus, Stats.IsVip));
+            characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusItemDropRate, VipItemDropBonus, Stats.IsVip));
+        }
     }
 
     /// <summary>

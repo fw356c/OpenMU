@@ -9221,5 +9221,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("WarpChatCommandPlugIn_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /setvip.
+        /// </summary>
+        public static string SetVipChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("SetVipChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grants the VIP status to the account of a character for a number of days, e.g. /setvip Name 30..
+        /// </summary>
+        public static string SetVipChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("SetVipChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /vip.
+        /// </summary>
+        public static string VipChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VipChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows until when the VIP status of the account is valid..
+        /// </summary>
+        public static string VipChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VipChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
