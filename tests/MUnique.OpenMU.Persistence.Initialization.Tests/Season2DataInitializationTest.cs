@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Persistence.InMemory;
 
@@ -43,7 +44,7 @@ internal class Season2DataInitializationTest
             Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.CharacterClasses.Where(c => c.IsActive && c.IntroducedIn > GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Designation.ToString()), Is.Empty);
-            Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2).Select(i => i.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2 && !IsLevel380Item(i)).Select(i => i.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
         });
     }
@@ -60,6 +61,32 @@ internal class Season2DataInitializationTest
             Assert.That(this._gameConfiguration.CharacterClasses.Where(c => !c.IsActive && c.IntroducedIn is > GameVersion.Unknown and <= GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Maps.Single(m => m.Number == 37).IsActive, Is.True, "Kanturu was introduced in Season 2.");
             Assert.That(this._gameConfiguration.CharacterClasses.Single(c => c.Number == 20).IsActive, Is.False, "The summoner was introduced in Season 3.");
+        });
+    }
+
+    /// <summary>
+    /// Tests that the items of level 380 of later seasons are active as exception, if a class of Season 2 can wear them,
+    /// and that the third wings and the items of harmony are active.
+    /// </summary>
+    [Test]
+    public void Level380ItemsThirdWingsAndHarmonyAreActive()
+    {
+        bool IsActive(byte group, short number) => this._gameConfiguration.Items.Single(i => i.Group == group && i.Number == number).IsActive;
+        Assert.Multiple(() =>
+        {
+            Assert.That(IsActive(0, 26), Is.True, "Flamberge");
+            Assert.That(IsActive(0, 28), Is.True, "Imperial Sword");
+            Assert.That(IsActive(5, 31), Is.True, "Imperial Staff");
+            Assert.That(IsActive(12, 36), Is.True, "Wing of Storm");
+            Assert.That(IsActive(12, 40), Is.True, "Cape of Emperor");
+            Assert.That(IsActive(14, 41), Is.True, "Gemstone");
+            Assert.That(IsActive(14, 42), Is.True, "Jewel of Harmony");
+            Assert.That(IsActive(14, 43), Is.True, "Lower refine stone");
+            Assert.That(IsActive(5, 19), Is.False, "Storm Blitz Stick of the summoner");
+            Assert.That(IsActive(12, 50), Is.False, "Cape of Overrule of the rage fighter");
+            Assert.That(
+                this._gameConfiguration.Items.Where(i => i.IsActive && IsLevel380Item(i) && !i.QualifiedCharacters.Any(c => c.IsActive)).Select(i => i.Name.ToString()),
+                Is.Empty);
         });
     }
 
@@ -178,5 +205,10 @@ internal class Season2DataInitializationTest
             Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusExperienceRate], Is.EqualTo(0.3).Within(0.001));
             Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusItemDropRate], Is.EqualTo(0.2).Within(0.001));
         });
+    }
+
+    private static bool IsLevel380Item(ItemDefinition item)
+    {
+        return item.Requirements.Any(r => r.Attribute?.Designation == "Level" && r.MinimumValue >= 380);
     }
 }

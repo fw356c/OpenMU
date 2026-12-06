@@ -50,6 +50,11 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const byte ChaosWeaponPercentPerJewel = 5;
 
     /// <summary>
+    /// The minimum character level of the items of level 380 which are activated as exception.
+    /// </summary>
+    private const int Level380ItemRequirement = 380;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="GameConfigurationInitializer"/> class.
     /// </summary>
     /// <param name="context">The context.</param>
@@ -71,8 +76,25 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
 
         // The master level was introduced in season 3.
         this.GameConfiguration.MaximumMasterLevel = 0;
+        this.ActivateLevel380Items();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
+    }
+
+    /// <summary>
+    /// Activates the items of level 380 of later seasons as exception, as long as an active character class can wear them.
+    /// Items of classes which are not part of Season 2 (e.g. Summoner, Rage Fighter) stay inactive.
+    /// </summary>
+    private void ActivateLevel380Items()
+    {
+        var level380Items = this.GameConfiguration.Items
+            .Where(item => !item.IsActive)
+            .Where(item => item.Requirements.Any(r => r.Attribute == Stats.Level && r.MinimumValue >= Level380ItemRequirement))
+            .Where(item => item.QualifiedCharacters.Any(c => c.IsActive));
+        foreach (var item in level380Items)
+        {
+            item.IsActive = true;
+        }
     }
 
     /// <summary>
