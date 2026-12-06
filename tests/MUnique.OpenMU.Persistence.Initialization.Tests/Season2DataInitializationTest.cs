@@ -64,7 +64,7 @@ internal class Season2DataInitializationTest
 
     /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
-    /// the one of Season 2 on port 44405.
+    /// the one of Season 6 on the usual port 44405.
     /// </summary>
     [Test]
     public async Task ClientsOfSeason2AndSeason6AreSupportedAsync()
@@ -75,8 +75,9 @@ internal class Season2DataInitializationTest
 
         var connectServers = (await context.GetAsync<ConnectServerDefinition>().ConfigureAwait(false)).ToList();
         Assert.That(connectServers, Has.Count.EqualTo(clients.Count));
-        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44405).Client!.Season, Is.EqualTo(2));
-        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44406).Client!.Season, Is.EqualTo(6));
+        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44405).Client!.Season, Is.EqualTo(6));
+        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44406).Client!.Season, Is.EqualTo(2));
+        Assert.That(connectServers.Single(c => c.ClientListenerPort == 44407).Client!.Season, Is.EqualTo(106));
     }
 
     /// <summary>
@@ -108,5 +109,21 @@ internal class Season2DataInitializationTest
     {
         var plugIn = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.PlugIns.ChatCommands.AddStrengthStatChatCommandPlugIn).GUID);
         Assert.That(plugIn.IsActive, Is.True);
+    }
+
+    /// <summary>
+    /// Tests that the features of later seasons are inactive, and the MU helper is active.
+    /// </summary>
+    [Test]
+    public void FeaturesOfLaterSeasonsAreInactive()
+    {
+        bool IsActive(Type type) => this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == type.GUID).IsActive;
+        Assert.Multiple(() =>
+        {
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.CashShopFeaturePlugIn)), Is.False);
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.Gens.GensFeaturePlugIn)), Is.False);
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.MuHelper.MuHelperFeaturePlugIn)), Is.True);
+            Assert.That(this._gameConfiguration.MaximumMasterLevel, Is.EqualTo(0));
+        });
     }
 }

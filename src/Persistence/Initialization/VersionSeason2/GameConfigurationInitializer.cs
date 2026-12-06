@@ -56,6 +56,9 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // so applying it here already doesn't change the outcome.
         IntroducedGameVersions.Apply(this.GameConfiguration);
         GameVersionRestriction.Apply(this.GameConfiguration, GameVersion.Season2);
+
+        // The master level was introduced in season 3.
+        this.GameConfiguration.MaximumMasterLevel = 0;
         this.UseItemLevelForChaosWeaponCrafting();
     }
 

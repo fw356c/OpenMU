@@ -7,6 +7,12 @@ namespace MUnique.OpenMU.Persistence.Initialization.VersionSeason2;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.CashShop;
+using MUnique.OpenMU.GameLogic.Gens;
+using MUnique.OpenMU.GameLogic.LuckyCoins;
+using MUnique.OpenMU.GameLogic.MiniGames.Doppelganger;
+using MUnique.OpenMU.GameLogic.MiniGames.ImperialGuardian;
+using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.PlugIns;
@@ -30,6 +36,29 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         typeof(AddEnergyStatChatCommandPlugIn),
         typeof(AddCommandStatChatCommandPlugIn),
     ];
+
+    /// <summary>
+    /// The features which were introduced after season 2. The season 6 client shows them, but a season 2 server doesn't offer them.
+    /// </summary>
+    private static readonly Type[] FeaturesOfLaterSeasons =
+    [
+        typeof(CashShopFeaturePlugIn),
+        typeof(GensFeaturePlugIn),
+        typeof(LuckyCoinFeaturePlugIn),
+        typeof(DoppelgangerFeaturePlugIn),
+        typeof(ImperialGuardianFeaturePlugIn),
+    ];
+
+    /// <summary>
+    /// The listener ports of the connect servers by the season of their client. The season 6 client is the main client
+    /// of the server, so it gets the usual port.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<byte, int> ConnectServerPortsBySeason = new Dictionary<byte, int>
+    {
+        [6] = 44405,
+        [2] = 44406,
+        [106] = 44407,
+    };
 
     private readonly IPersistenceContextProvider _persistenceContextProvider;
 
@@ -69,8 +98,8 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
     /// <remarks>
     /// Besides the client of Season 2, the clients of Season 6 are supported, too. The game content stays restricted
     /// to Season 2, so a Season 6 client can be used to play it until a 1.02c client is available.
-    /// The connect servers are created in the order of the season, so the one of the Season 2 client listens on port 44405,
-    /// the one of the Season 6 client on port 44406 and the one of the open source client on port 44407.
+    /// The ports of the connect servers are set by <see cref="ApplySeason2DefaultsAsync"/>: 44405 for the Season 6 client,
+    /// 44406 for the Season 2 client and 44407 for the open source client.
     /// </remarks>
     protected override void CreateGameClientDefinition()
     {
@@ -110,11 +139,31 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
             }
         }
 
-        var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var commandIds = AddStatChatCommands.Select(type => type.GUID).ToHashSet();
-        foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations.Where(c => commandIds.Contains(c.TypeId)))
+        foreach (var connectServer in await context.GetAsync<ConnectServerDefinition>().ConfigureAwait(false))
         {
-            plugInConfiguration.IsActive = true;
+            if (connectServer.Client is { } client && ConnectServerPortsBySeason.TryGetValue(client.Season, out var port))
+            {
+                connectServer.ClientListenerPort = port;
+            }
+        }
+
+        var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Select(type => type.GUID).ToHashSet();
+        var inactivePlugIns = FeaturesOfLaterSeasons.Select(type => type.GUID).ToHashSet();
+        foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations)
+        {
+            if (activePlugIns.Contains(plugInConfiguration.TypeId))
+            {
+                plugInConfiguration.IsActive = true;
+            }
+            else if (inactivePlugIns.Contains(plugInConfiguration.TypeId))
+            {
+                plugInConfiguration.IsActive = false;
+            }
+            else
+            {
+                // keep the default.
+            }
         }
 
         await context.SaveChangesAsync().ConfigureAwait(false);
