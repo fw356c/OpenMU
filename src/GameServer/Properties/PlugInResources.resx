@@ -2897,12 +2897,6 @@
   <data name="OpenNpcWindowPlugInSeason2_Description" xml:space="preserve">
     <value>Opens NPC windows for game clients of season 2 (1.02c). NPC dialogs, which these clients do not know, grant the buff of the NPC directly.</value>
   </data>
-  <data name="UpdateStatsPlugInSeason2_Name" xml:space="preserve">
-    <value>Update Stats (Season 2)</value>
-  </data>
-  <data name="UpdateStatsPlugInSeason2_Description" xml:space="preserve">
-    <value>Sends the health, shield, mana and ability as 32-bit values to game clients of season 2 (1.02c).</value>
-  </data>
   <data name="TargetedSkillHandlerPlugInSeason2_Name" xml:space="preserve">
     <value>Targeted Skill Handler (Season 2)</value>
   </data>
@@ -2914,5 +2908,17 @@
   </data>
   <data name="AreaSkillAttackHandlerPlugInSeason2_Description" xml:space="preserve">
     <value>Handles area skill packets of game clients of season 2 (1.02c), which send the skill number in one byte.</value>
+  </data>
+  <data name="MapChangePlugInSeason2_Name" xml:space="preserve">
+    <value>Map Change (Season 2)</value>
+  </data>
+  <data name="MapChangePlugInSeason2_Description" xml:space="preserve">
+    <value>Sends map changes to game clients of season 2 (1.02c) with the packet of version 0.75.</value>
+  </data>
+  <data name="TeleportPlugInSeason2_Name" xml:space="preserve">
+    <value>Teleport (Season 2)</value>
+  </data>
+  <data name="TeleportPlugInSeason2_Description" xml:space="preserve">
+    <value>Sends teleports to game clients of season 2 (1.02c) with the packet of version 0.75.</value>
   </data>
 </root>

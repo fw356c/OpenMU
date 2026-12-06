@@ -8413,24 +8413,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sends the health, shield, mana and ability as 32-bit values to game clients of season 2 (1.02c)..
-        /// </summary>
-        public static string UpdateStatsPlugInSeason2_Description {
-            get {
-                return ResourceManager.GetString("UpdateStatsPlugInSeason2_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Update Stats (Season 2).
-        /// </summary>
-        public static string UpdateStatsPlugInSeason2_Name {
-            get {
-                return ResourceManager.GetString("UpdateStatsPlugInSeason2_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Handles targeted skill packets of game clients of season 2 (1.02c), which send the skill number in one byte..
         /// </summary>
         public static string TargetedSkillHandlerPlugInSeason2_Description {
@@ -8463,6 +8445,42 @@ namespace MUnique.OpenMU.GameServer.Properties {
         public static string AreaSkillAttackHandlerPlugInSeason2_Name {
             get {
                 return ResourceManager.GetString("AreaSkillAttackHandlerPlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends map changes to game clients of season 2 (1.02c) with the packet of version 0.75..
+        /// </summary>
+        public static string MapChangePlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("MapChangePlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map Change (Season 2).
+        /// </summary>
+        public static string MapChangePlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("MapChangePlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends teleports to game clients of season 2 (1.02c) with the packet of version 0.75..
+        /// </summary>
+        public static string TeleportPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("TeleportPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teleport (Season 2).
+        /// </summary>
+        public static string TeleportPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("TeleportPlugInSeason2_Name", resourceCulture);
             }
         }
     }
