@@ -25,7 +25,7 @@ internal class Season2DataInitializationTest
     public async Task SetUpAsync()
     {
         this._contextProvider = new InMemoryPersistenceContextProvider();
-        var dataInitialization = new VersionSeason2.DataInitialization(this._contextProvider, new NullLoggerFactory());
+        IDataInitializationPlugIn dataInitialization = new VersionSeason2.DataInitialization(this._contextProvider, new NullLoggerFactory());
         await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
         using var context = this._contextProvider.CreateNewContext();
         this._gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
@@ -86,5 +86,27 @@ internal class Season2DataInitializationTest
     public void MaximumLevelIs400()
     {
         Assert.That(this._gameConfiguration.MaximumLevel, Is.EqualTo(400));
+    }
+
+    /// <summary>
+    /// Tests that the connect server of the season 2 client ignores unknown packets, and the others don't.
+    /// </summary>
+    [Test]
+    public async Task ConnectServerOfSeason2IgnoresUnknownPacketsAsync()
+    {
+        using var context = this._contextProvider.CreateNewContext();
+        var connectServers = (await context.GetAsync<ConnectServerDefinition>().ConfigureAwait(false)).ToList();
+        Assert.That(connectServers.Single(c => c.Client!.Season == 2).DisconnectOnUnknownPacket, Is.False);
+        Assert.That(connectServers.Where(c => c.Client!.Season != 2).Select(c => c.DisconnectOnUnknownPacket), Is.All.True);
+    }
+
+    /// <summary>
+    /// Tests that the chat commands which add stat points are active.
+    /// </summary>
+    [Test]
+    public void AddStatChatCommandsAreActive()
+    {
+        var plugIn = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.PlugIns.ChatCommands.AddStrengthStatChatCommandPlugIn).GUID);
+        Assert.That(plugIn.IsActive, Is.True);
     }
 }

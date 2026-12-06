@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.VersionSeason2;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.PlugIns;
 
@@ -16,8 +17,22 @@ using MUnique.OpenMU.PlugIns;
 [Guid("6E2B8F4A-3C1D-4A57-9B0E-52D7C8A1F3B6")]
 [PlugIn]
 [Display(Name = nameof(PlugInResources.DataInitializationSeason2_Name), Description = nameof(PlugInResources.DataInitializationSeason2_Description), ResourceType = typeof(PlugInResources))]
-public class DataInitialization : VersionSeasonSix.DataInitialization
+public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInitializationPlugIn
 {
+    /// <summary>
+    /// The chat commands which add stat points. They are disabled by default, but common on season 2 servers.
+    /// </summary>
+    private static readonly Type[] AddStatChatCommands =
+    [
+        typeof(AddStrengthStatChatCommandPlugIn),
+        typeof(AddAgilityStatChatCommandPlugIn),
+        typeof(AddVitalityStatChatCommandPlugIn),
+        typeof(AddEnergyStatChatCommandPlugIn),
+        typeof(AddCommandStatChatCommandPlugIn),
+    ];
+
+    private readonly IPersistenceContextProvider _persistenceContextProvider;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="DataInitialization" /> class.
     /// </summary>
@@ -26,6 +41,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization
     public DataInitialization(IPersistenceContextProvider persistenceContextProvider, ILoggerFactory loggerFactory)
         : base(persistenceContextProvider, loggerFactory)
     {
+        this._persistenceContextProvider = persistenceContextProvider;
     }
 
     /// <summary>
@@ -41,6 +57,13 @@ public class DataInitialization : VersionSeasonSix.DataInitialization
 
     /// <inheritdoc/>
     protected override IInitializer GameConfigurationInitializer => new GameConfigurationInitializer(this.Context, this.GameConfiguration);
+
+    /// <inheritdoc />
+    async Task IDataInitializationPlugIn.CreateInitialDataAsync(byte numberOfGameServers, bool createTestAccounts)
+    {
+        await this.CreateInitialDataAsync(numberOfGameServers, createTestAccounts).ConfigureAwait(false);
+        await this.ApplySeason2DefaultsAsync().ConfigureAwait(false);
+    }
 
     /// <inheritdoc />
     /// <remarks>
@@ -66,5 +89,34 @@ public class DataInitialization : VersionSeasonSix.DataInitialization
         // To be replaced by the serial of the main.exe of the client; it can be changed in the admin panel, too.
         season2Client.Serial = "k1Pk2jcET48mxL3b"u8.ToArray();
         season2Client.Description = "Season 2 Client (1.02c)";
+    }
+
+    /// <summary>
+    /// Applies the settings which a season 2 server needs, after the data was created.
+    /// </summary>
+    /// <remarks>
+    /// The modified 1.02c clients of private servers send their own packets to the connect server,
+    /// e.g. for their anti-hack, so the connect server of the season 2 client ignores unknown packets
+    /// instead of disconnecting the client.
+    /// </remarks>
+    private async ValueTask ApplySeason2DefaultsAsync()
+    {
+        using var context = this._persistenceContextProvider.CreateNewContext();
+        foreach (var connectServer in await context.GetAsync<ConnectServerDefinition>().ConfigureAwait(false))
+        {
+            if (connectServer.Client?.Season == 2)
+            {
+                connectServer.DisconnectOnUnknownPacket = false;
+            }
+        }
+
+        var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var commandIds = AddStatChatCommands.Select(type => type.GUID).ToHashSet();
+        foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations.Where(c => commandIds.Contains(c.TypeId)))
+        {
+            plugInConfiguration.IsActive = true;
+        }
+
+        await context.SaveChangesAsync().ConfigureAwait(false);
     }
 }
