@@ -19,7 +19,8 @@ using MUnique.OpenMU.PlugIns;
 [PlugIn]
 [Display(Name = nameof(PlugInResources.TargetedSkillHandlerPlugIn_Name), Description = nameof(PlugInResources.TargetedSkillHandlerPlugIn_Description), ResourceType = typeof(PlugInResources))]
 [Guid("5b07d03c-509c-4aec-972c-a99db77561f2")]
-[MinimumClient(3, 0, ClientLanguage.Invariant)]
+// Season 2 clients (1.02c) already use this format with 2-byte skill numbers.
+[MinimumClient(2, 0, ClientLanguage.Invariant)]
 internal class TargetedSkillHandlerPlugIn : IPacketHandlerPlugIn
 {
     private readonly ITargetedSkillPlugin _defaultStrategy = new TargetedSkillDefaultPlugin();

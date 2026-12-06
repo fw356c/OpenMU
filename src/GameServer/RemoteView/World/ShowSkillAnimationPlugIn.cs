@@ -20,7 +20,8 @@ using MUnique.OpenMU.PlugIns;
 [PlugIn]
 [Display(Name = nameof(PlugInResources.ShowSkillAnimationPlugIn_Name), Description = nameof(PlugInResources.ShowSkillAnimationPlugIn_Description), ResourceType = typeof(PlugInResources))]
 [Guid("a25cc420-c848-4a87-81e5-b86c4241af35")]
-[MinimumClient(3, 0, ClientLanguage.Invariant)]
+// Season 2 clients (1.02c) already use this format with 2-byte skill numbers.
+[MinimumClient(2, 0, ClientLanguage.Invariant)]
 public class ShowSkillAnimationPlugIn : IShowSkillAnimationPlugIn
 {
     /// <summary>

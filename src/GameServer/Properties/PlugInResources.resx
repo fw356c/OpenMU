@@ -2891,4 +2891,16 @@
   <data name="SkillListViewPlugInSeason2_Description" xml:space="preserve">
     <value>Sends the skill list to game clients of season 2 (1.02c).</value>
   </data>
+  <data name="OpenNpcWindowPlugInSeason2_Name" xml:space="preserve">
+    <value>Open NPC Window (Season 2)</value>
+  </data>
+  <data name="OpenNpcWindowPlugInSeason2_Description" xml:space="preserve">
+    <value>Opens NPC windows for game clients of season 2 (1.02c). NPC dialogs, which these clients do not know, grant the buff of the NPC directly.</value>
+  </data>
+  <data name="UpdateStatsPlugInSeason2_Name" xml:space="preserve">
+    <value>Update Stats (Season 2)</value>
+  </data>
+  <data name="UpdateStatsPlugInSeason2_Description" xml:space="preserve">
+    <value>Sends the health, shield, mana and ability as 32-bit values to game clients of season 2 (1.02c).</value>
+  </data>
 </root>

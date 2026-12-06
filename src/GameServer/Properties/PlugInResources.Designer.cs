@@ -8393,5 +8393,41 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("SkillListViewPlugInSeason2_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens NPC windows for game clients of season 2 (1.02c). NPC dialogs, which these clients do not know, grant the buff of the NPC directly..
+        /// </summary>
+        public static string OpenNpcWindowPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("OpenNpcWindowPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open NPC Window (Season 2).
+        /// </summary>
+        public static string OpenNpcWindowPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("OpenNpcWindowPlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the health, shield, mana and ability as 32-bit values to game clients of season 2 (1.02c)..
+        /// </summary>
+        public static string UpdateStatsPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("UpdateStatsPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Update Stats (Season 2).
+        /// </summary>
+        public static string UpdateStatsPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("UpdateStatsPlugInSeason2_Name", resourceCulture);
+            }
+        }
     }
 }

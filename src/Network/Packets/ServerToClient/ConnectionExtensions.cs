@@ -2074,6 +2074,126 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="CurrentHealthAndShieldSeason2" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="health">The health.</param>
+    /// <param name="shield">The shield.</param>
+    /// <remarks>
+    /// Is sent by the server when: When the health or shield of the character changed. This is the variant for season 2 clients (1.02c), which use 32-bit values, aligned to 4 bytes like the original server did.
+    /// Causes reaction on client side: The health and shield bar is updated on the game client user interface.
+    /// </remarks>
+    public static async ValueTask SendCurrentHealthAndShieldSeason2Async(this IConnection? connection, uint @health, uint @shield)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CurrentHealthAndShieldSeason2Ref.Length;
+            var packet = new CurrentHealthAndShieldSeason2Ref(connection.Output.GetSpan(length)[..length]);
+            packet.Health = @health;
+            packet.Shield = @shield;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MaximumHealthAndShieldSeason2" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="health">The health.</param>
+    /// <param name="shield">The shield.</param>
+    /// <remarks>
+    /// Is sent by the server when: When the maximum health or shield of the character changed. This is the variant for season 2 clients (1.02c), which use 32-bit values, aligned to 4 bytes like the original server did.
+    /// Causes reaction on client side: The maximum health and shield is updated on the game client user interface.
+    /// </remarks>
+    public static async ValueTask SendMaximumHealthAndShieldSeason2Async(this IConnection? connection, uint @health, uint @shield)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MaximumHealthAndShieldSeason2Ref.Length;
+            var packet = new MaximumHealthAndShieldSeason2Ref(connection.Output.GetSpan(length)[..length]);
+            packet.Health = @health;
+            packet.Shield = @shield;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CurrentManaAndAbilitySeason2" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="mana">The mana.</param>
+    /// <param name="ability">The ability.</param>
+    /// <remarks>
+    /// Is sent by the server when: When the mana or ability of the character changed. This is the variant for season 2 clients (1.02c), which use 32-bit values, aligned to 4 bytes like the original server did.
+    /// Causes reaction on client side: The mana and ability bar is updated on the game client user interface.
+    /// </remarks>
+    public static async ValueTask SendCurrentManaAndAbilitySeason2Async(this IConnection? connection, uint @mana, uint @ability)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CurrentManaAndAbilitySeason2Ref.Length;
+            var packet = new CurrentManaAndAbilitySeason2Ref(connection.Output.GetSpan(length)[..length]);
+            packet.Mana = @mana;
+            packet.Ability = @ability;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="MaximumManaAndAbilitySeason2" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="mana">The mana.</param>
+    /// <param name="ability">The ability.</param>
+    /// <remarks>
+    /// Is sent by the server when: When the maximum mana or ability of the character changed. This is the variant for season 2 clients (1.02c), which use 32-bit values, aligned to 4 bytes like the original server did.
+    /// Causes reaction on client side: The maximum mana and ability is updated on the game client user interface.
+    /// </remarks>
+    public static async ValueTask SendMaximumManaAndAbilitySeason2Async(this IConnection? connection, uint @mana, uint @ability)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = MaximumManaAndAbilitySeason2Ref.Length;
+            var packet = new MaximumManaAndAbilitySeason2Ref(connection.Output.GetSpan(length)[..length]);
+            packet.Mana = @mana;
+            packet.Ability = @ability;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="ItemRemoved" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>
