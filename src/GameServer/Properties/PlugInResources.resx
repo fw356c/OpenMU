@@ -2903,4 +2903,16 @@
   <data name="UpdateStatsPlugInSeason2_Description" xml:space="preserve">
     <value>Sends the health, shield, mana and ability as 32-bit values to game clients of season 2 (1.02c).</value>
   </data>
+  <data name="TargetedSkillHandlerPlugInSeason2_Name" xml:space="preserve">
+    <value>Targeted Skill Handler (Season 2)</value>
+  </data>
+  <data name="TargetedSkillHandlerPlugInSeason2_Description" xml:space="preserve">
+    <value>Handles targeted skill packets of game clients of season 2 (1.02c), which send the skill number in one byte.</value>
+  </data>
+  <data name="AreaSkillAttackHandlerPlugInSeason2_Name" xml:space="preserve">
+    <value>Area Skill Attack Handler (Season 2)</value>
+  </data>
+  <data name="AreaSkillAttackHandlerPlugInSeason2_Description" xml:space="preserve">
+    <value>Handles area skill packets of game clients of season 2 (1.02c), which send the skill number in one byte.</value>
+  </data>
 </root>

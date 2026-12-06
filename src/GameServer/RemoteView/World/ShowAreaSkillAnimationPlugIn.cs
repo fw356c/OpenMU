@@ -21,8 +21,7 @@ using MUnique.OpenMU.PlugIns;
 [PlugIn]
 [Display(Name = nameof(PlugInResources.ShowAreaSkillAnimationPlugIn_Name), Description = nameof(PlugInResources.ShowAreaSkillAnimationPlugIn_Description), ResourceType = typeof(PlugInResources))]
 [Guid("4cc09cdd-55a3-4191-94fc-b8e684b87cac")]
-// Season 2 clients (1.02c) already use this format with 2-byte skill numbers.
-[MinimumClient(2, 0, ClientLanguage.Invariant)]
+[MinimumClient(3, 0, ClientLanguage.Invariant)]
 public class ShowAreaSkillAnimationPlugIn : IShowAreaSkillAnimationPlugIn
 {
     private readonly RemotePlayer _player;

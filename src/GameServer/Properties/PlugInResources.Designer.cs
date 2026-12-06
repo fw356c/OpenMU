@@ -8429,5 +8429,41 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("UpdateStatsPlugInSeason2_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles targeted skill packets of game clients of season 2 (1.02c), which send the skill number in one byte..
+        /// </summary>
+        public static string TargetedSkillHandlerPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("TargetedSkillHandlerPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Targeted Skill Handler (Season 2).
+        /// </summary>
+        public static string TargetedSkillHandlerPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("TargetedSkillHandlerPlugInSeason2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles area skill packets of game clients of season 2 (1.02c), which send the skill number in one byte..
+        /// </summary>
+        public static string AreaSkillAttackHandlerPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("AreaSkillAttackHandlerPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area Skill Attack Handler (Season 2).
+        /// </summary>
+        public static string AreaSkillAttackHandlerPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("AreaSkillAttackHandlerPlugInSeason2_Name", resourceCulture);
+            }
+        }
     }
 }
