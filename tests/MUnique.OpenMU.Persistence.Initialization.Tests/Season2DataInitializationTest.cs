@@ -126,4 +126,18 @@ internal class Season2DataInitializationTest
             Assert.That(this._gameConfiguration.MaximumMasterLevel, Is.EqualTo(0));
         });
     }
+
+    /// <summary>
+    /// Tests that the MU helper is free and available for all levels.
+    /// </summary>
+    [Test]
+    public void MuHelperIsFreeForAllLevels()
+    {
+        var plugIn = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.MuHelper.MuHelperFeaturePlugIn).GUID);
+        var configuration = MUnique.OpenMU.PlugIns.PlugInConfigurationExtensions.GetConfiguration<MUnique.OpenMU.GameLogic.MuHelper.MuHelperConfiguration>(plugIn, null);
+        Assert.That(configuration, Is.Not.Null);
+        Assert.That(configuration!.CostPerStage, Is.Empty);
+        Assert.That(configuration.MinLevel, Is.EqualTo(1));
+        Assert.That(configuration.MaxLevel, Is.EqualTo(400));
+    }
 }

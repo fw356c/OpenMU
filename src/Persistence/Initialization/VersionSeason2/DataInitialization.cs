@@ -166,6 +166,16 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
             }
         }
 
+        // The MU helper is free and available for all levels on this server.
+        var muHelperPlugIn = gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(MuHelperFeaturePlugIn).GUID);
+        var muHelperConfiguration = new MuHelperConfiguration
+        {
+            CostPerStage = new List<int>(),
+            MinLevel = 1,
+            MaxLevel = gameConfiguration.MaximumLevel,
+        };
+        muHelperPlugIn.SetConfiguration(muHelperConfiguration, null);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 }
