@@ -91,6 +91,15 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that a kill gives at most one level, because the season 6 client logs out when it receives several level ups at once.
+    /// </summary>
+    [Test]
+    public void ExperienceDoesNotOverflowToSeveralLevels()
+    {
+        Assert.That(this._gameConfiguration.PreventExperienceOverflow, Is.True);
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

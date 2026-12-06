@@ -76,6 +76,10 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
 
         // The master level was introduced in season 3.
         this.GameConfiguration.MaximumMasterLevel = 0;
+
+        // Like the original server, a kill gives at most one level. The season 6 client logs out by "cheat detection"
+        // when it receives several level ups at once, e.g. with a high experience rate.
+        this.GameConfiguration.PreventExperienceOverflow = true;
         this.ActivateLevel380Items();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
