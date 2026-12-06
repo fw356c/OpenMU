@@ -2927,4 +2927,28 @@
   <data name="DeActivateMagicEffectPlugInSeason2_Description" xml:space="preserve">
     <value>Shows magic effects on game clients of season 2 (1.02c). The elf soldier buff is shown like the damage and defense buffs of the elf.</value>
   </data>
+  <data name="MapChangePlugInSeason3_Name" xml:space="preserve">
+    <value>Map Change (Season 3+)</value>
+  </data>
+  <data name="MapChangePlugInSeason3_Description" xml:space="preserve">
+    <value>Sends map changes with the packet of season 3 and later. Without it, the season 2 plugin would be used for these clients.</value>
+  </data>
+  <data name="TeleportPlugInSeason3_Name" xml:space="preserve">
+    <value>Teleport (Season 3+)</value>
+  </data>
+  <data name="TeleportPlugInSeason3_Description" xml:space="preserve">
+    <value>Sends teleports with the packet of season 3 and later. Without it, the season 2 plugin would be used for these clients.</value>
+  </data>
+  <data name="OpenNpcWindowPlugInSeason3_Name" xml:space="preserve">
+    <value>Open NPC Window (Season 3+)</value>
+  </data>
+  <data name="OpenNpcWindowPlugInSeason3_Description" xml:space="preserve">
+    <value>Opens the NPC windows of season 3 and later clients, e.g. the buff dialog of the elf soldier. Without it, the season 2 plugin would be used for these clients.</value>
+  </data>
+  <data name="DeActivateMagicEffectPlugInSeason3_Name" xml:space="preserve">
+    <value>Magic Effects (Season 3+)</value>
+  </data>
+  <data name="DeActivateMagicEffectPlugInSeason3_Description" xml:space="preserve">
+    <value>Sends magic effects with the effect numbers of season 3 and later. Without it, the season 2 plugin would be used for these clients.</value>
+  </data>
 </root>

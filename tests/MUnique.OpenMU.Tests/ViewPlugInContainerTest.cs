@@ -9,7 +9,11 @@ using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameServer;
+using MUnique.OpenMU.GameLogic.Views.NPC;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.GameServer.RemoteView;
+using MUnique.OpenMU.GameServer.RemoteView.NPC;
+using MUnique.OpenMU.GameServer.RemoteView.World;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.PlugIns;
 
@@ -28,6 +32,41 @@ public class ViewPlugInContainerTest
     /// </summary>
     public interface ISomeViewPlugIn : IViewPlugIn
     {
+    }
+
+    /// <summary>
+    /// Tests that the season 2 plugins are only used for season 2 clients, and not for season 6 clients,
+    /// even if the season 6 plugin has no or a lower minimum client version.
+    /// </summary>
+    [Test]
+    public void Season2PlugInsAreNotUsedForSeason6Clients()
+    {
+        var manager = new PlugInManager(null, new NullLoggerFactory(), null, null);
+        manager.RegisterPlugIn<IMapChangePlugIn, MapChangePlugIn>();
+        manager.RegisterPlugIn<IMapChangePlugIn, MapChangePlugInSeason2>();
+        manager.RegisterPlugIn<IMapChangePlugIn, MapChangePlugInSeason3>();
+        manager.RegisterPlugIn<ITeleportPlugIn, TeleportPlugIn>();
+        manager.RegisterPlugIn<ITeleportPlugIn, TeleportPlugInSeason2>();
+        manager.RegisterPlugIn<ITeleportPlugIn, TeleportPlugInSeason3>();
+        manager.RegisterPlugIn<IOpenNpcWindowPlugIn, OpenNpcWindowPlugIn>();
+        manager.RegisterPlugIn<IOpenNpcWindowPlugIn, OpenNpcWindowPlugInSeason2>();
+        manager.RegisterPlugIn<IOpenNpcWindowPlugIn, OpenNpcWindowPlugInSeason3>();
+        manager.RegisterPlugIn<IActivateMagicEffectPlugIn, DeActivateMagicEffectPlugIn>();
+        manager.RegisterPlugIn<IActivateMagicEffectPlugIn, DeActivateMagicEffectPlugInSeason2>();
+        manager.RegisterPlugIn<IActivateMagicEffectPlugIn, DeActivateMagicEffectPlugInSeason3>();
+        var season2 = new ViewPlugInContainer(this.CreatePlayer(manager), new ClientVersion(2, 0, ClientLanguage.Invariant), manager);
+        var season6 = new ViewPlugInContainer(this.CreatePlayer(manager), Season6E3English, manager);
+        Assert.Multiple(() =>
+        {
+            Assert.That(season2.GetPlugIn<IMapChangePlugIn>(), Is.TypeOf<MapChangePlugInSeason2>());
+            Assert.That(season2.GetPlugIn<ITeleportPlugIn>(), Is.TypeOf<TeleportPlugInSeason2>());
+            Assert.That(season2.GetPlugIn<IOpenNpcWindowPlugIn>(), Is.TypeOf<OpenNpcWindowPlugInSeason2>());
+            Assert.That(season2.GetPlugIn<IActivateMagicEffectPlugIn>(), Is.TypeOf<DeActivateMagicEffectPlugInSeason2>());
+            Assert.That(season6.GetPlugIn<IMapChangePlugIn>(), Is.TypeOf<MapChangePlugInSeason3>());
+            Assert.That(season6.GetPlugIn<ITeleportPlugIn>(), Is.TypeOf<TeleportPlugInSeason3>());
+            Assert.That(season6.GetPlugIn<IOpenNpcWindowPlugIn>(), Is.TypeOf<OpenNpcWindowPlugInSeason3>());
+            Assert.That(season6.GetPlugIn<IActivateMagicEffectPlugIn>(), Is.TypeOf<DeActivateMagicEffectPlugInSeason3>());
+        });
     }
 
     /// <summary>

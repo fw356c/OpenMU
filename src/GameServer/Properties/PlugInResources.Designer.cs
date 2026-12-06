@@ -8501,5 +8501,77 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("DeActivateMagicEffectPlugInSeason2_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends map changes with the packet of season 3 and later. Without it, the season 2 plugin would be used for these clients..
+        /// </summary>
+        public static string MapChangePlugInSeason3_Description {
+            get {
+                return ResourceManager.GetString("MapChangePlugInSeason3_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map Change (Season 3+).
+        /// </summary>
+        public static string MapChangePlugInSeason3_Name {
+            get {
+                return ResourceManager.GetString("MapChangePlugInSeason3_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends teleports with the packet of season 3 and later. Without it, the season 2 plugin would be used for these clients..
+        /// </summary>
+        public static string TeleportPlugInSeason3_Description {
+            get {
+                return ResourceManager.GetString("TeleportPlugInSeason3_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teleport (Season 3+).
+        /// </summary>
+        public static string TeleportPlugInSeason3_Name {
+            get {
+                return ResourceManager.GetString("TeleportPlugInSeason3_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens the NPC windows of season 3 and later clients, e.g. the buff dialog of the elf soldier. Without it, the season 2 plugin would be used for these clients..
+        /// </summary>
+        public static string OpenNpcWindowPlugInSeason3_Description {
+            get {
+                return ResourceManager.GetString("OpenNpcWindowPlugInSeason3_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open NPC Window (Season 3+).
+        /// </summary>
+        public static string OpenNpcWindowPlugInSeason3_Name {
+            get {
+                return ResourceManager.GetString("OpenNpcWindowPlugInSeason3_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends magic effects with the effect numbers of season 3 and later. Without it, the season 2 plugin would be used for these clients..
+        /// </summary>
+        public static string DeActivateMagicEffectPlugInSeason3_Description {
+            get {
+                return ResourceManager.GetString("DeActivateMagicEffectPlugInSeason3_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Magic Effects (Season 3+).
+        /// </summary>
+        public static string DeActivateMagicEffectPlugInSeason3_Name {
+            get {
+                return ResourceManager.GetString("DeActivateMagicEffectPlugInSeason3_Name", resourceCulture);
+            }
+        }
     }
 }
