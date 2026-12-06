@@ -182,9 +182,10 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         };
         muHelperPlugIn.SetConfiguration(muHelperConfiguration, null);
 
-        // The reset is available from level 350 on; the other values are the defaults of the reset feature.
+        // The reset is available from level 350 on and starts again at level 1, without a logout like on current servers.
+        // The other values are the defaults of the reset feature.
         var resetPlugIn = gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(ResetFeaturePlugIn).GUID);
-        resetPlugIn.SetConfiguration(new ResetConfiguration { RequiredLevel = ResetLevel }, null);
+        resetPlugIn.SetConfiguration(new ResetConfiguration { RequiredLevel = ResetLevel, LevelAfterReset = 1, LogOut = false }, null);
 
         await context.SaveChangesAsync().ConfigureAwait(false);
     }

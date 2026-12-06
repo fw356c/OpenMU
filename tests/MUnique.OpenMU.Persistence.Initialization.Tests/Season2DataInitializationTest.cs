@@ -152,6 +152,8 @@ internal class Season2DataInitializationTest
         var configuration = MUnique.OpenMU.PlugIns.PlugInConfigurationExtensions.GetConfiguration<MUnique.OpenMU.GameLogic.Resets.ResetConfiguration>(plugIn, null);
         Assert.That(plugIn.IsActive, Is.True);
         Assert.That(configuration!.RequiredLevel, Is.EqualTo(350));
+        Assert.That(configuration.LevelAfterReset, Is.EqualTo(1));
+        Assert.That(configuration.LogOut, Is.False);
     }
 
     /// <summary>

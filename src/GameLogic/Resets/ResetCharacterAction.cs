@@ -1,4 +1,4 @@
-// <copyright file="ResetCharacterAction.cs" company="MUnique">
+﻿// <copyright file="ResetCharacterAction.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -87,7 +87,7 @@ public class ResetCharacterAction
         this.UpdateStats(configuration, resetProgression);
         if (configuration.MoveHome)
         {
-            await this.MoveHomeAsync().ConfigureAwait(false);
+            await this.MoveHomeAsync(warp: !configuration.LogOut).ConfigureAwait(false);
         }
 
         if (configuration.LogOut)
@@ -216,12 +216,19 @@ public class ResetCharacterAction
         }
     }
 
-    private async ValueTask MoveHomeAsync()
+    private async ValueTask MoveHomeAsync(bool warp)
     {
         var homeMapDef = this._player.SelectedCharacter!.CharacterClass!.HomeMap;
         if (homeMapDef is { }
             && await this._player.GameContext.GetMapAsync((ushort)homeMapDef.Number).ConfigureAwait(false) is { SafeZoneSpawnGate: { } spawnGate })
         {
+            if (warp)
+            {
+                // Without a logout, the client has to be told about the new position, too.
+                await this._player.WarpToAsync(spawnGate).ConfigureAwait(false);
+                return;
+            }
+
             this._player.SelectedCharacter.PositionX = (byte)Rand.NextInt(spawnGate.X1, spawnGate.X2);
             this._player.SelectedCharacter.PositionY = (byte)Rand.NextInt(spawnGate.Y1, spawnGate.Y2);
             this._player.SelectedCharacter.CurrentMap = spawnGate.Map;
@@ -231,6 +238,15 @@ public class ResetCharacterAction
 
     private async ValueTask UpdateClientStatsAsync(ResetConfiguration configuration)
     {
+        if (configuration.ResetStats && this._player.ViewPlugIns.GetPlugIn<IUpdateCharacterBaseStatsPlugIn>() is null)
+        {
+            // Clients like the original season 6 client have no message to update the base stats while playing.
+            // They get the complete character information instead, like when entering the game, which includes
+            // the level, the stats and the level up points.
+            await this._player.InvokeViewPlugInAsync<IUpdateCharacterStatsPlugIn>(p => p.UpdateCharacterStatsAsync()).ConfigureAwait(false);
+            return;
+        }
+
         if (configuration.ResetStats)
         {
             await this._player.InvokeViewPlugInAsync<IUpdateCharacterBaseStatsPlugIn>(p => p.UpdateCharacterBaseStatsAsync()).ConfigureAwait(false);
