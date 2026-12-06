@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.Persistence.Initialization.VersionSeason2;
 
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 
 /// <summary>
 /// Initializes the game configuration for Season 2.
@@ -16,6 +17,26 @@ using MUnique.OpenMU.DataModel.Configuration;
 /// </remarks>
 public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationInitializer
 {
+    /// <summary>
+    /// The success rate of the chaos weapon crafting with an item of level 4.
+    /// </summary>
+    private const byte ChaosWeaponBaseSuccessPercent = 20;
+
+    /// <summary>
+    /// The success rate which is added for each level of an item above level 4.
+    /// </summary>
+    private const byte ChaosWeaponPercentPerItemLevel = 8;
+
+    /// <summary>
+    /// The success rate which is added for an item with luck.
+    /// </summary>
+    private const int ChaosWeaponPercentForLuck = 10;
+
+    /// <summary>
+    /// The success rate which is added for each jewel of bless or soul.
+    /// </summary>
+    private const byte ChaosWeaponPercentPerJewel = 5;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="GameConfigurationInitializer"/> class.
     /// </summary>
@@ -35,5 +56,39 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // so applying it here already doesn't change the outcome.
         IntroducedGameVersions.Apply(this.GameConfiguration);
         GameVersionRestriction.Apply(this.GameConfiguration, GameVersion.Season2);
+        this.UseItemLevelForChaosWeaponCrafting();
+    }
+
+    /// <summary>
+    /// Lets the success rate of the chaos weapon crafting depend on the level of the items instead of their price,
+    /// see <see cref="ChaosWeaponByItemLevelCrafting"/>. The values can be changed in the admin panel.
+    /// </summary>
+    private void UseItemLevelForChaosWeaponCrafting()
+    {
+        var chaosWeapon = this.GameConfiguration.Monsters
+            .Where(m => m.NpcWindow == NpcWindow.ChaosMachine)
+            .SelectMany(m => m.ItemCraftings)
+            .First(c => c.Number == 1);
+        var settings = chaosWeapon.SimpleCraftingSettings!;
+        chaosWeapon.ItemCraftingHandlerClassName = typeof(ChaosWeaponByItemLevelCrafting).FullName!;
+        settings.NpcPriceDivisor = 0;
+        settings.SuccessPercent = ChaosWeaponBaseSuccessPercent;
+        settings.MaximumSuccessPercent = 100;
+        settings.SuccessPercentageAdditionForLuck = ChaosWeaponPercentForLuck;
+        foreach (var requiredItem in settings.RequiredItems)
+        {
+            if (requiredItem.MinimumItemLevel > 0)
+            {
+                requiredItem.AddPercentage = ChaosWeaponPercentPerItemLevel;
+            }
+            else if (requiredItem.PossibleItems.Any(i => i.Name.ValueInNeutralLanguage is "Jewel of Bless" or "Jewel of Soul"))
+            {
+                requiredItem.AddPercentage = ChaosWeaponPercentPerJewel;
+            }
+            else
+            {
+                // The jewel of chaos is required, but doesn't raise the rate.
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-// <copyright file="TypeNameFactoryTest.cs" company="MUnique">
+﻿// <copyright file="TypeNameFactoryTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -28,7 +28,7 @@ public class TypeNameFactoryTest
     public void ItemCraftingHandlersAreCreated()
     {
         var handlerTypes = typeof(IItemCraftingHandler).Assembly.GetTypes()
-            .Where(type => type.IsClass && !type.IsAbstract && typeof(IItemCraftingHandler).IsAssignableFrom(type) && type.BaseType == typeof(SimpleItemCraftingHandler))
+            .Where(type => type.IsClass && !type.IsAbstract && typeof(IItemCraftingHandler).IsAssignableFrom(type) && type != typeof(SimpleItemCraftingHandler) && typeof(SimpleItemCraftingHandler).IsAssignableFrom(type))
             .ToList();
         Assert.That(handlerTypes, Is.Not.Empty);
 
@@ -40,7 +40,7 @@ public class TypeNameFactoryTest
         }
 
         var otherTypes = typeof(IItemCraftingHandler).Assembly.GetTypes()
-            .Where(type => type.IsClass && !type.IsAbstract && typeof(IItemCraftingHandler).IsAssignableFrom(type) && type.BaseType != typeof(SimpleItemCraftingHandler) && type != typeof(SimpleItemCraftingHandler))
+            .Where(type => type.IsClass && !type.IsAbstract && typeof(IItemCraftingHandler).IsAssignableFrom(type) && !typeof(SimpleItemCraftingHandler).IsAssignableFrom(type))
             .ToList();
         foreach (var type in otherTypes)
         {
