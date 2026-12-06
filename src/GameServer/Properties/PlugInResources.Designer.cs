@@ -8483,5 +8483,23 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("TeleportPlugInSeason2_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows magic effects on game clients of season 2 (1.02c). The elf soldier buff is shown like the damage and defense buffs of the elf..
+        /// </summary>
+        public static string DeActivateMagicEffectPlugInSeason2_Description {
+            get {
+                return ResourceManager.GetString("DeActivateMagicEffectPlugInSeason2_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (De)Activate Magic Effect (Season 2).
+        /// </summary>
+        public static string DeActivateMagicEffectPlugInSeason2_Name {
+            get {
+                return ResourceManager.GetString("DeActivateMagicEffectPlugInSeason2_Name", resourceCulture);
+            }
+        }
     }
 }

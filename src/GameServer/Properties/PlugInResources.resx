@@ -2921,4 +2921,10 @@
   <data name="TeleportPlugInSeason2_Description" xml:space="preserve">
     <value>Sends teleports to game clients of season 2 (1.02c) with the packet of version 0.75.</value>
   </data>
+  <data name="DeActivateMagicEffectPlugInSeason2_Name" xml:space="preserve">
+    <value>(De)Activate Magic Effect (Season 2)</value>
+  </data>
+  <data name="DeActivateMagicEffectPlugInSeason2_Description" xml:space="preserve">
+    <value>Shows magic effects on game clients of season 2 (1.02c). The elf soldier buff is shown like the damage and defense buffs of the elf.</value>
+  </data>
 </root>
