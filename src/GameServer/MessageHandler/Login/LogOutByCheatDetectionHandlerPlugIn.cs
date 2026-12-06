@@ -32,7 +32,11 @@ public class LogOutByCheatDetectionHandlerPlugIn : ISubPacketHandlerPlugIn
     /// <inheritdoc/>
     public async ValueTask HandlePacketAsync(Player player, Memory<byte> packet)
     {
-        player.Logger.LogError("Logged out by detected cheat on client side. Player: {player}", player);
+        // The packet is logged completely, because its type and parameter tell which check of the client failed.
+        player.Logger.LogError(
+            "Logged out by detected cheat on client side. Packet: {packet}, Player: {player}",
+            Convert.ToHexString(packet.Span),
+            player);
         await this._logoutAction.LogoutAsync(player, LogoutType.CloseGame).ConfigureAwait(false);
     }
 }
