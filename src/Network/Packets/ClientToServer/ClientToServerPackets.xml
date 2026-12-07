@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <PacketDefinitions xmlns="http://www.munique.net/OpenMU/PacketDefinitions">
   <Description>This file contains all packet definitions for packets which are sent from game client to the game server.</Description>
   <Structures>
@@ -4505,6 +4505,71 @@
           <Type>Binary</Type>
           <Name>Data</Name>
           <Length>16</Length>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FA</Code>
+      <SubCode>00</SubCode>
+      <Name>JewelBankOpenRequest</Name>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player opens the window of the jewel bank (custom extension).</SentWhen>
+      <CausedReaction>The server sends the balances of the jewel bank of the account (JewelBankBalances).</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FA</Code>
+      <SubCode>01</SubCode>
+      <Name>JewelBankDepositRequest</Name>
+      <Length>7</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player deposits jewels of the inventory into the jewel bank (custom extension).</SentWhen>
+      <CausedReaction>The server moves the jewels and their packs of the inventory into the jewel bank of the account and sends the balances (JewelBankBalances).</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>JewelId</Name>
+          <Description>The id of the jewel in the configuration of the jewel bank.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Count</Name>
+          <Description>The maximum number of jewels to deposit; 0 deposits all of the inventory. A pack counts as the number of jewels it contains.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FA</Code>
+      <SubCode>02</SubCode>
+      <Name>JewelBankWithdrawRequest</Name>
+      <Length>8</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player withdraws jewels of the jewel bank into the inventory (custom extension).</SentWhen>
+      <CausedReaction>The server creates the jewels in the inventory, as far as there is space, removes them from the jewel bank and sends the balances (JewelBankBalances).</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>JewelId</Name>
+          <Description>The id of the jewel in the configuration of the jewel bank.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Count</Name>
+          <Description>The number of jewels to withdraw.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Boolean</Type>
+          <Name>AsPacks</Name>
+          <Description>If true, the jewels are withdrawn as packs of 30, 20 and 10 jewels, and the rest as single jewels.</Description>
         </Field>
       </Fields>
     </Packet>

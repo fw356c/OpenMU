@@ -46500,3 +46500,164 @@ public readonly ref struct ActiveQuestListReadyRef
     /// <returns>The packet as byte span.</returns>
     public static implicit operator Span<byte>(ActiveQuestListReadyRef packet) => packet._data; 
 }
+
+
+/// <summary>
+/// Is sent by the server when: The jewel bank was opened, or jewels were deposited or withdrawn (custom extension).
+/// Causes reaction on client side: The client shows the jewel bank window with the balances of the account.
+/// </summary>
+public readonly ref struct JewelBankBalancesRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="JewelBankBalancesRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public JewelBankBalancesRef(Span<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="JewelBankBalancesRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private JewelBankBalancesRef(Span<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xFA;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x00;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCodeRef Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the jewel count.
+    /// </summary>
+    public byte JewelCount
+    {
+        get => this._data[5];
+        set => this._data[5] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="JewelBalanceRef"/> of the specified index.
+    /// </summary>
+        public JewelBalanceRef this[int index] => new (this._data[(6 + index * JewelBalanceRef.Length)..]);
+
+    /// <summary>
+    /// Performs an implicit conversion from a Span of bytes to a <see cref="JewelBankBalances"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator JewelBankBalancesRef(Span<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="JewelBankBalances"/> to a Span of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Span<byte>(JewelBankBalancesRef packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="JewelBalanceRef"/>.
+    /// </summary>
+    /// <param name="jewelsCount">The count of <see cref="JewelBalanceRef"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int jewelsCount) => jewelsCount * JewelBalanceRef.Length + 6;
+
+
+/// <summary>
+/// The balance of one jewel of the jewel bank..
+/// </summary>
+public readonly ref struct JewelBalanceRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="JewelBalanceRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public JewelBalanceRef(Span<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 9;
+
+    /// <summary>
+    /// Gets or sets the id of the jewel in the configuration of the jewel bank.
+    /// </summary>
+    public byte JewelId
+    {
+        get => this._data[0];
+        set => this._data[0] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the group of the item of the single jewel, so that the client can show its name and image.
+    /// </summary>
+    public byte ItemGroup
+    {
+        get => this._data[1];
+        set => this._data[1] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the number of the item of the single jewel.
+    /// </summary>
+    public ushort ItemNumber
+    {
+        get => ReadUInt16LittleEndian(this._data[2..]);
+        set => WriteUInt16LittleEndian(this._data[2..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of jewels in the bank.
+    /// </summary>
+    public uint Amount
+    {
+        get => ReadUInt32LittleEndian(this._data[4..]);
+        set => WriteUInt32LittleEndian(this._data[4..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets if true, the jewel can be withdrawn as packs.
+    /// </summary>
+    public bool HasPack
+    {
+        get => this._data[8..].GetBoolean();
+        set => this._data[8..].SetBoolean(value);
+    }
+}
+}

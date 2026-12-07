@@ -206,3 +206,6 @@
   * [C1 F8 03 - GensLeaveRequest (by client)](C1-F8-03-GensLeaveRequest_by-client.md)
   * [C1 F8 09 - GensRewardRequest (by client)](C1-F8-09-GensRewardRequest_by-client.md)
   * [C1 F8 0B - GensRankingRequest (by client)](C1-F8-0B-GensRankingRequest_by-client.md)
+  * [C1 FA 00 - JewelBankOpenRequest (by client)](C1-FA-00-JewelBankOpenRequest_by-client.md)
+  * [C1 FA 01 - JewelBankDepositRequest (by client)](C1-FA-01-JewelBankDepositRequest_by-client.md)
+  * [C1 FA 02 - JewelBankWithdrawRequest (by client)](C1-FA-02-JewelBankWithdrawRequest_by-client.md)

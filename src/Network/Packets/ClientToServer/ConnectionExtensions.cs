@@ -5893,4 +5893,91 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="JewelBankOpenRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player opens the window of the jewel bank (custom extension).
+    /// Causes reaction on server side: The server sends the balances of the jewel bank of the account (JewelBankBalances).
+    /// </remarks>
+    public static async ValueTask SendJewelBankOpenRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = JewelBankOpenRequestRef.Length;
+            var packet = new JewelBankOpenRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="JewelBankDepositRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="jewelId">The id of the jewel in the configuration of the jewel bank.</param>
+    /// <param name="count">The maximum number of jewels to deposit; 0 deposits all of the inventory. A pack counts as the number of jewels it contains.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player deposits jewels of the inventory into the jewel bank (custom extension).
+    /// Causes reaction on server side: The server moves the jewels and their packs of the inventory into the jewel bank of the account and sends the balances (JewelBankBalances).
+    /// </remarks>
+    public static async ValueTask SendJewelBankDepositRequestAsync(this IConnection? connection, byte @jewelId, ushort @count)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = JewelBankDepositRequestRef.Length;
+            var packet = new JewelBankDepositRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.JewelId = @jewelId;
+            packet.Count = @count;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="JewelBankWithdrawRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="jewelId">The id of the jewel in the configuration of the jewel bank.</param>
+    /// <param name="count">The number of jewels to withdraw.</param>
+    /// <param name="asPacks">If true, the jewels are withdrawn as packs of 30, 20 and 10 jewels, and the rest as single jewels.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player withdraws jewels of the jewel bank into the inventory (custom extension).
+    /// Causes reaction on server side: The server creates the jewels in the inventory, as far as there is space, removes them from the jewel bank and sends the balances (JewelBankBalances).
+    /// </remarks>
+    public static async ValueTask SendJewelBankWithdrawRequestAsync(this IConnection? connection, byte @jewelId, ushort @count, bool @asPacks)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = JewelBankWithdrawRequestRef.Length;
+            var packet = new JewelBankWithdrawRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.JewelId = @jewelId;
+            packet.Count = @count;
+            packet.AsPacks = @asPacks;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

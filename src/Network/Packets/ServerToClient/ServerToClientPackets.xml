@@ -17481,6 +17481,68 @@
       <CausedReaction>The 1.04d client does not read any payload of this packet.</CausedReaction>
       <Fields />
     </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>FA</Code>
+      <SubCode>00</SubCode>
+      <Name>JewelBankBalances</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The jewel bank was opened, or jewels were deposited or withdrawn (custom extension).</SentWhen>
+      <CausedReaction>The client shows the jewel bank window with the balances of the account.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>JewelCount</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Structure[]</Type>
+          <TypeName>JewelBalance</TypeName>
+          <Name>Jewels</Name>
+          <ItemCountField>JewelCount</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>JewelBalance</Name>
+          <Description>The balance of one jewel of the jewel bank.</Description>
+          <Length>9</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Byte</Type>
+              <Name>JewelId</Name>
+              <Description>The id of the jewel in the configuration of the jewel bank.</Description>
+            </Field>
+            <Field>
+              <Index>1</Index>
+              <Type>Byte</Type>
+              <Name>ItemGroup</Name>
+              <Description>The group of the item of the single jewel, so that the client can show its name and image.</Description>
+            </Field>
+            <Field>
+              <Index>2</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>ItemNumber</Name>
+              <Description>The number of the item of the single jewel.</Description>
+            </Field>
+            <Field>
+              <Index>4</Index>
+              <Type>IntegerLittleEndian</Type>
+              <Name>Amount</Name>
+              <Description>The number of jewels in the bank.</Description>
+            </Field>
+            <Field>
+              <Index>8</Index>
+              <Type>Boolean</Type>
+              <Name>HasPack</Name>
+              <Description>If true, the jewel can be withdrawn as packs.</Description>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>
