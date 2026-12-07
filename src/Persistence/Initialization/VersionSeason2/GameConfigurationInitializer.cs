@@ -81,8 +81,24 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // when it receives several level ups at once, e.g. with a high experience rate.
         this.GameConfiguration.PreventExperienceOverflow = true;
         this.ActivateLevel380Items();
+        this.RemoveLevelRequirementsOfSkills();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
+    }
+
+    /// <summary>
+    /// Removes the character level requirements of the skills, so that a character can use its skills again
+    /// right after a reset. The other requirements, like energy, stay.
+    /// </summary>
+    private void RemoveLevelRequirementsOfSkills()
+    {
+        foreach (var skill in this.GameConfiguration.Skills)
+        {
+            foreach (var requirement in skill.Requirements.Where(r => r.Attribute == Stats.Level).ToList())
+            {
+                skill.Requirements.Remove(requirement);
+            }
+        }
     }
 
     /// <summary>

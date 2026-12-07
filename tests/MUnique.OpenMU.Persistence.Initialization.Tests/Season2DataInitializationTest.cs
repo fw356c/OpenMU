@@ -100,6 +100,20 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that no skill requires a character level, so that skills can be used right after a reset,
+    /// and that the energy requirements stay.
+    /// </summary>
+    [Test]
+    public void SkillsRequireNoLevel()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(this._gameConfiguration.Skills.Where(s => s.Requirements.Any(r => r.Attribute?.Designation == "Level")).Select(s => s.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Skills.Single(s => s.Number == 5).Requirements.Any(r => (r.Attribute?.Designation ?? string.Empty).Contains("Energy")), Is.True, "Flame still requires energy.");
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>
