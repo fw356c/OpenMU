@@ -9,6 +9,8 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.Character;
+using MUnique.OpenMU.GameLogic.Views.Inventory;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
 using MUnique.OpenMU.PlugIns;
 
@@ -20,6 +22,12 @@ using MUnique.OpenMU.PlugIns;
 [Guid("ce603b3c-cf25-426f-9cb9-5cc367843de8")]
 public class StatIncreaseResultPlugIn : IStatIncreaseResultPlugIn
 {
+    /// <summary>
+    /// The maximum number of points which are sent as single responses. The client misses some of them when
+    /// it gets thousands at once, so for more points the complete character information is sent instead.
+    /// </summary>
+    private const int MaximumSingleResponses = 100;
+
     private readonly RemotePlayer _player;
 
     /// <summary>
@@ -52,9 +60,15 @@ public class StatIncreaseResultPlugIn : IStatIncreaseResultPlugIn
             // Other stats don't change the maximum health or mana, so it stays 0.
         }
 
-        // The client adds one point for each successful response. So, when multiple points were added
+        if (addedPoints > MaximumSingleResponses)
+        {
+            await this.ResendCharacterAsync().ConfigureAwait(false);
+            return;
+        }
+
+        // The client adds one point for each successful response. So, when a few points were added
         // (e.g. by the chat command /addstr), one response is sent per point. This way the client shows
-        // the new stats right away, without the former workaround of warping the character in place.
+        // the new stats right away, without warping the character.
         var responseCount = Math.Max((int)addedPoints, 1);
         for (var i = 0; i < responseCount; i++)
         {
@@ -65,5 +79,30 @@ public class StatIncreaseResultPlugIn : IStatIncreaseResultPlugIn
                 attributes[Stats.MaximumShield].ToUInt16Clamped(),
                 attributes[Stats.MaximumAbility].ToUInt16Clamped()).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Sends the complete character information with the exact stats and level up points.
+    /// The client creates its character again with it, so the old one is removed from its view before,
+    /// and the character is warped in place afterwards to show it again.
+    /// </summary>
+    private async ValueTask ResendCharacterAsync()
+    {
+        var player = this._player;
+        var map = player.CurrentMap!;
+
+        await player.InvokeViewPlugInAsync<IObjectsOutOfScopePlugIn>(p => p.ObjectsOutOfScopeAsync(player.GetAsEnumerable())).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IUpdateCharacterStatsPlugIn>(p => p.UpdateCharacterStatsAsync()).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IUpdateInventoryListPlugIn>(p => p.UpdateInventoryListAsync()).ConfigureAwait(false);
+        var currentGate = new Persistence.BasicModel.ExitGate
+        {
+            Map = map.Definition,
+            X1 = player.Position.X,
+            X2 = player.Position.X,
+            Y1 = player.Position.Y,
+            Y2 = player.Position.Y,
+        };
+
+        await player.WarpToAsync(currentGate).ConfigureAwait(false);
     }
 }
