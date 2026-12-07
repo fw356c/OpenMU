@@ -46,6 +46,13 @@ public class AutoStatChatCommandPlugIn : ChatCommandPlugInBase<AutoStatChatComma
             return;
         }
 
+        var current = (int)player.Attributes![attribute];
+        if (current >= arguments.Target)
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoStatAlreadyReached), statName, current, arguments.Target).ConfigureAwait(false);
+            return;
+        }
+
         AutoStatPoints.SetTarget(player, attribute, arguments.Target);
         await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoStatTurnedOn), statName, arguments.Target).ConfigureAwait(false);
         await AutoStatPoints.DistributeAsync(player).ConfigureAwait(false);

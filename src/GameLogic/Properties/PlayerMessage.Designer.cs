@@ -3456,5 +3456,14 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoStatTargetReached", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is already {1}, which is not below {2}. Choose a higher value..
+        /// </summary>
+        public static string AutoStatAlreadyReached {
+            get {
+                return ResourceManager.GetString("AutoStatAlreadyReached", resourceCulture);
+            }
+        }
     }
 }

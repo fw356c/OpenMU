@@ -1276,4 +1276,7 @@ Extensões de inventário: {18}</value>
   <data name="AutoStatTargetReached" xml:space="preserve">
     <value>{0} chegou a {1}. Pontos automáticos desligados.</value>
   </data>
+  <data name="AutoStatAlreadyReached" xml:space="preserve">
+    <value>{0} já está em {1}, que não é menor que {2}. Escolha um valor maior.</value>
+  </data>
 </root>

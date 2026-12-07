@@ -1276,4 +1276,7 @@ Inventory Extensions: {18}</value>
   <data name="AutoStatTargetReached" xml:space="preserve">
     <value>{0} reached {1}. Automatic points turned off.</value>
   </data>
+  <data name="AutoStatAlreadyReached" xml:space="preserve">
+    <value>{0} is already {1}, which is not below {2}. Choose a higher value.</value>
+  </data>
 </root>
