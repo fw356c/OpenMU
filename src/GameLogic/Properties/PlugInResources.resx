@@ -2501,4 +2501,16 @@
   <data name="AutoStatPointsPlugIn_Description" xml:space="preserve">
     <value>Adds the level up points to the stats which were set by the chat command /auto, after the player gained experience.</value>
   </data>
+  <data name="AutoResetChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /autoreset</value>
+  </data>
+  <data name="AutoResetChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Turns the automatic reset of the character on or off. When it's on, the character is reset when it reaches the required level.</value>
+  </data>
+  <data name="AutoResetPlugIn_Name" xml:space="preserve">
+    <value>Automatic reset</value>
+  </data>
+  <data name="AutoResetPlugIn_Description" xml:space="preserve">
+    <value>Resets the characters which turned on the automatic reset with the chat command /autoreset, when they reach the required level.</value>
+  </data>
 </root>

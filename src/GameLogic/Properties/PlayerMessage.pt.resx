@@ -1279,4 +1279,13 @@ Extensões de inventário: {18}</value>
   <data name="AutoStatAlreadyReached" xml:space="preserve">
     <value>{0} já está em {1}, que não é menor que {2}. Escolha um valor maior.</value>
   </data>
+  <data name="AutoResetTurnedOn" xml:space="preserve">
+    <value>Reset automático ligado. Seu personagem reseta no level {0}.</value>
+  </data>
+  <data name="AutoResetTurnedOff" xml:space="preserve">
+    <value>Reset automático desligado.</value>
+  </data>
+  <data name="AutoResetFailed" xml:space="preserve">
+    <value>O reset automático falhou e foi desligado.</value>
+  </data>
 </root>

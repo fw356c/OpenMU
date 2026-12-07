@@ -3465,5 +3465,32 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoStatAlreadyReached", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic reset turned on. Your character is reset at level {0}..
+        /// </summary>
+        public static string AutoResetTurnedOn {
+            get {
+                return ResourceManager.GetString("AutoResetTurnedOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic reset turned off..
+        /// </summary>
+        public static string AutoResetTurnedOff {
+            get {
+                return ResourceManager.GetString("AutoResetTurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The automatic reset failed and was turned off..
+        /// </summary>
+        public static string AutoResetFailed {
+            get {
+                return ResourceManager.GetString("AutoResetFailed", resourceCulture);
+            }
+        }
     }
 }

@@ -21,6 +21,9 @@ public class AutoStatPointsTest
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
         var character = player.SelectedCharacter!;
+
+        // The targets are kept per character id, so the test needs its own character.
+        character.Id = Guid.NewGuid();
         var energy = (int)player.Attributes![Stats.BaseEnergy];
         AutoStatPoints.SetTarget(player, Stats.BaseEnergy, energy + 30);
 

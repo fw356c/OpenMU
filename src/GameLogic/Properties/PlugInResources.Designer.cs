@@ -9293,5 +9293,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoStatPointsPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /autoreset.
+        /// </summary>
+        public static string AutoResetChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AutoResetChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turns the automatic reset of the character on or off. When it's on, the character is reset when it reaches the required level..
+        /// </summary>
+        public static string AutoResetChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AutoResetChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic reset.
+        /// </summary>
+        public static string AutoResetPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AutoResetPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resets the characters which turned on the automatic reset with the chat command /autoreset, when they reach the required level..
+        /// </summary>
+        public static string AutoResetPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AutoResetPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
