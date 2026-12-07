@@ -92,7 +92,15 @@ public class MuHelper : AsyncDisposable
     /// <summary>
     /// Stops the MU Helper.
     /// </summary>
-    public async ValueTask StopAsync()
+    public ValueTask StopAsync() => this.StopCoreAsync(true);
+
+    /// <summary>
+    /// Stops the MU Helper.
+    /// </summary>
+    /// <param name="awaitRunLoop">If set to <c>true</c>, it waits until the loop of the helper ended.
+    /// It must be <c>false</c> when called by the loop itself, which would otherwise wait for itself forever.
+    /// <see cref="Task.CurrentId"/> can't tell that, because it's not the id of the loop task after an await in the loop.</param>
+    private async ValueTask StopCoreAsync(bool awaitRunLoop)
     {
         if (this._runTask is not { } runTask
             || this._stopCts is not { } stopCts)
@@ -106,9 +114,7 @@ public class MuHelper : AsyncDisposable
 
             await stopCts.CancelAsync().ConfigureAwait(false);
 
-            // Skip awaiting the loop task if we are currently executing inside it
-            // (i.e. CollectAsync triggered StopAsync), to avoid a self-deadlock.
-            if (runTask.Id != Task.CurrentId)
+            if (awaitRunLoop)
             {
                 await runTask.ConfigureAwait(false);
             }
@@ -168,13 +174,19 @@ public class MuHelper : AsyncDisposable
     private async ValueTask CollectAsync()
     {
         var amount = this.CalculateRequiredMoney();
-        if (amount > 0 && this._player.TryRemoveMoney(amount))
+        if (amount <= 0)
+        {
+            // The helper is free, so it keeps running.
+            return;
+        }
+
+        if (this._player.TryRemoveMoney(amount))
         {
             await this._player.InvokeViewPlugInAsync<IMuHelperStatusUpdatePlugIn>(p => p.ConsumeMoneyAsync((uint)amount)).ConfigureAwait(false);
         }
         else
         {
-            await this.StopAsync().ConfigureAwait(false);
+            await this.StopCoreAsync(false).ConfigureAwait(false);
         }
     }
 }
