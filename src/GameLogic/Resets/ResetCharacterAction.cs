@@ -8,8 +8,10 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.Views.Character;
+using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.Login;
 using MUnique.OpenMU.GameLogic.Views.NPC;
+using MUnique.OpenMU.GameLogic.Views.World;
 
 /// <summary>
 /// Action to reset a character.
@@ -85,7 +87,8 @@ public class ResetCharacterAction
         this._player.Attributes[Stats.Level] = configuration.LevelAfterReset;
         this._player.SelectedCharacter.Experience = GetExperienceForLevel(this._player.GameContext, configuration.LevelAfterReset);
         this.UpdateStats(configuration, resetProgression);
-        if (configuration.MoveHome)
+        var resendCharacter = !configuration.LogOut && this.RequiresCharacterResend(configuration);
+        if (configuration.MoveHome && !resendCharacter)
         {
             await this.MoveHomeAsync(warp: !configuration.LogOut).ConfigureAwait(false);
         }
@@ -236,14 +239,20 @@ public class ResetCharacterAction
         }
     }
 
+    /// <summary>
+    /// Determines whether the client gets the complete character information again, because it has no message
+    /// to update the base stats while playing, like the original season 6 client.
+    /// </summary>
+    private bool RequiresCharacterResend(ResetConfiguration configuration)
+    {
+        return configuration.ResetStats && this._player.ViewPlugIns.GetPlugIn<IUpdateCharacterBaseStatsPlugIn>() is null;
+    }
+
     private async ValueTask UpdateClientStatsAsync(ResetConfiguration configuration)
     {
-        if (configuration.ResetStats && this._player.ViewPlugIns.GetPlugIn<IUpdateCharacterBaseStatsPlugIn>() is null)
+        if (this.RequiresCharacterResend(configuration))
         {
-            // Clients like the original season 6 client have no message to update the base stats while playing.
-            // They get the complete character information instead, like when entering the game, which includes
-            // the level, the stats and the level up points.
-            await this._player.InvokeViewPlugInAsync<IUpdateCharacterStatsPlugIn>(p => p.UpdateCharacterStatsAsync()).ConfigureAwait(false);
+            await this.ResendCharacterAsync(configuration).ConfigureAwait(false);
             return;
         }
 
@@ -253,5 +262,42 @@ public class ResetCharacterAction
         }
 
         await this._player.InvokeViewPlugInAsync<IUpdateLevelPlugIn>(p => p.UpdateLevelAsync()).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends the complete character information, like when entering the game, which includes the level,
+    /// the stats and the level up points. The client creates its character again with it, so the old one
+    /// is removed from its view before, and the character is warped afterwards to show it at its position.
+    /// The level is sent with the level up message, because the client takes it only from there.
+    /// Without removing it, the client showed the character twice.
+    /// </summary>
+    private async ValueTask ResendCharacterAsync(ResetConfiguration configuration)
+    {
+        var player = this._player;
+        await player.InvokeViewPlugInAsync<IObjectsOutOfScopePlugIn>(p => p.ObjectsOutOfScopeAsync(player.GetAsEnumerable())).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IUpdateCharacterStatsPlugIn>(p => p.UpdateCharacterStatsAsync()).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IUpdateInventoryListPlugIn>(p => p.UpdateInventoryListAsync()).ConfigureAwait(false);
+
+        // The character information doesn't change the level which the client shows, only the level up message does.
+        await player.InvokeViewPlugInAsync<IUpdateLevelPlugIn>(p => p.UpdateLevelAsync()).ConfigureAwait(false);
+
+        var homeMapDefinition = player.SelectedCharacter!.CharacterClass!.HomeMap;
+        if (configuration.MoveHome
+            && homeMapDefinition is { }
+            && await player.GameContext.GetMapAsync((ushort)homeMapDefinition.Number).ConfigureAwait(false) is { SafeZoneSpawnGate: { } spawnGate })
+        {
+            await player.WarpToAsync(spawnGate).ConfigureAwait(false);
+            return;
+        }
+
+        var currentGate = new Persistence.BasicModel.ExitGate
+        {
+            Map = player.CurrentMap!.Definition,
+            X1 = player.Position.X,
+            X2 = player.Position.X,
+            Y1 = player.Position.Y,
+            Y2 = player.Position.Y,
+        };
+        await player.WarpToAsync(currentGate).ConfigureAwait(false);
     }
 }
