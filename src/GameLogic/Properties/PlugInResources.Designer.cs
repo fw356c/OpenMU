@@ -9257,5 +9257,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("VipChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /auto.
+        /// </summary>
+        public static string AutoStatChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AutoStatChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the level up points automatically to a stat until it reaches a target value, e.g. /auto ene 1500. A target of 0 turns it off..
+        /// </summary>
+        public static string AutoStatChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AutoStatChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic stat points.
+        /// </summary>
+        public static string AutoStatPointsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AutoStatPointsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adds the level up points to the stats which were set by the chat command /auto, after the player gained experience..
+        /// </summary>
+        public static string AutoStatPointsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AutoStatPointsPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

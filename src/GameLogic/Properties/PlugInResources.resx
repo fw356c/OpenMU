@@ -2489,4 +2489,16 @@
   <data name="VipChatCommandPlugIn_Description" xml:space="preserve">
     <value>Shows until when the VIP status of the account is valid.</value>
   </data>
+  <data name="AutoStatChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /auto</value>
+  </data>
+  <data name="AutoStatChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Adds the level up points automatically to a stat until it reaches a target value, e.g. /auto ene 1500. A target of 0 turns it off.</value>
+  </data>
+  <data name="AutoStatPointsPlugIn_Name" xml:space="preserve">
+    <value>Automatic stat points</value>
+  </data>
+  <data name="AutoStatPointsPlugIn_Description" xml:space="preserve">
+    <value>Adds the level up points to the stats which were set by the chat command /auto, after the player gained experience.</value>
+  </data>
 </root>

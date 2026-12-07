@@ -3429,5 +3429,32 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("InvalidVipDays", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic points: {0} up to {1}..
+        /// </summary>
+        public static string AutoStatTurnedOn {
+            get {
+                return ResourceManager.GetString("AutoStatTurnedOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic points for {0} turned off..
+        /// </summary>
+        public static string AutoStatTurnedOff {
+            get {
+                return ResourceManager.GetString("AutoStatTurnedOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} reached {1}. Automatic points turned off..
+        /// </summary>
+        public static string AutoStatTargetReached {
+            get {
+                return ResourceManager.GetString("AutoStatTargetReached", resourceCulture);
+            }
+        }
     }
 }

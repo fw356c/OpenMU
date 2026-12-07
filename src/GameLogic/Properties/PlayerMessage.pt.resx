@@ -1267,4 +1267,13 @@ Extensões de inventário: {18}</value>
   <data name="InvalidVipDays" xml:space="preserve">
     <value>O número de dias deve ser pelo menos 1.</value>
   </data>
+  <data name="AutoStatTurnedOn" xml:space="preserve">
+    <value>Pontos automáticos: {0} até {1}.</value>
+  </data>
+  <data name="AutoStatTurnedOff" xml:space="preserve">
+    <value>Pontos automáticos de {0} desligados.</value>
+  </data>
+  <data name="AutoStatTargetReached" xml:space="preserve">
+    <value>{0} chegou a {1}. Pontos automáticos desligados.</value>
+  </data>
 </root>
