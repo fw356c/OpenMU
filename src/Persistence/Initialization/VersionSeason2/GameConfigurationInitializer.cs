@@ -81,6 +81,13 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // when it receives several level ups at once, e.g. with a high experience rate.
         this.GameConfiguration.PreventExperienceOverflow = true;
         this.ActivateLevel380Items();
+
+        // The lucky coin is the coin of the roulette (chat command /roleta).
+        foreach (var coin in this.GameConfiguration.Items.Where(i => i.Group == 14 && i.Number == 100))
+        {
+            coin.IsActive = true;
+        }
+
         this.RemoveLevelRequirementsOfSkills();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();

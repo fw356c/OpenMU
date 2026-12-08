@@ -9374,5 +9374,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ResetConfiguration_VipKeepsPosition_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roulette.
+        /// </summary>
+        public static string RouletteFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("RouletteFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A spin of the roulette costs a coin (by default a lucky coin) and gives a random prize of the configured, weighted prizes..
+        /// </summary>
+        public static string RouletteFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("RouletteFeaturePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /roleta.
+        /// </summary>
+        public static string RouletteChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("RouletteChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spins the roulette with one coin..
+        /// </summary>
+        public static string RouletteChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("RouletteChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

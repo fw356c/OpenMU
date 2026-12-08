@@ -3546,5 +3546,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("JewelBankInventoryFull", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The roulette is disabled..
+        /// </summary>
+        public static string RouletteDisabled {
+            get {
+                return ResourceManager.GetString("RouletteDisabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You need a lucky coin to spin the roulette..
+        /// </summary>
+        public static string RouletteNoCoin {
+            get {
+                return ResourceManager.GetString("RouletteNoCoin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your inventory is full. Make space for the prize and spin again..
+        /// </summary>
+        public static string RouletteInventoryFull {
+            get {
+                return ResourceManager.GetString("RouletteInventoryFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roulette: you won {0} +{1}!.
+        /// </summary>
+        public static string RouletteWon {
+            get {
+                return ResourceManager.GetString("RouletteWon", resourceCulture);
+            }
+        }
     }
 }

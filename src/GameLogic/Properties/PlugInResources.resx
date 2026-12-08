@@ -2528,4 +2528,16 @@
   <data name="ResetConfiguration_VipKeepsPosition_Name" xml:space="preserve">
     <value>VIP keeps position</value>
   </data>
+  <data name="RouletteFeaturePlugIn_Name" xml:space="preserve">
+    <value>Roulette</value>
+  </data>
+  <data name="RouletteFeaturePlugIn_Description" xml:space="preserve">
+    <value>A spin of the roulette costs a coin (by default a lucky coin) and gives a random prize of the configured, weighted prizes.</value>
+  </data>
+  <data name="RouletteChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /roleta</value>
+  </data>
+  <data name="RouletteChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Spins the roulette with one coin.</value>
+  </data>
 </root>

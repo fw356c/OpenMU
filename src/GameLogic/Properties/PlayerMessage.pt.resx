@@ -1306,4 +1306,16 @@ Extensões de inventário: {18}</value>
   <data name="JewelBankInventoryFull" xml:space="preserve">
     <value>Seu inventário está cheio. As outras joias ficam no baú de joias.</value>
   </data>
+  <data name="RouletteDisabled" xml:space="preserve">
+    <value>A roleta está desativada.</value>
+  </data>
+  <data name="RouletteNoCoin" xml:space="preserve">
+    <value>Você precisa de uma Lucky Coin para girar a roleta.</value>
+  </data>
+  <data name="RouletteInventoryFull" xml:space="preserve">
+    <value>Seu inventário está cheio. Libere espaço para o prêmio e gire de novo.</value>
+  </data>
+  <data name="RouletteWon" xml:space="preserve">
+    <value>Roleta: você ganhou {0} +{1}!</value>
+  </data>
 </root>

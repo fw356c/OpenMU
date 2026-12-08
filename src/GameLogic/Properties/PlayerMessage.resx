@@ -1306,4 +1306,16 @@ Inventory Extensions: {18}</value>
   <data name="JewelBankInventoryFull" xml:space="preserve">
     <value>Your inventory is full. The other jewels stay in the jewel bank.</value>
   </data>
+  <data name="RouletteDisabled" xml:space="preserve">
+    <value>The roulette is disabled.</value>
+  </data>
+  <data name="RouletteNoCoin" xml:space="preserve">
+    <value>You need a lucky coin to spin the roulette.</value>
+  </data>
+  <data name="RouletteInventoryFull" xml:space="preserve">
+    <value>Your inventory is full. Make space for the prize and spin again.</value>
+  </data>
+  <data name="RouletteWon" xml:space="preserve">
+    <value>Roulette: you won {0} +{1}!</value>
+  </data>
 </root>
