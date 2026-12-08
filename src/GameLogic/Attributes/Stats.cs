@@ -1756,6 +1756,11 @@ public class Stats
     public static AttributeDefinition JewelBankHigherRefineStone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A08"), "Jewel Bank: Higher refine stone", "The number of higher refine stones in the jewel bank of the account.");
 
     /// <summary>
+    /// Gets the balance of jewels of life in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankLife { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A09"), "Jewel Bank: Jewel of Life", "The number of jewels of life in the jewel bank of the account.");
+
+    /// <summary>
     /// Gets the attribute for the VIP flag.
     /// </summary>
     public static AttributeDefinition IsVip { get; } = new(new Guid("195474D6-59A2-4033-9C30-8628ECC0097E"), "Is VIP", "The flag, if an account is a VIP.");
