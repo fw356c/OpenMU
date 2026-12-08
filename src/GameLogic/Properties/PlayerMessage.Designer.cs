@@ -3636,5 +3636,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("PartyCodePartyFull", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use /reset auto &lt;str&gt; &lt;agi&gt; &lt;vit&gt; &lt;ene&gt; [cmd], or /reset auto off..
+        /// </summary>
+        public static string ResetAutoUsage {
+            get {
+                return ResourceManager.GetString("ResetAutoUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic reset turned on at level {0}, points up to {1}. Experience -25% while it's on..
+        /// </summary>
+        public static string ResetAutoTurnedOn {
+            get {
+                return ResourceManager.GetString("ResetAutoTurnedOn", resourceCulture);
+            }
+        }
     }
 }

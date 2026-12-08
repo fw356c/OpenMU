@@ -191,6 +191,24 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the automatic reset reduces the experience by 25 %.
+    /// </summary>
+    [Test]
+    public void AutoResetReducesExperience()
+    {
+        var darkWizard = this._gameConfiguration.CharacterClasses.First(c => c.Number == 0);
+        Assert.Multiple(() =>
+        {
+            Assert.That(darkWizard.StatAttributes.Any(s => s.Attribute?.Id == GameLogic.Attributes.Stats.AutoResetActive.Id), Is.True);
+            Assert.That(
+                darkWizard.AttributeCombinations.Any(r => r.TargetAttribute?.Id == GameLogic.Attributes.Stats.BonusExperienceRate.Id
+                                                          && r.InputAttribute?.Id == GameLogic.Attributes.Stats.AutoResetActive.Id
+                                                          && Math.Abs(r.InputOperand + 0.25f) < 0.001f),
+                Is.True);
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

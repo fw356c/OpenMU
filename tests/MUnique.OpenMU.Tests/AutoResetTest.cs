@@ -69,6 +69,33 @@ public class AutoResetTest
         Assert.That(AutoReset.IsEnabled(player), Is.False);
     }
 
+    /// <summary>
+    /// Tests that "/reset auto" turns on the automatic reset with the targets of the stats, and "/reset auto off" turns both off.
+    /// </summary>
+    [Test]
+    public async ValueTask ResetAutoCommandSetsTargetsAsync()
+    {
+        var player = await CreatePlayerAsync(requiredMoney: 0).ConfigureAwait(false);
+        var command = new ResetChatCommandPlugIn();
+
+        await command.HandleCommandAsync(player, "/reset auto 100 200 300 400").ConfigureAwait(false);
+
+        var targets = GameLogic.PlugIns.ChatCommands.AutoStatPoints.GetTargets(player);
+        Assert.Multiple(() =>
+        {
+            Assert.That(AutoReset.IsEnabled(player), Is.True);
+            Assert.That(targets[Stats.BaseStrength], Is.EqualTo(100));
+            Assert.That(targets[Stats.BaseEnergy], Is.EqualTo(400));
+        });
+
+        await command.HandleCommandAsync(player, "/reset auto off").ConfigureAwait(false);
+        Assert.Multiple(() =>
+        {
+            Assert.That(AutoReset.IsEnabled(player), Is.False);
+            Assert.That(GameLogic.PlugIns.ChatCommands.AutoStatPoints.GetTargets(player), Is.Empty);
+        });
+    }
+
     private static async ValueTask<Player> CreatePlayerAsync(int requiredMoney)
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);

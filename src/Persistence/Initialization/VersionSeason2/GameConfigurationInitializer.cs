@@ -50,6 +50,11 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const byte ChaosWeaponPercentPerJewel = 5;
 
     /// <summary>
+    /// The experience bonus of a character with the automatic reset: -25 %.
+    /// </summary>
+    private const float AutoResetExperiencePenalty = -0.25f;
+
+    /// <summary>
     /// The chance that a killed monster drops a lucky coin: 0.5 %.
     /// </summary>
     private const double LuckyCoinDropChance = 0.005;
@@ -93,6 +98,7 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         this.RemoveLevelRequirementsOfSkills();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
+        this.AddAutoResetExperiencePenalty();
     }
 
     /// <summary>
@@ -161,6 +167,23 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         {
             characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusExperienceRate, VipExperienceBonus, Stats.IsVip));
             characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusItemDropRate, VipItemDropBonus, Stats.IsVip));
+        }
+    }
+
+    /// <summary>
+    /// Reduces the experience of characters with the automatic reset (chat commands /autoreset and /reset auto).
+    /// The flag is a stat attribute of every class, so that it's part of the attribute system from the login on.
+    /// </summary>
+    private void AddAutoResetExperiencePenalty()
+    {
+        foreach (var characterClass in this.GameConfiguration.CharacterClasses)
+        {
+            if (characterClass.StatAttributes.All(s => s.Attribute != Stats.AutoResetActive))
+            {
+                characterClass.StatAttributes.Add(this.Context.CreateNew<StatAttributeDefinition>(Stats.AutoResetActive.GetPersistent(this.GameConfiguration), 0, false));
+            }
+
+            characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusExperienceRate, AutoResetExperiencePenalty, Stats.AutoResetActive));
         }
     }
 

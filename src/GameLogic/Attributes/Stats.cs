@@ -1761,6 +1761,36 @@ public class Stats
     public static AttributeDefinition JewelBankLife { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A09"), "Jewel Bank: Jewel of Life", "The number of jewels of life in the jewel bank of the account.");
 
     /// <summary>
+    /// Gets the target of the automatic points for the base strength of a character (chat commands /auto and /reset auto); 0 is off.
+    /// </summary>
+    public static AttributeDefinition AutoStatTargetStrength { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B01"), "Automatic points target: strength", "The value up to which the level up points are added to the base strength automatically; 0 is off.");
+
+    /// <summary>
+    /// Gets the target of the automatic points for the base agility of a character (chat commands /auto and /reset auto); 0 is off.
+    /// </summary>
+    public static AttributeDefinition AutoStatTargetAgility { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B02"), "Automatic points target: agility", "The value up to which the level up points are added to the base agility automatically; 0 is off.");
+
+    /// <summary>
+    /// Gets the target of the automatic points for the base vitality of a character (chat commands /auto and /reset auto); 0 is off.
+    /// </summary>
+    public static AttributeDefinition AutoStatTargetVitality { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B03"), "Automatic points target: vitality", "The value up to which the level up points are added to the base vitality automatically; 0 is off.");
+
+    /// <summary>
+    /// Gets the target of the automatic points for the base energy of a character (chat commands /auto and /reset auto); 0 is off.
+    /// </summary>
+    public static AttributeDefinition AutoStatTargetEnergy { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B04"), "Automatic points target: energy", "The value up to which the level up points are added to the base energy automatically; 0 is off.");
+
+    /// <summary>
+    /// Gets the target of the automatic points for the base command of a character (chat commands /auto and /reset auto); 0 is off.
+    /// </summary>
+    public static AttributeDefinition AutoStatTargetLeadership { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B05"), "Automatic points target: command", "The value up to which the level up points are added to the base command automatically; 0 is off.");
+
+    /// <summary>
+    /// Gets the flag of the automatic reset of a character (chat commands /autoreset and /reset auto).
+    /// </summary>
+    public static AttributeDefinition AutoResetActive { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B10"), "Automatic reset", "The flag, if the character is reset automatically when it reaches the required level.");
+
+    /// <summary>
     /// Gets the attribute for the VIP flag.
     /// </summary>
     public static AttributeDefinition IsVip { get; } = new(new Guid("195474D6-59A2-4033-9C30-8628ECC0097E"), "Is VIP", "The flag, if an account is a VIP.");

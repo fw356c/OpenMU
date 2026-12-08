@@ -4,18 +4,16 @@
 
 namespace MUnique.OpenMU.GameLogic.Resets;
 
-using System.Collections.Concurrent;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 
 /// <summary>
-/// Keeps the characters which turned on the automatic reset with the chat command /autoreset, and resets them
-/// when they reach the required level. The setting is kept per character while the game server is running.
+/// The automatic reset, which is turned on with the chat commands /autoreset or /reset auto: the character is reset
+/// when it reaches the required level. The setting is an attribute of the character, so it's saved with it, and its
+/// experience is reduced while it's on (see the season 2 data initialization).
 /// </summary>
 public static class AutoReset
 {
-    private static readonly ConcurrentDictionary<Guid, bool> EnabledCharacters = new();
-
     /// <summary>
     /// Turns the automatic reset of the selected character on or off.
     /// </summary>
@@ -23,18 +21,19 @@ public static class AutoReset
     /// <returns><c>true</c>, if it's on now.</returns>
     public static bool Toggle(Player player)
     {
-        if (player.SelectedCharacter is not { } character)
-        {
-            return false;
-        }
+        var enabled = !IsEnabled(player);
+        SetEnabled(player, enabled);
+        return enabled;
+    }
 
-        if (EnabledCharacters.TryRemove(character.Id, out _))
-        {
-            return false;
-        }
-
-        EnabledCharacters[character.Id] = true;
-        return true;
+    /// <summary>
+    /// Turns the automatic reset of the selected character on or off.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="enabled">If set to <c>true</c>, it's turned on.</param>
+    public static void SetEnabled(Player player, bool enabled)
+    {
+        CharacterStatStorage.SetValue(player, Stats.AutoResetActive, enabled ? 1 : 0);
     }
 
     /// <summary>
@@ -42,10 +41,7 @@ public static class AutoReset
     /// </summary>
     /// <param name="player">The player.</param>
     /// <returns><c>true</c>, if it's on.</returns>
-    public static bool IsEnabled(Player player)
-    {
-        return player.SelectedCharacter is { } character && EnabledCharacters.ContainsKey(character.Id);
-    }
+    public static bool IsEnabled(Player player) => CharacterStatStorage.GetValue(player, Stats.AutoResetActive) > 0;
 
     /// <summary>
     /// Resets the character, if the automatic reset is on and the character reached the required level.
@@ -68,7 +64,7 @@ public static class AutoReset
         await new ResetCharacterAction(player).ResetCharacterAsync().ConfigureAwait(false);
         if (attributes[Stats.Resets] <= resetsBefore)
         {
-            EnabledCharacters.TryRemove(player.SelectedCharacter!.Id, out _);
+            SetEnabled(player, false);
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoResetFailed)).ConfigureAwait(false);
             return;
         }

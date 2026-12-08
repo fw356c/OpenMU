@@ -1274,13 +1274,13 @@ Extensões de inventário: {18}</value>
     <value>Pontos automáticos de {0} desligados.</value>
   </data>
   <data name="AutoStatTargetReached" xml:space="preserve">
-    <value>{0} chegou a {1}. Pontos automáticos desligados.</value>
+    <value>{0} chegou a {1}.</value>
   </data>
   <data name="AutoStatAlreadyReached" xml:space="preserve">
     <value>{0} já está em {1}, que não é menor que {2}. Escolha um valor maior.</value>
   </data>
   <data name="AutoResetTurnedOn" xml:space="preserve">
-    <value>Reset automático ligado. Seu personagem reseta no level {0}.</value>
+    <value>Reset automático ligado. Seu personagem reseta no level {0}. Experiência -25% enquanto estiver ligado.</value>
   </data>
   <data name="AutoResetTurnedOff" xml:space="preserve">
     <value>Reset automático desligado.</value>
@@ -1335,5 +1335,11 @@ Extensões de inventário: {18}</value>
   </data>
   <data name="PartyCodePartyFull" xml:space="preserve">
     <value>A party está cheia.</value>
+  </data>
+  <data name="ResetAutoUsage" xml:space="preserve">
+    <value>Use /reset auto &lt;str&gt; &lt;agi&gt; &lt;vit&gt; &lt;ene&gt; [cmd], ou /reset auto off.</value>
+  </data>
+  <data name="ResetAutoTurnedOn" xml:space="preserve">
+    <value>Reset automático ligado no level {0}, pontos até {1}. Experiência -25% enquanto estiver ligado.</value>
   </data>
 </root>

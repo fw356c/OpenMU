@@ -14,7 +14,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 public class AutoStatPointsTest
 {
     /// <summary>
-    /// Tests that the available points are added to the stat until it reaches the target, and that the target is removed then.
+    /// Tests that the available points are added to the stat until it reaches the target, and that the target stays.
     /// </summary>
     [Test]
     public async ValueTask PointsAreAddedUntilTargetIsReachedAsync()
@@ -41,7 +41,7 @@ public class AutoStatPointsTest
         Assert.Multiple(() =>
         {
             Assert.That(character.LevelUpPoints, Is.EqualTo(15), "The target was reached, so no more points are added.");
-            Assert.That(AutoStatPoints.RemoveTarget(player, Stats.BaseEnergy), Is.False, "The target is removed when it's reached.");
+            Assert.That(AutoStatPoints.GetTargets(player), Does.ContainKey(Stats.BaseEnergy), "The target stays, so that the points are added again after a reset.");
         });
     }
 

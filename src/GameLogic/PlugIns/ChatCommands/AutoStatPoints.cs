@@ -6,20 +6,30 @@ namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 
 using System.Collections.Concurrent;
 using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlayerActions.Character;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
-/// Keeps the targets of the automatic stat points, which were set by the chat command /auto, and distributes the
-/// available level up points evenly to them. The targets are kept per character while the game server is running.
+/// The targets of the automatic stat points, which are set by the chat commands /auto and /reset auto, and the
+/// distribution of the available level up points to them. The targets are attributes of the character, so they're
+/// saved with it. A target stays when it's reached: after a reset, which sets the stats back to their base values,
+/// the points are added again until the target is reached again.
 /// </summary>
 public static class AutoStatPoints
 {
-    private static readonly ConcurrentDictionary<Guid, ConcurrentDictionary<AttributeDefinition, int>> Targets = new();
-
     private static readonly IncreaseStatsAction IncreaseStatsAction = new();
 
     private static readonly ConcurrentDictionary<Guid, int> NextSinglePointIndex = new();
+
+    private static readonly (AttributeDefinition Stat, AttributeDefinition Target)[] TargetAttributes =
+    [
+        (Stats.BaseStrength, Stats.AutoStatTargetStrength),
+        (Stats.BaseAgility, Stats.AutoStatTargetAgility),
+        (Stats.BaseVitality, Stats.AutoStatTargetVitality),
+        (Stats.BaseEnergy, Stats.AutoStatTargetEnergy),
+        (Stats.BaseLeadership, Stats.AutoStatTargetLeadership),
+    ];
 
     /// <summary>
     /// Sets the target value of a stat for the selected character of the player.
@@ -29,9 +39,9 @@ public static class AutoStatPoints
     /// <param name="target">The target value of the stat.</param>
     public static void SetTarget(Player player, AttributeDefinition attribute, int target)
     {
-        if (player.SelectedCharacter is { } character)
+        if (GetTargetAttribute(attribute) is { } targetAttribute)
         {
-            Targets.GetOrAdd(character.Id, _ => new ConcurrentDictionary<AttributeDefinition, int>())[attribute] = target;
+            CharacterStatStorage.SetValue(player, targetAttribute, Math.Max(target, 0));
         }
     }
 
@@ -43,21 +53,65 @@ public static class AutoStatPoints
     /// <returns><c>true</c>, if a target was removed.</returns>
     public static bool RemoveTarget(Player player, AttributeDefinition attribute)
     {
-        return player.SelectedCharacter is { } character
-               && Targets.TryGetValue(character.Id, out var targets)
-               && targets.TryRemove(attribute, out _);
+        if (GetTargetAttribute(attribute) is not { } targetAttribute || CharacterStatStorage.GetValue(player, targetAttribute) <= 0)
+        {
+            return false;
+        }
+
+        CharacterStatStorage.SetValue(player, targetAttribute, 0);
+        return true;
+    }
+
+    /// <summary>
+    /// Removes all targets of the selected character of the player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    public static void RemoveAllTargets(Player player)
+    {
+        foreach (var (_, target) in TargetAttributes)
+        {
+            CharacterStatStorage.SetValue(player, target, 0);
+        }
+    }
+
+    /// <summary>
+    /// Gets the targets of the stats which the character has.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The targets by the stat attribute.</returns>
+    public static Dictionary<AttributeDefinition, int> GetTargets(Player player)
+    {
+        var targets = new Dictionary<AttributeDefinition, int>();
+        if (player.SelectedCharacter is not { } character)
+        {
+            return targets;
+        }
+
+        foreach (var (stat, targetAttribute) in TargetAttributes)
+        {
+            var target = (int)CharacterStatStorage.GetValue(player, targetAttribute);
+            if (target > 0 && character.Attributes.Any(a => a.Definition == stat))
+            {
+                targets[stat] = target;
+            }
+        }
+
+        return targets;
     }
 
     /// <summary>
     /// Distributes the available level up points of the selected character to the stats which didn't reach their target yet.
-    /// A target is removed when it's reached.
     /// </summary>
     /// <param name="player">The player.</param>
     public static async ValueTask DistributeAsync(Player player)
     {
-        if (player.SelectedCharacter is not { } character
-            || player.Attributes is not { } attributes
-            || !Targets.TryGetValue(character.Id, out var targets))
+        if (player.SelectedCharacter is not { } character || player.Attributes is not { } attributes)
+        {
+            return;
+        }
+
+        var targets = GetTargets(player);
+        if (targets.Count == 0)
         {
             return;
         }
@@ -66,16 +120,15 @@ public static class AutoStatPoints
         foreach (var (attribute, amount) in amounts)
         {
             await IncreaseStatsAction.IncreaseStatsAsync(player, attribute, (ushort)Math.Min(amount, ushort.MaxValue)).ConfigureAwait(false);
-        }
-
-        foreach (var (attribute, target) in targets)
-        {
-            if (attributes[attribute] >= target && targets.TryRemove(attribute, out _))
+            if (attributes[attribute] >= targets[attribute])
             {
-                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoStatTargetReached), new LocalizedString(attribute.Designation).GetTranslation(player.Culture), target).ConfigureAwait(false);
+                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoStatTargetReached), new LocalizedString(attribute.Designation).GetTranslation(player.Culture), targets[attribute]).ConfigureAwait(false);
             }
         }
     }
+
+    private static AttributeDefinition? GetTargetAttribute(AttributeDefinition stat) =>
+        TargetAttributes.FirstOrDefault(t => t.Stat == stat).Target;
 
     /// <summary>
     /// Splits the available points evenly between the stats which didn't reach their target yet.
