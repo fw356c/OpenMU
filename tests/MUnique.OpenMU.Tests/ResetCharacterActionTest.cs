@@ -1,16 +1,18 @@
-// <copyright file="ResetCharacterActionTest.cs" company="MUnique">
+﻿// <copyright file="ResetCharacterActionTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.PlugIns;
@@ -202,6 +204,30 @@ public class ResetCharacterActionTest
         var map = await player.GameContext.GetMapAsync(0).ConfigureAwait(false)
                   ?? throw new InvalidOperationException("Could not resolve map 0 for NPC test setup.");
         return new NonPlayerCharacter(spawnArea, definition, map);
+    }
+
+    /// <summary>
+    /// Verifies that a VIP account keeps the position of its character at a reset, if configured,
+    /// and that other accounts are moved home.
+    /// </summary>
+    /// <param name="isVip">If set to <c>true</c>, the account is a VIP.</param>
+    /// <param name="vipKeepsPosition">The value of <see cref="ResetConfiguration.VipKeepsPosition"/>.</param>
+    /// <param name="expectedMovesHome">If set to <c>true</c>, the character is expected to be moved home.</param>
+    [TestCase(true, true, false)]
+    [TestCase(false, true, true)]
+    [TestCase(true, false, true)]
+    public async Task VipKeepsPositionAsync(bool isVip, bool vipKeepsPosition, bool expectedMovesHome)
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        if (isVip)
+        {
+            Mock.Get(player.Account!).Setup(a => a.AttributeGrants).Returns(new List<AccountAttributeGrant>());
+            SetVipChatCommandPlugIn.GrantVip(player, 30);
+        }
+
+        var configuration = new ResetConfiguration { MoveHome = true, VipKeepsPosition = vipKeepsPosition };
+
+        Assert.That(ResetCharacterAction.MovesHome(player, configuration), Is.EqualTo(expectedMovesHome));
     }
 
     private ResetConfiguration CreateConfiguration(ItemDefinition requiredItem)

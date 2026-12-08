@@ -100,6 +100,13 @@ public class ResetConfiguration
     public bool MoveHome { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether a VIP account keeps the position of its character at a reset,
+    /// instead of being moved home.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ResetConfiguration_VipKeepsPosition_Name))]
+    public bool VipKeepsPosition { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether a reset logs the player out back to character selection.
     /// </summary>
     [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ResetConfiguration_LogOut_Name))]

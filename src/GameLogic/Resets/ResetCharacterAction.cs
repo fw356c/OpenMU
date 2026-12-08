@@ -88,7 +88,8 @@ public class ResetCharacterAction
         this._player.SelectedCharacter.Experience = GetExperienceForLevel(this._player.GameContext, configuration.LevelAfterReset);
         this.UpdateStats(configuration, resetProgression);
         var resendCharacter = !configuration.LogOut && this.RequiresCharacterResend(configuration);
-        if (configuration.MoveHome && !resendCharacter)
+        var moveHome = this.MovesHome(configuration);
+        if (moveHome && !resendCharacter)
         {
             await this.MoveHomeAsync(warp: !configuration.LogOut).ConfigureAwait(false);
         }
@@ -101,6 +102,18 @@ public class ResetCharacterAction
         {
             await this.UpdateClientStatsAsync(configuration).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// Determines whether the reset moves the character home: not for a VIP account, if it keeps its position.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="configuration">The reset configuration.</param>
+    /// <returns><c>true</c>, if the character is moved home.</returns>
+    internal static bool MovesHome(Player player, ResetConfiguration configuration)
+    {
+        return configuration.MoveHome
+               && !(configuration.VipKeepsPosition && player.Attributes?[Stats.IsVip] > 0);
     }
 
     /// <summary>
@@ -219,6 +232,8 @@ public class ResetCharacterAction
         }
     }
 
+    private bool MovesHome(ResetConfiguration configuration) => MovesHome(this._player, configuration);
+
     private async ValueTask MoveHomeAsync(bool warp)
     {
         var homeMapDef = this._player.SelectedCharacter!.CharacterClass!.HomeMap;
@@ -282,7 +297,7 @@ public class ResetCharacterAction
         await player.InvokeViewPlugInAsync<IUpdateLevelPlugIn>(p => p.UpdateLevelAsync()).ConfigureAwait(false);
 
         var homeMapDefinition = player.SelectedCharacter!.CharacterClass!.HomeMap;
-        if (configuration.MoveHome
+        if (this.MovesHome(configuration)
             && homeMapDefinition is { }
             && await player.GameContext.GetMapAsync((ushort)homeMapDefinition.Number).ConfigureAwait(false) is { SafeZoneSpawnGate: { } spawnGate })
         {

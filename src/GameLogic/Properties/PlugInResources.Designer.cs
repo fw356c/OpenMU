@@ -9365,5 +9365,14 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("JewelBankChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to VIP keeps position.
+        /// </summary>
+        public static string ResetConfiguration_VipKeepsPosition_Name {
+            get {
+                return ResourceManager.GetString("ResetConfiguration_VipKeepsPosition_Name", resourceCulture);
+            }
+        }
     }
 }
