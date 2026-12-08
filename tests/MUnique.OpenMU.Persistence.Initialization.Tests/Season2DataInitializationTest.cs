@@ -176,6 +176,21 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the lucky coin, the coin of the roulette, is active and drops from the monsters of the maps.
+    /// </summary>
+    [Test]
+    public void LuckyCoinDrops()
+    {
+        var coin = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 100);
+        var lorencia = this._gameConfiguration.Maps.Single(m => m.Number == 0);
+        Assert.Multiple(() =>
+        {
+            Assert.That(coin.IsActive, Is.True);
+            Assert.That(lorencia.DropItemGroups.Any(g => g.PossibleItems.Contains(coin) && g.Chance > 0), Is.True);
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

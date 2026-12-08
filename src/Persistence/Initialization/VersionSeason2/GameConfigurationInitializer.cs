@@ -50,6 +50,11 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const byte ChaosWeaponPercentPerJewel = 5;
 
     /// <summary>
+    /// The chance that a killed monster drops a lucky coin: 0.5 %.
+    /// </summary>
+    private const double LuckyCoinDropChance = 0.005;
+
+    /// <summary>
     /// The minimum character level of the items of level 380 which are activated as exception.
     /// </summary>
     private const int Level380ItemRequirement = 380;
@@ -83,14 +88,36 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         this.ActivateLevel380Items();
 
         // The lucky coin is the coin of the roulette (chat command /roleta).
-        foreach (var coin in this.GameConfiguration.Items.Where(i => i.Group == 14 && i.Number == 100))
-        {
-            coin.IsActive = true;
-        }
+        this.AddLuckyCoinDrop();
 
         this.RemoveLevelRequirementsOfSkills();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
+    }
+
+    /// <summary>
+    /// Activates the lucky coin, the coin of the roulette, and lets it drop from the monsters of every map.
+    /// </summary>
+    private void AddLuckyCoinDrop()
+    {
+        if (this.GameConfiguration.Items.FirstOrDefault(i => i.Group == 14 && i.Number == 100) is not { } coin)
+        {
+            return;
+        }
+
+        coin.IsActive = true;
+        var dropItemGroup = this.Context.CreateNew<DropItemGroup>();
+        dropItemGroup.SetGuid(coin.Group, coin.Number, 2);
+        dropItemGroup.Description = "Lucky coin (roulette)";
+        dropItemGroup.PossibleItems.Add(coin);
+        dropItemGroup.Chance = LuckyCoinDropChance;
+        dropItemGroup.MinimumMonsterLevel = 1;
+        dropItemGroup.MaximumMonsterLevel = byte.MaxValue;
+        this.GameConfiguration.DropItemGroups.Add(dropItemGroup);
+        foreach (var map in this.GameConfiguration.Maps)
+        {
+            map.DropItemGroups.Add(dropItemGroup);
+        }
     }
 
     /// <summary>
