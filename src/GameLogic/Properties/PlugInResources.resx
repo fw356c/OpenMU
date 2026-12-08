@@ -2519,4 +2519,10 @@
   <data name="JewelBankFeaturePlugIn_Description" xml:space="preserve">
     <value>An account keeps any number of jewels and their packs in the jewel bank, outside of the vault and the inventory.</value>
   </data>
+  <data name="JewelBankChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /bau</value>
+  </data>
+  <data name="JewelBankChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Opens the jewel bank. The open source client shows its window with the balances.</value>
+  </data>
 </root>

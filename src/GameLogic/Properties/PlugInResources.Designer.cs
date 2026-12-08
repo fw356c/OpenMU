@@ -9347,5 +9347,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("JewelBankFeaturePlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /bau.
+        /// </summary>
+        public static string JewelBankChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelBankChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens the jewel bank. The open source client shows its window with the balances..
+        /// </summary>
+        public static string JewelBankChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelBankChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
