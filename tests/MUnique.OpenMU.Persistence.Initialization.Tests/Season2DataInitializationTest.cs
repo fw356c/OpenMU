@@ -209,6 +209,16 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the base stats are limited to 32767.
+    /// </summary>
+    [Test]
+    public void BaseStatsAreLimited()
+    {
+        var strength = this._gameConfiguration.Attributes.Single(a => a.Id == GameLogic.Attributes.Stats.BaseStrength.Id);
+        Assert.That(strength.MaximumValue, Is.EqualTo(32767));
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

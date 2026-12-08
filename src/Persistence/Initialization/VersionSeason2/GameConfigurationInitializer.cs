@@ -50,6 +50,11 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const byte ChaosWeaponPercentPerJewel = 5;
 
     /// <summary>
+    /// The maximum value of a base stat (strength, agility, vitality, energy, command).
+    /// </summary>
+    private const float MaximumBaseStat = 32767;
+
+    /// <summary>
     /// The experience bonus of a character with the automatic reset: -25 %.
     /// </summary>
     private const float AutoResetExperiencePenalty = -0.25f;
@@ -99,6 +104,7 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
         this.AddAutoResetExperiencePenalty();
+        this.LimitBaseStats();
     }
 
     /// <summary>
@@ -167,6 +173,19 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         {
             characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusExperienceRate, VipExperienceBonus, Stats.IsVip));
             characterClass.AttributeCombinations.Add(CharacterClassHelper.CreateAttributeRelationship(this.Context, this.GameConfiguration, Stats.BonusItemDropRate, VipItemDropBonus, Stats.IsVip));
+        }
+    }
+
+    /// <summary>
+    /// Limits the base stats, which a player increases with level up points, to <see cref="MaximumBaseStat"/>.
+    /// The maximum value of each base stat attribute can be changed in the admin panel, e.g. to 65000.
+    /// </summary>
+    private void LimitBaseStats()
+    {
+        var baseStats = new[] { Stats.BaseStrength, Stats.BaseAgility, Stats.BaseVitality, Stats.BaseEnergy, Stats.BaseLeadership };
+        foreach (var stat in baseStats)
+        {
+            stat.GetPersistent(this.GameConfiguration).MaximumValue = MaximumBaseStat;
         }
     }
 

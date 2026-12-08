@@ -120,12 +120,18 @@ public static class AutoStatPoints
         foreach (var (attribute, amount) in amounts)
         {
             await IncreaseStatsAction.IncreaseStatsAsync(player, attribute, (ushort)Math.Min(amount, ushort.MaxValue)).ConfigureAwait(false);
-            if (attributes[attribute] >= targets[attribute])
+            if (attributes[attribute] >= GetEffectiveTarget(attribute, targets[attribute]))
             {
                 await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoStatTargetReached), new LocalizedString(attribute.Designation).GetTranslation(player.Culture), targets[attribute]).ConfigureAwait(false);
             }
         }
     }
+
+    /// <summary>
+    /// Gets the target, limited to the maximum value of the stat, so that no points are given to a stat at its maximum.
+    /// </summary>
+    private static int GetEffectiveTarget(AttributeDefinition stat, int target) =>
+        stat.MaximumValue is { } maximum && maximum > 0 ? Math.Min(target, (int)maximum) : target;
 
     private static AttributeDefinition? GetTargetAttribute(AttributeDefinition stat) =>
         TargetAttributes.FirstOrDefault(t => t.Stat == stat).Target;
@@ -144,7 +150,7 @@ public static class AutoStatPoints
     {
         var needed = targets
             .OrderBy(t => t.Key.Designation, StringComparer.Ordinal)
-            .Select(t => (Attribute: t.Key, Missing: t.Value - (int)attributes[t.Key]))
+            .Select(t => (Attribute: t.Key, Missing: GetEffectiveTarget(t.Key, t.Value) - (int)attributes[t.Key]))
             .Where(t => t.Missing > 0)
             .ToList();
         var amounts = needed.ToDictionary(t => t.Attribute, _ => 0);
