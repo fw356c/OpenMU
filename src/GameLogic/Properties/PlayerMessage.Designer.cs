@@ -3582,5 +3582,59 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("RouletteWon", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Party code set: {0}. Others join your party with /joinparty {0}..
+        /// </summary>
+        public static string PartyCodeSet {
+            get {
+                return ResourceManager.GetString("PartyCodeSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your party code was removed..
+        /// </summary>
+        public static string PartyCodeRemoved {
+            get {
+                return ResourceManager.GetString("PartyCodeRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The party code {0} is used by another player..
+        /// </summary>
+        public static string PartyCodeInUse {
+            get {
+                return ResourceManager.GetString("PartyCodeInUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nobody in the game set the party code {0}..
+        /// </summary>
+        public static string PartyCodeNotFound {
+            get {
+                return ResourceManager.GetString("PartyCodeNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You are in a party already. Leave it first..
+        /// </summary>
+        public static string PartyCodeAlreadyInParty {
+            get {
+                return ResourceManager.GetString("PartyCodeAlreadyInParty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The party is full..
+        /// </summary>
+        public static string PartyCodePartyFull {
+            get {
+                return ResourceManager.GetString("PartyCodePartyFull", resourceCulture);
+            }
+        }
     }
 }

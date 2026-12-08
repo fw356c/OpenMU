@@ -1318,4 +1318,22 @@ Extensões de inventário: {18}</value>
   <data name="RouletteWon" xml:space="preserve">
     <value>Roleta: você ganhou {0} +{1}!</value>
   </data>
+  <data name="PartyCodeSet" xml:space="preserve">
+    <value>Código de party definido: {0}. Os outros entram na sua party com /joinparty {0}.</value>
+  </data>
+  <data name="PartyCodeRemoved" xml:space="preserve">
+    <value>Seu código de party foi removido.</value>
+  </data>
+  <data name="PartyCodeInUse" xml:space="preserve">
+    <value>O código de party {0} já é usado por outro jogador.</value>
+  </data>
+  <data name="PartyCodeNotFound" xml:space="preserve">
+    <value>Ninguém no jogo definiu o código de party {0}.</value>
+  </data>
+  <data name="PartyCodeAlreadyInParty" xml:space="preserve">
+    <value>Você já está numa party. Saia dela primeiro.</value>
+  </data>
+  <data name="PartyCodePartyFull" xml:space="preserve">
+    <value>A party está cheia.</value>
+  </data>
 </root>

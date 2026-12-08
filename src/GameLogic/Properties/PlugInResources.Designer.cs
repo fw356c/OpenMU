@@ -9410,5 +9410,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("RouletteChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /setparty.
+        /// </summary>
+        public static string SetPartyChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("SetPartyChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sets a code, with which other players join the party of the player by /joinparty, without a party request. Without a code, it's removed..
+        /// </summary>
+        public static string SetPartyChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("SetPartyChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /joinparty.
+        /// </summary>
+        public static string JoinPartyChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JoinPartyChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Joins the party of the player which set the code with /setparty, without a party request..
+        /// </summary>
+        public static string JoinPartyChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JoinPartyChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

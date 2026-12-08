@@ -2540,4 +2540,16 @@
   <data name="RouletteChatCommandPlugIn_Description" xml:space="preserve">
     <value>Spins the roulette with one coin.</value>
   </data>
+  <data name="SetPartyChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /setparty</value>
+  </data>
+  <data name="SetPartyChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Sets a code, with which other players join the party of the player by /joinparty, without a party request. Without a code, it's removed.</value>
+  </data>
+  <data name="JoinPartyChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /joinparty</value>
+  </data>
+  <data name="JoinPartyChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Joins the party of the player which set the code with /setparty, without a party request.</value>
+  </data>
 </root>

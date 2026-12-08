@@ -1318,4 +1318,22 @@ Inventory Extensions: {18}</value>
   <data name="RouletteWon" xml:space="preserve">
     <value>Roulette: you won {0} +{1}!</value>
   </data>
+  <data name="PartyCodeSet" xml:space="preserve">
+    <value>Party code set: {0}. Others join your party with /joinparty {0}.</value>
+  </data>
+  <data name="PartyCodeRemoved" xml:space="preserve">
+    <value>Your party code was removed.</value>
+  </data>
+  <data name="PartyCodeInUse" xml:space="preserve">
+    <value>The party code {0} is used by another player.</value>
+  </data>
+  <data name="PartyCodeNotFound" xml:space="preserve">
+    <value>Nobody in the game set the party code {0}.</value>
+  </data>
+  <data name="PartyCodeAlreadyInParty" xml:space="preserve">
+    <value>You are in a party already. Leave it first.</value>
+  </data>
+  <data name="PartyCodePartyFull" xml:space="preserve">
+    <value>The party is full.</value>
+  </data>
 </root>
