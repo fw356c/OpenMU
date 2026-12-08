@@ -11,13 +11,15 @@ using MUnique.OpenMU.Interfaces;
 
 /// <summary>
 /// Keeps the targets of the automatic stat points, which were set by the chat command /auto, and distributes the
-/// available level up points to them. The targets are kept per character while the game server is running.
+/// available level up points evenly to them. The targets are kept per character while the game server is running.
 /// </summary>
 public static class AutoStatPoints
 {
     private static readonly ConcurrentDictionary<Guid, ConcurrentDictionary<AttributeDefinition, int>> Targets = new();
 
     private static readonly IncreaseStatsAction IncreaseStatsAction = new();
+
+    private static readonly ConcurrentDictionary<Guid, int> NextSinglePointIndex = new();
 
     /// <summary>
     /// Sets the target value of a stat for the selected character of the player.
@@ -60,19 +62,69 @@ public static class AutoStatPoints
             return;
         }
 
+        var amounts = SplitPoints(character.Id, targets, attributes, character.LevelUpPoints);
+        foreach (var (attribute, amount) in amounts)
+        {
+            await IncreaseStatsAction.IncreaseStatsAsync(player, attribute, (ushort)Math.Min(amount, ushort.MaxValue)).ConfigureAwait(false);
+        }
+
         foreach (var (attribute, target) in targets)
         {
-            var missing = target - (int)attributes[attribute];
-            var amount = Math.Min(Math.Min(missing, character.LevelUpPoints), ushort.MaxValue);
-            if (amount > 0)
-            {
-                await IncreaseStatsAction.IncreaseStatsAsync(player, attribute, (ushort)amount).ConfigureAwait(false);
-            }
-
             if (attributes[attribute] >= target && targets.TryRemove(attribute, out _))
             {
                 await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoStatTargetReached), new LocalizedString(attribute.Designation).GetTranslation(player.Culture), target).ConfigureAwait(false);
             }
         }
+    }
+
+    /// <summary>
+    /// Splits the available points evenly between the stats which didn't reach their target yet.
+    /// When a stat needs less than its share, the rest goes to the others. When the points can't be split
+    /// evenly, the remaining single points go to the stats in turns, starting with another stat each time.
+    /// </summary>
+    /// <param name="characterId">The id of the character, to remember whose turn the next single point is.</param>
+    /// <param name="targets">The targets of the stats.</param>
+    /// <param name="attributes">The attributes of the character.</param>
+    /// <param name="availablePoints">The available level up points.</param>
+    /// <returns>The points to add for each stat.</returns>
+    internal static Dictionary<AttributeDefinition, int> SplitPoints(Guid characterId, IReadOnlyDictionary<AttributeDefinition, int> targets, IAttributeSystem attributes, int availablePoints)
+    {
+        var needed = targets
+            .OrderBy(t => t.Key.Designation, StringComparer.Ordinal)
+            .Select(t => (Attribute: t.Key, Missing: t.Value - (int)attributes[t.Key]))
+            .Where(t => t.Missing > 0)
+            .ToList();
+        var amounts = needed.ToDictionary(t => t.Attribute, _ => 0);
+        var points = availablePoints;
+        while (points > 0)
+        {
+            var open = needed.Where(t => amounts[t.Attribute] < t.Missing).ToList();
+            if (open.Count == 0)
+            {
+                break;
+            }
+
+            var share = points / open.Count;
+            if (share == 0)
+            {
+                var start = NextSinglePointIndex.GetValueOrDefault(characterId) % open.Count;
+                for (var i = 0; i < points; i++)
+                {
+                    amounts[open[(start + i) % open.Count].Attribute]++;
+                }
+
+                NextSinglePointIndex[characterId] = start + points;
+                break;
+            }
+
+            foreach (var (attribute, missing) in open)
+            {
+                var amount = Math.Min(share, missing - amounts[attribute]);
+                amounts[attribute] += amount;
+                points -= amount;
+            }
+        }
+
+        return amounts.Where(a => a.Value > 0).ToDictionary(a => a.Key, a => a.Value);
     }
 }

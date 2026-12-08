@@ -44,4 +44,62 @@ public class AutoStatPointsTest
             Assert.That(AutoStatPoints.RemoveTarget(player, Stats.BaseEnergy), Is.False, "The target is removed when it's reached.");
         });
     }
+
+    /// <summary>
+    /// Tests that the points are split evenly between several stats, and that the rest of a stat which needs
+    /// less goes to the others.
+    /// </summary>
+    [Test]
+    public async ValueTask PointsAreSplitBetweenStatsAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var character = player.SelectedCharacter!;
+        character.Id = Guid.NewGuid();
+        var attributes = player.Attributes!;
+        var strength = (int)attributes[Stats.BaseStrength];
+        var agility = (int)attributes[Stats.BaseAgility];
+        var energy = (int)attributes[Stats.BaseEnergy];
+        AutoStatPoints.SetTarget(player, Stats.BaseStrength, strength + 1000);
+        AutoStatPoints.SetTarget(player, Stats.BaseAgility, agility + 1000);
+        AutoStatPoints.SetTarget(player, Stats.BaseEnergy, energy + 5);
+
+        character.LevelUpPoints = 45;
+        await AutoStatPoints.DistributeAsync(player).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(attributes[Stats.BaseEnergy], Is.EqualTo(energy + 5), "Energy needs only 5.");
+            Assert.That(attributes[Stats.BaseStrength], Is.EqualTo(strength + 20));
+            Assert.That(attributes[Stats.BaseAgility], Is.EqualTo(agility + 20));
+            Assert.That(character.LevelUpPoints, Is.EqualTo(0));
+        });
+    }
+
+    /// <summary>
+    /// Tests that single points which can't be split evenly go to the stats in turns.
+    /// </summary>
+    [Test]
+    public async ValueTask SinglePointsGoToStatsInTurnsAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var character = player.SelectedCharacter!;
+        character.Id = Guid.NewGuid();
+        var attributes = player.Attributes!;
+        var strength = (int)attributes[Stats.BaseStrength];
+        var agility = (int)attributes[Stats.BaseAgility];
+        AutoStatPoints.SetTarget(player, Stats.BaseStrength, strength + 1000);
+        AutoStatPoints.SetTarget(player, Stats.BaseAgility, agility + 1000);
+
+        for (var i = 0; i < 4; i++)
+        {
+            character.LevelUpPoints = 1;
+            await AutoStatPoints.DistributeAsync(player).ConfigureAwait(false);
+        }
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(attributes[Stats.BaseStrength], Is.EqualTo(strength + 2));
+            Assert.That(attributes[Stats.BaseAgility], Is.EqualTo(agility + 2));
+        });
+    }
 }
