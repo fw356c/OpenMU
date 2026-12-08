@@ -114,6 +114,24 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the NPCs and spots of the MonsterSetBase files are imported, e.g. of Lorencia.
+    /// </summary>
+    [Test]
+    public void NpcsAndSpotsAreImported()
+    {
+        var lorencia = this._gameConfiguration.Maps.Single(m => m.Number == 0);
+        var pasi = lorencia.MonsterSpawns.Single(s => s.MonsterDefinition?.Number == 254);
+        var spiders = lorencia.MonsterSpawns.First(s => s.MonsterDefinition?.Number == 3);
+        Assert.Multiple(() =>
+        {
+            Assert.That((pasi.X1, pasi.Y1, pasi.Direction), Is.EqualTo(((byte)118, (byte)113, Direction.SouthEast)));
+            Assert.That((spiders.X1, spiders.Y1, spiders.X2, spiders.Y2, spiders.Quantity), Is.EqualTo(((byte)176, (byte)120, (byte)184, (byte)128, (short)10)));
+            Assert.That(lorencia.MonsterSpawns.Where(s => s.MonsterDefinition?.Number == 250).Select(s => s.SpawnTrigger), Is.All.EqualTo(SpawnTrigger.Wandering), "Wandering merchants stay wandering.");
+            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive).SelectMany(m => m.MonsterSpawns).Where(s => s.MonsterDefinition?.IsActive == false).Select(s => s.MonsterDefinition!.Designation), Is.Empty);
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

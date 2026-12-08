@@ -187,6 +187,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         var resetPlugIn = gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(ResetFeaturePlugIn).GUID);
         resetPlugIn.SetConfiguration(new ResetConfiguration { RequiredLevel = ResetLevel, LevelAfterReset = 1, LogOut = false }, null);
 
+        // The NPCs and monster spots of the maps, as configured on a former server of the owner.
+        await MonsterSetBaseImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 }

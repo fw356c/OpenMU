@@ -1,4 +1,4 @@
-// <copyright file="MuHelper.cs" company="MUnique">
+﻿// <copyright file="MuHelper.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -94,6 +94,12 @@ public class MuHelper : AsyncDisposable
     /// </summary>
     public ValueTask StopAsync() => this.StopCoreAsync(true);
 
+    /// <inheritdoc />
+    protected override async ValueTask DisposeAsyncCore()
+    {
+        await this.StopAsync().ConfigureAwait(false);
+    }
+
     /// <summary>
     /// Stops the MU Helper.
     /// </summary>
@@ -129,12 +135,6 @@ public class MuHelper : AsyncDisposable
         {
             this._player.Logger.LogWarning(ex, "Exception during stopping the mu helper for {CharacterName}: {Error}", this._player.Name, ex.Message);
         }
-    }
-
-    /// <inheritdoc />
-    protected override async ValueTask DisposeAsyncCore()
-    {
-        await this.StopAsync().ConfigureAwait(false);
     }
 
     private int CalculateRequiredMoney() =>
