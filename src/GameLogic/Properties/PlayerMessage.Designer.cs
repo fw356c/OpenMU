@@ -3492,5 +3492,59 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoResetFailed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The jewel bank is disabled..
+        /// </summary>
+        public static string JewelBankDisabled {
+            get {
+                return ResourceManager.GetString("JewelBankDisabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The jewel bank can't be used now..
+        /// </summary>
+        public static string JewelBankNotPossibleNow {
+            get {
+                return ResourceManager.GetString("JewelBankNotPossibleNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The jewel {0} can't be kept in the jewel bank..
+        /// </summary>
+        public static string JewelBankUnknownJewel {
+            get {
+                return ResourceManager.GetString("JewelBankUnknownJewel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no such jewels in your inventory..
+        /// </summary>
+        public static string JewelBankNothingToDeposit {
+            get {
+                return ResourceManager.GetString("JewelBankNothingToDeposit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The jewel bank has only {0} of these jewels..
+        /// </summary>
+        public static string JewelBankNotEnoughJewels {
+            get {
+                return ResourceManager.GetString("JewelBankNotEnoughJewels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your inventory is full. The other jewels stay in the jewel bank..
+        /// </summary>
+        public static string JewelBankInventoryFull {
+            get {
+                return ResourceManager.GetString("JewelBankInventoryFull", resourceCulture);
+            }
+        }
     }
 }

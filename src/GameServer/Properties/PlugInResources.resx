@@ -2951,4 +2951,34 @@
   <data name="DeActivateMagicEffectPlugInSeason3_Description" xml:space="preserve">
     <value>Sends magic effects with the effect numbers of season 3 and later. Without it, the season 2 plugin would be used for these clients.</value>
   </data>
+  <data name="JewelBankGroupHandler_Name" xml:space="preserve">
+    <value>Jewel bank group handler</value>
+  </data>
+  <data name="JewelBankGroupHandler_Description" xml:space="preserve">
+    <value>Handles the packets of the jewel bank (custom extension FA).</value>
+  </data>
+  <data name="JewelBankOpenRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel bank: open</value>
+  </data>
+  <data name="JewelBankOpenRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Shows the balances of the jewel bank of the account.</value>
+  </data>
+  <data name="JewelBankDepositRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel bank: deposit</value>
+  </data>
+  <data name="JewelBankDepositRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Deposits jewels and their packs of the inventory into the jewel bank.</value>
+  </data>
+  <data name="JewelBankWithdrawRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel bank: withdraw</value>
+  </data>
+  <data name="JewelBankWithdrawRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Withdraws jewels or packs of the jewel bank into the inventory.</value>
+  </data>
+  <data name="JewelBankViewPlugIn_Name" xml:space="preserve">
+    <value>Jewel bank balances</value>
+  </data>
+  <data name="JewelBankViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the balances of the jewel bank to the open source client.</value>
+  </data>
 </root>

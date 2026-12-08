@@ -2513,4 +2513,10 @@
   <data name="AutoResetPlugIn_Description" xml:space="preserve">
     <value>Resets the characters which turned on the automatic reset with the chat command /autoreset, when they reach the required level.</value>
   </data>
+  <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
+    <value>Jewel bank</value>
+  </data>
+  <data name="JewelBankFeaturePlugIn_Description" xml:space="preserve">
+    <value>An account keeps any number of jewels and their packs in the jewel bank, outside of the vault and the inventory.</value>
+  </data>
 </root>

@@ -1716,6 +1716,46 @@ public class Stats
     public static AttributeDefinition NovaStageDamage { get; } = new(new Guid("9185A46A-4C56-4FF1-A0D2-C0CD58CB17FB"), "Nova Stage Damage", "The currently reached nova stage bonus which depends on the duration of the skill.");
 
     /// <summary>
+    /// Gets the balance of jewels of chaos in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankChaos { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A01"), "Jewel Bank: Jewel of Chaos", "The number of jewels of chaos in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of jewels of bless in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankBless { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A02"), "Jewel Bank: Jewel of Bless", "The number of jewels of bless in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of jewels of soul in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankSoul { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A03"), "Jewel Bank: Jewel of Soul", "The number of jewels of soul in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of jewels of guardian in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankGuardian { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A04"), "Jewel Bank: Jewel of Guardian", "The number of jewels of guardian in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of gemstones in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankGemstone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A05"), "Jewel Bank: Gemstone", "The number of gemstones in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of jewels of harmony in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankHarmony { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A06"), "Jewel Bank: Jewel of Harmony", "The number of jewels of harmony in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of lower refine stones in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankLowerRefineStone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A07"), "Jewel Bank: Lower refine stone", "The number of lower refine stones in the jewel bank of the account.");
+
+    /// <summary>
+    /// Gets the balance of higher refine stones in the jewel bank of an account.
+    /// </summary>
+    public static AttributeDefinition JewelBankHigherRefineStone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A08"), "Jewel Bank: Higher refine stone", "The number of higher refine stones in the jewel bank of the account.");
+
+    /// <summary>
     /// Gets the attribute for the VIP flag.
     /// </summary>
     public static AttributeDefinition IsVip { get; } = new(new Guid("195474D6-59A2-4033-9C30-8628ECC0097E"), "Is VIP", "The flag, if an account is a VIP.");

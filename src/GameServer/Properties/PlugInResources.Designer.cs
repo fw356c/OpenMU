@@ -8573,5 +8573,95 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("DeActivateMagicEffectPlugInSeason3_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel bank group handler.
+        /// </summary>
+        public static string JewelBankGroupHandler_Name {
+            get {
+                return ResourceManager.GetString("JewelBankGroupHandler_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the packets of the jewel bank (custom extension FA)..
+        /// </summary>
+        public static string JewelBankGroupHandler_Description {
+            get {
+                return ResourceManager.GetString("JewelBankGroupHandler_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel bank: open.
+        /// </summary>
+        public static string JewelBankOpenRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelBankOpenRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the balances of the jewel bank of the account..
+        /// </summary>
+        public static string JewelBankOpenRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelBankOpenRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel bank: deposit.
+        /// </summary>
+        public static string JewelBankDepositRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelBankDepositRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deposits jewels and their packs of the inventory into the jewel bank..
+        /// </summary>
+        public static string JewelBankDepositRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelBankDepositRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel bank: withdraw.
+        /// </summary>
+        public static string JewelBankWithdrawRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelBankWithdrawRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Withdraws jewels or packs of the jewel bank into the inventory..
+        /// </summary>
+        public static string JewelBankWithdrawRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelBankWithdrawRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel bank balances.
+        /// </summary>
+        public static string JewelBankViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelBankViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the balances of the jewel bank to the open source client..
+        /// </summary>
+        public static string JewelBankViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelBankViewPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

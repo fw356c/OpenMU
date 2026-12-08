@@ -9329,5 +9329,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoResetPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel bank.
+        /// </summary>
+        public static string JewelBankFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelBankFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An account keeps any number of jewels and their packs in the jewel bank, outside of the vault and the inventory..
+        /// </summary>
+        public static string JewelBankFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelBankFeaturePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

@@ -132,6 +132,20 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the jewel bank is active and its balance attributes exist.
+    /// </summary>
+    [Test]
+    public void JewelBankIsActive()
+    {
+        var plugIn = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(GameLogic.JewelBank.JewelBankFeaturePlugIn).GUID);
+        Assert.Multiple(() =>
+        {
+            Assert.That(plugIn.IsActive, Is.True);
+            Assert.That(this._gameConfiguration.Attributes.Any(a => a.Id == GameLogic.Attributes.Stats.JewelBankChaos.Id), Is.True);
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>
