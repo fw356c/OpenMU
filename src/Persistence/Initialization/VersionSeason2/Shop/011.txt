@@ -1,0 +1,16 @@
+0
+//	Section	Type	Level	Dur	Skill	Luck	Option	ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5	SocketBonus	Duration
+2	8	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Battle Scepter +9
+2	9	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Master Scepter +9
+12	21	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of FireBurst
+12	22	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Summon
+12	23	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Critical Damage
+12	24	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Electric Spark
+12	35	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Fire Scream
+12	48	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Chaotic Diseier
+7	25	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Light Plate Helm +9 Luck
+8	25	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Light Plate Armor +9 Luck
+9	25	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Light Plate Pants +9 Luck
+10	25	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Light Plate Gloves +9 Luck
+11	25	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Light Plate Boots +9 Luck
+end

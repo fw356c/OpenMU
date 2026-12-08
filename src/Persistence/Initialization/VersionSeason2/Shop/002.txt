@@ -1,0 +1,29 @@
+0
+//	Section	Type	Level	Dur	Skill	Luck	Option	ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5	SocketBonus	Duration
+5	4	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Gorgon Staff +9 Luck
+6	6	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Skull Shield +9 Luck
+7	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sphinx Mask +9 Luck
+8	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sphinx Armor +9 Luck
+9	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sphinx Pants +9 Luck
+10	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sphinx Gloves +9 Luck
+11	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sphinx Boots +9 Luck
+15	0	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Poison
+15	1	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Meteorite
+15	2	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Lightning
+15	3	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Fire Ball
+15	4	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Flame
+15	5	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Teleport
+15	6	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Ice
+15	7	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Twister
+15	8	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Evil Spirit
+15	9	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Hellfire
+15	10	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Power Wave
+15	11	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Aqua Beam
+15	12	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Cometfall
+15	13	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Inferno
+15	15	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Soul Barrier
+15	16	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Decay
+15	17	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Ice Storm
+15	18	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Nova
+15	28	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Scroll of Wizardry Enhance
+end

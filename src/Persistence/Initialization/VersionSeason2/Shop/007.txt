@@ -1,0 +1,32 @@
+0
+//      Section Type    Level   Dur     Skill   Luck    Option  ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5  SocketBonus  Duration
+14	0	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Apple
+14	1	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Small Healing
+14	2	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Medium Healing
+14	3	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Large Healing
+14	4	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Small Mana
+14	5	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Medium Mana
+14	6	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Large Mana
+14	8	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Antidote
+7	6	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+7	8	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+7	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+7	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+8	6	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+8	8	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+8	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+8	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+9	6	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+9	8	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+9	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+9	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+10	6	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+10	8	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+10	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+10	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+11	6	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+11	8	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+11	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+11	7	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//flame strike
+end
+

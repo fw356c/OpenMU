@@ -1,0 +1,19 @@
+0
+//      Section Type    Level   Dur     Skill   Luck    Option  ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5  SocketBonus  Duration
+13	18	1	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 1 Ticket
+13	18	2	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 2 Ticket
+13	18	3	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 3 Ticket
+13	18	4	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 4 Ticket
+13	18	5	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 5 Ticket
+13	18	6	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 6 Ticket
+13	18	7	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 7 Ticket
+13	18	8	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Blood Castle 8 Ticket
+14	19	1	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 1
+14	19	2	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 2
+14	19	3	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 3
+14	19	4	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 4
+14	19	5	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 5
+14	19	6	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 6
+14	19	7	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Devil's Invitation 7
+13	29	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Armor of Guardsman (Chaos Castle)
+end

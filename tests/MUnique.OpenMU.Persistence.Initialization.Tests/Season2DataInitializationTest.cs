@@ -146,6 +146,23 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the items of the shop files are sold by the NPCs, e.g. the Kris +9 with luck of Hanzo.
+    /// </summary>
+    [Test]
+    public void ShopsAreImported()
+    {
+        var hanzo = this._gameConfiguration.Monsters.Single(m => m.Number == 251);
+        var kris = hanzo.MerchantStore!.Items.Single(i => i.Definition?.Group == 0 && i.Definition.Number == 0);
+        Assert.Multiple(() =>
+        {
+            Assert.That(kris.ItemSlot, Is.EqualTo(0));
+            Assert.That(kris.Level, Is.EqualTo(9));
+            Assert.That(kris.ItemOptions.Any(o => o.ItemOption?.OptionType == DataModel.Configuration.Items.ItemOptionTypes.Luck), Is.True);
+            Assert.That(hanzo.MerchantStore.Items.Select(i => i.Definition!.IsActive), Is.All.True);
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

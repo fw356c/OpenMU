@@ -1,0 +1,40 @@
+0
+//	Section	Type	Level	Dur	Skill	Luck	Option	ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5	SocketBonus	Duration
+0	0	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Kris +9 Skill
+0	1	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Short Sword +9 Skill
+0	2	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Rapier +9 Skill
+0	3	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Katana +9 Skill
+0	4	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sword of Assassin +9 Skill
+0	5	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Blade +9 Skill
+0	6	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Gladius +9 Skill
+0	7	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Falchion +9 Skill
+0	8	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Serpent Sword +9 Skill
+0	9	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sword of Salamander +9 Skill
+0	11	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Legendary Sword +9 Skill
+0	12	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Heliacal Sword +9 Skill
+0	13	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Double Blade +9 Skill
+0	15	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Giant Sword +9 Skill
+12	7	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Orb of Twisting Slash
+12	12	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Orb of Rageful Blow
+12	13	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Orb of Impale
+12	14	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Orb of Greater Fortitude
+12	19	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Orb of Death Stab
+12	44	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Crystal of Destruction
+7	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Plate Helm +9 Luck
+8	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Plate Armor +9 Luck
+9	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Plate Pants +9 Luck
+10	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Plate Gloves +9 Luck
+11	9	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Plate Boots +9 Luck
+0	32	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sacred Glove +9 Skill+Luck (RF)
+7	59	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sacred Helm +9 Luck (RF)
+8	59	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sacred Armor +9 Luck (RF)
+9	59	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sacred Pants +9 Luck (RF)
+11	59	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Sacred Boots +9 Luck (RF)
+15	30	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Chain Driver Parchment (RF)
+15	31	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Dark Side Parchment (RF)
+15	32	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Dragon Lore Parchment (RF)
+15	33	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Dragon Slayer Parchment (RF)
+15	34	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Red Armor Ignore Parchment (RF)
+15	35	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Fitness Parchment (RF)
+15	36	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Defense Rate Parchment (RF)
+end

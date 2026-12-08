@@ -1,0 +1,20 @@
+0
+//      Section Type    Level   Dur     Skill   Luck    Option  ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5  SocketBonus  Duration
+3	8	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Imp
+2	4	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Imp
+2	7	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Imp
+2	10	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Imp
+6	2	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	3	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	5	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	6	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	7	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	8	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	9	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	11	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Berdish
+6	12	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Imp
+5	03	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Thunder Staff
+5	04	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Gorgon Staff
+5	04	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//
+end
+

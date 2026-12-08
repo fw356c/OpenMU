@@ -1,0 +1,39 @@
+0
+//      Section Type    Level   Dur     Skill   Luck    Option  ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5  SocketBonus  Duration
+14	0	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Apple
+14	1	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Small Healing Potion
+14	2	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Healing Potion
+14	3	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Large Healing Potion
+14	4	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Small Mana Potion
+14	5	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Mana Potion
+14	6	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Large Mana Potion
+14	8	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Antidote
+7	10	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Vine helm
+7	11	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Silk helm
+7	12	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Wind helm
+7	13	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Spirit helm
+8	10	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Vine armor
+8	11	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Silk armor
+8	12	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Wind armor
+8	13	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Spirit armor
+9	10	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Vine pants
+9	11	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Silk pants
+9	12	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Wind pants
+9	13	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Spirit pants
+10	10	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Vine gloves
+10	11	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Silk gloves
+10	12	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Wind gloves
+10	13	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Spirit gloves
+11	10	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Vine boots
+11	11	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Silk boots
+11	12	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Wind boots
+11	13	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Spirit boots
+12	17	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Penetration Muse Elf/Elf)
+12	45	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Multi Shot
+12	8	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Healing Orb
+12	9	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Advanced Defence
+12	10	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Advanced Damage
+12	11	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Summon Goblin
+14	3	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Large Healing
+14	6	0	255	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Large Mana
+end

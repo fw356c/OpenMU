@@ -1,0 +1,24 @@
+0
+//      Section Type    Level   Dur     Skill   Luck    Option  ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5  SocketBonus  Duration
+7	3	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+7	7	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+7	1	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+7	16	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+8	3	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+8	7	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+8	1	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+8	16	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+9	3	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+9	7	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+9	1	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+9	16	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+10	3	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+10	7	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+10	1	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+10	16	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+11	3	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+11	7	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+11	1	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+11	16	9	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	//Summoning Scroll
+end
+

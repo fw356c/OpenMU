@@ -1,0 +1,17 @@
+0
+//	Section	Type	Level	Dur	Skill	Luck	Option	ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5	SocketBonus	Duration
+5	15	9	0	1	1	0	0	0	0	0	255	255	255	255	255	0	0	//Violent Wind Stick +9 Skill+Luck (SU)
+7	39	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Violent Wind Helm +9 Luck (SU)
+8	39	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Violent Wind Armor +9 Luck (SU)
+9	39	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Violent Wind Pants +9 Luck (SU)
+10	39	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Violent Wind Gloves +9 Luck (SU)
+11	39	9	0	0	1	0	0	0	0	0	255	255	255	255	255	0	0	//Violent Wind Boots +9 Luck (SU)
+15	19	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Chain Lightning Parchment (SU)
+15	20	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Drain Life Parchment (SU)
+15	21	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Lightning Shock Parchment (SU)
+15	22	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Damage Reflection Parchment (SU)
+15	23	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Berserker Parchment (SU)
+15	24	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Sleep Parchment (SU)
+15	26	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Weakness Parchment (SU)
+15	27	0	0	0	0	0	0	0	0	0	255	255	255	255	255	0	0	//Innovation Parchment (SU)
+end

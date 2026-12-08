@@ -1,0 +1,20 @@
+0
+//      Section Type    Level   Dur     Skill   Luck    Option  ExcOp	SetOp	JoH	OEx	Socket1	Socket2	Socket3	Socket4	Socket5  SocketBonus  Duration
+4	0	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Short Bow
+4	1	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Bow
+4	2	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Elven Bow
+4	3	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Battle Bow
+4	9	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Celestial Bow
+4	10	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Great Reign Crossbow
+4	11	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Arrow Viper Bow
+4	12	9	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	//Arrow Viper Bow
+1	5	9	0	1	1	1	0	0	0	0	0	0	0	0	0	0	0	//Elven Axe
+1	6	9	0	1	1	1	0	0	0	0	0	0	0	0	0	0	0	//Elven Axe
+1	4	9	0	1	1	1	0	0	0	0	0	0	0	0	0	0	0	//Elven Axe
+6	16	9	0	1	1	1	0	0	0	0	0	0	0	0	0	0	0	//Elemental Shield
+4	7	0	255	0	1	4	0	0	0	0	0	0	0	0	0	0	0	//Bolt
+4	15	0	255	0	1	4	0	0	0	0	0	0	0	0	0	0	0	//Arrow
+14	3	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Large Healing Potion
+14	6	0	255	0	0	0	0	0	0	0	0	0	0	0	0	0	0	//Large Mana Potion
+end
+

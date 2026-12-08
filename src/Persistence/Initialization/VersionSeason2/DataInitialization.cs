@@ -190,6 +190,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The NPCs and monster spots of the maps, as configured on a former server of the owner.
         await MonsterSetBaseImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
+        // The items which the NPCs sell, as configured on the same server.
+        await ShopImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 }
