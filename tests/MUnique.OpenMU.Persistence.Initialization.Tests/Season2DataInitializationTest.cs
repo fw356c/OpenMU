@@ -163,6 +163,19 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the warp list contains only warps to active maps, e.g. no Elbeland.
+    /// </summary>
+    [Test]
+    public void WarpListContainsOnlyActiveMaps()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(this._gameConfiguration.WarpList.Where(w => w.Gate?.Map?.IsActive == false).Select(w => w.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.WarpList.Any(w => w.Gate?.Map?.Number == 0), Is.True, "Lorencia stays.");
+        });
+    }
+
+    /// <summary>
     /// Tests that the clients of Season 2 and Season 6 are supported, each with its own connect server,
     /// the one of Season 6 on the usual port 44405.
     /// </summary>

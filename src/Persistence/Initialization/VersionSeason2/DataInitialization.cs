@@ -187,6 +187,13 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         var resetPlugIn = gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(ResetFeaturePlugIn).GUID);
         resetPlugIn.SetConfiguration(new ResetConfiguration { RequiredLevel = ResetLevel, LevelAfterReset = 1, LogOut = false, VipKeepsPosition = true }, null);
 
+        // The warp list (the move window and /move) only lists the maps of season 2.
+        foreach (var warp in gameConfiguration.WarpList.Where(w => w.Gate?.Map?.IsActive == false).ToList())
+        {
+            gameConfiguration.WarpList.Remove(warp);
+            await context.DeleteAsync(warp).ConfigureAwait(false);
+        }
+
         // The NPCs and monster spots of the maps, as configured on a former server of the owner.
         await MonsterSetBaseImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
