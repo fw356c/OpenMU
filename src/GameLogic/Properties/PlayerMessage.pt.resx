@@ -1390,4 +1390,49 @@ Extensões de inventário: {18}</value>
   <data name="DailyRewardClaimed" xml:space="preserve">
     <value>Recompensa do dia: {0}.</value>
   </data>
+  <data name="QuizNotRunning" xml:space="preserve">
+    <value>Nenhum quiz está acontecendo.</value>
+  </data>
+  <data name="QuizWrongAnswer" xml:space="preserve">
+    <value>Resposta errada.</value>
+  </data>
+  <data name="QuizWinner" xml:space="preserve">
+    <value>Quiz: {0} acertou! A resposta era {1}.</value>
+  </data>
+  <data name="QuizQuestion" xml:space="preserve">
+    <value>Quiz: {0}</value>
+  </data>
+  <data name="QuizHowToAnswer" xml:space="preserve">
+    <value>Responda com /resp &lt;resposta&gt;.</value>
+  </data>
+  <data name="QuizStartsSoon" xml:space="preserve">
+    <value>O quiz começa em {0} minuto(s).</value>
+  </data>
+  <data name="QuizNoWinner" xml:space="preserve">
+    <value>Ninguém acertou o quiz. A resposta era {0}.</value>
+  </data>
+  <data name="EventRewardReceived" xml:space="preserve">
+    <value>Você ganhou {0}.</value>
+  </data>
+  <data name="EventRewardInventoryFull" xml:space="preserve">
+    <value>Seu inventário está cheio, por isso você não recebeu o prêmio.</value>
+  </data>
+  <data name="LotteryStartsSoon" xml:space="preserve">
+    <value>O sorteio online escolhe um vencedor em {0} minuto(s).</value>
+  </data>
+  <data name="LotteryNoWinner" xml:space="preserve">
+    <value>Ninguém participou do sorteio online.</value>
+  </data>
+  <data name="LotteryWinner" xml:space="preserve">
+    <value>Sorteio online: {0} ganhou!</value>
+  </data>
+  <data name="ItemRainStartsSoon" xml:space="preserve">
+    <value>Chuva de itens em Lorencia em {0} minuto(s).</value>
+  </data>
+  <data name="ItemRainStarted" xml:space="preserve">
+    <value>A chuva de itens começou!</value>
+  </data>
+  <data name="ItemRainEnded" xml:space="preserve">
+    <value>A chuva de itens acabou.</value>
+  </data>
 </root>

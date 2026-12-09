@@ -3798,5 +3798,140 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("DailyRewardClaimed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No quiz is running..
+        /// </summary>
+        public static string QuizNotRunning {
+            get {
+                return ResourceManager.GetString("QuizNotRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrong answer..
+        /// </summary>
+        public static string QuizWrongAnswer {
+            get {
+                return ResourceManager.GetString("QuizWrongAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quiz: {0} answered right! The answer was {1}..
+        /// </summary>
+        public static string QuizWinner {
+            get {
+                return ResourceManager.GetString("QuizWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quiz: {0}.
+        /// </summary>
+        public static string QuizQuestion {
+            get {
+                return ResourceManager.GetString("QuizQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Answer with /resp &lt;answer&gt;..
+        /// </summary>
+        public static string QuizHowToAnswer {
+            get {
+                return ResourceManager.GetString("QuizHowToAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The quiz starts in {0} minute(s)..
+        /// </summary>
+        public static string QuizStartsSoon {
+            get {
+                return ResourceManager.GetString("QuizStartsSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nobody answered the quiz. The answer was {0}..
+        /// </summary>
+        public static string QuizNoWinner {
+            get {
+                return ResourceManager.GetString("QuizNoWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You got {0}..
+        /// </summary>
+        public static string EventRewardReceived {
+            get {
+                return ResourceManager.GetString("EventRewardReceived", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your inventory is full, so you didn&#x27;t get the reward..
+        /// </summary>
+        public static string EventRewardInventoryFull {
+            get {
+                return ResourceManager.GetString("EventRewardInventoryFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The online lottery draws a winner in {0} minute(s)..
+        /// </summary>
+        public static string LotteryStartsSoon {
+            get {
+                return ResourceManager.GetString("LotteryStartsSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nobody took part in the online lottery..
+        /// </summary>
+        public static string LotteryNoWinner {
+            get {
+                return ResourceManager.GetString("LotteryNoWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online lottery: {0} won!.
+        /// </summary>
+        public static string LotteryWinner {
+            get {
+                return ResourceManager.GetString("LotteryWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items rain in Lorencia in {0} minute(s)..
+        /// </summary>
+        public static string ItemRainStartsSoon {
+            get {
+                return ResourceManager.GetString("ItemRainStartsSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The item rain started!.
+        /// </summary>
+        public static string ItemRainStarted {
+            get {
+                return ResourceManager.GetString("ItemRainStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The item rain ended..
+        /// </summary>
+        public static string ItemRainEnded {
+            get {
+                return ResourceManager.GetString("ItemRainEnded", resourceCulture);
+            }
+        }
     }
 }

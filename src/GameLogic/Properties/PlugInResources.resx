@@ -2696,4 +2696,64 @@
   <data name="DailyRewardChatCommandPlugIn_Description" xml:space="preserve">
     <value>Gives the reward of the day once per day and account.</value>
   </data>
+  <data name="QuizQuestion_Question_Name" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="QuizQuestion_Answer_Name" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="QuizConfiguration_Questions_Name" xml:space="preserve">
+    <value>Questions</value>
+  </data>
+  <data name="QuizConfiguration_Rewards_Name" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="QuizPlugIn_Name" xml:space="preserve">
+    <value>Automatic quiz</value>
+  </data>
+  <data name="QuizPlugIn_Description" xml:space="preserve">
+    <value>Draws a question at the times of its timetable; the first player who answers right with /resp wins a reward.</value>
+  </data>
+  <data name="QuizAnswerChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /resp</value>
+  </data>
+  <data name="QuizAnswerChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Answers the running quiz, e.g. /resp Pacifico.</value>
+  </data>
+  <data name="OnlineLotteryConfiguration_MapNumber_Name" xml:space="preserve">
+    <value>Map number (empty for all)</value>
+  </data>
+  <data name="OnlineLotteryConfiguration_Rewards_Name" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="OnlineLotteryPlugIn_Name" xml:space="preserve">
+    <value>Online lottery</value>
+  </data>
+  <data name="OnlineLotteryPlugIn_Description" xml:space="preserve">
+    <value>Draws a winner among the online players, who gets a reward.</value>
+  </data>
+  <data name="ItemRainLot_DelaySeconds_Name" xml:space="preserve">
+    <value>Delay (seconds)</value>
+  </data>
+  <data name="ItemRainConfiguration_MapNumber_Name" xml:space="preserve">
+    <value>Map number</value>
+  </data>
+  <data name="ItemRainConfiguration_X_Name" xml:space="preserve">
+    <value>X</value>
+  </data>
+  <data name="ItemRainConfiguration_Y_Name" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="ItemRainConfiguration_Range_Name" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="ItemRainConfiguration_Lots_Name" xml:space="preserve">
+    <value>Lots</value>
+  </data>
+  <data name="ItemRainPlugIn_Name" xml:space="preserve">
+    <value>Item rain</value>
+  </data>
+  <data name="ItemRainPlugIn_Description" xml:space="preserve">
+    <value>Lots of items drop around a place, each some seconds after the start, and every player can pick them up.</value>
+  </data>
 </root>

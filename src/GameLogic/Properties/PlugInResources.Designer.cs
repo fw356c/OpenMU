@@ -9878,5 +9878,185 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("DailyRewardChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Question.
+        /// </summary>
+        public static string QuizQuestion_Question_Name {
+            get {
+                return ResourceManager.GetString("QuizQuestion_Question_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Answer.
+        /// </summary>
+        public static string QuizQuestion_Answer_Name {
+            get {
+                return ResourceManager.GetString("QuizQuestion_Answer_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Questions.
+        /// </summary>
+        public static string QuizConfiguration_Questions_Name {
+            get {
+                return ResourceManager.GetString("QuizConfiguration_Questions_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewards.
+        /// </summary>
+        public static string QuizConfiguration_Rewards_Name {
+            get {
+                return ResourceManager.GetString("QuizConfiguration_Rewards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic quiz.
+        /// </summary>
+        public static string QuizPlugIn_Name {
+            get {
+                return ResourceManager.GetString("QuizPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Draws a question at the times of its timetable; the first player who answers right with /resp wins a reward..
+        /// </summary>
+        public static string QuizPlugIn_Description {
+            get {
+                return ResourceManager.GetString("QuizPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /resp.
+        /// </summary>
+        public static string QuizAnswerChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("QuizAnswerChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Answers the running quiz, e.g. /resp Pacifico..
+        /// </summary>
+        public static string QuizAnswerChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("QuizAnswerChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map number (empty for all).
+        /// </summary>
+        public static string OnlineLotteryConfiguration_MapNumber_Name {
+            get {
+                return ResourceManager.GetString("OnlineLotteryConfiguration_MapNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewards.
+        /// </summary>
+        public static string OnlineLotteryConfiguration_Rewards_Name {
+            get {
+                return ResourceManager.GetString("OnlineLotteryConfiguration_Rewards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online lottery.
+        /// </summary>
+        public static string OnlineLotteryPlugIn_Name {
+            get {
+                return ResourceManager.GetString("OnlineLotteryPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Draws a winner among the online players, who gets a reward..
+        /// </summary>
+        public static string OnlineLotteryPlugIn_Description {
+            get {
+                return ResourceManager.GetString("OnlineLotteryPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delay (seconds).
+        /// </summary>
+        public static string ItemRainLot_DelaySeconds_Name {
+            get {
+                return ResourceManager.GetString("ItemRainLot_DelaySeconds_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map number.
+        /// </summary>
+        public static string ItemRainConfiguration_MapNumber_Name {
+            get {
+                return ResourceManager.GetString("ItemRainConfiguration_MapNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to X.
+        /// </summary>
+        public static string ItemRainConfiguration_X_Name {
+            get {
+                return ResourceManager.GetString("ItemRainConfiguration_X_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Y.
+        /// </summary>
+        public static string ItemRainConfiguration_Y_Name {
+            get {
+                return ResourceManager.GetString("ItemRainConfiguration_Y_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Range.
+        /// </summary>
+        public static string ItemRainConfiguration_Range_Name {
+            get {
+                return ResourceManager.GetString("ItemRainConfiguration_Range_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lots.
+        /// </summary>
+        public static string ItemRainConfiguration_Lots_Name {
+            get {
+                return ResourceManager.GetString("ItemRainConfiguration_Lots_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item rain.
+        /// </summary>
+        public static string ItemRainPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ItemRainPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lots of items drop around a place, each some seconds after the start, and every player can pick them up..
+        /// </summary>
+        public static string ItemRainPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ItemRainPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
