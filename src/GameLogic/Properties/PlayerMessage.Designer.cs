@@ -3654,5 +3654,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ResetAutoTurnedOn", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The points can&#x27;t be given back now..
+        /// </summary>
+        public static string ReAddNotPossibleNow {
+            get {
+                return ResourceManager.GetString("ReAddNotPossibleNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There are no points to give back..
+        /// </summary>
+        public static string ReAddNothingToGiveBack {
+            get {
+                return ResourceManager.GetString("ReAddNothingToGiveBack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The command costs {0} zen..
+        /// </summary>
+        public static string ReAddNotEnoughMoney {
+            get {
+                return ResourceManager.GetString("ReAddNotEnoughMoney", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} points were given back. The automatic points (/auto) are off..
+        /// </summary>
+        public static string ReAddDone {
+            get {
+                return ResourceManager.GetString("ReAddDone", resourceCulture);
+            }
+        }
     }
 }

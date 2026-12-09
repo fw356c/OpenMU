@@ -157,7 +157,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         }
 
         var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Select(type => type.GUID).ToHashSet();
+        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Append(typeof(ReAddChatCommandPlugIn)).Select(type => type.GUID).ToHashSet();
         var inactivePlugIns = FeaturesOfLaterSeasons.Select(type => type.GUID).ToHashSet();
         foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations)
         {

@@ -9626,5 +9626,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("StartItem_DurationDays_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /readd.
+        /// </summary>
+        public static string ReAddChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ReAddChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives back the points of the stats: each stat goes back to the initial value of the class..
+        /// </summary>
+        public static string ReAddChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ReAddChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Money cost.
+        /// </summary>
+        public static string ReAddConfiguration_MoneyCost_Name {
+            get {
+                return ResourceManager.GetString("ReAddConfiguration_MoneyCost_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep the command of the dark lord.
+        /// </summary>
+        public static string ReAddConfiguration_KeepCommand_Name {
+            get {
+                return ResourceManager.GetString("ReAddConfiguration_KeepCommand_Name", resourceCulture);
+            }
+        }
     }
 }

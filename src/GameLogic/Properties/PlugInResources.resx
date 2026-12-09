@@ -2612,4 +2612,16 @@
   <data name="StartItem_DurationDays_Name" xml:space="preserve">
     <value>Duration (days)</value>
   </data>
+  <data name="ReAddChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /readd</value>
+  </data>
+  <data name="ReAddChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Gives back the points of the stats: each stat goes back to the initial value of the class.</value>
+  </data>
+  <data name="ReAddConfiguration_MoneyCost_Name" xml:space="preserve">
+    <value>Money cost</value>
+  </data>
+  <data name="ReAddConfiguration_KeepCommand_Name" xml:space="preserve">
+    <value>Keep the command of the dark lord</value>
+  </data>
 </root>

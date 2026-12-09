@@ -1342,4 +1342,16 @@ Extensões de inventário: {18}</value>
   <data name="ResetAutoTurnedOn" xml:space="preserve">
     <value>Reset automático ligado no level {0}, pontos até {1}. Experiência -25% enquanto estiver ligado.</value>
   </data>
+  <data name="ReAddNotPossibleNow" xml:space="preserve">
+    <value>Os pontos não podem ser devolvidos agora.</value>
+  </data>
+  <data name="ReAddNothingToGiveBack" xml:space="preserve">
+    <value>Não há pontos para devolver.</value>
+  </data>
+  <data name="ReAddNotEnoughMoney" xml:space="preserve">
+    <value>O comando custa {0} zen.</value>
+  </data>
+  <data name="ReAddDone" xml:space="preserve">
+    <value>{0} pontos foram devolvidos. Os pontos automáticos (/auto) foram desligados.</value>
+  </data>
 </root>

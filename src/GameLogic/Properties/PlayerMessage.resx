@@ -1342,4 +1342,16 @@ Inventory Extensions: {18}</value>
   <data name="ResetAutoTurnedOn" xml:space="preserve">
     <value>Automatic reset turned on at level {0}, points up to {1}. Experience -25% while it's on.</value>
   </data>
+  <data name="ReAddNotPossibleNow" xml:space="preserve">
+    <value>The points can't be given back now.</value>
+  </data>
+  <data name="ReAddNothingToGiveBack" xml:space="preserve">
+    <value>There are no points to give back.</value>
+  </data>
+  <data name="ReAddNotEnoughMoney" xml:space="preserve">
+    <value>The command costs {0} zen.</value>
+  </data>
+  <data name="ReAddDone" xml:space="preserve">
+    <value>{0} points were given back. The automatic points (/auto) are off.</value>
+  </data>
 </root>
