@@ -71,6 +71,16 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const int Level380ItemRequirement = 380;
 
     /// <summary>
+    /// The number of the first stronger monster of Aida and Kanturu, the Bloody Orc.
+    /// </summary>
+    private const short StrongerMonstersFirst = 549;
+
+    /// <summary>
+    /// The number of the last stronger monster of Aida and Kanturu, the Genocider Warrior.
+    /// </summary>
+    private const short StrongerMonstersLast = 556;
+
+    /// <summary>
     /// The maximum stack of the potions, which the NPCs sell in stacks of this size, too.
     /// </summary>
     private const byte PotionMaximumStack = byte.MaxValue;
@@ -108,6 +118,7 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // when it receives several level ups at once, e.g. with a high experience rate.
         this.GameConfiguration.PreventExperienceOverflow = true;
         this.ActivateLevel380Items();
+        this.ActivateStrongerMonstersOfAidaAndKanturu();
 
         // The lucky coin is the coin of the roulette (chat command /roleta).
         this.AddLuckyCoinDrop();
@@ -193,6 +204,19 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         foreach (var item in level380Items)
         {
             item.IsActive = true;
+        }
+    }
+
+    /// <summary>
+    /// Activates the stronger monsters of Aida (Bloody Orc, Death Rider, Golem and Witch Queen) and Kanturu (Berserker,
+    /// Kentauros, Gigantis and Genocider Warrior) as exception, because the imported spots place them, e.g. in the third
+    /// area of Kanturu. Without them, these areas have no monsters.
+    /// </summary>
+    private void ActivateStrongerMonstersOfAidaAndKanturu()
+    {
+        foreach (var monster in this.GameConfiguration.Monsters.Where(m => m.Number is >= StrongerMonstersFirst and <= StrongerMonstersLast))
+        {
+            monster.IsActive = true;
         }
     }
 

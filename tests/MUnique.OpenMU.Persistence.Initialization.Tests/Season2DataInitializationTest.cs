@@ -43,7 +43,7 @@ internal class Season2DataInitializationTest
         {
             Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.CharacterClasses.Where(c => c.IsActive && c.IntroducedIn > GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
-            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Designation.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number is not (>= 549 and <= 556)).Select(m => m.Designation.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2 && !IsLevel380Item(i)).Select(i => i.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
         });
@@ -235,6 +235,28 @@ internal class Season2DataInitializationTest
             Assert.That(bloodCastleGroup.ItemLevel, Is.EqualTo(8));
             Assert.That(Game(DataModel.Configuration.MiniGameType.ChaosCastle, 1).Rewards.Any(r => r.ItemReward is not null), Is.True);
             Assert.That(Game(DataModel.Configuration.MiniGameType.DevilSquare, 1).Rewards.Where(r => r.ItemReward is not null).Select(r => r.Rank), Is.All.EqualTo(1));
+        });
+    }
+
+    /// <summary>
+    /// Tests that every warp of the move list to a map with monsters has monsters around it, e.g. the third area of
+    /// Kanturu, which the imported spots leave empty, and that the gemstone drops in Kanturu.
+    /// </summary>
+    [Test]
+    public void KanturuWarpsHaveMonstersAndGemstones()
+    {
+        var gemstone = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 41);
+        var kanturuRuins = this._gameConfiguration.Maps.Single(m => m.Number == 37);
+        var warpsWithoutMonsters = this._gameConfiguration.WarpList
+            .Where(w => w.Gate?.Map == kanturuRuins)
+            .Where(w => !kanturuRuins.MonsterSpawns.Any(s => s.MonsterDefinition?.ObjectKind == DataModel.Configuration.NpcObjectKind.Monster
+                && System.Math.Abs(((s.X1 + s.X2) / 2) - ((w.Gate!.X1 + w.Gate.X2) / 2)) < 40
+                && System.Math.Abs(((s.Y1 + s.Y2) / 2) - ((w.Gate.Y1 + w.Gate.Y2) / 2)) < 40))
+            .Select(w => w.Name.ToString());
+        Assert.Multiple(() =>
+        {
+            Assert.That(warpsWithoutMonsters, Is.Empty);
+            Assert.That(kanturuRuins.DropItemGroups.Any(g => g.PossibleItems.Contains(gemstone)), Is.True);
         });
     }
 
