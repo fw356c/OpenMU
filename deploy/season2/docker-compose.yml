@@ -1,0 +1,91 @@
+# The server of the season 2 fork with its PostgreSQL database and a daily backup of the database.
+# Settings are taken from the file ".env" next to this file; ".env.example" lists them.
+#
+#   docker compose pull       # gets the image which the workflow "Season 2 server image" built
+#   docker compose up -d      # starts everything; the first start creates the season 2 data
+#   docker compose logs -f openmu
+#
+# The admin panel is only reachable on this machine: http://localhost:8080
+services:
+  openmu:
+    image: ${OPENMU_IMAGE:-ghcr.io/fw356c/openmu:season2}
+    container_name: openmu-season2
+    restart: unless-stopped
+    # Appended to the entry point (-autostart). -version:season2 selects the data of season 2 when the database is
+    # created; -resolveIP is the address which the connect server gives to the clients for the game servers.
+    command: ["-version:season2", "-resolveIP:${PUBLIC_IP:-127.0.0.1}"]
+    ports:
+      - "127.0.0.1:8080:8080"     # admin panel, only on this machine
+      - "44405:44405"             # connect server (season 6 client)
+      - "44406:44406"             # connect server (season 2 client)
+      - "44407:44407"             # connect server (open source client, MuMain)
+      - "45901-45906:45901-45906" # game servers
+      - "45980:45980"             # chat server
+    environment:
+      DB_HOST: database
+      DB_ADMIN_USER: ${DB_ADMIN_USER:-postgres}
+      DB_ADMIN_PW: ${DB_ADMIN_PW:?Set DB_ADMIN_PW in .env}
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Production
+      OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:-}
+      OPENMU_ADMIN_PASSWORD: ${OPENMU_ADMIN_PASSWORD:-}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - adminpanel-keys:/app/data-protection-keys
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:18
+    container_name: openmu-season2-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PW:?Set DB_ADMIN_PW in .env}
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      - "127.0.0.1:5433:5432"     # for database tools (e.g. pgAdmin, DBeaver), only on this machine
+    volumes:
+      - dbdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_ADMIN_USER:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Writes a dump of the database into ./backups once a day and keeps the dumps of the last BACKUP_KEEP_DAYS days.
+  # Restore (with the server stopped):
+  #   docker compose stop openmu
+  #   docker compose exec -T database pg_restore -U postgres -d openmu --clean < backups/<file>.dump
+  #   docker compose start openmu
+  backup:
+    image: postgres:18
+    container_name: openmu-season2-backup
+    restart: unless-stopped
+    environment:
+      PGHOST: database
+      PGUSER: ${DB_ADMIN_USER:-postgres}
+      PGPASSWORD: ${DB_ADMIN_PW:?Set DB_ADMIN_PW in .env}
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-7}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - ./backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          if psql -lqt | cut -d '|' -f 1 | grep -qw openmu; then
+            file=/backups/openmu-$$(date +%Y%m%d-%H%M).dump
+            pg_dump -Fc -d openmu -f "$$file" && echo "Backup written: $$file"
+            find /backups -name 'openmu-*.dump' -mtime +$$KEEP_DAYS -delete
+          fi
+          sleep 86400
+        done
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  adminpanel-keys:
+  dbdata:
