@@ -2858,4 +2858,7 @@
   <data name="KingOfMuChatCommandPlugIn_Description" xml:space="preserve">
     <value>Takes the throne of the king of MU for the guild of the player.</value>
   </data>
+  <data name="JewelBankJewel_ItemLevel_Name" xml:space="preserve">
+    <value>Item level</value>
+  </data>
 </root>

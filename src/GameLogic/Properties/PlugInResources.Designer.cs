@@ -10364,5 +10364,14 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("KingOfMuChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item level.
+        /// </summary>
+        public static string JewelBankJewel_ItemLevel_Name {
+            get {
+                return ResourceManager.GetString("JewelBankJewel_ItemLevel_Name", resourceCulture);
+            }
+        }
     }
 }

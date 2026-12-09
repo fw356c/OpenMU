@@ -1721,6 +1721,11 @@ public class Stats
     public static AttributeDefinition DailyRewardLastClaimDay { get; } = new(new Guid("7C3F1A92-4D6B-4E85-B9A1-2F8D5C3E7B64"), "Daily Reward: last day", "The day on which the account got its last daily reward, as days since 2000-01-01.");
 
     /// <summary>
+    /// Gets the attribute of an account with the number of jewels of creation in its jewel bank.
+    /// </summary>
+    public static AttributeDefinition JewelBankCreation { get; } = new(new Guid("2B8E4F61-9C3A-4D27-8E15-6A3C9F2D7B48"), "Jewel Bank: Jewel of Creation", "The number of jewels of creation in the jewel bank of the account.");
+
+    /// <summary>
     /// Gets the balance of jewels of chaos in the jewel bank of an account.
     /// </summary>
     public static AttributeDefinition JewelBankChaos { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A01"), "Jewel Bank: Jewel of Chaos", "The number of jewels of chaos in the jewel bank of the account.");

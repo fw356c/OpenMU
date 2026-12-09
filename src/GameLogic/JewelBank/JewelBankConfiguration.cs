@@ -18,7 +18,7 @@ public class JewelBankConfiguration
     public IList<JewelBankJewel> Jewels { get; set; } = CreateDefaultJewels();
 
     /// <summary>
-    /// Creates the default jewels, in the order in which the client lists them: chaos, life, bless, soul, guardian, gemstone, harmony and the refine stones, with their packs.
+    /// Creates the default jewels, in the order in which the client lists them: chaos, life, bless, soul, guardian, gemstone, harmony, the refine stones and creation, with their packs.
     /// </summary>
     /// <returns>The default jewels.</returns>
     public static IList<JewelBankJewel> CreateDefaultJewels() =>
@@ -32,6 +32,7 @@ public class JewelBankConfiguration
         Create(5, 14, 42, 12, 140, Stats.JewelBankHarmony),
         Create(6, 14, 43, 12, 142, Stats.JewelBankLowerRefineStone),
         Create(7, 14, 44, 12, 143, Stats.JewelBankHigherRefineStone),
+        Create(9, 14, 22, 12, 137, Stats.JewelBankCreation),
     ];
 
     private static JewelBankJewel Create(byte id, byte group, short number, byte packGroup, short packNumber, AttributeDefinition balance) => new()

@@ -25,6 +25,12 @@ public class JewelBankJewel
     public short ItemNumber { get; set; }
 
     /// <summary>
+    /// Gets or sets the level of the item, e.g. 12 for the box of kundun +5; 0 for the jewels.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.JewelBankJewel_ItemLevel_Name))]
+    public byte ItemLevel { get; set; }
+
+    /// <summary>
     /// Gets or sets the group of the item of the pack, if the jewel has one.
     /// </summary>
     public byte? PackGroup { get; set; }

@@ -145,7 +145,7 @@ public class JewelBankAction
             return 0;
         }
 
-        if (definition.Group == jewel.ItemGroup && definition.Number == jewel.ItemNumber)
+        if (definition.Group == jewel.ItemGroup && definition.Number == jewel.ItemNumber && item.Level == jewel.ItemLevel)
         {
             return 1;
         }
@@ -169,7 +169,7 @@ public class JewelBankAction
             }
         }
 
-        return (single, 0, 1);
+        return (single, jewel.ItemLevel, 1);
     }
 
     private static ItemDefinition? FindItem(Player player, byte group, short number) =>
