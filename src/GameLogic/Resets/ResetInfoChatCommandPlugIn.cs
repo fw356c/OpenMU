@@ -45,7 +45,8 @@ public class ResetInfoChatCommandPlugIn : IChatCommandPlugIn
         var progression = ResetProgressionCalculator.Calculate(
             (int)player.Attributes[Stats.Resets],
             (int)player.Attributes[Stats.PointsPerReset],
-            configuration);
+            configuration,
+            player.Attributes[Stats.IsVip] > 0);
         if (progression.RequiredItemAmount > 0 && configuration.RequiredResetItem is { Name: { } itemName })
         {
             await player.ShowLocalizedBlueMessageAsync(

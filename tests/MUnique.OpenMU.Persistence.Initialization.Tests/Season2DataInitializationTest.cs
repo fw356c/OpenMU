@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Persistence.InMemory;
+using MUnique.OpenMU.PlugIns;
 
 /// <summary>
 /// Tests the data initialization of Season 2.
@@ -271,6 +272,33 @@ internal class Season2DataInitializationTest
         {
             Assert.That(crossShield.IsActive, Is.False);
             Assert.That(this._gameConfiguration.Monsters.Where(m => m.MerchantStore is not null).SelectMany(m => m.MerchantStore!.Items).Any(i => i.Definition == crossShield), Is.False);
+        });
+    }
+
+    /// <summary>
+    /// Tests the configuration of package 1: the rates, the experience by resets, the reset points, the start items and
+    /// the schedules of the events.
+    /// </summary>
+    [Test]
+    public void Package1IsConfigured()
+    {
+        var plugIns = this._gameConfiguration.PlugInConfigurations;
+        var reset = plugIns.Single(c => c.TypeId == typeof(GameLogic.Resets.ResetFeaturePlugIn).GUID).GetConfiguration<GameLogic.Resets.ResetConfiguration>(null)!;
+        var startItems = plugIns.Single(c => c.TypeId == typeof(GameLogic.PlugIns.StartItems.StartItemsPlugIn).GUID);
+        var bloodCastle = plugIns.Single(c => c.TypeId == typeof(GameLogic.PlugIns.PeriodicTasks.BloodCastleStartPlugIn).GUID);
+        var progression = GameLogic.Resets.ResetProgressionCalculator.Calculate(59, 0, reset);
+        var vipProgression = GameLogic.Resets.ResetProgressionCalculator.Calculate(59, 0, reset, true);
+        Assert.Multiple(() =>
+        {
+            Assert.That(this._gameConfiguration.ExperienceRate, Is.EqualTo(600));
+            Assert.That(this._gameConfiguration.DropItemGroups.Any(g => g.ItemType == DataModel.Configuration.SpecialItemType.RandomItem && g.Chance == 0.5), Is.True);
+            Assert.That(plugIns.Single(c => c.TypeId == typeof(GameLogic.Resets.ResetExperiencePlugIn).GUID).IsActive, Is.True);
+            Assert.That(progression.TotalPointsAfterReset, Is.EqualTo(22_500), "50 x 400 + 10 x 250");
+            Assert.That(vipProgression.TotalPointsAfterReset, Is.EqualTo(28_500), "50 x 500 + 10 x 350");
+            Assert.That(reset.KeepCommand, Is.True);
+            Assert.That(startItems.IsActive, Is.True);
+            Assert.That(startItems.GetConfiguration<GameLogic.PlugIns.StartItems.StartItemsConfiguration>(null)!.Items, Has.Count.EqualTo(29));
+            Assert.That(System.Text.Json.Nodes.JsonNode.Parse(bloodCastle.CustomConfiguration!)!["Timetable"]!["$values"]!.AsArray(), Has.Count.EqualTo(12));
         });
     }
 

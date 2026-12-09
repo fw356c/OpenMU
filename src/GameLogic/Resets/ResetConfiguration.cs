@@ -135,6 +135,12 @@ public class ResetConfiguration
         /// </summary>
         [Display(Name = nameof(MUnique.OpenMU.GameLogic.Properties.PlugInResources.ResetPointTier_PointsGranted_Name), ResourceType = typeof(MUnique.OpenMU.GameLogic.Properties.PlugInResources))]
         public int PointsGranted { get; set; }
+
+        /// <summary>
+        /// Gets or sets the points granted to a VIP account per reset in this range; empty for <see cref="PointsGranted"/>.
+        /// </summary>
+        [Display(Name = nameof(MUnique.OpenMU.GameLogic.Properties.PlugInResources.ResetPointTier_VipPointsGranted_Name), ResourceType = typeof(MUnique.OpenMU.GameLogic.Properties.PlugInResources))]
+        public int? VipPointsGranted { get; set; }
     }
 
     /// <summary>

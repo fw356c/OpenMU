@@ -32,6 +32,16 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const float VipItemDropBonus = 0.2f;
 
     /// <summary>
+    /// The experience rate of the server.
+    /// </summary>
+    private const float ExperienceRate = 600;
+
+    /// <summary>
+    /// The chance that a killed monster drops a random item: 50 %.
+    /// </summary>
+    private const double RandomItemDropChance = 0.5;
+
+    /// <summary>
     /// The success rate of the chaos weapon crafting with an item of level 4.
     /// </summary>
     private const byte ChaosWeaponBaseSuccessPercent = 20;
@@ -119,6 +129,13 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
 
         // The master level was introduced in season 3.
         this.GameConfiguration.MaximumMasterLevel = 0;
+
+        // The rates of the former server: experience 600x, and an item drops from 50 % of the monsters.
+        this.GameConfiguration.ExperienceRate = ExperienceRate;
+        if (this.GameConfiguration.DropItemGroups.FirstOrDefault(g => g.ItemType == SpecialItemType.RandomItem && g.Monster is null && g.PossibleItems.Count == 0) is { } randomItems)
+        {
+            randomItems.Chance = RandomItemDropChance;
+        }
 
         // Like the original server, a kill gives at most one level. The season 6 client logs out by "cheat detection"
         // when it receives several level ups at once, e.g. with a high experience rate.

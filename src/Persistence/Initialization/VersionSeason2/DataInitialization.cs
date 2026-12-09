@@ -14,6 +14,9 @@ using MUnique.OpenMU.GameLogic.MiniGames.Doppelganger;
 using MUnique.OpenMU.GameLogic.MiniGames.ImperialGuardian;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
+using MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
+using MUnique.OpenMU.GameLogic.PlugIns.StartItems;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.PlugIns;
@@ -154,7 +157,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         }
 
         var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Select(type => type.GUID).ToHashSet();
+        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Select(type => type.GUID).ToHashSet();
         var inactivePlugIns = FeaturesOfLaterSeasons.Select(type => type.GUID).ToHashSet();
         foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations)
         {
@@ -185,7 +188,41 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The reset is available from level 350 on and starts again at level 1, without a logout like on current servers.
         // The other values are the defaults of the reset feature.
         var resetPlugIn = gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(ResetFeaturePlugIn).GUID);
-        resetPlugIn.SetConfiguration(new ResetConfiguration { RequiredLevel = ResetLevel, LevelAfterReset = 1, LogOut = false, VipKeepsPosition = true, KeepCommand = true }, null);
+
+        // The points of a reset are summed up over all resets, by the tiers of the former server (VIP in parentheses):
+        // 400 (500) up to the 50th reset, 250 (350) up to the 150th and 150 (250) afterwards.
+        resetPlugIn.SetConfiguration(
+            new ResetConfiguration
+            {
+                RequiredLevel = ResetLevel,
+                LevelAfterReset = 1,
+                LogOut = false,
+                VipKeepsPosition = true,
+                KeepCommand = true,
+                ReplacePointsPerReset = true,
+                PointsTiers =
+                [
+                    new() { MinimumResetCount = 1, PointsGranted = 400, VipPointsGranted = 500 },
+                    new() { MinimumResetCount = 51, PointsGranted = 250, VipPointsGranted = 350 },
+                    new() { MinimumResetCount = 151, PointsGranted = 150, VipPointsGranted = 250 },
+                ],
+            },
+            null);
+
+        // The start items of the former server: a set +9 with three excellent options and a weapon, for 7 days.
+        gameConfiguration.PlugInConfigurations.First(c => c.TypeId == typeof(StartItemsPlugIn).GUID)
+            .SetConfiguration(new StartItemsConfiguration { Items = CreateStartItems() }, null);
+
+        // The schedules of the former server: blood castle at every even hour, devil square half an hour later,
+        // chaos castle at every odd hour, and the invasions every four hours.
+        var evenHours = Enumerable.Range(0, 12).Select(h => h * 2).ToList();
+        SetTimetable(gameConfiguration, typeof(BloodCastleStartPlugIn), evenHours.Select(h => new TimeOnly(h, 0)));
+        SetTimetable(gameConfiguration, typeof(DevilSquareStartPlugIn), evenHours.Select(h => new TimeOnly(h, 30)));
+        SetTimetable(gameConfiguration, typeof(ChaosCastleStartPlugIn), evenHours.Select(h => new TimeOnly(h + 1, 0)));
+        var everyFourHours = Enumerable.Range(0, 6).Select(h => h * 4).ToList();
+        SetTimetable(gameConfiguration, typeof(RedDragonInvasionPlugIn), everyFourHours.Select(h => new TimeOnly(h, 15)));
+        SetTimetable(gameConfiguration, typeof(GoldenInvasionPlugIn), everyFourHours.Select(h => new TimeOnly(h, 25)));
+        SetTimetable(gameConfiguration, typeof(WhiteWizardInvasionPlugIn), everyFourHours.Select(h => new TimeOnly(h, 50)));
 
         // The warp list (the move window and /move) only lists the maps of season 2.
         foreach (var warp in gameConfiguration.WarpList.Where(w => w.Gate?.Map?.IsActive == false).ToList())
@@ -215,5 +252,63 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         await DropImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
         await context.SaveChangesAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sets the timetable of a periodic plugin, keeping the other values of its configuration.
+    /// The configuration is changed as JSON, because it may reference other objects, e.g. the monsters of an invasion.
+    /// </summary>
+    private static void SetTimetable(GameConfiguration gameConfiguration, Type plugInType, IEnumerable<TimeOnly> times)
+    {
+        if (gameConfiguration.PlugInConfigurations.FirstOrDefault(c => c.TypeId == plugInType.GUID) is not { CustomConfiguration: { } json } plugInConfiguration
+            || System.Text.Json.Nodes.JsonNode.Parse(json) is not System.Text.Json.Nodes.JsonObject configuration)
+        {
+            return;
+        }
+
+        var values = new System.Text.Json.Nodes.JsonArray(times.Select(t => (System.Text.Json.Nodes.JsonNode?)t.ToString("HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)).ToArray());
+        if (configuration["Timetable"] is System.Text.Json.Nodes.JsonObject { } wrapped && wrapped.ContainsKey("$values"))
+        {
+            wrapped["$values"] = values;
+        }
+        else
+        {
+            configuration["Timetable"] = values;
+        }
+
+        plugInConfiguration.CustomConfiguration = configuration.ToJsonString();
+    }
+
+    /// <summary>
+    /// Creates the start items of the former server for each class: a set +9 with the excellent options 3, 4 and 5
+    /// (bits 2 to 4), and a weapon +9 with the same options, each for 7 days.
+    /// </summary>
+    private static List<StartItem> CreateStartItems()
+    {
+        const byte excellentOptions = 0b0001_1100;
+        const int durationDays = 7;
+        const byte level = 9;
+        var items = new List<StartItem>();
+
+        // The class number, the number of its armor set and its weapon (group, number).
+        (byte Class, short Set, byte WeaponGroup, short WeaponNumber, bool WithHelm)[] kits =
+        [
+            (0, 3, 5, 5, true), // dark wizard: legendary set, legendary staff
+            (4, 1, 0, 14, true), // dark knight: dragon set, lightning sword
+            (8, 14, 4, 5, true), // elf: guardian set, silver bow
+            (12, 1, 0, 14, false), // magic gladiator: dragon set without helm, lightning sword
+            (16, 25, 2, 8, true), // dark lord: dark steel set, great scepter
+        ];
+        foreach (var kit in kits)
+        {
+            for (byte group = kit.WithHelm ? (byte)7 : (byte)8; group <= 11; group++)
+            {
+                items.Add(new StartItem { CharacterClassNumber = kit.Class, ItemGroup = group, ItemNumber = kit.Set, Level = level, ExcellentOptions = excellentOptions, DurationDays = durationDays });
+            }
+
+            items.Add(new StartItem { CharacterClassNumber = kit.Class, ItemGroup = kit.WeaponGroup, ItemNumber = kit.WeaponNumber, Level = level, Skill = true, ExcellentOptions = excellentOptions, DurationDays = durationDays });
+        }
+
+        return items;
     }
 }

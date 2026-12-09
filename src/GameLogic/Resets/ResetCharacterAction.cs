@@ -64,7 +64,7 @@ public class ResetCharacterAction
             return;
         }
 
-        var resetProgression = ResetProgressionCalculator.Calculate(this.GetResetCount(), (int)this._player.Attributes[Stats.PointsPerReset], configuration);
+        var resetProgression = ResetProgressionCalculator.Calculate(this.GetResetCount(), (int)this._player.Attributes[Stats.PointsPerReset], configuration, this._player.Attributes[Stats.IsVip] > 0);
 
         if (this._player.Level < configuration.RequiredLevel)
         {

@@ -9367,6 +9367,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to VIP points granted.
+        /// </summary>
+        public static string ResetPointTier_VipPointsGranted_Name {
+            get {
+                return ResourceManager.GetString("ResetPointTier_VipPointsGranted_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Keep the command of the dark lord.
         /// </summary>
         public static string ResetConfiguration_KeepCommand_Name {
@@ -9453,6 +9462,168 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string JoinPartyChatCommandPlugIn_Description {
             get {
                 return ResourceManager.GetString("JoinPartyChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Experience by resets.
+        /// </summary>
+        public static string ResetExperiencePlugIn_Name {
+            get {
+                return ResourceManager.GetString("ResetExperiencePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes the experience of a player by the number of its resets, e.g. 60 % from the 51st reset on..
+        /// </summary>
+        public static string ResetExperiencePlugIn_Description {
+            get {
+                return ResourceManager.GetString("ResetExperiencePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tiers.
+        /// </summary>
+        public static string ResetExperienceConfiguration_Tiers_Name {
+            get {
+                return ResourceManager.GetString("ResetExperienceConfiguration_Tiers_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum resets.
+        /// </summary>
+        public static string ResetExperienceTier_MinimumResets_Name {
+            get {
+                return ResourceManager.GetString("ResetExperienceTier_MinimumResets_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum resets.
+        /// </summary>
+        public static string ResetExperienceTier_MaximumResets_Name {
+            get {
+                return ResourceManager.GetString("ResetExperienceTier_MaximumResets_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Experience (%).
+        /// </summary>
+        public static string ResetExperienceTier_ExperiencePercent_Name {
+            get {
+                return ResourceManager.GetString("ResetExperienceTier_ExperiencePercent_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start items.
+        /// </summary>
+        public static string StartItemsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("StartItemsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Puts the start items of its class into the inventory of a new character..
+        /// </summary>
+        public static string StartItemsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("StartItemsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items.
+        /// </summary>
+        public static string StartItemsConfiguration_Items_Name {
+            get {
+                return ResourceManager.GetString("StartItemsConfiguration_Items_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Character class number.
+        /// </summary>
+        public static string StartItem_CharacterClassNumber_Name {
+            get {
+                return ResourceManager.GetString("StartItem_CharacterClassNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item group.
+        /// </summary>
+        public static string StartItem_ItemGroup_Name {
+            get {
+                return ResourceManager.GetString("StartItem_ItemGroup_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item number.
+        /// </summary>
+        public static string StartItem_ItemNumber_Name {
+            get {
+                return ResourceManager.GetString("StartItem_ItemNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Level.
+        /// </summary>
+        public static string StartItem_Level_Name {
+            get {
+                return ResourceManager.GetString("StartItem_Level_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skill.
+        /// </summary>
+        public static string StartItem_Skill_Name {
+            get {
+                return ResourceManager.GetString("StartItem_Skill_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Luck.
+        /// </summary>
+        public static string StartItem_Luck_Name {
+            get {
+                return ResourceManager.GetString("StartItem_Luck_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Option level.
+        /// </summary>
+        public static string StartItem_OptionLevel_Name {
+            get {
+                return ResourceManager.GetString("StartItem_OptionLevel_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Excellent options (bits).
+        /// </summary>
+        public static string StartItem_ExcellentOptions_Name {
+            get {
+                return ResourceManager.GetString("StartItem_ExcellentOptions_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration (days).
+        /// </summary>
+        public static string StartItem_DurationDays_Name {
+            get {
+                return ResourceManager.GetString("StartItem_DurationDays_Name", resourceCulture);
             }
         }
     }
