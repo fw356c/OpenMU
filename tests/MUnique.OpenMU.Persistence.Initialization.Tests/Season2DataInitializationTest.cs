@@ -163,6 +163,26 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the potions stack up to 255 pieces, and that the NPCs sell them in stacks of 255.
+    /// </summary>
+    [Test]
+    public void PotionsStackTo255()
+    {
+        var largeHealingPotion = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 3);
+        var soldPotions = this._gameConfiguration.Monsters
+            .Where(m => m.MerchantStore is not null)
+            .SelectMany(m => m.MerchantStore!.Items)
+            .Where(i => i.Definition == largeHealingPotion)
+            .ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(largeHealingPotion.Durability, Is.EqualTo(255));
+            Assert.That(soldPotions, Is.Not.Empty);
+            Assert.That(soldPotions.Select(i => i.Durability), Is.All.EqualTo(255));
+        });
+    }
+
+    /// <summary>
     /// Tests that the warp list contains only warps to active maps, e.g. no Elbeland.
     /// </summary>
     [Test]

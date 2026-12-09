@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.Persistence.Initialization.VersionSeason2;
 
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
@@ -70,6 +71,17 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const int Level380ItemRequirement = 380;
 
     /// <summary>
+    /// The maximum stack of the potions, which the NPCs sell in stacks of this size, too.
+    /// </summary>
+    private const byte PotionMaximumStack = byte.MaxValue;
+
+    /// <summary>
+    /// The numbers of the potions of group 14 which stack up to <see cref="PotionMaximumStack"/>: the apple, the healing
+    /// and mana potions, the antidote, and the shield and complex potions.
+    /// </summary>
+    private static readonly short[] StackedPotionNumbers = [0, 1, 2, 3, 4, 5, 6, 8, 35, 36, 37, 38, 39, 40];
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="GameConfigurationInitializer"/> class.
     /// </summary>
     /// <param name="context">The context.</param>
@@ -105,6 +117,27 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         this.AddVipBonuses();
         this.AddAutoResetExperiencePenalty();
         this.LimitBaseStats();
+
+        // Before the shops are imported, which cap the stacks they sell at the maximum stack.
+        this.StackPotions();
+    }
+
+    /// <summary>
+    /// Determines whether the item is one of the potions which stack up to <see cref="PotionMaximumStack"/> pieces.
+    /// </summary>
+    /// <param name="definition">The item definition.</param>
+    /// <returns><c>true</c>, if the item is such a potion.</returns>
+    internal static bool IsStackedPotion(ItemDefinition definition) => definition.Group == 14 && StackedPotionNumbers.Contains(definition.Number);
+
+    /// <summary>
+    /// Lets the potions stack up to <see cref="PotionMaximumStack"/> pieces.
+    /// </summary>
+    private void StackPotions()
+    {
+        foreach (var potion in this.GameConfiguration.Items.Where(IsStackedPotion))
+        {
+            potion.Durability = PotionMaximumStack;
+        }
     }
 
     /// <summary>

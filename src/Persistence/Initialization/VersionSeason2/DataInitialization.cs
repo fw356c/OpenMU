@@ -200,6 +200,16 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The items which the NPCs sell, as configured on the same server.
         await ShopImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
+        // The stores which no shop file replaces sell the stackable potions in full stacks, too.
+        foreach (var storeItem in gameConfiguration.Monsters
+                     .Where(m => m.MerchantStore is not null)
+                     .SelectMany(m => m.MerchantStore!.Items)
+                     .Where(i => i.Definition is { Group: 14 } definition && definition.Durability > 1 && i.Durability < definition.Durability
+                                 && VersionSeason2.GameConfigurationInitializer.IsStackedPotion(definition)))
+        {
+            storeItem.Durability = storeItem.Definition!.Durability;
+        }
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 }
