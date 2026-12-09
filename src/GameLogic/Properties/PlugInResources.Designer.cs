@@ -9367,6 +9367,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Keep the command of the dark lord.
+        /// </summary>
+        public static string ResetConfiguration_KeepCommand_Name {
+            get {
+                return ResourceManager.GetString("ResetConfiguration_KeepCommand_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to VIP keeps position.
         /// </summary>
         public static string ResetConfiguration_VipKeepsPosition_Name {

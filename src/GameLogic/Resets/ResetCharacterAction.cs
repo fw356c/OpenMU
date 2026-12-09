@@ -219,6 +219,7 @@ public class ResetCharacterAction
         {
             this._player.SelectedCharacter!.CharacterClass!.StatAttributes
                 .Where(s => s.IncreasableByPlayer)
+                .Where(s => !configuration.KeepCommand || s.Attribute != Stats.BaseLeadership)
                 .ForEach(s => this._player.Attributes![s.Attribute] = s.BaseValue);
         }
 

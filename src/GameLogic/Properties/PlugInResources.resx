@@ -2525,6 +2525,9 @@
   <data name="JewelBankChatCommandPlugIn_Description" xml:space="preserve">
     <value>Opens the jewel bank. The open source client shows its window with the balances.</value>
   </data>
+  <data name="ResetConfiguration_KeepCommand_Name" xml:space="preserve">
+    <value>Keep the command of the dark lord</value>
+  </data>
   <data name="ResetConfiguration_VipKeepsPosition_Name" xml:space="preserve">
     <value>VIP keeps position</value>
   </data>

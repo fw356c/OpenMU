@@ -64,6 +64,13 @@ public class ResetConfiguration
     public bool ResetStats { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the command (leadership) of a dark lord keeps its value at a reset, when
+    /// <see cref="ResetStats"/> sets the other stats back. The command accumulates over the resets, then.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ResetConfiguration_KeepCommand_Name))]
+    public bool KeepCommand { get; set; }
+
+    /// <summary>
     /// Gets or sets the legacy amount of points which will be set at the <see cref="Character.LevelUpPoints"/> when doing a reset.
     /// Use <see cref="PointsTiers"/> instead.
     /// </summary>

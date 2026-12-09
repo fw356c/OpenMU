@@ -112,6 +112,40 @@ public class ResetCharacterActionTest
     }
 
     /// <summary>
+    /// Verifies that the command of a dark lord keeps its value at a reset with <see cref="ResetConfiguration.KeepCommand"/>,
+    /// while the other stats are set back to their initial values.
+    /// </summary>
+    /// <param name="keepCommand">Whether the reset keeps the command.</param>
+    /// <param name="expectedCommand">The expected command after the reset.</param>
+    [TestCase(true, 500)]
+    [TestCase(false, 0)]
+    public async Task ResetKeepsCommandWhenConfiguredAsync(bool keepCommand, int expectedCommand)
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.Attributes![Stats.Level] = 400;
+        player.Attributes[Stats.BaseStrength] = 1000;
+        player.Attributes[Stats.BaseLeadership] = 500;
+        player.Money = 2_000;
+
+        var requiredItem = new ItemDefinition { Name = "Jewel of Creation", Group = 14, Number = 22, Width = 1, Height = 1 };
+        var configuration = this.CreateConfiguration(requiredItem);
+        configuration.ResetStats = true;
+        configuration.KeepCommand = keepCommand;
+        player.GameContext.FeaturePlugIns.AddPlugIn(new ResetFeaturePlugIn { Configuration = configuration }, true);
+
+        await AddRequiredItemsAsync(player, requiredItem, 2).ConfigureAwait(false);
+        var action = new ResetCharacterAction(player, await CreateResetNpcAsync(player).ConfigureAwait(false));
+        await action.ResetCharacterAsync().ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That((int)player.Attributes[Stats.Resets], Is.EqualTo(1));
+            Assert.That(player.Attributes[Stats.BaseStrength], Is.EqualTo(28));
+            Assert.That(player.Attributes[Stats.BaseLeadership], Is.EqualTo(expectedCommand));
+        });
+    }
+
+    /// <summary>
     /// Verifies add mode behavior when replace mode is disabled.
     /// </summary>
     [Test]

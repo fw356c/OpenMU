@@ -166,6 +166,7 @@ public static class PlayerTestHelper
                 new (Stats.BaseAgility, 20, true),
                 new (Stats.BaseVitality, 25, true),
                 new (Stats.BaseEnergy, 10, true),
+                new (Stats.BaseLeadership, 0, true),
                 new (Stats.CurrentHealth, 0, false),
                 new (Stats.CurrentMana, 0, false),
                 new (Stats.CurrentShield, 0, false),
