@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
+using MUnique.OpenMU.Persistence.Initialization.Items;
 
 /// <summary>
 /// Initializes the game configuration for Season 2.
@@ -81,6 +82,11 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     private const short StrongerMonstersLast = 556;
 
     /// <summary>
+    /// The number of the cross shield in the group of the shields.
+    /// </summary>
+    private const short CrossShieldNumber = 21;
+
+    /// <summary>
     /// The maximum stack of the potions, which the NPCs sell in stacks of this size, too.
     /// </summary>
     private const byte PotionMaximumStack = byte.MaxValue;
@@ -119,6 +125,7 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         this.GameConfiguration.PreventExperienceOverflow = true;
         this.ActivateLevel380Items();
         this.ActivateStrongerMonstersOfAidaAndKanturu();
+        this.DeactivateCrossShield();
 
         // The lucky coin is the coin of the roulette (chat command /roleta).
         this.AddLuckyCoinDrop();
@@ -217,6 +224,18 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         foreach (var monster in this.GameConfiguration.Monsters.Where(m => m.Number is >= StrongerMonstersFirst and <= StrongerMonstersLast))
         {
             monster.IsActive = true;
+        }
+    }
+
+    /// <summary>
+    /// Deactivates the cross shield of the dark lord, which the owner doesn't want on the server: it neither drops nor
+    /// is sold. It can be activated again in the admin panel.
+    /// </summary>
+    private void DeactivateCrossShield()
+    {
+        if (this.GameConfiguration.Items.FirstOrDefault(i => i.Group == (byte)ItemGroups.Shields && i.Number == CrossShieldNumber) is { } crossShield)
+        {
+            crossShield.IsActive = false;
         }
     }
 

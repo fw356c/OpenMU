@@ -261,6 +261,20 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the cross shield is inactive and not sold.
+    /// </summary>
+    [Test]
+    public void CrossShieldIsInactive()
+    {
+        var crossShield = this._gameConfiguration.Items.Single(i => i.Group == 6 && i.Number == 21);
+        Assert.Multiple(() =>
+        {
+            Assert.That(crossShield.IsActive, Is.False);
+            Assert.That(this._gameConfiguration.Monsters.Where(m => m.MerchantStore is not null).SelectMany(m => m.MerchantStore!.Items).Any(i => i.Definition == crossShield), Is.False);
+        });
+    }
+
+    /// <summary>
     /// Tests that the warp list contains only warps to active maps, e.g. no Elbeland.
     /// </summary>
     [Test]
