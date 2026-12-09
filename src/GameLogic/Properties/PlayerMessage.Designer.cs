@@ -3771,5 +3771,32 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("OfflineStoreStarted", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You already got the reward of today. Come back tomorrow..
+        /// </summary>
+        public static string DailyRewardAlreadyClaimed {
+            get {
+                return ResourceManager.GetString("DailyRewardAlreadyClaimed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Free some space in the inventory for the reward..
+        /// </summary>
+        public static string DailyRewardInventoryFull {
+            get {
+                return ResourceManager.GetString("DailyRewardInventoryFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reward of the day: {0}..
+        /// </summary>
+        public static string DailyRewardClaimed {
+            get {
+                return ResourceManager.GetString("DailyRewardClaimed", resourceCulture);
+            }
+        }
     }
 }

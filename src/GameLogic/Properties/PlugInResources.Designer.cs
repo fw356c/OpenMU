@@ -9806,5 +9806,77 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("OfflineStoreConfiguration_VipHours_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item group.
+        /// </summary>
+        public static string RewardItem_ItemGroup_Name {
+            get {
+                return ResourceManager.GetString("RewardItem_ItemGroup_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item number.
+        /// </summary>
+        public static string RewardItem_ItemNumber_Name {
+            get {
+                return ResourceManager.GetString("RewardItem_ItemNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Level.
+        /// </summary>
+        public static string RewardItem_Level_Name {
+            get {
+                return ResourceManager.GetString("RewardItem_Level_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Count.
+        /// </summary>
+        public static string RewardItem_Count_Name {
+            get {
+                return ResourceManager.GetString("RewardItem_Count_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weight.
+        /// </summary>
+        public static string RewardItem_Weight_Name {
+            get {
+                return ResourceManager.GetString("RewardItem_Weight_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewards (by day of the month).
+        /// </summary>
+        public static string DailyRewardConfiguration_Rewards_Name {
+            get {
+                return ResourceManager.GetString("DailyRewardConfiguration_Rewards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /recompensa.
+        /// </summary>
+        public static string DailyRewardChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("DailyRewardChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives the reward of the day once per day and account..
+        /// </summary>
+        public static string DailyRewardChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("DailyRewardChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

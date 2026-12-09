@@ -2672,4 +2672,28 @@
   <data name="OfflineStoreConfiguration_VipHours_Name" xml:space="preserve">
     <value>Duration for VIP (hours)</value>
   </data>
+  <data name="RewardItem_ItemGroup_Name" xml:space="preserve">
+    <value>Item group</value>
+  </data>
+  <data name="RewardItem_ItemNumber_Name" xml:space="preserve">
+    <value>Item number</value>
+  </data>
+  <data name="RewardItem_Level_Name" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="RewardItem_Count_Name" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="RewardItem_Weight_Name" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="DailyRewardConfiguration_Rewards_Name" xml:space="preserve">
+    <value>Rewards (by day of the month)</value>
+  </data>
+  <data name="DailyRewardChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /recompensa</value>
+  </data>
+  <data name="DailyRewardChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Gives the reward of the day once per day and account.</value>
+  </data>
 </root>

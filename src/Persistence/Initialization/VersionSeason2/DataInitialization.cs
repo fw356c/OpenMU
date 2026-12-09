@@ -15,6 +15,7 @@ using MUnique.OpenMU.GameLogic.MiniGames.ImperialGuardian;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.PlugIns.AutoPick;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
+using MUnique.OpenMU.GameLogic.PlugIns.DailyReward;
 using MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.PlugIns.StartItems;
@@ -158,7 +159,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         }
 
         var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Append(typeof(ReAddChatCommandPlugIn)).Append(typeof(AutoPickPlugIn)).Append(typeof(AutoPickChatCommandPlugIn)).Append(typeof(OfflineStoreChatCommandPlugIn)).Select(type => type.GUID).ToHashSet();
+        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Append(typeof(ReAddChatCommandPlugIn)).Append(typeof(AutoPickPlugIn)).Append(typeof(AutoPickChatCommandPlugIn)).Append(typeof(OfflineStoreChatCommandPlugIn)).Append(typeof(DailyRewardChatCommandPlugIn)).Select(type => type.GUID).ToHashSet();
         var inactivePlugIns = FeaturesOfLaterSeasons.Select(type => type.GUID).ToHashSet();
         foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations)
         {

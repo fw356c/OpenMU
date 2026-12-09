@@ -1381,4 +1381,13 @@ Inventory Extensions: {18}</value>
   <data name="OfflineStoreStarted" xml:space="preserve">
     <value>Your store stays open for {0} hours. Logging in again closes it.</value>
   </data>
+  <data name="DailyRewardAlreadyClaimed" xml:space="preserve">
+    <value>You already got the reward of today. Come back tomorrow.</value>
+  </data>
+  <data name="DailyRewardInventoryFull" xml:space="preserve">
+    <value>Free some space in the inventory for the reward.</value>
+  </data>
+  <data name="DailyRewardClaimed" xml:space="preserve">
+    <value>Reward of the day: {0}.</value>
+  </data>
 </root>

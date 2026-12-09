@@ -1716,6 +1716,11 @@ public class Stats
     public static AttributeDefinition NovaStageDamage { get; } = new(new Guid("9185A46A-4C56-4FF1-A0D2-C0CD58CB17FB"), "Nova Stage Damage", "The currently reached nova stage bonus which depends on the duration of the skill.");
 
     /// <summary>
+    /// Gets the attribute of an account with the day on which it got its last daily reward, as days since 2000-01-01.
+    /// </summary>
+    public static AttributeDefinition DailyRewardLastClaimDay { get; } = new(new Guid("7C3F1A92-4D6B-4E85-B9A1-2F8D5C3E7B64"), "Daily Reward: last day", "The day on which the account got its last daily reward, as days since 2000-01-01.");
+
+    /// <summary>
     /// Gets the balance of jewels of chaos in the jewel bank of an account.
     /// </summary>
     public static AttributeDefinition JewelBankChaos { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A01"), "Jewel Bank: Jewel of Chaos", "The number of jewels of chaos in the jewel bank of the account.");
