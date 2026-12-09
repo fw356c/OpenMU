@@ -2660,4 +2660,16 @@
   <data name="AutoPickCategory_ItemNumber_Name" xml:space="preserve">
     <value>Item number</value>
   </data>
+  <data name="OfflineStoreChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /offstore</value>
+  </data>
+  <data name="OfflineStoreChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Keeps the open personal store of the character in the safe zone after the player leaves.</value>
+  </data>
+  <data name="OfflineStoreConfiguration_Hours_Name" xml:space="preserve">
+    <value>Duration (hours)</value>
+  </data>
+  <data name="OfflineStoreConfiguration_VipHours_Name" xml:space="preserve">
+    <value>Duration for VIP (hours)</value>
+  </data>
 </root>

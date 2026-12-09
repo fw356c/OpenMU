@@ -1372,4 +1372,13 @@ Extensões de inventário: {18}</value>
   <data name="AutoPickCategoryOff" xml:space="preserve">
     <value>Coleta automática de {0} desligada.</value>
   </data>
+  <data name="OfflineStoreNotOpen" xml:space="preserve">
+    <value>Abra sua loja pessoal primeiro.</value>
+  </data>
+  <data name="OfflineStoreOnlyInSafezone" xml:space="preserve">
+    <value>A loja offline só é possível na safe zone.</value>
+  </data>
+  <data name="OfflineStoreStarted" xml:space="preserve">
+    <value>Sua loja fica aberta por {0} horas. Logar de novo fecha a loja.</value>
+  </data>
 </root>

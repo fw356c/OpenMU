@@ -3744,5 +3744,32 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoPickCategoryOff", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open your personal store first..
+        /// </summary>
+        public static string OfflineStoreNotOpen {
+            get {
+                return ResourceManager.GetString("OfflineStoreNotOpen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The offline store is only possible in the safe zone..
+        /// </summary>
+        public static string OfflineStoreOnlyInSafezone {
+            get {
+                return ResourceManager.GetString("OfflineStoreOnlyInSafezone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your store stays open for {0} hours. Logging in again closes it..
+        /// </summary>
+        public static string OfflineStoreStarted {
+            get {
+                return ResourceManager.GetString("OfflineStoreStarted", resourceCulture);
+            }
+        }
     }
 }

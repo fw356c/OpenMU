@@ -28,7 +28,19 @@ public sealed class OfflinePlayerManager
     /// <param name="realPlayer">The real player who typed the command.</param>
     /// <param name="loginName">The pre-validated account login name.</param>
     /// <returns><c>true</c> if the offline session was started successfully.</returns>
-    public async ValueTask<bool> StartAsync(Player realPlayer, string loginName)
+    public ValueTask<bool> StartAsync(Player realPlayer, string loginName)
+        => this.StartAsync(realPlayer, loginName, gameContext => new OfflinePlayer(gameContext), true);
+
+    /// <summary>
+    /// Starts an offline player session by replacing the real player with a copy which is created by the factory,
+    /// e.g. an <see cref="OfflineStorePlayer"/>.
+    /// </summary>
+    /// <param name="realPlayer">The real player who typed the command.</param>
+    /// <param name="loginName">The pre-validated account login name.</param>
+    /// <param name="createPlayer">Creates the offline player.</param>
+    /// <param name="chargeZenCost">Whether the zen cost of the offline leveling is charged.</param>
+    /// <returns><c>true</c> if the offline session was started successfully.</returns>
+    public async ValueTask<bool> StartAsync(Player realPlayer, string loginName, Func<IGameContext, OfflinePlayer> createPlayer, bool chargeZenCost)
     {
         var characterName = realPlayer.SelectedCharacter?.Name;
 
@@ -37,7 +49,7 @@ public sealed class OfflinePlayerManager
             return false;
         }
 
-        var sentinel = new OfflinePlayer(realPlayer.GameContext);
+        var sentinel = createPlayer(realPlayer.GameContext);
 
         // Atomically claim the slot to prevent racing during initialization.
         if (!this._activePlayers.TryAdd(loginName, sentinel))
@@ -46,7 +58,7 @@ public sealed class OfflinePlayerManager
             return false;
         }
 
-        if (!this.TryChargeInitialZenCost(realPlayer))
+        if (chargeZenCost && !this.TryChargeInitialZenCost(realPlayer))
         {
             await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
             return false;
@@ -120,7 +132,7 @@ public sealed class OfflinePlayerManager
     /// <param name="offlinePlayer">The offline player.</param>
     /// <returns><c>true</c> if the account had no active session yet.</returns>
     /// <remarks>
-    /// For tests: a session which is started by <see cref="StartAsync"/> needs a player in the game,
+    /// For tests: a session which is started by <see cref="StartAsync(Player, string)"/> needs a player in the game,
     /// with its account and character loaded.
     /// </remarks>
     internal bool TryAdd(string loginName, OfflinePlayer offlinePlayer)

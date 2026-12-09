@@ -9770,5 +9770,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("AutoPickCategory_ItemNumber_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /offstore.
+        /// </summary>
+        public static string OfflineStoreChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("OfflineStoreChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keeps the open personal store of the character in the safe zone after the player leaves..
+        /// </summary>
+        public static string OfflineStoreChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("OfflineStoreChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration (hours).
+        /// </summary>
+        public static string OfflineStoreConfiguration_Hours_Name {
+            get {
+                return ResourceManager.GetString("OfflineStoreConfiguration_Hours_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duration for VIP (hours).
+        /// </summary>
+        public static string OfflineStoreConfiguration_VipHours_Name {
+            get {
+                return ResourceManager.GetString("OfflineStoreConfiguration_VipHours_Name", resourceCulture);
+            }
+        }
     }
 }

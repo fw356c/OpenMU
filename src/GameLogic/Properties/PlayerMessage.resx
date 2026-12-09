@@ -1372,4 +1372,13 @@ Inventory Extensions: {18}</value>
   <data name="AutoPickCategoryOff" xml:space="preserve">
     <value>Automatic pick up of {0} is off.</value>
   </data>
+  <data name="OfflineStoreNotOpen" xml:space="preserve">
+    <value>Open your personal store first.</value>
+  </data>
+  <data name="OfflineStoreOnlyInSafezone" xml:space="preserve">
+    <value>The offline store is only possible in the safe zone.</value>
+  </data>
+  <data name="OfflineStoreStarted" xml:space="preserve">
+    <value>Your store stays open for {0} hours. Logging in again closes it.</value>
+  </data>
 </root>
