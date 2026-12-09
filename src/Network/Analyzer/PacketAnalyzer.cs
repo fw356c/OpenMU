@@ -143,6 +143,9 @@ public sealed class PacketAnalyzer : IDisposable
         this._watchers.Clear();
     }
 
+    private static bool IsSeasonSpecific(PacketDefinition definition)
+        => definition.Name is { } name && Regex.IsMatch(name, "Season([0-9]+)$");
+
     private static int GetVersionValue(ClientVersion clientVersion)
     {
         return (clientVersion.Season * 100) + clientVersion.Episode;
@@ -177,6 +180,13 @@ public sealed class PacketAnalyzer : IDisposable
                 return int.Parse(match.Groups[1].Value);
             }
 
+            // E.g. "AddNpcsToScopeSeason2" is the definition of season 2 (version 200).
+            var seasonMatch = Regex.Match(name, "Season([0-9]+)$");
+            if (seasonMatch.Success)
+            {
+                return int.Parse(seasonMatch.Groups[1].Value) * 100;
+            }
+
             return DefaultVersionValue;
         }
 
@@ -203,6 +213,17 @@ public sealed class PacketAnalyzer : IDisposable
         if (filteredDefinitions.FirstOrDefault(d => d.Version == clientVersionValue) is { Definition: { Name: { } } } exactMatch)
         {
             return (exactMatch.Definition, exactMatch.Owner);
+        }
+
+        // A definition of a season (e.g. "...Season2") only applies to exactly that season, not to later versions.
+        if (filteredDefinitions.Any(d => !IsSeasonSpecific(d.Definition)))
+        {
+            filteredDefinitions.RemoveAll(d => IsSeasonSpecific(d.Definition));
+        }
+
+        if (filteredDefinitions.Count == 1)
+        {
+            return (filteredDefinitions[0].Definition, filteredDefinitions[0].Owner);
         }
 
         var sameLengthPackets = filteredDefinitions.Where(d => d.Definition.Length == packet.Size).ToList();

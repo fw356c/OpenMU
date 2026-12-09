@@ -1255,4 +1255,139 @@ Extensiones de inventario: {18}</value>
   <data name="MossMerchantRareReward" xml:space="preserve">
     <value>¡{0} ha ganado un objeto raro de Moss el Jugador!</value>
   </data>
+  <data name="VipGranted" xml:space="preserve">
+    <value>{0} es VIP hasta {1}.</value>
+  </data>
+  <data name="VipStatus" xml:space="preserve">
+    <value>Tu VIP vale hasta {0}.</value>
+  </data>
+  <data name="NotVip" xml:space="preserve">
+    <value>Tu cuenta no es VIP.</value>
+  </data>
+  <data name="InvalidVipDays" xml:space="preserve">
+    <value>El número de días debe ser al menos 1.</value>
+  </data>
+  <data name="AutoStatTurnedOn" xml:space="preserve">
+    <value>Puntos automáticos: {0} hasta {1}.</value>
+  </data>
+  <data name="AutoStatTurnedOff" xml:space="preserve">
+    <value>Puntos automáticos de {0} desactivados.</value>
+  </data>
+  <data name="AutoStatTargetReached" xml:space="preserve">
+    <value>{0} llegó a {1}.</value>
+  </data>
+  <data name="AutoStatAlreadyReached" xml:space="preserve">
+    <value>{0} ya está en {1}, que no es menor que {2}. Elige un valor mayor.</value>
+  </data>
+  <data name="AutoResetTurnedOn" xml:space="preserve">
+    <value>Reset automático activado. Tu personaje se resetea en el nivel {0}. Experiencia -25% mientras esté activado.</value>
+  </data>
+  <data name="AutoResetTurnedOff" xml:space="preserve">
+    <value>Reset automático desactivado.</value>
+  </data>
+  <data name="AutoResetFailed" xml:space="preserve">
+    <value>El reset automático falló y fue desactivado.</value>
+  </data>
+  <data name="JewelBankDisabled" xml:space="preserve">
+    <value>El cofre de joyas está desactivado.</value>
+  </data>
+  <data name="JewelBankNotPossibleNow" xml:space="preserve">
+    <value>El cofre de joyas no se puede usar ahora.</value>
+  </data>
+  <data name="JewelBankUnknownJewel" xml:space="preserve">
+    <value>La joya {0} no se puede guardar en el cofre de joyas.</value>
+  </data>
+  <data name="JewelBankNothingToDeposit" xml:space="preserve">
+    <value>No hay joyas de ese tipo en tu inventario.</value>
+  </data>
+  <data name="JewelBankNotEnoughJewels" xml:space="preserve">
+    <value>El cofre de joyas tiene solo {0} de esas joyas.</value>
+  </data>
+  <data name="JewelBankInventoryFull" xml:space="preserve">
+    <value>Tu inventario está lleno. Las demás joyas quedan en el cofre de joyas.</value>
+  </data>
+  <data name="RouletteDisabled" xml:space="preserve">
+    <value>La ruleta está desactivada.</value>
+  </data>
+  <data name="RouletteNoCoin" xml:space="preserve">
+    <value>Necesitas una Lucky Coin para girar la ruleta.</value>
+  </data>
+  <data name="RouletteInventoryFull" xml:space="preserve">
+    <value>Tu inventario está lleno. Libera espacio para el premio y gira de nuevo.</value>
+  </data>
+  <data name="RouletteWon" xml:space="preserve">
+    <value>Ruleta: ¡ganaste {0} +{1}!</value>
+  </data>
+  <data name="PartyCodeSet" xml:space="preserve">
+    <value>Código de party definido: {0}. Los demás entran en tu party con /joinparty {0}.</value>
+  </data>
+  <data name="PartyCodeRemoved" xml:space="preserve">
+    <value>Tu código de party fue eliminado.</value>
+  </data>
+  <data name="PartyCodeInUse" xml:space="preserve">
+    <value>El código de party {0} ya lo usa otro jugador.</value>
+  </data>
+  <data name="PartyCodeNotFound" xml:space="preserve">
+    <value>Nadie en el juego definió el código de party {0}.</value>
+  </data>
+  <data name="PartyCodeAlreadyInParty" xml:space="preserve">
+    <value>Ya estás en una party. Sal de ella primero.</value>
+  </data>
+  <data name="PartyCodePartyFull" xml:space="preserve">
+    <value>La party está llena.</value>
+  </data>
+  <data name="ResetAutoUsage" xml:space="preserve">
+    <value>Usa /reset auto &lt;str&gt; &lt;agi&gt; &lt;vit&gt; &lt;ene&gt; [cmd], o /reset auto off.</value>
+  </data>
+  <data name="ResetAutoTurnedOn" xml:space="preserve">
+    <value>Reset automático activado en el nivel {0}, puntos hasta {1}. Experiencia -25% mientras esté activado.</value>
+  </data>
+  <data name="ReAddNotPossibleNow" xml:space="preserve">
+    <value>Los puntos no se pueden devolver ahora.</value>
+  </data>
+  <data name="ReAddNothingToGiveBack" xml:space="preserve">
+    <value>No hay puntos para devolver.</value>
+  </data>
+  <data name="ReAddNotEnoughMoney" xml:space="preserve">
+    <value>El comando cuesta {0} zen.</value>
+  </data>
+  <data name="ReAddDone" xml:space="preserve">
+    <value>Se devolvieron {0} puntos. Los puntos automáticos (/auto) fueron desactivados.</value>
+  </data>
+  <data name="AutoPickNotAvailable" xml:space="preserve">
+    <value>La recogida automática no está disponible.</value>
+  </data>
+  <data name="AutoPickUsage" xml:space="preserve">
+    <value>Usa /pick &lt;categoría&gt; para activarla o desactivarla, /pick off para todas. Categorías: {0}. Activas: {1}.</value>
+  </data>
+  <data name="AutoPickAllOff" xml:space="preserve">
+    <value>La recogida automática fue desactivada.</value>
+  </data>
+  <data name="AutoPickUnknownCategory" xml:space="preserve">
+    <value>Categoría {0} desconocida. Categorías: {1}.</value>
+  </data>
+  <data name="AutoPickCategoryOn" xml:space="preserve">
+    <value>Recogida automática de {0} activada.</value>
+  </data>
+  <data name="AutoPickCategoryOff" xml:space="preserve">
+    <value>Recogida automática de {0} desactivada.</value>
+  </data>
+  <data name="OfflineStoreNotOpen" xml:space="preserve">
+    <value>Abre tu tienda personal primero.</value>
+  </data>
+  <data name="OfflineStoreOnlyInSafezone" xml:space="preserve">
+    <value>La tienda offline solo es posible en la zona segura.</value>
+  </data>
+  <data name="OfflineStoreStarted" xml:space="preserve">
+    <value>Tu tienda queda abierta por {0} horas. Volver a entrar la cierra.</value>
+  </data>
+  <data name="DailyRewardAlreadyClaimed" xml:space="preserve">
+    <value>Ya recogiste la recompensa de hoy. Vuelve mañana.</value>
+  </data>
+  <data name="DailyRewardInventoryFull" xml:space="preserve">
+    <value>Libera espacio en el inventario para la recompensa.</value>
+  </data>
+  <data name="DailyRewardClaimed" xml:space="preserve">
+    <value>Recompensa del día: {0}.</value>
+  </data>
 </root>
