@@ -2756,4 +2756,106 @@
   <data name="ItemRainPlugIn_Description" xml:space="preserve">
     <value>Lots of items drop around a place, each some seconds after the start, and every player can pick them up.</value>
   </data>
+  <data name="PvpEventConfiguration_MapNumber_Name" xml:space="preserve">
+    <value>Map number</value>
+  </data>
+  <data name="PvpEventConfiguration_X1_Name" xml:space="preserve">
+    <value>Area X1</value>
+  </data>
+  <data name="PvpEventConfiguration_Y1_Name" xml:space="preserve">
+    <value>Area Y1</value>
+  </data>
+  <data name="PvpEventConfiguration_X2_Name" xml:space="preserve">
+    <value>Area X2</value>
+  </data>
+  <data name="PvpEventConfiguration_Y2_Name" xml:space="preserve">
+    <value>Area Y2</value>
+  </data>
+  <data name="PvpEventConfiguration_MinimumLevel_Name" xml:space="preserve">
+    <value>Minimum level</value>
+  </data>
+  <data name="PvpEventConfiguration_MinimumParticipants_Name" xml:space="preserve">
+    <value>Minimum participants</value>
+  </data>
+  <data name="PvpEventConfiguration_Rewards_Name" xml:space="preserve">
+    <value>Rewards</value>
+  </data>
+  <data name="TeamVsTeamPlugIn_Name" xml:space="preserve">
+    <value>PvP event: team vs team</value>
+  </data>
+  <data name="TeamVsTeamPlugIn_Description" xml:space="preserve">
+    <value>The participants fight in two teams; the players of the team with more kills win.</value>
+  </data>
+  <data name="ArenaConfiguration_Winners_Name" xml:space="preserve">
+    <value>Winners</value>
+  </data>
+  <data name="ArenaConfiguration_Days_Name" xml:space="preserve">
+    <value>Days of the week (empty for every day)</value>
+  </data>
+  <data name="ArenaConfiguration_RoundClasses_Name" xml:space="preserve">
+    <value>Classes of the rounds</value>
+  </data>
+  <data name="ArenaPlugIn_Name" xml:space="preserve">
+    <value>PvP event: survivor arena</value>
+  </data>
+  <data name="ArenaPlugIn_Description" xml:space="preserve">
+    <value>Every participant fights against everybody; the players with the most kills win.</value>
+  </data>
+  <data name="ClassArenaPlugIn_Name" xml:space="preserve">
+    <value>PvP event: class arenas</value>
+  </data>
+  <data name="ClassArenaPlugIn_Description" xml:space="preserve">
+    <value>Like the survivor arena, but each round is only for one class.</value>
+  </data>
+  <data name="TeamVsTeamChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /tvt</value>
+  </data>
+  <data name="TeamVsTeamChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Registers for the team vs team event while it's announced.</value>
+  </data>
+  <data name="ArenaChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /arena</value>
+  </data>
+  <data name="ArenaChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Registers for the survivor arena while it's announced.</value>
+  </data>
+  <data name="ClassArenaChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /arenaclasse</value>
+  </data>
+  <data name="ClassArenaChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Registers for the class arena while it's announced.</value>
+  </data>
+  <data name="KingOfMuConfiguration_MapNumber_Name" xml:space="preserve">
+    <value>Map number</value>
+  </data>
+  <data name="KingOfMuConfiguration_X_Name" xml:space="preserve">
+    <value>Throne X</value>
+  </data>
+  <data name="KingOfMuConfiguration_Y_Name" xml:space="preserve">
+    <value>Throne Y</value>
+  </data>
+  <data name="KingOfMuConfiguration_Range_Name" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="KingOfMuConfiguration_MinimumGuildMembers_Name" xml:space="preserve">
+    <value>Minimum guild members</value>
+  </data>
+  <data name="KingOfMuConfiguration_GuildRewards_Name" xml:space="preserve">
+    <value>Rewards of the guild members</value>
+  </data>
+  <data name="KingOfMuConfiguration_PlayerRewards_Name" xml:space="preserve">
+    <value>Rewards of the best three players</value>
+  </data>
+  <data name="KingOfMuPlugIn_Name" xml:space="preserve">
+    <value>PvP event: king of MU</value>
+  </data>
+  <data name="KingOfMuPlugIn_Description" xml:space="preserve">
+    <value>Guilds take the throne with /rei; the guild which held it longest wins.</value>
+  </data>
+  <data name="KingOfMuChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /rei</value>
+  </data>
+  <data name="KingOfMuChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Takes the throne of the king of MU for the guild of the player.</value>
+  </data>
 </root>

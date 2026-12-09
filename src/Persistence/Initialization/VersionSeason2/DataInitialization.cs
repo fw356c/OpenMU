@@ -19,6 +19,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.GameLogic.PlugIns.DailyReward;
 using MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
+using MUnique.OpenMU.GameLogic.PlugIns.PvpEvents;
 using MUnique.OpenMU.GameLogic.PlugIns.StartItems;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Network.PlugIns;
@@ -160,7 +161,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         }
 
         var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Append(typeof(ReAddChatCommandPlugIn)).Append(typeof(AutoPickPlugIn)).Append(typeof(AutoPickChatCommandPlugIn)).Append(typeof(OfflineStoreChatCommandPlugIn)).Append(typeof(DailyRewardChatCommandPlugIn)).Append(typeof(QuizPlugIn)).Append(typeof(QuizAnswerChatCommandPlugIn)).Append(typeof(OnlineLotteryPlugIn)).Append(typeof(ItemRainPlugIn)).Select(type => type.GUID).ToHashSet();
+        var activePlugIns = AddStatChatCommands.Append(typeof(MuHelperFeaturePlugIn)).Append(typeof(ResetFeaturePlugIn)).Append(typeof(ResetExperiencePlugIn)).Append(typeof(StartItemsPlugIn)).Append(typeof(ReAddChatCommandPlugIn)).Append(typeof(AutoPickPlugIn)).Append(typeof(AutoPickChatCommandPlugIn)).Append(typeof(OfflineStoreChatCommandPlugIn)).Append(typeof(DailyRewardChatCommandPlugIn)).Append(typeof(QuizPlugIn)).Append(typeof(QuizAnswerChatCommandPlugIn)).Append(typeof(OnlineLotteryPlugIn)).Append(typeof(ItemRainPlugIn)).Append(typeof(TeamVsTeamPlugIn)).Append(typeof(TeamVsTeamChatCommandPlugIn)).Append(typeof(ArenaPlugIn)).Append(typeof(ArenaChatCommandPlugIn)).Append(typeof(ClassArenaPlugIn)).Append(typeof(ClassArenaChatCommandPlugIn)).Append(typeof(KingOfMuPlugIn)).Append(typeof(KingOfMuChatCommandPlugIn)).Select(type => type.GUID).ToHashSet();
         var inactivePlugIns = FeaturesOfLaterSeasons.Select(type => type.GUID).ToHashSet();
         foreach (var plugInConfiguration in gameConfiguration.PlugInConfigurations)
         {

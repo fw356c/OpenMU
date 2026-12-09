@@ -1435,4 +1435,70 @@ Inventory Extensions: {18}</value>
   <data name="ItemRainEnded" xml:space="preserve">
     <value>The item rain ended.</value>
   </data>
+  <data name="PvpEventRegistrationClosed" xml:space="preserve">
+    <value>The registration of {0} isn't open.</value>
+  </data>
+  <data name="PvpEventCannotTakePart" xml:space="preserve">
+    <value>You can't take part in {0}.</value>
+  </data>
+  <data name="PvpEventAlreadyRegistered" xml:space="preserve">
+    <value>You're already registered for {0}.</value>
+  </data>
+  <data name="PvpEventRegistered" xml:space="preserve">
+    <value>You're registered for {0}. Wait for the start.</value>
+  </data>
+  <data name="PvpEventStartsSoon" xml:space="preserve">
+    <value>{0} starts in {1} minute(s). Register with {2}.</value>
+  </data>
+  <data name="PvpEventCancelled" xml:space="preserve">
+    <value>{0} was cancelled: not enough participants.</value>
+  </data>
+  <data name="PvpEventStarted" xml:space="preserve">
+    <value>{0} started with {1} participants!</value>
+  </data>
+  <data name="TeamVsTeamScore" xml:space="preserve">
+    <value>TvT: blue {0} x {1} red.</value>
+  </data>
+  <data name="TeamVsTeamDraw" xml:space="preserve">
+    <value>TvT ended in a draw: {0} x {1}.</value>
+  </data>
+  <data name="TeamVsTeamBlueWins" xml:space="preserve">
+    <value>TvT: the blue team wins, {0} x {1}!</value>
+  </data>
+  <data name="TeamVsTeamRedWins" xml:space="preserve">
+    <value>TvT: the red team wins, {1} x {0}!</value>
+  </data>
+  <data name="ArenaNoWinner" xml:space="preserve">
+    <value>{0} ended without a winner.</value>
+  </data>
+  <data name="ArenaRank" xml:space="preserve">
+    <value>{0}: {1}. place {2} with {3} kills.</value>
+  </data>
+  <data name="KingOfMuNotRunning" xml:space="preserve">
+    <value>The king of MU isn't running.</value>
+  </data>
+  <data name="KingOfMuWrongPlace" xml:space="preserve">
+    <value>Stand on the throne ({0}, {1}) as a guild member to take it.</value>
+  </data>
+  <data name="KingOfMuGuildTooSmall" xml:space="preserve">
+    <value>Your guild needs at least {0} members.</value>
+  </data>
+  <data name="KingOfMuThroneTaken" xml:space="preserve">
+    <value>{0} took the throne for the guild {1}!</value>
+  </data>
+  <data name="KingOfMuStartsSoon" xml:space="preserve">
+    <value>The king of MU starts in {0} minute(s). The throne is in Devias ({1}, {2}).</value>
+  </data>
+  <data name="KingOfMuStarted" xml:space="preserve">
+    <value>The king of MU started! Take the throne with /rei.</value>
+  </data>
+  <data name="KingOfMuGuildWins" xml:space="preserve">
+    <value>The guild {0} is the king of MU with {1} minutes!</value>
+  </data>
+  <data name="KingOfMuNoWinner" xml:space="preserve">
+    <value>Nobody took the throne of the king of MU.</value>
+  </data>
+  <data name="KingOfMuPlayerRank" xml:space="preserve">
+    <value>King of MU: {0}. {1} with {2} captures.</value>
+  </data>
 </root>

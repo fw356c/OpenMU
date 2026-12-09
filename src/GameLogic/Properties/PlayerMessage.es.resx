@@ -1435,4 +1435,70 @@ Extensiones de inventario: {18}</value>
   <data name="ItemRainEnded" xml:space="preserve">
     <value>La lluvia de objetos terminó.</value>
   </data>
+  <data name="PvpEventRegistrationClosed" xml:space="preserve">
+    <value>Las inscripciones de {0} no están abiertas.</value>
+  </data>
+  <data name="PvpEventCannotTakePart" xml:space="preserve">
+    <value>No puedes participar en {0}.</value>
+  </data>
+  <data name="PvpEventAlreadyRegistered" xml:space="preserve">
+    <value>Ya estás inscrito en {0}.</value>
+  </data>
+  <data name="PvpEventRegistered" xml:space="preserve">
+    <value>Estás inscrito en {0}. Espera el inicio.</value>
+  </data>
+  <data name="PvpEventStartsSoon" xml:space="preserve">
+    <value>{0} empieza en {1} minuto(s). Inscríbete con {2}.</value>
+  </data>
+  <data name="PvpEventCancelled" xml:space="preserve">
+    <value>{0} fue cancelado: no hay suficientes participantes.</value>
+  </data>
+  <data name="PvpEventStarted" xml:space="preserve">
+    <value>¡{0} empezó con {1} participantes!</value>
+  </data>
+  <data name="TeamVsTeamScore" xml:space="preserve">
+    <value>TvT: azul {0} x {1} rojo.</value>
+  </data>
+  <data name="TeamVsTeamDraw" xml:space="preserve">
+    <value>El TvT terminó empatado: {0} x {1}.</value>
+  </data>
+  <data name="TeamVsTeamBlueWins" xml:space="preserve">
+    <value>TvT: ¡ganó el equipo azul, {0} x {1}!</value>
+  </data>
+  <data name="TeamVsTeamRedWins" xml:space="preserve">
+    <value>TvT: ¡ganó el equipo rojo, {1} x {0}!</value>
+  </data>
+  <data name="ArenaNoWinner" xml:space="preserve">
+    <value>{0} terminó sin ganador.</value>
+  </data>
+  <data name="ArenaRank" xml:space="preserve">
+    <value>{0}: {1}º puesto {2} con {3} muertes.</value>
+  </data>
+  <data name="KingOfMuNotRunning" xml:space="preserve">
+    <value>El Rey de MU no está en curso.</value>
+  </data>
+  <data name="KingOfMuWrongPlace" xml:space="preserve">
+    <value>Párate en el trono ({0}, {1}) siendo miembro de un gremio para tomarlo.</value>
+  </data>
+  <data name="KingOfMuGuildTooSmall" xml:space="preserve">
+    <value>Tu gremio necesita al menos {0} miembros.</value>
+  </data>
+  <data name="KingOfMuThroneTaken" xml:space="preserve">
+    <value>¡{0} tomó el trono para el gremio {1}!</value>
+  </data>
+  <data name="KingOfMuStartsSoon" xml:space="preserve">
+    <value>El Rey de MU empieza en {0} minuto(s). El trono está en Devias ({1}, {2}).</value>
+  </data>
+  <data name="KingOfMuStarted" xml:space="preserve">
+    <value>¡El Rey de MU empezó! Toma el trono con /rei.</value>
+  </data>
+  <data name="KingOfMuGuildWins" xml:space="preserve">
+    <value>¡El gremio {0} es el Rey de MU con {1} minutos!</value>
+  </data>
+  <data name="KingOfMuNoWinner" xml:space="preserve">
+    <value>Nadie tomó el trono del Rey de MU.</value>
+  </data>
+  <data name="KingOfMuPlayerRank" xml:space="preserve">
+    <value>Rey de MU: {0}º {1} con {2} capturas.</value>
+  </data>
 </root>

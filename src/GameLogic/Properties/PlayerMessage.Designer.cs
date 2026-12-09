@@ -3933,5 +3933,203 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ItemRainEnded", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The registration of {0} isn&#x27;t open..
+        /// </summary>
+        public static string PvpEventRegistrationClosed {
+            get {
+                return ResourceManager.GetString("PvpEventRegistrationClosed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can&#x27;t take part in {0}..
+        /// </summary>
+        public static string PvpEventCannotTakePart {
+            get {
+                return ResourceManager.GetString("PvpEventCannotTakePart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You&#x27;re already registered for {0}..
+        /// </summary>
+        public static string PvpEventAlreadyRegistered {
+            get {
+                return ResourceManager.GetString("PvpEventAlreadyRegistered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You&#x27;re registered for {0}. Wait for the start..
+        /// </summary>
+        public static string PvpEventRegistered {
+            get {
+                return ResourceManager.GetString("PvpEventRegistered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} starts in {1} minute(s). Register with {2}..
+        /// </summary>
+        public static string PvpEventStartsSoon {
+            get {
+                return ResourceManager.GetString("PvpEventStartsSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} was cancelled: not enough participants..
+        /// </summary>
+        public static string PvpEventCancelled {
+            get {
+                return ResourceManager.GetString("PvpEventCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} started with {1} participants!.
+        /// </summary>
+        public static string PvpEventStarted {
+            get {
+                return ResourceManager.GetString("PvpEventStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TvT: blue {0} x {1} red..
+        /// </summary>
+        public static string TeamVsTeamScore {
+            get {
+                return ResourceManager.GetString("TeamVsTeamScore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TvT ended in a draw: {0} x {1}..
+        /// </summary>
+        public static string TeamVsTeamDraw {
+            get {
+                return ResourceManager.GetString("TeamVsTeamDraw", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TvT: the blue team wins, {0} x {1}!.
+        /// </summary>
+        public static string TeamVsTeamBlueWins {
+            get {
+                return ResourceManager.GetString("TeamVsTeamBlueWins", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TvT: the red team wins, {1} x {0}!.
+        /// </summary>
+        public static string TeamVsTeamRedWins {
+            get {
+                return ResourceManager.GetString("TeamVsTeamRedWins", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ended without a winner..
+        /// </summary>
+        public static string ArenaNoWinner {
+            get {
+                return ResourceManager.GetString("ArenaNoWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}. place {2} with {3} kills..
+        /// </summary>
+        public static string ArenaRank {
+            get {
+                return ResourceManager.GetString("ArenaRank", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The king of MU isn&#x27;t running..
+        /// </summary>
+        public static string KingOfMuNotRunning {
+            get {
+                return ResourceManager.GetString("KingOfMuNotRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stand on the throne ({0}, {1}) as a guild member to take it..
+        /// </summary>
+        public static string KingOfMuWrongPlace {
+            get {
+                return ResourceManager.GetString("KingOfMuWrongPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your guild needs at least {0} members..
+        /// </summary>
+        public static string KingOfMuGuildTooSmall {
+            get {
+                return ResourceManager.GetString("KingOfMuGuildTooSmall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} took the throne for the guild {1}!.
+        /// </summary>
+        public static string KingOfMuThroneTaken {
+            get {
+                return ResourceManager.GetString("KingOfMuThroneTaken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The king of MU starts in {0} minute(s). The throne is in Devias ({1}, {2})..
+        /// </summary>
+        public static string KingOfMuStartsSoon {
+            get {
+                return ResourceManager.GetString("KingOfMuStartsSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The king of MU started! Take the throne with /rei..
+        /// </summary>
+        public static string KingOfMuStarted {
+            get {
+                return ResourceManager.GetString("KingOfMuStarted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The guild {0} is the king of MU with {1} minutes!.
+        /// </summary>
+        public static string KingOfMuGuildWins {
+            get {
+                return ResourceManager.GetString("KingOfMuGuildWins", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nobody took the throne of the king of MU..
+        /// </summary>
+        public static string KingOfMuNoWinner {
+            get {
+                return ResourceManager.GetString("KingOfMuNoWinner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to King of MU: {0}. {1} with {2} captures..
+        /// </summary>
+        public static string KingOfMuPlayerRank {
+            get {
+                return ResourceManager.GetString("KingOfMuPlayerRank", resourceCulture);
+            }
+        }
     }
 }

@@ -10058,5 +10058,311 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ItemRainPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map number.
+        /// </summary>
+        public static string PvpEventConfiguration_MapNumber_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_MapNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area X1.
+        /// </summary>
+        public static string PvpEventConfiguration_X1_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_X1_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area Y1.
+        /// </summary>
+        public static string PvpEventConfiguration_Y1_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_Y1_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area X2.
+        /// </summary>
+        public static string PvpEventConfiguration_X2_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_X2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area Y2.
+        /// </summary>
+        public static string PvpEventConfiguration_Y2_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_Y2_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum level.
+        /// </summary>
+        public static string PvpEventConfiguration_MinimumLevel_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_MinimumLevel_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum participants.
+        /// </summary>
+        public static string PvpEventConfiguration_MinimumParticipants_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_MinimumParticipants_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewards.
+        /// </summary>
+        public static string PvpEventConfiguration_Rewards_Name {
+            get {
+                return ResourceManager.GetString("PvpEventConfiguration_Rewards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PvP event: team vs team.
+        /// </summary>
+        public static string TeamVsTeamPlugIn_Name {
+            get {
+                return ResourceManager.GetString("TeamVsTeamPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The participants fight in two teams; the players of the team with more kills win..
+        /// </summary>
+        public static string TeamVsTeamPlugIn_Description {
+            get {
+                return ResourceManager.GetString("TeamVsTeamPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Winners.
+        /// </summary>
+        public static string ArenaConfiguration_Winners_Name {
+            get {
+                return ResourceManager.GetString("ArenaConfiguration_Winners_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Days of the week (empty for every day).
+        /// </summary>
+        public static string ArenaConfiguration_Days_Name {
+            get {
+                return ResourceManager.GetString("ArenaConfiguration_Days_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Classes of the rounds.
+        /// </summary>
+        public static string ArenaConfiguration_RoundClasses_Name {
+            get {
+                return ResourceManager.GetString("ArenaConfiguration_RoundClasses_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PvP event: survivor arena.
+        /// </summary>
+        public static string ArenaPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ArenaPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every participant fights against everybody; the players with the most kills win..
+        /// </summary>
+        public static string ArenaPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ArenaPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PvP event: class arenas.
+        /// </summary>
+        public static string ClassArenaPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ClassArenaPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Like the survivor arena, but each round is only for one class..
+        /// </summary>
+        public static string ClassArenaPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ClassArenaPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /tvt.
+        /// </summary>
+        public static string TeamVsTeamChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("TeamVsTeamChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registers for the team vs team event while it&#x27;s announced..
+        /// </summary>
+        public static string TeamVsTeamChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("TeamVsTeamChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /arena.
+        /// </summary>
+        public static string ArenaChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ArenaChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registers for the survivor arena while it&#x27;s announced..
+        /// </summary>
+        public static string ArenaChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ArenaChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /arenaclasse.
+        /// </summary>
+        public static string ClassArenaChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ClassArenaChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registers for the class arena while it&#x27;s announced..
+        /// </summary>
+        public static string ClassArenaChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ClassArenaChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Map number.
+        /// </summary>
+        public static string KingOfMuConfiguration_MapNumber_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_MapNumber_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Throne X.
+        /// </summary>
+        public static string KingOfMuConfiguration_X_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_X_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Throne Y.
+        /// </summary>
+        public static string KingOfMuConfiguration_Y_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_Y_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Range.
+        /// </summary>
+        public static string KingOfMuConfiguration_Range_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_Range_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum guild members.
+        /// </summary>
+        public static string KingOfMuConfiguration_MinimumGuildMembers_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_MinimumGuildMembers_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewards of the guild members.
+        /// </summary>
+        public static string KingOfMuConfiguration_GuildRewards_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_GuildRewards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewards of the best three players.
+        /// </summary>
+        public static string KingOfMuConfiguration_PlayerRewards_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuConfiguration_PlayerRewards_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PvP event: king of MU.
+        /// </summary>
+        public static string KingOfMuPlugIn_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guilds take the throne with /rei; the guild which held it longest wins..
+        /// </summary>
+        public static string KingOfMuPlugIn_Description {
+            get {
+                return ResourceManager.GetString("KingOfMuPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /rei.
+        /// </summary>
+        public static string KingOfMuChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("KingOfMuChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takes the throne of the king of MU for the guild of the player..
+        /// </summary>
+        public static string KingOfMuChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("KingOfMuChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
