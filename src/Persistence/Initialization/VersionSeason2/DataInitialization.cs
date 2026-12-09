@@ -210,6 +210,10 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
             storeItem.Durability = storeItem.Definition!.Durability;
         }
 
+        // The drops of the monsters, the items of the box of luck and the item rewards of blood castle, chaos castle and
+        // devil square, as configured on the same server. They replace the drops of this initialization for the same items.
+        await DropImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 }

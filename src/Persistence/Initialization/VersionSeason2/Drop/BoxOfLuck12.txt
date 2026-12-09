@@ -1,0 +1,227 @@
+3
+//Index   DropRate   DropInventory
+0         10000      0
+end
+
+4
+//Index   Section   SectionRate   MoneyAmount   OptionValue   DW   DK   FE   MG   DL   SU   RF
+// Sec 5 = Grade 1 exc (89%), Sec 6 = Grade 2 exc (10%), Sec 7 = Grade 3 exc (1%)
+0         5         8900          0             0             1    1    1    1    1    1    1
+0         6         1000          0             0             1    1    1    1    1    1    1
+0         7         100           0             0             1    1    1    1    1    1    1
+end
+
+5
+//Index   Level   Grade   Option0   Option1   Option2   Option3   Option4   Option5   Option6   Duration   Comment
+// Option0=11(lvl0) Option1=13(skill50%) Option2=13(luck50%) Option3=19(add50%) Option4=*(by grade) Option5=11 Option6=11
+// === Weapons ===
+17        0       1       11        13        13        19        *         11        11        0          //Dark Breaker
+18        0       1       11        13        13        19        *         11        11        0          //Thunder Blade
+20        0       1       11        13        13        19        *         11        11        0          //Knight Blade
+21        0       1       11        13        13        19        *         11        11        0          //Dark Reign Blade
+24        0       1       11        13        13        19        *         11        11        0          //Daybreak
+25        0       1       11        13        13        19        *         11        11        0          //Sword Dancer
+1036      0       1       11        13        13        19        *         11        11        0          //Great Lord Scepter
+1039      0       1       11        13        13        19        *         11        11        0          //Shining Scepter
+1546      0       1       11        13        13        19        *         11        11        0          //Dragon Spear
+2067      0       1       11        13        13        19        *         11        11        0          //Great Reign Crossbow
+2068      0       1       11        13        13        19        *         11        11        0          //Arrow Viper Bow
+2070      0       1       11        13        13        19        *         11        11        0          //Albatross Bow
+2573      0       1       11        13        13        19        *         11        11        0          //Platina Staff
+2578      0       1       11        13        13        19        *         11        11        0          //Demonic Stick
+// === Shields ===
+3085      0       1       11        11        13        19        *         11        11        0          //Dragon Shield
+3087      0       1       11        11        13        19        *         11        11        0          //Grand Soul Shield
+// === Helmets ===
+3601      0       1       11        11        13        19        *         11        11        0          //Dark Phoenix Helm
+3605      0       1       11        11        13        19        *         11        11        0          //Great Dragon Helm
+3606      0       1       11        11        13        19        *         11        11        0          //Dark Soul Helm
+3608      0       1       11        11        13        19        *         11        11        0          //Red Spirit Helm
+3612      0       1       11        11        13        19        *         11        11        0          //Dark Master Mask
+3622      0       1       11        11        13        19        *         11        11        0          //Glorious Mask
+3626      0       1       11        11        13        19        *         11        11        0          //Demonic Helm
+// === Armors ===
+4113      0       1       11        11        13        19        *         11        11        0          //Dark Phoenix Armor
+4117      0       1       11        11        13        19        *         11        11        0          //Great Dragon Armor
+4118      0       1       11        11        13        19        *         11        11        0          //Dark Soul Armor
+4119      0       1       11        11        13        19        *         11        11        0          //Hurricane Armor
+4124      0       1       11        11        13        19        *         11        11        0          //Dark Master Armor
+4134      0       1       11        11        13        19        *         11        11        0          //Glorious Armor
+4138      0       1       11        11        13        19        *         11        11        0          //Demonic Armor
+// === Pants ===
+4625      0       1       11        11        13        19        *         11        11        0          //Dark Phoenix Pants
+4629      0       1       11        11        13        19        *         11        11        0          //Great Dragon Pants
+4630      0       1       11        11        13        19        *         11        11        0          //Dark Soul Pants
+4631      0       1       11        11        13        19        *         11        11        0          //Hurricane Pants
+4632      0       1       11        11        13        19        *         11        11        0          //Red Spirit Pants
+4636      0       1       11        11        13        19        *         11        11        0          //Dark Master Pants
+4646      0       1       11        11        13        19        *         11        11        0          //Glorious Pants
+4650      0       1       11        11        13        19        *         11        11        0          //Demonic Pants
+// === Gloves ===
+5137      0       1       11        11        13        19        *         11        11        0          //Dark Phoenix Gloves
+5141      0       1       11        11        13        19        *         11        11        0          //Great Dragon Gloves
+5142      0       1       11        11        13        19        *         11        11        0          //Dark Soul Gloves
+5143      0       1       11        11        13        19        *         11        11        0          //Hurricane Gloves
+5144      0       1       11        11        13        19        *         11        11        0          //Red Spirit Gloves
+5148      0       1       11        11        13        19        *         11        11        0          //Dark Master Gloves
+5158      0       1       11        11        13        19        *         11        11        0          //Glorious Gloves
+5162      0       1       11        11        13        19        *         11        11        0          //Demonic Gloves
+// === Boots ===
+5649      0       1       11        11        13        19        *         11        11        0          //Dark Phoenix Boots
+5653      0       1       11        11        13        19        *         11        11        0          //Great Dragon Boots
+5654      0       1       11        11        13        19        *         11        11        0          //Dark Soul Boots
+5655      0       1       11        11        13        19        *         11        11        0          //Hurricane Boots
+5656      0       1       11        11        13        19        *         11        11        0          //Red Spirit Boots
+5660      0       1       11        11        13        19        *         11        11        0          //Dark Master Boots
+5670      0       1       11        11        13        19        *         11        11        0          //Glorious Boots
+5674      0       1       11        11        13        19        *         11        11        0          //Demonic Boots
+2577	0	1	11	13	13	19	*	11	11	0	//Ancient Stick (SU)
+3625	0	1	11	11	13	19	*	11	11	0	//Ancient Helm (SU)
+4137	0	1	11	11	13	19	*	11	11	0	//Ancient Armor (SU)
+4649	0	1	11	11	13	19	*	11	11	0	//Ancient Pants (SU)
+5161	0	1	11	11	13	19	*	11	11	0	//Ancient Gloves (SU)
+5673	0	1	11	11	13	19	*	11	11	0	//Ancient Boots (SU)
+33	0	1	11	13	13	19	*	11	11	0	//Holly Storm Claws (RF)
+3644	0	1	11	11	13	19	*	11	11	0	//Storm Hard Helm (RF)
+4156	0	1	11	11	13	19	*	11	11	0	//Storm Hard Armor (RF)
+4668	0	1	11	11	13	19	*	11	11	0	//Storm Hard Pants (RF)
+5692	0	1	11	11	13	19	*	11	11	0	//Storm Hard Boots (RF)
+end
+
+6
+//Index   Level   Grade   Option0   Option1   Option2   Option3   Option4   Option5   Option6   Duration   Comment
+17        0       2       11        13        13        19        *         11        11        0          //Dark Breaker
+18        0       2       11        13        13        19        *         11        11        0          //Thunder Blade
+20        0       2       11        13        13        19        *         11        11        0          //Knight Blade
+21        0       2       11        13        13        19        *         11        11        0          //Dark Reign Blade
+24        0       2       11        13        13        19        *         11        11        0          //Daybreak
+25        0       2       11        13        13        19        *         11        11        0          //Sword Dancer
+1036      0       2       11        13        13        19        *         11        11        0          //Great Lord Scepter
+1039      0       2       11        13        13        19        *         11        11        0          //Shining Scepter
+1546      0       2       11        13        13        19        *         11        11        0          //Dragon Spear
+2067      0       2       11        13        13        19        *         11        11        0          //Great Reign Crossbow
+2068      0       2       11        13        13        19        *         11        11        0          //Arrow Viper Bow
+2070      0       2       11        13        13        19        *         11        11        0          //Albatross Bow
+2573      0       2       11        13        13        19        *         11        11        0          //Platina Staff
+2578      0       2       11        13        13        19        *         11        11        0          //Demonic Stick
+3085      0       2       11        11        13        19        *         11        11        0          //Dragon Shield
+3087      0       2       11        11        13        19        *         11        11        0          //Grand Soul Shield
+3601      0       2       11        11        13        19        *         11        11        0          //Dark Phoenix Helm
+3605      0       2       11        11        13        19        *         11        11        0          //Great Dragon Helm
+3606      0       2       11        11        13        19        *         11        11        0          //Dark Soul Helm
+3608      0       2       11        11        13        19        *         11        11        0          //Red Spirit Helm
+3612      0       2       11        11        13        19        *         11        11        0          //Dark Master Mask
+3622      0       2       11        11        13        19        *         11        11        0          //Glorious Mask
+3626      0       2       11        11        13        19        *         11        11        0          //Demonic Helm
+4113      0       2       11        11        13        19        *         11        11        0          //Dark Phoenix Armor
+4117      0       2       11        11        13        19        *         11        11        0          //Great Dragon Armor
+4118      0       2       11        11        13        19        *         11        11        0          //Dark Soul Armor
+4119      0       2       11        11        13        19        *         11        11        0          //Hurricane Armor
+4124      0       2       11        11        13        19        *         11        11        0          //Dark Master Armor
+4134      0       2       11        11        13        19        *         11        11        0          //Glorious Armor
+4138      0       2       11        11        13        19        *         11        11        0          //Demonic Armor
+4625      0       2       11        11        13        19        *         11        11        0          //Dark Phoenix Pants
+4629      0       2       11        11        13        19        *         11        11        0          //Great Dragon Pants
+4630      0       2       11        11        13        19        *         11        11        0          //Dark Soul Pants
+4631      0       2       11        11        13        19        *         11        11        0          //Hurricane Pants
+4632      0       2       11        11        13        19        *         11        11        0          //Red Spirit Pants
+4636      0       2       11        11        13        19        *         11        11        0          //Dark Master Pants
+4646      0       2       11        11        13        19        *         11        11        0          //Glorious Pants
+4650      0       2       11        11        13        19        *         11        11        0          //Demonic Pants
+5137      0       2       11        11        13        19        *         11        11        0          //Dark Phoenix Gloves
+5141      0       2       11        11        13        19        *         11        11        0          //Great Dragon Gloves
+5142      0       2       11        11        13        19        *         11        11        0          //Dark Soul Gloves
+5143      0       2       11        11        13        19        *         11        11        0          //Hurricane Gloves
+5144      0       2       11        11        13        19        *         11        11        0          //Red Spirit Gloves
+5148      0       2       11        11        13        19        *         11        11        0          //Dark Master Gloves
+5158      0       2       11        11        13        19        *         11        11        0          //Glorious Gloves
+5162      0       2       11        11        13        19        *         11        11        0          //Demonic Gloves
+5649      0       2       11        11        13        19        *         11        11        0          //Dark Phoenix Boots
+5653      0       2       11        11        13        19        *         11        11        0          //Great Dragon Boots
+5654      0       2       11        11        13        19        *         11        11        0          //Dark Soul Boots
+5655      0       2       11        11        13        19        *         11        11        0          //Hurricane Boots
+5656      0       2       11        11        13        19        *         11        11        0          //Red Spirit Boots
+5660      0       2       11        11        13        19        *         11        11        0          //Dark Master Boots
+5670      0       2       11        11        13        19        *         11        11        0          //Glorious Boots
+5674      0       2       11        11        13        19        *         11        11        0          //Demonic Boots
+2577	0	2	11	13	13	19	*	11	11	0	//Ancient Stick (SU)
+3625	0	2	11	11	13	19	*	11	11	0	//Ancient Helm (SU)
+4137	0	2	11	11	13	19	*	11	11	0	//Ancient Armor (SU)
+4649	0	2	11	11	13	19	*	11	11	0	//Ancient Pants (SU)
+5161	0	2	11	11	13	19	*	11	11	0	//Ancient Gloves (SU)
+5673	0	2	11	11	13	19	*	11	11	0	//Ancient Boots (SU)
+33	0	2	11	13	13	19	*	11	11	0	//Holly Storm Claws (RF)
+3644	0	2	11	11	13	19	*	11	11	0	//Storm Hard Helm (RF)
+4156	0	2	11	11	13	19	*	11	11	0	//Storm Hard Armor (RF)
+4668	0	2	11	11	13	19	*	11	11	0	//Storm Hard Pants (RF)
+5692	0	2	11	11	13	19	*	11	11	0	//Storm Hard Boots (RF)
+end
+
+7
+//Index   Level   Grade   Option0   Option1   Option2   Option3   Option4   Option5   Option6   Duration   Comment
+17        0       3       11        13        13        19        *         11        11        0          //Dark Breaker
+18        0       3       11        13        13        19        *         11        11        0          //Thunder Blade
+20        0       3       11        13        13        19        *         11        11        0          //Knight Blade
+21        0       3       11        13        13        19        *         11        11        0          //Dark Reign Blade
+24        0       3       11        13        13        19        *         11        11        0          //Daybreak
+25        0       3       11        13        13        19        *         11        11        0          //Sword Dancer
+1036      0       3       11        13        13        19        *         11        11        0          //Great Lord Scepter
+1039      0       3       11        13        13        19        *         11        11        0          //Shining Scepter
+1546      0       3       11        13        13        19        *         11        11        0          //Dragon Spear
+2067      0       3       11        13        13        19        *         11        11        0          //Great Reign Crossbow
+2068      0       3       11        13        13        19        *         11        11        0          //Arrow Viper Bow
+2070      0       3       11        13        13        19        *         11        11        0          //Albatross Bow
+2573      0       3       11        13        13        19        *         11        11        0          //Platina Staff
+2578      0       3       11        13        13        19        *         11        11        0          //Demonic Stick
+3085      0       3       11        11        13        19        *         11        11        0          //Dragon Shield
+3087      0       3       11        11        13        19        *         11        11        0          //Grand Soul Shield
+3601      0       3       11        11        13        19        *         11        11        0          //Dark Phoenix Helm
+3605      0       3       11        11        13        19        *         11        11        0          //Great Dragon Helm
+3606      0       3       11        11        13        19        *         11        11        0          //Dark Soul Helm
+3608      0       3       11        11        13        19        *         11        11        0          //Red Spirit Helm
+3612      0       3       11        11        13        19        *         11        11        0          //Dark Master Mask
+3622      0       3       11        11        13        19        *         11        11        0          //Glorious Mask
+3626      0       3       11        11        13        19        *         11        11        0          //Demonic Helm
+4113      0       3       11        11        13        19        *         11        11        0          //Dark Phoenix Armor
+4117      0       3       11        11        13        19        *         11        11        0          //Great Dragon Armor
+4118      0       3       11        11        13        19        *         11        11        0          //Dark Soul Armor
+4119      0       3       11        11        13        19        *         11        11        0          //Hurricane Armor
+4124      0       3       11        11        13        19        *         11        11        0          //Dark Master Armor
+4134      0       3       11        11        13        19        *         11        11        0          //Glorious Armor
+4138      0       3       11        11        13        19        *         11        11        0          //Demonic Armor
+4625      0       3       11        11        13        19        *         11        11        0          //Dark Phoenix Pants
+4629      0       3       11        11        13        19        *         11        11        0          //Great Dragon Pants
+4630      0       3       11        11        13        19        *         11        11        0          //Dark Soul Pants
+4631      0       3       11        11        13        19        *         11        11        0          //Hurricane Pants
+4632      0       3       11        11        13        19        *         11        11        0          //Red Spirit Pants
+4636      0       3       11        11        13        19        *         11        11        0          //Dark Master Pants
+4646      0       3       11        11        13        19        *         11        11        0          //Glorious Pants
+4650      0       3       11        11        13        19        *         11        11        0          //Demonic Pants
+5137      0       3       11        11        13        19        *         11        11        0          //Dark Phoenix Gloves
+5141      0       3       11        11        13        19        *         11        11        0          //Great Dragon Gloves
+5142      0       3       11        11        13        19        *         11        11        0          //Dark Soul Gloves
+5143      0       3       11        11        13        19        *         11        11        0          //Hurricane Gloves
+5144      0       3       11        11        13        19        *         11        11        0          //Red Spirit Gloves
+5148      0       3       11        11        13        19        *         11        11        0          //Dark Master Gloves
+5158      0       3       11        11        13        19        *         11        11        0          //Glorious Gloves
+5162      0       3       11        11        13        19        *         11        11        0          //Demonic Gloves
+5649      0       3       11        11        13        19        *         11        11        0          //Dark Phoenix Boots
+5653      0       3       11        11        13        19        *         11        11        0          //Great Dragon Boots
+5654      0       3       11        11        13        19        *         11        11        0          //Dark Soul Boots
+5655      0       3       11        11        13        19        *         11        11        0          //Hurricane Boots
+5656      0       3       11        11        13        19        *         11        11        0          //Red Spirit Boots
+5660      0       3       11        11        13        19        *         11        11        0          //Dark Master Boots
+5670      0       3       11        11        13        19        *         11        11        0          //Glorious Boots
+5674      0       3       11        11        13        19        *         11        11        0          //Demonic Boots
+2577	0	3	11	13	13	19	*	11	11	0	//Ancient Stick (SU)
+3625	0	3	11	11	13	19	*	11	11	0	//Ancient Helm (SU)
+4137	0	3	11	11	13	19	*	11	11	0	//Ancient Armor (SU)
+4649	0	3	11	11	13	19	*	11	11	0	//Ancient Pants (SU)
+5161	0	3	11	11	13	19	*	11	11	0	//Ancient Gloves (SU)
+5673	0	3	11	11	13	19	*	11	11	0	//Ancient Boots (SU)
+33	0	3	11	13	13	19	*	11	11	0	//Holly Storm Claws (RF)
+3644	0	3	11	11	13	19	*	11	11	0	//Storm Hard Helm (RF)
+4156	0	3	11	11	13	19	*	11	11	0	//Storm Hard Armor (RF)
+4668	0	3	11	11	13	19	*	11	11	0	//Storm Hard Pants (RF)
+5692	0	3	11	11	13	19	*	11	11	0	//Storm Hard Boots (RF)
+end

@@ -1,0 +1,9 @@
+0
+//EventName             DropZen   ItemDropRate   ItemDropCount   SetItemDropRate   ItemDropType   Fireworks	DropInventory	
+"Blood Castle 8"	1000      100		 4		 0		   0		  0		1
+end
+
+1
+//Section   Type   MinLevel   MaxLevel   Skill   Luck   Option   Excellent
+14          11     11         0          0       0      0        0
+end

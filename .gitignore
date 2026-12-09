@@ -335,3 +335,4 @@ captures/
 # The MonsterSetBase files (NPCs and spots) of the Season 2 data initialization.
 !src/Persistence/Initialization/VersionSeason2/MonsterSetBase/*.txt
 !src/Persistence/Initialization/VersionSeason2/Shop/*.txt
+!src/Persistence/Initialization/VersionSeason2/Drop/*.txt

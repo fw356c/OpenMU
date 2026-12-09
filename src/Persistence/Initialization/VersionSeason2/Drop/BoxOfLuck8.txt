@@ -1,0 +1,60 @@
+3
+//Index	DropRate	DropInventory
+0	10000	0
+end
+
+4
+//Index	Section	SectionRate	MoneyAmount	OptionValue	DW	DK	FE	MG	DL	SU	RF
+0	5	10000	0	0	1	1	1	1	1	1	1
+end
+
+5
+//Index	Level	Grade	Option0	Option1	Option2	Option3	Option4	Option5	Option6	Duration	Comment
+0	0	0	1	13	13	10	29	0	0	0	//Kris
+1	0	0	1	13	13	10	29	0	0	0	//Short Sword
+2	0	0	1	13	13	10	29	0	0	0	//Rapier
+512	0	0	1	13	13	10	29	0	0	0	//Small Axe
+513	0	0	1	13	13	10	29	0	0	0	//Hand Axe
+1024	0	0	1	13	13	10	29	0	0	0	//Mace
+1025	0	0	1	13	13	10	29	0	0	0	//Morning Star
+2048	0	0	1	13	13	10	29	0	0	0	//Short Bow
+2056	0	0	1	13	13	10	29	0	0	0	//Crossbow
+2560	0	0	1	13	13	10	29	0	0	0	//Skull Staff
+2561	0	0	1	13	13	10	29	0	0	0	//Angelic Staff
+2574	0	0	1	13	13	10	29	0	0	0	//Mystery Stick
+3072	0	0	1	13	13	10	29	0	0	0	//Small Shield
+3073	0	0	1	13	13	10	29	0	0	0	//Horn Shield
+3074	0	0	1	13	13	10	29	0	0	0	//Kite Shield
+3076	0	0	1	13	13	10	29	0	0	0	//Buckler
+3084	0	0	1	13	13	10	29	0	0	0	//Bronze Shield
+3584	0	0	1	13	13	10	29	0	0	0	//Bronze Helm
+3586	0	0	1	13	13	10	29	0	0	0	//Pad Helm
+3588	0	0	1	13	13	10	29	0	0	0	//Bone Helm
+3589	0	0	1	13	13	10	29	0	0	0	//Leather Helm
+3594	0	0	1	13	13	10	29	0	0	0	//Vine Helm
+3595	0	0	1	13	13	10	29	0	0	0	//Silk Helm
+4096	0	0	1	13	13	10	29	0	0	0	//Bronze Armor
+4098	0	0	1	13	13	10	29	0	0	0	//Pad Armor
+4100	0	0	1	13	13	10	29	0	0	0	//Bone Armor
+4101	0	0	1	13	13	10	29	0	0	0	//Leather Armor
+4106	0	0	1	13	13	10	29	0	0	0	//Vine Armor
+4107	0	0	1	13	13	10	29	0	0	0	//Silk Armor
+4608	0	0	1	13	13	10	29	0	0	0	//Bronze Pants
+4610	0	0	1	13	13	10	29	0	0	0	//Pad Pants
+4612	0	0	1	13	13	10	29	0	0	0	//Bone Pants
+4613	0	0	1	13	13	10	29	0	0	0	//Leather Pants
+4618	0	0	1	13	13	10	29	0	0	0	//Vine Pants
+4619	0	0	1	13	13	10	29	0	0	0	//Silk Pants
+5120	0	0	1	13	13	10	29	0	0	0	//Bronze Gloves
+5122	0	0	1	13	13	10	29	0	0	0	//Pad Gloves
+5124	0	0	1	13	13	10	29	0	0	0	//Bone Gloves
+5125	0	0	1	13	13	10	29	0	0	0	//Leather Gloves
+5130	0	0	1	13	13	10	29	0	0	0	//Vine Gloves
+5131	0	0	1	13	13	10	29	0	0	0	//Silk Gloves
+5632	0	0	1	13	13	10	29	0	0	0	//Bronze Boots
+5634	0	0	1	13	13	10	29	0	0	0	//Pad Boots
+5636	0	0	1	13	13	10	29	0	0	0	//Bone Boots
+5637	0	0	1	13	13	10	29	0	0	0	//Leather Boots
+5642	0	0	1	13	13	10	29	0	0	0	//Vine Boots
+5643	0	0	1	13	13	10	29	0	0	0	//Silk Boots
+end

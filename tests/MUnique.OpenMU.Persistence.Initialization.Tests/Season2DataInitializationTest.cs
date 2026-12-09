@@ -183,6 +183,62 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the monster drops of the imported files replace the jewel drops of the initialization.
+    /// </summary>
+    [Test]
+    public void MonsterDropsAreImported()
+    {
+        var lorencia = this._gameConfiguration.Maps.Single(m => m.Number == 0);
+        var bless = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 13);
+        var symbol = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 29);
+        Assert.Multiple(() =>
+        {
+            Assert.That(lorencia.DropItemGroups.Any(g => g.ItemType == DataModel.Configuration.SpecialItemType.Jewel), Is.False);
+            Assert.That(lorencia.DropItemGroups.Where(g => g.PossibleItems.Contains(bless)).Select(g => g.Chance), Is.EqualTo(new[] { 0.0001 }));
+            Assert.That(lorencia.DropItemGroups.Count(g => g.PossibleItems.Contains(symbol)), Is.EqualTo(7));
+            Assert.That(lorencia.DropItemGroups.Where(g => g.PossibleItems.Contains(symbol)).Select(g => g.Chance), Is.All.EqualTo(0.005));
+        });
+    }
+
+    /// <summary>
+    /// Tests that the items of the box of kundun +1 are imported: excellent items, e.g. a kris.
+    /// </summary>
+    [Test]
+    public void BoxOfKundunItemsAreImported()
+    {
+        var box = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 11);
+        var kundunGroups = box.DropItems.Where(g => g.SourceItemLevel == 8).ToList();
+        var kris = kundunGroups.Single(g => g.PossibleItems.Any(i => i.Group == 0 && i.Number == 0));
+        Assert.Multiple(() =>
+        {
+            Assert.That(kris.ItemType, Is.EqualTo(DataModel.Configuration.SpecialItemType.Excellent));
+            Assert.That(kris.ExcellentOptionsMaximumOptionsPerItem, Is.EqualTo(3));
+            Assert.That(kundunGroups.Where(g => g.ItemType != DataModel.Configuration.SpecialItemType.Money).Sum(g => g.Chance), Is.EqualTo(1.0).Within(0.0001));
+        });
+    }
+
+    /// <summary>
+    /// Tests that the item rewards of blood castle, chaos castle and devil square are imported.
+    /// </summary>
+    [Test]
+    public void MiniGameItemRewardsAreImported()
+    {
+        DataModel.Configuration.MiniGameDefinition Game(DataModel.Configuration.MiniGameType type, int level) =>
+            this._gameConfiguration.MiniGameDefinitions.Single(m => m.Type == type && m.GameLevel == level);
+        var bloodCastleReward = Game(DataModel.Configuration.MiniGameType.BloodCastle, 1).Rewards
+            .Single(r => r.RewardType is DataModel.Configuration.MiniGameRewardType.Item or DataModel.Configuration.MiniGameRewardType.ItemDrop);
+        var bloodCastleGroup = bloodCastleReward.ItemReward!;
+        Assert.Multiple(() =>
+        {
+            Assert.That(bloodCastleReward.RewardAmount, Is.EqualTo(2));
+            Assert.That(bloodCastleGroup.PossibleItems.Single().Number, Is.EqualTo(11));
+            Assert.That(bloodCastleGroup.ItemLevel, Is.EqualTo(8));
+            Assert.That(Game(DataModel.Configuration.MiniGameType.ChaosCastle, 1).Rewards.Any(r => r.ItemReward is not null), Is.True);
+            Assert.That(Game(DataModel.Configuration.MiniGameType.DevilSquare, 1).Rewards.Where(r => r.ItemReward is not null).Select(r => r.Rank), Is.All.EqualTo(1));
+        });
+    }
+
+    /// <summary>
     /// Tests that the warp list contains only warps to active maps, e.g. no Elbeland.
     /// </summary>
     [Test]

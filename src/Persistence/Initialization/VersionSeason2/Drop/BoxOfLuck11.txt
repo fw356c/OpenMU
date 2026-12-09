@@ -1,0 +1,88 @@
+3
+//Index	DropRate	DropInventory
+0	10000	0
+end
+
+4
+//Index	Section	SectionRate	MoneyAmount	OptionValue	DW	DK	FE	MG	DL	SU	RF
+0	5	10000	0	0	1	1	1	1	1	1	1
+end
+
+5
+//Index	Level	Grade	Option0	Option1	Option2	Option3	Option4	Option5	Option6	Duration	Comment
+11	0	0	1	13	13	10	29	0	0	0	//Legendary Sword
+12	0	0	1	13	13	10	29	0	0	0	//Heliacal Sword
+15	0	0	1	13	13	10	29	0	0	0	//Giant Sword
+16	0	0	1	13	13	10	29	0	0	0	//Sword of Destruction
+31	0	0	1	13	13	10	29	0	0	0	//Rune Blade
+519	0	0	1	13	13	10	29	0	0	0	//Larkan Axe
+520	0	0	1	13	13	10	29	0	0	0	//Crescent Axe
+1028	0	0	1	13	13	10	29	0	0	0	//Crystal Morning Star
+1029	0	0	1	13	13	10	29	0	0	0	//Crystal Sword
+1035	0	0	1	13	13	10	29	0	0	0	//Lord Scepter
+1544	0	0	1	13	13	10	29	0	0	0	//Great Scythe
+1545	0	0	1	13	13	10	29	0	0	0	//Bill of Balrog
+2064	0	0	1	13	13	10	29	0	0	0	//Saint Crossbow
+2065	0	0	1	13	13	10	29	0	0	0	//Celestial Bow
+2568	0	0	1	13	13	10	29	0	0	0	//Staff of Destruction
+2569	0	0	1	13	13	10	29	0	0	0	//Dragon Soul Staff
+2571	0	0	1	13	13	10	29	0	0	0	//Staff of Kundun
+2577	0	0	1	13	13	10	29	0	0	0	//Ancient Stick
+2583	0	0	1	13	13	10	29	0	0	0	//Book of Lagle
+3084	0	0	1	13	13	10	29	0	0	0	//Bronze Shield
+3087	0	0	1	13	13	10	29	0	0	0	//Grand Soul Shield
+3600	0	0	1	13	13	10	29	0	0	0	//Black Dragon Helm
+3602	0	0	1	13	13	10	29	0	0	0	//Grand Soul Helm
+3603	0	0	1	13	13	10	29	0	0	0	//Divine Helm
+3611	0	0	1	13	13	10	29	0	0	0	//Dark Steel Mask
+3618	0	0	1	13	13	10	29	0	0	0	//Ashcrow Helm
+3619	0	0	1	13	13	10	29	0	0	0	//Eclipse Helm
+3620	0	0	1	13	13	10	29	0	0	0	//Iris Helm
+4112	0	0	1	13	13	10	29	0	0	0	//Black Dragon Armor
+4114	0	0	1	13	13	10	29	0	0	0	//Grand Soul Armor
+4115	0	0	1	13	13	10	29	0	0	0	//Divine Armor
+4116	0	0	1	13	13	10	29	0	0	0	//Thunder Hawk Armor
+4123	0	0	1	13	13	10	29	0	0	0	//Dark Steel Armor
+4130	0	0	1	13	13	10	29	0	0	0	//Ashcrow Armor
+4131	0	0	1	13	13	10	29	0	0	0	//Eclipse Armor
+4132	0	0	1	13	13	10	29	0	0	0	//Iris Armor
+4133	0	0	1	13	13	10	29	0	0	0	//Valiant Armor
+4624	0	0	1	13	13	10	29	0	0	0	//Black Dragon Pants
+4626	0	0	1	13	13	10	29	0	0	0	//Grand Soul Pants
+4627	0	0	1	13	13	10	29	0	0	0	//Divine Pants
+4628	0	0	1	13	13	10	29	0	0	0	//Thunder Hawk Pants
+4635	0	0	1	13	13	10	29	0	0	0	//Dark Steel Pants
+4642	0	0	1	13	13	10	29	0	0	0	//Ashcrow Pants
+4643	0	0	1	13	13	10	29	0	0	0	//Eclipse Pants
+4644	0	0	1	13	13	10	29	0	0	0	//Iris Pants
+4645	0	0	1	13	13	10	29	0	0	0	//Valiant Pants
+5136	0	0	1	13	13	10	29	0	0	0	//Black Dragon Gloves
+5138	0	0	1	13	13	10	29	0	0	0	//Grand Soul Gloves
+5139	0	0	1	13	13	10	29	0	0	0	//Divine Gloves
+5140	0	0	1	13	13	10	29	0	0	0	//Thunder Hawk Gloves
+5147	0	0	1	13	13	10	29	0	0	0	//Dark Steel Gloves
+5154	0	0	1	13	13	10	29	0	0	0	//Ashcrow Gloves
+5155	0	0	1	13	13	10	29	0	0	0	//Eclipse Gloves
+5156	0	0	1	13	13	10	29	0	0	0	//Iris Gloves
+5157	0	0	1	13	13	10	29	0	0	0	//Valiant Gloves
+5648	0	0	1	13	13	10	29	0	0	0	//Black Dragon Boots
+5650	0	0	1	13	13	10	29	0	0	0	//Grand Soul Boots
+5651	0	0	1	13	13	10	29	0	0	0	//Divine Boots
+5652	0	0	1	13	13	10	29	0	0	0	//Thunder Hawk Boots
+5659	0	0	1	13	13	10	29	0	0	0	//Dark Steel Boots
+5666	0	0	1	13	13	10	29	0	0	0	//Ashcrow Boots
+5667	0	0	1	13	13	10	29	0	0	0	//Eclipse Boots
+5668	0	0	1	13	13	10	29	0	0	0	//Iris Boots
+5669	0	0	1	13	13	10	29	0	0	0	//Valiant Boots
+32	0	0	1	13	13	10	29	0	0	0	//Sacred Glove (RF)
+3643	0	0	1	13	13	10	29	0	0	0	//Sacred Helm (RF)
+4155	0	0	1	13	13	10	29	0	0	0	//Sacred Armor (RF)
+4667	0	0	1	13	13	10	29	0	0	0	//Sacred Pants (RF)
+5691	0	0	1	13	13	10	29	0	0	0	//Sacred Boots (RF)
+2576	0	0	1	13	13	10	29	0	0	0	//Red Wing Stick (SU)
+3624	0	0	1	13	13	10	29	0	0	0	//Red Wing Helm (SU)
+4136	0	0	1	13	13	10	29	0	0	0	//Red Wing Armor (SU)
+4648	0	0	1	13	13	10	29	0	0	0	//Red Wing Pants (SU)
+5160	0	0	1	13	13	10	29	0	0	0	//Red Wing Gloves (SU)
+5672	0	0	1	13	13	10	29	0	0	0	//Red Wing Boots (SU)
+end

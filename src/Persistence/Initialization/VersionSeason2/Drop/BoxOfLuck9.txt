@@ -1,0 +1,80 @@
+3
+//Index	DropRate	DropInventory
+0	10000	0
+end
+
+4
+//Index	Section	SectionRate	MoneyAmount	OptionValue	DW	DK	FE	MG	DL	SU	RF
+0	5	10000	0	0	1	1	1	1	1	1	1
+end
+
+5
+//Index	Level	Grade	Option0	Option1	Option2	Option3	Option4	Option5	Option6	Duration	Comment
+3	0	0	1	13	13	10	29	0	0	0	//Katana
+4	0	0	1	13	13	10	29	0	0	0	//Sword of Assassin
+6	0	0	1	13	13	10	29	0	0	0	//Gladius
+7	0	0	1	13	13	10	29	0	0	0	//Falchion
+514	0	0	1	13	13	10	29	0	0	0	//Double Axe
+515	0	0	1	13	13	10	29	0	0	0	//Tomahawk
+1026	0	0	1	13	13	10	29	0	0	0	//Flail
+1027	0	0	1	13	13	10	29	0	0	0	//Great Hammer
+1536	0	0	1	13	13	10	29	0	0	0	//Light Spear
+1538	0	0	1	13	13	10	29	0	0	0	//Dragon Lance
+1541	0	0	1	13	13	10	29	0	0	0	//Double Poleaxe
+1542	0	0	1	13	13	10	29	0	0	0	//Halberd
+2050	0	0	1	13	13	10	29	0	0	0	//Elven Bow
+2051	0	0	1	13	13	10	29	0	0	0	//Battle Bow
+2052	0	0	1	13	13	10	29	0	0	0	//Tiger Bow
+2057	0	0	1	13	13	10	29	0	0	0	//Golden Crossbow
+2058	0	0	1	13	13	10	29	0	0	0	//Arquebus
+2059	0	0	1	13	13	10	29	0	0	0	//Light Crossbow
+2562	0	0	1	13	13	10	29	0	0	0	//Serpent Staff
+2563	0	0	1	13	13	10	29	0	0	0	//Thunder Staff
+2575	0	0	1	13	13	10	29	0	0	0	//Violent Wind Stick
+2581	0	0	1	13	13	10	29	0	0	0	//Book of Samut
+3075	0	0	1	13	13	10	29	0	0	0	//Elven Shield
+3078	0	0	1	13	13	10	29	0	0	0	//Skull Shield
+3079	0	0	1	13	13	10	29	0	0	0	//Spiked Shield
+3081	0	0	1	13	13	10	29	0	0	0	//Plate Shield
+3082	0	0	1	13	13	10	29	0	0	0	//Large Round Shield
+3590	0	0	1	13	13	10	29	0	0	0	//Scale Helm
+3591	0	0	1	13	13	10	29	0	0	0	//Sphinx Mask
+3592	0	0	1	13	13	10	29	0	0	0	//Brass Helm
+3593	0	0	1	13	13	10	29	0	0	0	//Plate Helm
+3596	0	0	1	13	13	10	29	0	0	0	//Wind Helm
+3597	0	0	1	13	13	10	29	0	0	0	//Spirit Helm
+3609	0	0	1	13	13	10	29	0	0	0	//Light Plate Mask
+3623	0	0	1	13	13	10	29	0	0	0	//Violent Wind Helm
+4102	0	0	1	13	13	10	29	0	0	0	//Scale Armor
+4103	0	0	1	13	13	10	29	0	0	0	//Sphinx Armor
+4104	0	0	1	13	13	10	29	0	0	0	//Brass Armor
+4105	0	0	1	13	13	10	29	0	0	0	//Plate Armor
+4108	0	0	1	13	13	10	29	0	0	0	//Wind Armor
+4109	0	0	1	13	13	10	29	0	0	0	//Spirit Armor
+4121	0	0	1	13	13	10	29	0	0	0	//Light Plate Armor
+4135	0	0	1	13	13	10	29	0	0	0	//Violent Wind Armor
+4614	0	0	1	13	13	10	29	0	0	0	//Scale Pants
+4615	0	0	1	13	13	10	29	0	0	0	//Sphinx Pants
+4616	0	0	1	13	13	10	29	0	0	0	//Brass Pants
+4617	0	0	1	13	13	10	29	0	0	0	//Plate Pants
+4620	0	0	1	13	13	10	29	0	0	0	//Wind Pants
+4621	0	0	1	13	13	10	29	0	0	0	//Spirit Pants
+4633	0	0	1	13	13	10	29	0	0	0	//Light Plate Pants
+4647	0	0	1	13	13	10	29	0	0	0	//Violent Wind Pants
+5126	0	0	1	13	13	10	29	0	0	0	//Scale Gloves
+5127	0	0	1	13	13	10	29	0	0	0	//Sphinx Gloves
+5128	0	0	1	13	13	10	29	0	0	0	//Brass Gloves
+5129	0	0	1	13	13	10	29	0	0	0	//Plate Gloves
+5132	0	0	1	13	13	10	29	0	0	0	//Wind Gloves
+5133	0	0	1	13	13	10	29	0	0	0	//Spirit Gloves
+5145	0	0	1	13	13	10	29	0	0	0	//Light Plate Gloves
+5159	0	0	1	13	13	10	29	0	0	0	//Violent Wind Gloves
+5638	0	0	1	13	13	10	29	0	0	0	//Scale Boots
+5639	0	0	1	13	13	10	29	0	0	0	//Sphinx Boots
+5640	0	0	1	13	13	10	29	0	0	0	//Brass Boots
+5641	0	0	1	13	13	10	29	0	0	0	//Plate Boots
+5644	0	0	1	13	13	10	29	0	0	0	//Wind Boots
+5645	0	0	1	13	13	10	29	0	0	0	//Spirit Boots
+5657	0	0	1	13	13	10	29	0	0	0	//Light Plate Boots
+5671	0	0	1	13	13	10	29	0	0	0	//Violent Wind Boots
+end

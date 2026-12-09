@@ -98,6 +98,7 @@
   <ItemGroup>
     <EmbeddedResource Include="VersionSeason2\MonsterSetBase\*.txt" />
     <EmbeddedResource Include="VersionSeason2\Shop\*.txt" />
+    <EmbeddedResource Include="VersionSeason2\Drop\*.txt" />
     <EmbeddedResource Include="Resources\075_Terrain1.att" />
     <EmbeddedResource Include="Resources\075_Terrain2.att" />
     <EmbeddedResource Include="Resources\075_Terrain3.att" />
