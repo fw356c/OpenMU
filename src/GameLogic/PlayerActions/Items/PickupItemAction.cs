@@ -103,6 +103,47 @@ public class PickupItemAction
     }
 
     /// <summary>
+    /// Picks up a drop for the player without a request of its client, e.g. by the automatic pick up of /pick, with the
+    /// same rules as a requested pick up, but up to the given distance. A drop which can't be picked up stays silently.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="drop">The drop.</param>
+    /// <param name="maximumDistance">The maximum distance in tiles between the player and the drop.</param>
+    /// <returns><c>true</c>, if the drop was picked up.</returns>
+    public async ValueTask<bool> TryAutoPickupAsync(Player player, ILocateable drop, int maximumDistance)
+    {
+        if (player.PlayerState.CurrentState.IsTradeOpened())
+        {
+            return false;
+        }
+
+        switch (drop)
+        {
+            case DroppedMoney droppedMoney:
+                return await TryPickupMoneyAsync(player, droppedMoney, maximumDistance).ConfigureAwait(false);
+            case DroppedItem droppedItem:
+                var (success, stackTarget) = await TryPickupItemAsync(player, droppedItem, maximumDistance).ConfigureAwait(false);
+                if (!success)
+                {
+                    return false;
+                }
+
+                if (stackTarget is not null)
+                {
+                    await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(stackTarget, false)).ConfigureAwait(false);
+                }
+                else
+                {
+                    await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(droppedItem.Item)).ConfigureAwait(false);
+                }
+
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>
     /// Server-side bots and offline levelers retry far away drops several times per second, which
     /// would flood the log; their refusals are only of interest when debugging them.
     /// A connected client can also send an unlimited amount of pick up requests, e.g. with ids of
@@ -158,7 +199,7 @@ public class PickupItemAction
         return (false, null);
     }
 
-    private static bool CanPickup(Player player, ILocateable droppedLocateable)
+    private static bool CanPickup(Player player, ILocateable droppedLocateable, int maximumDistance = MaximumPickupDistance)
     {
         if (!player.IsAlive)
         {
@@ -166,7 +207,7 @@ public class PickupItemAction
         }
 
         var dist = (int)player.GetDistanceTo(droppedLocateable);
-        if (dist > MaximumPickupDistance)
+        if (dist > maximumDistance)
         {
             return false;
         }
@@ -227,9 +268,9 @@ public class PickupItemAction
             .Any(r => r.Item == item.Definition && (r.DropItemGroup?.ItemLevel is null || r.DropItemGroup.ItemLevel == item.Level));
     }
 
-    private static async ValueTask<(bool Success, Item? StackTarget)> TryPickupItemAsync(Player player, DroppedItem droppedItem)
+    private static async ValueTask<(bool Success, Item? StackTarget)> TryPickupItemAsync(Player player, DroppedItem droppedItem, int maximumDistance = MaximumPickupDistance)
     {
-        if (!CanPickup(player, droppedItem))
+        if (!CanPickup(player, droppedItem, maximumDistance))
         {
             LogRefusal(player, droppedItem, GetDistanceOrDeathReason(player));
             return (false, null);
@@ -300,8 +341,8 @@ public class PickupItemAction
         return result;
     }
 
-    private static async ValueTask<bool> TryPickupMoneyAsync(Player player, DroppedMoney droppedMoney)
+    private static async ValueTask<bool> TryPickupMoneyAsync(Player player, DroppedMoney droppedMoney, int maximumDistance = MaximumPickupDistance)
     {
-        return CanPickup(player, droppedMoney) && await droppedMoney.TryPickUpByAsync(player).ConfigureAwait(false);
+        return CanPickup(player, droppedMoney, maximumDistance) && await droppedMoney.TryPickUpByAsync(player).ConfigureAwait(false);
     }
 }

@@ -9662,5 +9662,113 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ReAddConfiguration_KeepCommand_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic pick up.
+        /// </summary>
+        public static string AutoPickPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AutoPickPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Picks up the drops of the categories which the players turned on with /pick..
+        /// </summary>
+        public static string AutoPickPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AutoPickPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /pick.
+        /// </summary>
+        public static string AutoPickChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AutoPickChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turns a category of the automatic pick up on or off, e.g. /pick bless..
+        /// </summary>
+        public static string AutoPickChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AutoPickChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Categories.
+        /// </summary>
+        public static string AutoPickConfiguration_Categories_Name {
+            get {
+                return ResourceManager.GetString("AutoPickConfiguration_Categories_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Range (tiles).
+        /// </summary>
+        public static string AutoPickConfiguration_Range_Name {
+            get {
+                return ResourceManager.GetString("AutoPickConfiguration_Range_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum drops per second.
+        /// </summary>
+        public static string AutoPickConfiguration_MaximumPerSecond_Name {
+            get {
+                return ResourceManager.GetString("AutoPickConfiguration_MaximumPerSecond_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maps without automatic pick up.
+        /// </summary>
+        public static string AutoPickConfiguration_DisabledMaps_Name {
+            get {
+                return ResourceManager.GetString("AutoPickConfiguration_DisabledMaps_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string AutoPickCategory_Name_Name {
+            get {
+                return ResourceManager.GetString("AutoPickCategory_Name_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kind.
+        /// </summary>
+        public static string AutoPickCategory_Kind_Name {
+            get {
+                return ResourceManager.GetString("AutoPickCategory_Kind_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item group.
+        /// </summary>
+        public static string AutoPickCategory_ItemGroup_Name {
+            get {
+                return ResourceManager.GetString("AutoPickCategory_ItemGroup_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item number.
+        /// </summary>
+        public static string AutoPickCategory_ItemNumber_Name {
+            get {
+                return ResourceManager.GetString("AutoPickCategory_ItemNumber_Name", resourceCulture);
+            }
+        }
     }
 }

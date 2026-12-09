@@ -3690,5 +3690,59 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ReAddDone", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The automatic pick up isn&#x27;t available..
+        /// </summary>
+        public static string AutoPickNotAvailable {
+            get {
+                return ResourceManager.GetString("AutoPickNotAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use /pick &lt;category&gt; to turn it on or off, /pick off for all. Categories: {0}. On: {1}..
+        /// </summary>
+        public static string AutoPickUsage {
+            get {
+                return ResourceManager.GetString("AutoPickUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The automatic pick up is off..
+        /// </summary>
+        public static string AutoPickAllOff {
+            get {
+                return ResourceManager.GetString("AutoPickAllOff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown category {0}. Categories: {1}..
+        /// </summary>
+        public static string AutoPickUnknownCategory {
+            get {
+                return ResourceManager.GetString("AutoPickUnknownCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic pick up of {0} is on..
+        /// </summary>
+        public static string AutoPickCategoryOn {
+            get {
+                return ResourceManager.GetString("AutoPickCategoryOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic pick up of {0} is off..
+        /// </summary>
+        public static string AutoPickCategoryOff {
+            get {
+                return ResourceManager.GetString("AutoPickCategoryOff", resourceCulture);
+            }
+        }
     }
 }

@@ -1354,4 +1354,22 @@ Extensões de inventário: {18}</value>
   <data name="ReAddDone" xml:space="preserve">
     <value>{0} pontos foram devolvidos. Os pontos automáticos (/auto) foram desligados.</value>
   </data>
+  <data name="AutoPickNotAvailable" xml:space="preserve">
+    <value>A coleta automática não está disponível.</value>
+  </data>
+  <data name="AutoPickUsage" xml:space="preserve">
+    <value>Use /pick &lt;categoria&gt; para ligar ou desligar, /pick off para todas. Categorias: {0}. Ligadas: {1}.</value>
+  </data>
+  <data name="AutoPickAllOff" xml:space="preserve">
+    <value>A coleta automática foi desligada.</value>
+  </data>
+  <data name="AutoPickUnknownCategory" xml:space="preserve">
+    <value>Categoria {0} desconhecida. Categorias: {1}.</value>
+  </data>
+  <data name="AutoPickCategoryOn" xml:space="preserve">
+    <value>Coleta automática de {0} ligada.</value>
+  </data>
+  <data name="AutoPickCategoryOff" xml:space="preserve">
+    <value>Coleta automática de {0} desligada.</value>
+  </data>
 </root>

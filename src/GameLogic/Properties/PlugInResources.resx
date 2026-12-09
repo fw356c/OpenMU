@@ -2624,4 +2624,40 @@
   <data name="ReAddConfiguration_KeepCommand_Name" xml:space="preserve">
     <value>Keep the command of the dark lord</value>
   </data>
+  <data name="AutoPickPlugIn_Name" xml:space="preserve">
+    <value>Automatic pick up</value>
+  </data>
+  <data name="AutoPickPlugIn_Description" xml:space="preserve">
+    <value>Picks up the drops of the categories which the players turned on with /pick.</value>
+  </data>
+  <data name="AutoPickChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /pick</value>
+  </data>
+  <data name="AutoPickChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Turns a category of the automatic pick up on or off, e.g. /pick bless.</value>
+  </data>
+  <data name="AutoPickConfiguration_Categories_Name" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="AutoPickConfiguration_Range_Name" xml:space="preserve">
+    <value>Range (tiles)</value>
+  </data>
+  <data name="AutoPickConfiguration_MaximumPerSecond_Name" xml:space="preserve">
+    <value>Maximum drops per second</value>
+  </data>
+  <data name="AutoPickConfiguration_DisabledMaps_Name" xml:space="preserve">
+    <value>Maps without automatic pick up</value>
+  </data>
+  <data name="AutoPickCategory_Name_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="AutoPickCategory_Kind_Name" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="AutoPickCategory_ItemGroup_Name" xml:space="preserve">
+    <value>Item group</value>
+  </data>
+  <data name="AutoPickCategory_ItemNumber_Name" xml:space="preserve">
+    <value>Item number</value>
+  </data>
 </root>

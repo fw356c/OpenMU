@@ -1354,4 +1354,22 @@ Inventory Extensions: {18}</value>
   <data name="ReAddDone" xml:space="preserve">
     <value>{0} points were given back. The automatic points (/auto) are off.</value>
   </data>
+  <data name="AutoPickNotAvailable" xml:space="preserve">
+    <value>The automatic pick up isn't available.</value>
+  </data>
+  <data name="AutoPickUsage" xml:space="preserve">
+    <value>Use /pick &lt;category&gt; to turn it on or off, /pick off for all. Categories: {0}. On: {1}.</value>
+  </data>
+  <data name="AutoPickAllOff" xml:space="preserve">
+    <value>The automatic pick up is off.</value>
+  </data>
+  <data name="AutoPickUnknownCategory" xml:space="preserve">
+    <value>Unknown category {0}. Categories: {1}.</value>
+  </data>
+  <data name="AutoPickCategoryOn" xml:space="preserve">
+    <value>Automatic pick up of {0} is on.</value>
+  </data>
+  <data name="AutoPickCategoryOff" xml:space="preserve">
+    <value>Automatic pick up of {0} is off.</value>
+  </data>
 </root>
