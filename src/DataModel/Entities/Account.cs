@@ -215,6 +215,12 @@ public class Account
     [MemberOfAggregate]
     public virtual ICollection<AccountAttributeGrant> AttributeGrants { get; protected set; } = null!;
 
+    /// <summary>
+    /// Gets or sets the balances of the item bank of the account, which all characters of the account share.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<ItemBankBalance> ItemBankBalances { get; protected set; } = null!;
+
     /// <inheritdoc />
     public override string ToString()
     {

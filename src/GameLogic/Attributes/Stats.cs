@@ -1721,56 +1721,6 @@ public class Stats
     public static AttributeDefinition DailyRewardLastClaimDay { get; } = new(new Guid("7C3F1A92-4D6B-4E85-B9A1-2F8D5C3E7B64"), "Daily Reward: last day", "The day on which the account got its last daily reward, as days since 2000-01-01.");
 
     /// <summary>
-    /// Gets the attribute of an account with the number of jewels of creation in its jewel bank.
-    /// </summary>
-    public static AttributeDefinition JewelBankCreation { get; } = new(new Guid("2B8E4F61-9C3A-4D27-8E15-6A3C9F2D7B48"), "Jewel Bank: Jewel of Creation", "The number of jewels of creation in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of jewels of chaos in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankChaos { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A01"), "Jewel Bank: Jewel of Chaos", "The number of jewels of chaos in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of jewels of bless in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankBless { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A02"), "Jewel Bank: Jewel of Bless", "The number of jewels of bless in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of jewels of soul in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankSoul { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A03"), "Jewel Bank: Jewel of Soul", "The number of jewels of soul in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of jewels of guardian in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankGuardian { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A04"), "Jewel Bank: Jewel of Guardian", "The number of jewels of guardian in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of gemstones in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankGemstone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A05"), "Jewel Bank: Gemstone", "The number of gemstones in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of jewels of harmony in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankHarmony { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A06"), "Jewel Bank: Jewel of Harmony", "The number of jewels of harmony in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of lower refine stones in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankLowerRefineStone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A07"), "Jewel Bank: Lower refine stone", "The number of lower refine stones in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of higher refine stones in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankHigherRefineStone { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A08"), "Jewel Bank: Higher refine stone", "The number of higher refine stones in the jewel bank of the account.");
-
-    /// <summary>
-    /// Gets the balance of jewels of life in the jewel bank of an account.
-    /// </summary>
-    public static AttributeDefinition JewelBankLife { get; } = new(new Guid("4E2A9C71-5B3D-4F86-A1E0-7C9D2B6F3A09"), "Jewel Bank: Jewel of Life", "The number of jewels of life in the jewel bank of the account.");
-
-    /// <summary>
     /// Gets the target of the automatic points for the base strength of a character (chat commands /auto and /reset auto); 0 is off.
     /// </summary>
     public static AttributeDefinition AutoStatTargetStrength { get; } = new(new Guid("7B5E2D90-3C41-4A6F-8E17-2D9C4F6A1B01"), "Automatic points target: strength", "The value up to which the level up points are added to the base strength automatically; 0 is off.");

@@ -101,6 +101,7 @@ internal sealed class BasicModelConverter
             GuildMember value => this.Convert(value),
             Item value => this.Convert(value),
             ItemAppearance value => this.Convert(value),
+            ItemBankBalance value => this.Convert(value),
             ItemBasePowerUpDefinition value => this.Convert(value),
             ItemCrafting value => this.Convert(value),
             ItemCraftingRequiredItem value => this.Convert(value),
@@ -224,6 +225,14 @@ internal sealed class BasicModelConverter
             foreach (var item in attributeGrantsItems)
             {
                 target.AttributeGrants.Add((MUnique.OpenMU.DataModel.Entities.AccountAttributeGrant)this.ConvertObject(item)!);
+            }
+        }
+
+        if (source.ItemBankBalances is { } itemBankBalancesItems)
+        {
+            foreach (var item in itemBankBalancesItems)
+            {
+                target.ItemBankBalances.Add((MUnique.OpenMU.DataModel.Entities.ItemBankBalance)this.ConvertObject(item)!);
             }
         }
 
@@ -1879,6 +1888,23 @@ internal sealed class BasicModelConverter
             }
         }
 
+        return target;
+    }
+
+    private BasicModel.ItemBankBalance Convert(ItemBankBalance source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.ItemBankBalance)converted;
+        }
+
+        var target = new BasicModel.ItemBankBalance();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.ItemGroup = source.ItemGroup;
+        target.ItemNumber = source.ItemNumber;
+        target.ItemLevel = source.ItemLevel;
+        target.Count = source.Count;
         return target;
     }
 

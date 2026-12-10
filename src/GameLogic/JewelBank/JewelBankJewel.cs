@@ -5,15 +5,10 @@
 namespace MUnique.OpenMU.GameLogic.JewelBank;
 
 /// <summary>
-/// A jewel which can be kept in the jewel bank, together with its pack.
+/// An item which can be kept in the item bank, e.g. a jewel together with its pack.
 /// </summary>
 public class JewelBankJewel
 {
-    /// <summary>
-    /// Gets or sets the id of the jewel, which the client sends to deposit or withdraw it.
-    /// </summary>
-    public byte Id { get; set; }
-
     /// <summary>
     /// Gets or sets the group of the item of the single jewel.
     /// </summary>
@@ -45,8 +40,9 @@ public class JewelBankJewel
     /// </summary>
     public int JewelsPerPackLevel { get; set; } = 10;
 
-    /// <summary>
-    /// Gets or sets the id of the attribute of the account which holds the balance of the jewel.
-    /// </summary>
-    public Guid BalanceAttributeId { get; set; }
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return $"{this.ItemGroup}/{this.ItemNumber} +{this.ItemLevel}";
+    }
 }

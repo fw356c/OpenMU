@@ -1289,22 +1289,22 @@ Inventory Extensions: {18}</value>
     <value>The automatic reset failed and was turned off.</value>
   </data>
   <data name="JewelBankDisabled" xml:space="preserve">
-    <value>The jewel bank is disabled.</value>
+    <value>The item bank is disabled.</value>
   </data>
   <data name="JewelBankNotPossibleNow" xml:space="preserve">
-    <value>The jewel bank can't be used now.</value>
+    <value>The item bank can't be used now.</value>
   </data>
   <data name="JewelBankUnknownJewel" xml:space="preserve">
-    <value>The jewel {0} can't be kept in the jewel bank.</value>
+    <value>The item {0} can't be kept in the item bank.</value>
   </data>
   <data name="JewelBankNothingToDeposit" xml:space="preserve">
-    <value>There are no such jewels in your inventory.</value>
+    <value>There are no such items in your inventory.</value>
   </data>
   <data name="JewelBankNotEnoughJewels" xml:space="preserve">
-    <value>The jewel bank has only {0} of these jewels.</value>
+    <value>The item bank has only {0} of these items.</value>
   </data>
   <data name="JewelBankInventoryFull" xml:space="preserve">
-    <value>Your inventory is full. The other jewels stay in the jewel bank.</value>
+    <value>Your inventory is full. The other items stay in the item bank.</value>
   </data>
   <data name="RouletteDisabled" xml:space="preserve">
     <value>The roulette is disabled.</value>

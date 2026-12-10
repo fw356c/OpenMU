@@ -110,6 +110,27 @@ public partial class Account : MUnique.OpenMU.DataModel.Entities.Account, IIdent
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="ItemBankBalances" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("itemBankBalances")]
+    public ICollection<ItemBankBalance> RawItemBankBalances { get; } = new List<ItemBankBalance>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.ItemBankBalance> ItemBankBalances
+    {
+        get => base.ItemBankBalances ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.ItemBankBalance, ItemBankBalance>(this.RawItemBankBalances);
+        protected set
+        {
+            this.ItemBankBalances.Clear();
+            foreach (var item in value)
+            {
+                this.ItemBankBalances.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw object of <see cref="Vault" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("vault")]

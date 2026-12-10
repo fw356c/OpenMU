@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
     public partial class EntityDataContextModel
     {
         private EntityDataContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("a0450a32-db2f-471c-bcbc-920afce3a880"), entityTypeCount: 135)
+            : base(skipDetectChanges: false, modelId: new Guid("85a86d9f-7124-4447-b63a-00abeeab5410"), entityTypeCount: 136)
         {
         }
 
@@ -81,6 +81,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             var item = ItemEntityType.Create(this);
             var itemAppearance = ItemAppearanceEntityType.Create(this);
             var itemAppearanceItemOptionType = ItemAppearanceItemOptionTypeEntityType.Create(this);
+            var itemBankBalance = ItemBankBalanceEntityType.Create(this);
             var itemBasePowerUpDefinition = ItemBasePowerUpDefinitionEntityType.Create(this);
             var itemCrafting = ItemCraftingEntityType.Create(this);
             var itemCraftingRequiredItem = ItemCraftingRequiredItemEntityType.Create(this);
@@ -276,6 +277,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             ItemAppearanceEntityType.CreateForeignKey2(itemAppearance, itemDefinition);
             ItemAppearanceItemOptionTypeEntityType.CreateForeignKey1(itemAppearanceItemOptionType, itemAppearance);
             ItemAppearanceItemOptionTypeEntityType.CreateForeignKey2(itemAppearanceItemOptionType, itemOptionType);
+            ItemBankBalanceEntityType.CreateForeignKey1(itemBankBalance, account);
             ItemBasePowerUpDefinitionEntityType.CreateForeignKey1(itemBasePowerUpDefinition, itemLevelBonusTable);
             ItemBasePowerUpDefinitionEntityType.CreateForeignKey2(itemBasePowerUpDefinition, itemDefinition);
             ItemBasePowerUpDefinitionEntityType.CreateForeignKey3(itemBasePowerUpDefinition, attributeDefinition);
@@ -487,6 +489,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             ItemEntityType.CreateAnnotations(item);
             ItemAppearanceEntityType.CreateAnnotations(itemAppearance);
             ItemAppearanceItemOptionTypeEntityType.CreateAnnotations(itemAppearanceItemOptionType);
+            ItemBankBalanceEntityType.CreateAnnotations(itemBankBalance);
             ItemBasePowerUpDefinitionEntityType.CreateAnnotations(itemBasePowerUpDefinition);
             ItemCraftingEntityType.CreateAnnotations(itemCrafting);
             ItemCraftingRequiredItemEntityType.CreateAnnotations(itemCraftingRequiredItem);

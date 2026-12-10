@@ -1289,22 +1289,22 @@ Extensões de inventário: {18}</value>
     <value>O reset automático falhou e foi desligado.</value>
   </data>
   <data name="JewelBankDisabled" xml:space="preserve">
-    <value>O baú de joias está desativado.</value>
+    <value>O banco de itens está desativado.</value>
   </data>
   <data name="JewelBankNotPossibleNow" xml:space="preserve">
-    <value>O baú de joias não pode ser usado agora.</value>
+    <value>O banco de itens não pode ser usado agora.</value>
   </data>
   <data name="JewelBankUnknownJewel" xml:space="preserve">
-    <value>A joia {0} não pode ser guardada no baú de joias.</value>
+    <value>O item {0} não pode ser guardado no banco de itens.</value>
   </data>
   <data name="JewelBankNothingToDeposit" xml:space="preserve">
-    <value>Não há joias desse tipo no seu inventário.</value>
+    <value>Não há itens desse tipo no seu inventário.</value>
   </data>
   <data name="JewelBankNotEnoughJewels" xml:space="preserve">
-    <value>O baú de joias tem só {0} dessas joias.</value>
+    <value>O banco de itens tem só {0} desses itens.</value>
   </data>
   <data name="JewelBankInventoryFull" xml:space="preserve">
-    <value>Seu inventário está cheio. As outras joias ficam no baú de joias.</value>
+    <value>Seu inventário está cheio. Os outros itens ficam no banco de itens.</value>
   </data>
   <data name="RouletteDisabled" xml:space="preserve">
     <value>A roleta está desativada.</value>

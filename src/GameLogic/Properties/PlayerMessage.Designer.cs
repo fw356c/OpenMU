@@ -3494,7 +3494,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The jewel bank is disabled..
+        ///   Looks up a localized string similar to The item bank is disabled..
         /// </summary>
         public static string JewelBankDisabled {
             get {
@@ -3503,7 +3503,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The jewel bank can't be used now..
+        ///   Looks up a localized string similar to The item bank can't be used now..
         /// </summary>
         public static string JewelBankNotPossibleNow {
             get {
@@ -3512,7 +3512,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The jewel {0} can't be kept in the jewel bank..
+        ///   Looks up a localized string similar to The item {0} can't be kept in the item bank..
         /// </summary>
         public static string JewelBankUnknownJewel {
             get {
@@ -3521,7 +3521,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to There are no such jewels in your inventory..
+        ///   Looks up a localized string similar to There are no such items in your inventory..
         /// </summary>
         public static string JewelBankNothingToDeposit {
             get {
@@ -3530,7 +3530,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The jewel bank has only {0} of these jewels..
+        ///   Looks up a localized string similar to The item bank has only {0} of these items..
         /// </summary>
         public static string JewelBankNotEnoughJewels {
             get {
@@ -3539,7 +3539,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your inventory is full. The other jewels stay in the jewel bank..
+        ///   Looks up a localized string similar to Your inventory is full. The other items stay in the item bank..
         /// </summary>
         public static string JewelBankInventoryFull {
             get {

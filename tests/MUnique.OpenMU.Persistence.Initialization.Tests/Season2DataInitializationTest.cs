@@ -133,17 +133,13 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that the jewel bank is active and its balance attributes exist.
+    /// Tests that the item bank is active.
     /// </summary>
     [Test]
     public void JewelBankIsActive()
     {
         var plugIn = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(GameLogic.JewelBank.JewelBankFeaturePlugIn).GUID);
-        Assert.Multiple(() =>
-        {
-            Assert.That(plugIn.IsActive, Is.True);
-            Assert.That(this._gameConfiguration.Attributes.Any(a => a.Id == GameLogic.Attributes.Stats.JewelBankChaos.Id), Is.True);
-        });
+        Assert.That(plugIn.IsActive, Is.True);
     }
 
     /// <summary>

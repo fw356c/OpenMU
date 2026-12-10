@@ -61,6 +61,15 @@ internal partial class Account : MUnique.OpenMU.DataModel.Entities.Account, IIde
     public override ICollection<MUnique.OpenMU.DataModel.Entities.AccountAttributeGrant> AttributeGrants => base.AttributeGrants ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.AccountAttributeGrant, AccountAttributeGrant>(this.RawAttributeGrants);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="ItemBankBalances" />.
+    /// </summary>
+    public ICollection<ItemBankBalance> RawItemBankBalances { get; } = new EntityFramework.List<ItemBankBalance>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.ItemBankBalance> ItemBankBalances => base.ItemBankBalances ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.ItemBankBalance, ItemBankBalance>(this.RawItemBankBalances);
+
+    /// <summary>
     /// Gets or sets the identifier of <see cref="Vault"/>.
     /// </summary>
     public Guid? VaultId { get; set; }

@@ -4,12 +4,9 @@
 
 namespace MUnique.OpenMU.Tests;
 
-using Moq;
-using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
-using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.JewelBank;
 
 /// <summary>
@@ -86,8 +83,56 @@ public class JewelBankActionTest
         Assert.That(GetBalance(player), Is.EqualTo(0));
     }
 
-    private static float GetBalance(Player player) =>
-        player.Account!.Attributes.FirstOrDefault(a => a.Definition == Stats.JewelBankChaos)?.Value ?? 0;
+    /// <summary>
+    /// Tests that withdrawing the maximum withdraws the whole balance, as far as there is space.
+    /// </summary>
+    [Test]
+    public async ValueTask WithdrawsTheMaximumAsync()
+    {
+        var player = await this.CreatePlayerAsync().ConfigureAwait(false);
+        await this.AddItemAsync(player, this._chaosPack, 0).ConfigureAwait(false);
+        await this._action.DepositAsync(player, ChaosId, 0).ConfigureAwait(false);
+
+        var withdrawn = await this._action.WithdrawAsync(player, ChaosId, JewelBankAction.MaximumCount, false).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(withdrawn, Is.EqualTo(10));
+            Assert.That(GetBalance(player), Is.EqualTo(0));
+            Assert.That(player.Inventory!.Items.Count(i => i.Definition == this._chaos), Is.EqualTo(10));
+        });
+    }
+
+    /// <summary>
+    /// Tests that an item which is added to the configuration, e.g. a box of kundun +5, is kept apart
+    /// from the same item of another level, and identified by its position in the configuration.
+    /// </summary>
+    [Test]
+    public async ValueTask KeepsAnAddedItemOfALevelAsync()
+    {
+        var player = await this.CreatePlayerAsync().ConfigureAwait(false);
+        var box = new ItemDefinition { Name = "Box of Kundun", Group = 14, Number = 11, Width = 1, Height = 1, Durability = 1, MaximumItemLevel = 12 };
+        player.GameContext.Configuration.Items.Add(box);
+        var configuration = player.GameContext.FeaturePlugIns.GetPlugIn<JewelBankFeaturePlugIn>()!.Configuration!;
+        configuration.Jewels.Add(new JewelBankJewel { ItemGroup = 14, ItemNumber = 11, ItemLevel = 12 });
+        var boxId = (byte)(configuration.Jewels.Count - 1);
+        await this.AddItemAsync(player, box, 12).ConfigureAwait(false);
+        await this.AddItemAsync(player, box, 8).ConfigureAwait(false);
+
+        var deposited = await this._action.DepositAsync(player, boxId, 0).ConfigureAwait(false);
+        var withdrawn = await this._action.WithdrawAsync(player, boxId, 1, false).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(deposited, Is.EqualTo(1));
+            Assert.That(withdrawn, Is.EqualTo(1));
+            Assert.That(player.Inventory!.Items.Where(i => i.Definition == box).Select(i => (int)i.Level).Order(), Is.EqualTo(new[] { 8, 12 }));
+            Assert.That(player.Account!.ItemBankBalances.Single(b => b.ItemNumber == 11).ItemLevel, Is.EqualTo(12));
+        });
+    }
+
+    private static int GetBalance(Player player) =>
+        player.Account!.ItemBankBalances.FirstOrDefault(b => b.ItemGroup == 12 && b.ItemNumber == 15)?.Count ?? 0;
 
     private async ValueTask<Player> CreatePlayerAsync()
     {
@@ -98,7 +143,6 @@ public class JewelBankActionTest
         this._chaosPack = new ItemDefinition { Name = "Packed Jewel of Chaos", Group = 12, Number = 141, Width = 1, Height = 1, Durability = 1, MaximumItemLevel = 2 };
         configuration.Items.Add(this._chaos);
         configuration.Items.Add(this._chaosPack);
-        Mock.Get(configuration).Setup(c => c.Attributes).Returns(new List<AttributeDefinition> { Stats.JewelBankChaos });
         player.GameContext.FeaturePlugIns.AddPlugIn(new JewelBankFeaturePlugIn { Configuration = new JewelBankConfiguration() }, true);
         return player;
     }

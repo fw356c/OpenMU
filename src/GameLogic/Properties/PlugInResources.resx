@@ -2514,16 +2514,16 @@
     <value>Resets the characters which turned on the automatic reset with the chat command /autoreset, when they reach the required level.</value>
   </data>
   <data name="JewelBankFeaturePlugIn_Name" xml:space="preserve">
-    <value>Jewel bank</value>
+    <value>Item bank</value>
   </data>
   <data name="JewelBankFeaturePlugIn_Description" xml:space="preserve">
-    <value>An account keeps any number of jewels and their packs in the jewel bank, outside of the vault and the inventory.</value>
+    <value>An account keeps any number of the configured items, e.g. jewels and their packs, in the item bank, outside of the vault and the inventory.</value>
   </data>
   <data name="JewelBankChatCommandPlugIn_Name" xml:space="preserve">
     <value>Chat command: /bau</value>
   </data>
   <data name="JewelBankChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Opens the jewel bank. The open source client shows its window with the balances.</value>
+    <value>Opens the item bank. The open source client shows its window with the balances.</value>
   </data>
   <data name="ResetPointTier_VipPointsGranted_Name" xml:space="preserve">
     <value>VIP points granted</value>

@@ -4,17 +4,21 @@
 
 namespace MUnique.OpenMU.GameLogic.JewelBank;
 
-using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
 /// <summary>
 /// The actions of the jewel bank: showing the balances, depositing jewels of the inventory and withdrawing jewels into it.
-/// The balances belong to the account and are kept as its attributes, so all characters of an account share them.
+/// The balances belong to the account, so all characters of an account share them.
 /// </summary>
 public class JewelBankAction
 {
+    /// <summary>
+    /// The number of jewels with which the client asks to withdraw as many jewels as possible.
+    /// </summary>
+    public const int MaximumCount = ushort.MaxValue;
+
     /// <summary>
     /// Shows the balances of the jewel bank.
     /// </summary>
@@ -69,7 +73,7 @@ public class JewelBankAction
         else
         {
             var balance = GetOrCreateBalance(player, jewel);
-            balance.Value += deposited;
+            balance.Count += deposited;
         }
 
         await ShowBalancesAsync(player, configuration).ConfigureAwait(false);
@@ -94,10 +98,10 @@ public class JewelBankAction
         }
 
         var balance = GetOrCreateBalance(player, jewel);
-        var remaining = Math.Min(count, (int)balance.Value);
-        if (remaining < count)
+        var remaining = Math.Min(count, balance.Count);
+        if (remaining < count && count != MaximumCount)
         {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.JewelBankNotEnoughJewels), (int)balance.Value).ConfigureAwait(false);
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.JewelBankNotEnoughJewels), balance.Count).ConfigureAwait(false);
         }
 
         var withdrawn = 0;
@@ -127,7 +131,7 @@ public class JewelBankAction
             withdrawn += jewelCount;
         }
 
-        balance.Value -= withdrawn;
+        balance.Count -= withdrawn;
         await ShowBalancesAsync(player, configuration).ConfigureAwait(false);
         return withdrawn;
     }
@@ -175,22 +179,27 @@ public class JewelBankAction
     private static ItemDefinition? FindItem(Player player, byte group, short number) =>
         player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == group && i.Number == number);
 
-    private static StatAttribute GetOrCreateBalance(Player player, JewelBankJewel jewel)
+    private static ItemBankBalance GetOrCreateBalance(Player player, JewelBankJewel jewel)
     {
         var account = player.Account!;
-        if (account.Attributes.FirstOrDefault(a => a.Definition?.Id == jewel.BalanceAttributeId) is { } balance)
+        if (FindBalance(account, jewel) is { } balance)
         {
             return balance;
         }
 
-        var definition = player.GameContext.Configuration.Attributes.First(a => a.Id == jewel.BalanceAttributeId);
-        balance = player.PersistenceContext.CreateNew<StatAttribute>(definition, 0f);
-        account.Attributes.Add(balance);
+        balance = player.PersistenceContext.CreateNew<ItemBankBalance>();
+        balance.ItemGroup = jewel.ItemGroup;
+        balance.ItemNumber = jewel.ItemNumber;
+        balance.ItemLevel = jewel.ItemLevel;
+        account.ItemBankBalances.Add(balance);
         return balance;
     }
 
+    private static ItemBankBalance? FindBalance(Account account, JewelBankJewel jewel) =>
+        account.ItemBankBalances.FirstOrDefault(b => b.ItemGroup == jewel.ItemGroup && b.ItemNumber == jewel.ItemNumber && b.ItemLevel == jewel.ItemLevel);
+
     private static int GetBalance(Player player, JewelBankJewel jewel) =>
-        (int)(player.Account?.Attributes.FirstOrDefault(a => a.Definition?.Id == jewel.BalanceAttributeId)?.Value ?? 0);
+        player.Account is { } account ? FindBalance(account, jewel)?.Count ?? 0 : 0;
 
     private static async ValueTask ShowBalancesAsync(Player player, JewelBankConfiguration configuration)
     {
@@ -222,7 +231,7 @@ public class JewelBankAction
             return null;
         }
 
-        if (configuration.Jewels.FirstOrDefault(j => j.Id == jewelId) is not { } jewel)
+        if (configuration.Jewels.ElementAtOrDefault(jewelId) is not { } jewel)
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.JewelBankUnknownJewel), jewelId).ConfigureAwait(false);
             return null;

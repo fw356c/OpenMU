@@ -51,11 +51,12 @@ public class JewelBankViewPlugIn : IJewelBankViewPlugIn
             {
                 var (jewel, amount) = balances[i];
                 var entry = packet[i];
-                entry.JewelId = jewel.Id;
+                entry.JewelId = (byte)i;
                 entry.ItemGroup = jewel.ItemGroup;
                 entry.ItemNumber = (ushort)jewel.ItemNumber;
                 entry.Amount = (uint)Math.Max(amount, 0);
                 entry.HasPack = jewel.PackGroup is not null && jewel.PackNumber is not null;
+                entry.ItemLevel = jewel.ItemLevel;
             }
 
             return size;

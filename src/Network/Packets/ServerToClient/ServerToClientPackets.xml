@@ -17507,13 +17507,13 @@
         <Structure>
           <Name>JewelBalance</Name>
           <Description>The balance of one jewel of the jewel bank.</Description>
-          <Length>9</Length>
+          <Length>10</Length>
           <Fields>
             <Field>
               <Index>0</Index>
               <Type>Byte</Type>
               <Name>JewelId</Name>
-              <Description>The id of the jewel in the configuration of the jewel bank.</Description>
+              <Description>The id of the item, which is its position in the configuration of the item bank.</Description>
             </Field>
             <Field>
               <Index>1</Index>
@@ -17538,6 +17538,12 @@
               <Type>Boolean</Type>
               <Name>HasPack</Name>
               <Description>If true, the jewel can be withdrawn as packs.</Description>
+            </Field>
+            <Field>
+              <Index>9</Index>
+              <Type>Byte</Type>
+              <Name>ItemLevel</Name>
+              <Description>The level of the item, e.g. 12 for a box of kundun +5.</Description>
             </Field>
           </Fields>
         </Structure>

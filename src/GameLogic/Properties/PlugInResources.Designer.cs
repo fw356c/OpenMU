@@ -9331,7 +9331,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Jewel bank.
+        ///   Looks up a localized string similar to Item bank.
         /// </summary>
         public static string JewelBankFeaturePlugIn_Name {
             get {
@@ -9340,7 +9340,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An account keeps any number of jewels and their packs in the jewel bank, outside of the vault and the inventory..
+        ///   Looks up a localized string similar to An account keeps any number of the configured items, e.g. jewels and their packs, in the item bank, outside of the vault and the inventory..
         /// </summary>
         public static string JewelBankFeaturePlugIn_Description {
             get {
@@ -9358,7 +9358,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Opens the jewel bank. The open source client shows its window with the balances..
+        ///   Looks up a localized string similar to Opens the item bank. The open source client shows its window with the balances..
         /// </summary>
         public static string JewelBankChatCommandPlugIn_Description {
             get {

@@ -49446,10 +49446,10 @@ public readonly struct JewelBalance
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 9;
+    public static int Length => 10;
 
     /// <summary>
-    /// Gets or sets the id of the jewel in the configuration of the jewel bank.
+    /// Gets or sets the id of the item, which is its position in the configuration of the item bank.
     /// </summary>
     public byte JewelId
     {
@@ -49491,6 +49491,15 @@ public readonly struct JewelBalance
     {
         get => this._data.Span[8..].GetBoolean();
         set => this._data.Span[8..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the level of the item, e.g. 12 for a box of kundun +5.
+    /// </summary>
+    public byte ItemLevel
+    {
+        get => this._data.Span[9];
+        set => this._data.Span[9] = value;
     }
 }
 }
