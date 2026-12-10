@@ -19,18 +19,25 @@ public class ObjectCollectionFieldBuilder : BaseComponentBuilder, IComponentBuil
         => this.BuiltItemTableField(model, treeBuilder, propertyInfo, currentIndex, notificationService);
 
     /// <inheritdoc/>
+    /// <remarks>
+    /// Besides <see cref="ICollection{T}"/>, lists of objects (<see cref="IList{T}"/>, <see cref="List{T}"/>) are shown
+    /// in the same table, e.g. the lists of the custom configurations of plugins.
+    /// </remarks>
     public bool CanBuildComponent(PropertyInfo propertyInfo) =>
-        propertyInfo.PropertyType.IsInterface
-        && propertyInfo.PropertyType.IsGenericType
-        && propertyInfo.PropertyType.GetGenericTypeDefinition() == typeof(ICollection<>)
-        && !propertyInfo.PropertyType.GenericTypeArguments[0].IsValueType;
+        propertyInfo.PropertyType.IsGenericType
+        && propertyInfo.PropertyType.GetGenericTypeDefinition() is { } definition
+        && (definition == typeof(ICollection<>) || definition == typeof(IList<>) || definition == typeof(List<>))
+        && !propertyInfo.PropertyType.GenericTypeArguments[0].IsValueType
+        && propertyInfo.PropertyType.GenericTypeArguments[0] != typeof(string);
 
     private int BuiltItemTableField(object model, RenderTreeBuilder treeBuilder, PropertyInfo propertyInfo, int i, IChangeNotificationService notificationService)
     {
         var method = this.GetType().GetMethods(BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.FlattenHierarchy)
             .Where(m => m.Name == nameof(this.BuildField))
             .First(m => m.ContainsGenericParameters && m.GetGenericArguments().Length == 2)
-            .MakeGenericMethod(propertyInfo.PropertyType, typeof(ItemTable<>).MakeGenericType(propertyInfo.PropertyType.GenericTypeArguments[0]));
+            .MakeGenericMethod(
+                typeof(ICollection<>).MakeGenericType(propertyInfo.PropertyType.GenericTypeArguments[0]),
+                typeof(ItemTable<>).MakeGenericType(propertyInfo.PropertyType.GenericTypeArguments[0]));
         var parameters = new[] { model, propertyInfo, treeBuilder, i, notificationService };
         return (int)method.Invoke(this, parameters)!;
     }

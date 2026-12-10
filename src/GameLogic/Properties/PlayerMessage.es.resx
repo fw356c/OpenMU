@@ -1501,4 +1501,7 @@ Extensiones de inventario: {18}</value>
   <data name="KingOfMuPlayerRank" xml:space="preserve">
     <value>Rey de MU: {0}º {1} con {2} capturas.</value>
   </data>
+  <data name="RouletteAnnouncement" xml:space="preserve">
+    <value>¡{0} ganó {1} en la ruleta!</value>
+  </data>
 </root>
