@@ -5896,6 +5896,56 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="RouletteOpenRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player opens the window of the roulette (custom extension).
+    /// Causes reaction on server side: The server sends the prizes, the price of a spin and the balance of the player (RouletteInformation).
+    /// </remarks>
+    public static async ValueTask SendRouletteOpenRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = RouletteOpenRequestRef.Length;
+            var packet = new RouletteOpenRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="RouletteSpinRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player spins the roulette (custom extension).
+    /// Causes reaction on server side: The server takes the price, draws a prize, puts it into the inventory and sends the result (RouletteResult).
+    /// </remarks>
+    public static async ValueTask SendRouletteSpinRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = RouletteSpinRequestRef.Length;
+            var packet = new RouletteSpinRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="JewelBankOpenRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

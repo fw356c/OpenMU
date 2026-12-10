@@ -10251,6 +10251,70 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for RouletteInformation.
+    /// </summary>
+    [Test]
+    public void RouletteInformation_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Currency' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Currency' has invalid negative index");
+        
+        // Field 'CoinGroup' starts at index 6 with size 1
+        Assert.That(6, Is.GreaterThanOrEqualTo(0), 
+            "Field 'CoinGroup' has invalid negative index");
+        
+        // Field 'CoinNumber' starts at index 7 with size 2
+        Assert.That(7, Is.GreaterThanOrEqualTo(0), 
+            "Field 'CoinNumber' has invalid negative index");
+        
+        // Field 'CoinLevel' starts at index 9 with size 1
+        Assert.That(9, Is.GreaterThanOrEqualTo(0), 
+            "Field 'CoinLevel' has invalid negative index");
+        
+        // Field 'Price' starts at index 10 with size 4
+        Assert.That(10, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Price' has invalid negative index");
+        
+        // Field 'Balance' starts at index 14 with size 4
+        Assert.That(14, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Balance' has invalid negative index");
+        
+        // Field 'PrizeCount' starts at index 18 with size 1
+        Assert.That(18, Is.GreaterThanOrEqualTo(0), 
+            "Field 'PrizeCount' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for RouletteResult.
+    /// </summary>
+    [Test]
+    public void RouletteResult_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 10;
+        var actualLength = RouletteResultRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Result' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Result' exceeds packet boundary");
+        
+        // Validate field 'PrizeIndex' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'PrizeIndex' exceeds packet boundary");
+        
+        // Validate field 'Balance' boundary
+        Assert.That(6 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Balance' exceeds packet boundary");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for JewelBankBalances.
     /// </summary>
     [Test]

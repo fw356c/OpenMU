@@ -30,9 +30,9 @@ public class RouletteActionTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(RouletteAction.DrawPrize(prizes, 0).ItemNumber, Is.EqualTo(1));
-            Assert.That(RouletteAction.DrawPrize(prizes, 2).ItemNumber, Is.EqualTo(1));
-            Assert.That(RouletteAction.DrawPrize(prizes, 3).ItemNumber, Is.EqualTo(3));
+            Assert.That(RouletteAction.DrawPrizeIndex(prizes, 0), Is.EqualTo(0));
+            Assert.That(RouletteAction.DrawPrizeIndex(prizes, 2), Is.EqualTo(0));
+            Assert.That(RouletteAction.DrawPrizeIndex(prizes, 3), Is.EqualTo(2));
         });
     }
 
@@ -77,5 +77,65 @@ public class RouletteActionTest
         player.GameContext.FeaturePlugIns.AddPlugIn(new RouletteFeaturePlugIn { Configuration = new RouletteConfiguration() }, true);
 
         Assert.That(await new RouletteAction().SpinAsync(player).ConfigureAwait(false), Is.Null);
+    }
+
+    /// <summary>
+    /// Tests that a spin which costs several coins takes them from more than one stack.
+    /// </summary>
+    [Test]
+    public async ValueTask SpinTakesThePriceFromSeveralStacksAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        var coinDefinition = new ItemDefinition { Name = "Lucky Coin", Group = 14, Number = 100, Width = 1, Height = 1, Durability = 255 };
+        var jewel = new ItemDefinition { Name = "Jewel of Bless", Group = 14, Number = 13, Width = 1, Height = 1, Durability = 1 };
+        player.GameContext.Configuration.Items.Add(coinDefinition);
+        player.GameContext.Configuration.Items.Add(jewel);
+        var configuration = new RouletteConfiguration { Price = 5, Prizes = [new() { ItemGroup = 14, ItemNumber = 13, Weight = 1, Count = 3 }] };
+        player.GameContext.FeaturePlugIns.AddPlugIn(new RouletteFeaturePlugIn { Configuration = configuration }, true);
+        await AddCoinAsync(player, coinDefinition, 3).ConfigureAwait(false);
+        await AddCoinAsync(player, coinDefinition, 4).ConfigureAwait(false);
+
+        var prize = await new RouletteAction().SpinAsync(player).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(prize, Is.Not.Null);
+            Assert.That(RouletteAction.GetBalance(player, configuration), Is.EqualTo(2));
+            Assert.That(player.Inventory!.Items.Count(i => i.Definition == jewel), Is.EqualTo(3));
+        });
+    }
+
+    /// <summary>
+    /// Tests that a spin can cost zen, and is refused without enough of it.
+    /// </summary>
+    [Test]
+    public async ValueTask SpinCostsZenAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        var jewel = new ItemDefinition { Name = "Jewel of Bless", Group = 14, Number = 13, Width = 1, Height = 1, Durability = 1 };
+        player.GameContext.Configuration.Items.Add(jewel);
+        var configuration = new RouletteConfiguration { Currency = RouletteCurrency.Zen, Price = 1000, Prizes = [new() { ItemGroup = 14, ItemNumber = 13, Weight = 1 }] };
+        player.GameContext.FeaturePlugIns.AddPlugIn(new RouletteFeaturePlugIn { Configuration = configuration }, true);
+        player.Money = 1500;
+
+        var first = await new RouletteAction().SpinAsync(player).ConfigureAwait(false);
+        var second = await new RouletteAction().SpinAsync(player).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(first, Is.Not.Null);
+            Assert.That(second, Is.Null);
+            Assert.That(player.Money, Is.EqualTo(500));
+        });
+    }
+
+    private static async ValueTask AddCoinAsync(Player player, ItemDefinition definition, byte amount)
+    {
+        var coin = player.PersistenceContext.CreateNew<Item>();
+        coin.Definition = definition;
+        coin.Durability = amount;
+        Assert.That(await player.Inventory!.AddItemAsync(coin).ConfigureAwait(false), Is.True);
     }
 }

@@ -1310,7 +1310,7 @@ Extensões de inventário: {18}</value>
     <value>A roleta está desativada.</value>
   </data>
   <data name="RouletteNoCoin" xml:space="preserve">
-    <value>Você precisa de uma Lucky Coin para girar a roleta.</value>
+    <value>Você não tem o suficiente para girar a roleta.</value>
   </data>
   <data name="RouletteInventoryFull" xml:space="preserve">
     <value>Seu inventário está cheio. Libere espaço para o prêmio e gire de novo.</value>
@@ -1500,5 +1500,8 @@ Extensões de inventário: {18}</value>
   </data>
   <data name="KingOfMuPlayerRank" xml:space="preserve">
     <value>Rei do MU: {0}º {1} com {2} capturas.</value>
+  </data>
+  <data name="RouletteAnnouncement" xml:space="preserve">
+    <value>{0} ganhou {1} na roleta!</value>
   </data>
 </root>

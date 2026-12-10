@@ -8575,6 +8575,78 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Roulette group handler.
+        /// </summary>
+        public static string RouletteGroupHandler_Name {
+            get {
+                return ResourceManager.GetString("RouletteGroupHandler_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the packets of the roulette (custom extension FB)..
+        /// </summary>
+        public static string RouletteGroupHandler_Description {
+            get {
+                return ResourceManager.GetString("RouletteGroupHandler_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roulette: open.
+        /// </summary>
+        public static string RouletteOpenRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("RouletteOpenRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the roulette with its prizes and the balance of the player..
+        /// </summary>
+        public static string RouletteOpenRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("RouletteOpenRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roulette: spin.
+        /// </summary>
+        public static string RouletteSpinRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("RouletteSpinRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spins the roulette..
+        /// </summary>
+        public static string RouletteSpinRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("RouletteSpinRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Roulette window.
+        /// </summary>
+        public static string RouletteViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("RouletteViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the prizes and the result of a spin of the roulette to the open source client..
+        /// </summary>
+        public static string RouletteViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("RouletteViewPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Jewel bank group handler.
         /// </summary>
         public static string JewelBankGroupHandler_Name {

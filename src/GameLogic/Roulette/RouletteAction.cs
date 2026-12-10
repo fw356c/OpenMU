@@ -4,20 +4,194 @@
 
 namespace MUnique.OpenMU.GameLogic.Roulette;
 
+using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
-/// Spins the roulette: consumes one coin and gives a random prize of the <see cref="RouletteConfiguration"/>.
+/// The roulette: a spin costs the price of the <see cref="RouletteConfiguration"/> in its currency and gives a random prize.
+/// A client with a window for it (<see cref="IRouletteViewPlugIn"/>) runs the roulette to the prize which the server drew.
 /// </summary>
 public class RouletteAction
 {
+    /// <summary>
+    /// Opens the roulette: shows its window with the prizes and the balance, or spins it at once for a client without the window.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    public async ValueTask OpenAsync(Player player)
+    {
+        if (player.ViewPlugIns.GetPlugIn<IRouletteViewPlugIn>() is null)
+        {
+            await this.SpinAsync(player).ConfigureAwait(false);
+            return;
+        }
+
+        if (await GetConfigurationAsync(player).ConfigureAwait(false) is not { } configuration)
+        {
+            return;
+        }
+
+        var balance = GetBalance(player, configuration);
+        await player.InvokeViewPlugInAsync<IRouletteViewPlugIn>(p => p.ShowRouletteAsync(configuration, balance)).ConfigureAwait(false);
+    }
+
     /// <summary>
     /// Spins the roulette.
     /// </summary>
     /// <param name="player">The player.</param>
     /// <returns>The won item; <c>null</c>, if the roulette couldn't be spun.</returns>
     public async ValueTask<Item?> SpinAsync(Player player)
+    {
+        if (await GetConfigurationAsync(player).ConfigureAwait(false) is not { } configuration
+            || player.Inventory is not { } inventory)
+        {
+            await ShowResultAsync(player, RouletteSpinResult.Disabled, 0, 0).ConfigureAwait(false);
+            return null;
+        }
+
+        var price = Math.Max(configuration.Price, 0);
+        if (GetBalance(player, configuration) < price)
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteNoCoin)).ConfigureAwait(false);
+            await ShowResultAsync(player, RouletteSpinResult.NotEnoughCurrency, 0, GetBalance(player, configuration)).ConfigureAwait(false);
+            return null;
+        }
+
+        var prizeIndex = DrawPrizeIndex(configuration.Prizes, Rand.NextInt(0, configuration.Prizes.Sum(p => Math.Max(p.Weight, 0))));
+        var prize = configuration.Prizes[prizeIndex];
+        if (player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == prize.ItemGroup && i.Number == prize.ItemNumber) is not { } definition)
+        {
+            player.Logger.LogWarning("The roulette prize {group}/{number} refers to an item which doesn't exist.", prize.ItemGroup, prize.ItemNumber);
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteDisabled)).ConfigureAwait(false);
+            await ShowResultAsync(player, RouletteSpinResult.Disabled, 0, GetBalance(player, configuration)).ConfigureAwait(false);
+            return null;
+        }
+
+        var items = CreatePrizeItems(player, definition, prize);
+
+        // The prize is added before the price is taken, so that the player keeps the price when it fails.
+        var added = new List<Item>();
+        foreach (var item in items)
+        {
+            if (!await inventory.AddItemAsync(item).ConfigureAwait(false))
+            {
+                foreach (var addedItem in added)
+                {
+                    await inventory.RemoveItemAsync(addedItem).ConfigureAwait(false);
+                    await player.PersistenceContext.DeleteAsync(addedItem).ConfigureAwait(false);
+                }
+
+                foreach (var notAdded in items.Except(added))
+                {
+                    await player.PersistenceContext.DeleteAsync(notAdded).ConfigureAwait(false);
+                }
+
+                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteInventoryFull)).ConfigureAwait(false);
+                await ShowResultAsync(player, RouletteSpinResult.InventoryFull, 0, GetBalance(player, configuration)).ConfigureAwait(false);
+                return null;
+            }
+
+            added.Add(item);
+        }
+
+        await PayAsync(player, configuration, price).ConfigureAwait(false);
+        foreach (var item in added)
+        {
+            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
+        }
+
+        player.Logger.LogInformation("Player {player} won {prize} at the roulette.", player, prize);
+        if (player.ViewPlugIns.GetPlugIn<IRouletteViewPlugIn>() is null)
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteWon), definition.Name.GetTranslation(player.Culture), added[0].Level).ConfigureAwait(false);
+        }
+        else
+        {
+            // The window shows the prize when its roulette stops.
+            await ShowResultAsync(player, RouletteSpinResult.Won, prizeIndex, GetBalance(player, configuration)).ConfigureAwait(false);
+        }
+
+        if (prize.Rarity >= configuration.AnnouncedRarity)
+        {
+            AnnounceLater(player, configuration, definition.GetNameForLevel(added[0].Level));
+        }
+
+        return added[0];
+    }
+
+    /// <summary>
+    /// Gets the amount of the currency of the roulette which the player has.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="configuration">The configuration.</param>
+    /// <returns>The amount.</returns>
+    internal static int GetBalance(Player player, RouletteConfiguration configuration)
+    {
+        return configuration.Currency switch
+        {
+            RouletteCurrency.Zen => player.Money,
+            RouletteCurrency.WCoinC => player.Account?.WCoinC ?? 0,
+            RouletteCurrency.WCoinP => player.Account?.WCoinP ?? 0,
+            RouletteCurrency.GoblinPoints => player.Account?.GoblinPoints ?? 0,
+            _ => GetCoins(player, configuration).Sum(GetCoinAmount),
+        };
+    }
+
+    /// <summary>
+    /// Draws the index of the prize at the position of the roll among the weights of the prizes.
+    /// </summary>
+    /// <param name="prizes">The prizes.</param>
+    /// <param name="roll">The roll, from 0 to the sum of the weights, exclusive.</param>
+    /// <returns>The index of the prize.</returns>
+    internal static int DrawPrizeIndex(IList<RoulettePrize> prizes, int roll)
+    {
+        for (var i = 0; i < prizes.Count; i++)
+        {
+            var weight = Math.Max(prizes[i].Weight, 0);
+            if (roll < weight)
+            {
+                return i;
+            }
+
+            roll -= weight;
+        }
+
+        for (var i = prizes.Count - 1; i >= 0; i--)
+        {
+            if (prizes[i].Weight > 0)
+            {
+                return i;
+            }
+        }
+
+        return 0;
+    }
+
+    private static List<Item> CreatePrizeItems(Player player, ItemDefinition definition, RoulettePrize prize)
+    {
+        var count = Math.Max((int)prize.Count, 1);
+        var result = new List<Item>();
+        while (result.Count < count)
+        {
+            var item = player.PersistenceContext.CreateNew<Item>();
+            item.Definition = definition;
+            item.Level = Math.Min(prize.ItemLevel, definition.MaximumItemLevel);
+            result.Add(item);
+            if (item.IsStackable())
+            {
+                // A stackable prize is one stack of its count.
+                item.Durability = Math.Min(count, definition.Durability);
+                break;
+            }
+
+            item.Durability = definition.Durability;
+        }
+
+        return result;
+    }
+
+    private static async ValueTask<RouletteConfiguration?> GetConfigurationAsync(Player player)
     {
         if (player.GameContext.FeaturePlugIns.GetPlugIn<RouletteFeaturePlugIn>()?.Configuration is not { } configuration
             || configuration.Prizes.Sum(p => Math.Max(p.Weight, 0)) <= 0)
@@ -26,82 +200,89 @@ public class RouletteAction
             return null;
         }
 
-        if (player.Inventory is not { } inventory || player.PlayerState.CurrentState != PlayerState.EnteredWorld)
+        if (player.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {
             return null;
         }
 
-        if (GetCoin(player, configuration) is not { } coin)
-        {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteNoCoin)).ConfigureAwait(false);
-            return null;
-        }
-
-        var prize = DrawPrize(configuration.Prizes, Rand.NextInt(0, configuration.Prizes.Sum(p => Math.Max(p.Weight, 0))));
-        if (player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == prize.ItemGroup && i.Number == prize.ItemNumber) is not { } definition)
-        {
-            player.Logger.LogWarning("The roulette prize {group}/{number} refers to an item which doesn't exist.", prize.ItemGroup, prize.ItemNumber);
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteDisabled)).ConfigureAwait(false);
-            return null;
-        }
-
-        var item = player.PersistenceContext.CreateNew<Item>();
-        item.Definition = definition;
-        item.Level = Math.Min(prize.ItemLevel, definition.MaximumItemLevel);
-        item.Durability = item.IsStackable() ? 1 : definition.Durability;
-
-        // The prize is added before the coin is removed, so that the player keeps the coin when it fails.
-        if (!await inventory.AddItemAsync(item).ConfigureAwait(false))
-        {
-            await player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteInventoryFull)).ConfigureAwait(false);
-            return null;
-        }
-
-        await RemoveOneCoinAsync(player, coin).ConfigureAwait(false);
-        await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
-        await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteWon), definition.Name.GetTranslation(player.Culture), item.Level).ConfigureAwait(false);
-        player.Logger.LogInformation("Player {player} won {item} at the roulette.", player, item);
-        return item;
+        return configuration;
     }
 
-    /// <summary>
-    /// Draws the prize at the position of the roll among the weights of the prizes.
-    /// </summary>
-    /// <param name="prizes">The prizes.</param>
-    /// <param name="roll">The roll, from 0 to the sum of the weights, exclusive.</param>
-    /// <returns>The prize.</returns>
-    internal static RoulettePrize DrawPrize(IList<RoulettePrize> prizes, int roll)
+    private static async ValueTask ShowResultAsync(Player player, RouletteSpinResult result, int prizeIndex, int balance)
     {
-        foreach (var prize in prizes)
+        await player.InvokeViewPlugInAsync<IRouletteViewPlugIn>(p => p.ShowSpinResultAsync(result, prizeIndex, balance)).ConfigureAwait(false);
+    }
+
+    private static void AnnounceLater(Player player, RouletteConfiguration configuration, string itemName)
+    {
+        var playerName = player.Name;
+        var gameContext = player.GameContext;
+        var delay = configuration.AnnouncementDelay;
+        _ = Task.Run(async () =>
         {
-            var weight = Math.Max(prize.Weight, 0);
-            if (roll < weight)
+            try
             {
-                return prize;
+                if (delay > TimeSpan.Zero)
+                {
+                    await Task.Delay(delay).ConfigureAwait(false);
+                }
+
+                await gameContext.ShowGlobalLocalizedMessageAsync(MessageType.GoldenCenter, nameof(PlayerMessage.RouletteAnnouncement), playerName, itemName).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                player.Logger.LogError(ex, "The roulette prize of {player} couldn't be announced.", playerName);
+            }
+        });
+    }
+
+    private static IEnumerable<Item> GetCoins(Player player, RouletteConfiguration configuration) =>
+        player.Inventory?.Items.Where(item => item.Definition is { } definition
+                                              && definition.Group == configuration.CoinGroup
+                                              && definition.Number == configuration.CoinNumber
+                                              && item.Level == configuration.CoinLevel
+                                              && item.ItemSlot >= InventoryConstants.EquippableSlotsCount
+                                              && item.Durability > 0)
+        ?? [];
+
+    private static int GetCoinAmount(Item coin) => coin.IsStackable() ? (int)coin.Durability : 1;
+
+    private static async ValueTask PayAsync(Player player, RouletteConfiguration configuration, int price)
+    {
+        switch (configuration.Currency)
+        {
+            case RouletteCurrency.Zen:
+                player.Money -= price;
+                return;
+            case RouletteCurrency.WCoinC:
+                player.Account!.WCoinC -= price;
+                return;
+            case RouletteCurrency.WCoinP:
+                player.Account!.WCoinP -= price;
+                return;
+            case RouletteCurrency.GoblinPoints:
+                player.Account!.GoblinPoints -= price;
+                return;
+        }
+
+        var remaining = price;
+        foreach (var coin in GetCoins(player, configuration).ToList())
+        {
+            if (remaining <= 0)
+            {
+                break;
             }
 
-            roll -= weight;
+            var amount = GetCoinAmount(coin);
+            if (coin.IsStackable() && amount > remaining)
+            {
+                coin.Durability -= remaining;
+                await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(coin, false)).ConfigureAwait(false);
+                return;
+            }
+
+            remaining -= amount;
+            await player.DestroyInventoryItemAsync(coin).ConfigureAwait(false);
         }
-
-        return prizes.Last(p => p.Weight > 0);
-    }
-
-    private static Item? GetCoin(Player player, RouletteConfiguration configuration) =>
-        player.Inventory?.Items.FirstOrDefault(item => item.Definition is { } definition
-                                                       && definition.Group == configuration.CoinGroup
-                                                       && definition.Number == configuration.CoinNumber
-                                                       && item.Durability > 0);
-
-    private static async ValueTask RemoveOneCoinAsync(Player player, Item coin)
-    {
-        if (coin.IsStackable() && coin.Durability > 1)
-        {
-            coin.Durability--;
-            await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(coin, false)).ConfigureAwait(false);
-            return;
-        }
-
-        await player.DestroyInventoryItemAsync(coin).ConfigureAwait(false);
     }
 }

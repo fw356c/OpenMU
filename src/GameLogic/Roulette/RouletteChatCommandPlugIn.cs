@@ -28,5 +28,5 @@ public class RouletteChatCommandPlugIn : IChatCommandPlugIn
     public CharacterStatus MinCharacterStatusRequirement => CharacterStatus.Normal;
 
     /// <inheritdoc />
-    public async ValueTask HandleCommandAsync(Player player, string command) => await this._action.SpinAsync(player).ConfigureAwait(false);
+    public async ValueTask HandleCommandAsync(Player player, string command) => await this._action.OpenAsync(player).ConfigureAwait(false);
 }

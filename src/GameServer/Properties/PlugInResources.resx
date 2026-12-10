@@ -2981,4 +2981,28 @@
   <data name="JewelBankViewPlugIn_Description" xml:space="preserve">
     <value>Sends the balances of the jewel bank to the open source client.</value>
   </data>
+  <data name="RouletteGroupHandler_Name" xml:space="preserve">
+    <value>Roulette group handler</value>
+  </data>
+  <data name="RouletteGroupHandler_Description" xml:space="preserve">
+    <value>Handles the packets of the roulette (custom extension FB).</value>
+  </data>
+  <data name="RouletteOpenRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Roulette: open</value>
+  </data>
+  <data name="RouletteOpenRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Shows the roulette with its prizes and the balance of the player.</value>
+  </data>
+  <data name="RouletteSpinRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Roulette: spin</value>
+  </data>
+  <data name="RouletteSpinRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Spins the roulette.</value>
+  </data>
+  <data name="RouletteViewPlugIn_Name" xml:space="preserve">
+    <value>Roulette window</value>
+  </data>
+  <data name="RouletteViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the prizes and the result of a spin of the roulette to the open source client.</value>
+  </data>
 </root>

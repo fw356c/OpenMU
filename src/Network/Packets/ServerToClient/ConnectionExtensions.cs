@@ -10737,4 +10737,36 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="RouletteResult" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="result">0 won, 1 not enough of the currency, 2 the inventory is full, 3 the roulette is disabled.</param>
+    /// <param name="prizeIndex">The index of the won prize in the RouletteInformation.</param>
+    /// <param name="balance">The amount of the currency the player has after the spin.</param>
+    /// <remarks>
+    /// Is sent by the server when: The player spun the roulette (custom extension).
+    /// Causes reaction on client side: The client runs the roulette to the prize, or shows why it couldn't be spun.
+    /// </remarks>
+    public static async ValueTask SendRouletteResultAsync(this IConnection? connection, byte @result, byte @prizeIndex, uint @balance)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = RouletteResultRef.Length;
+            var packet = new RouletteResultRef(connection.Output.GetSpan(length)[..length]);
+            packet.Result = @result;
+            packet.PrizeIndex = @prizeIndex;
+            packet.Balance = @balance;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

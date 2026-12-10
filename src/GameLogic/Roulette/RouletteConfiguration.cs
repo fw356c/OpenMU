@@ -10,6 +10,27 @@ namespace MUnique.OpenMU.GameLogic.Roulette;
 public class RouletteConfiguration
 {
     /// <summary>
+    /// Gets or sets what a spin costs: an item (<see cref="CoinGroup"/>, <see cref="CoinNumber"/> and <see cref="CoinLevel"/>), zen,
+    /// WCoin or goblin points.
+    /// </summary>
+    public RouletteCurrency Currency { get; set; } = RouletteCurrency.Item;
+
+    /// <summary>
+    /// Gets or sets the amount of the currency a spin costs.
+    /// </summary>
+    public int Price { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets the lowest rarity of a prize which is announced to all players when it is won.
+    /// </summary>
+    public RouletteRarity AnnouncedRarity { get; set; } = RouletteRarity.Epic;
+
+    /// <summary>
+    /// Gets or sets the time after a spin at which the prize is announced, which is when the roulette of the client stops.
+    /// </summary>
+    public TimeSpan AnnouncementDelay { get; set; } = TimeSpan.FromSeconds(6);
+
+    /// <summary>
     /// Gets or sets the group of the item which a spin costs, by default the lucky coin.
     /// </summary>
     public byte CoinGroup { get; set; } = 14;
@@ -18,6 +39,11 @@ public class RouletteConfiguration
     /// Gets or sets the number of the item which a spin costs, by default the lucky coin.
     /// </summary>
     public short CoinNumber { get; set; } = 100;
+
+    /// <summary>
+    /// Gets or sets the level of the item which a spin costs.
+    /// </summary>
+    public byte CoinLevel { get; set; }
 
     /// <summary>
     /// Gets or sets the prizes.
@@ -30,21 +56,22 @@ public class RouletteConfiguration
     /// <returns>The default prizes.</returns>
     public static IList<RoulettePrize> CreateDefaultPrizes() =>
     [
-        Create(12, 15, 25), // Jewel of Chaos
-        Create(14, 13, 20), // Jewel of Bless
-        Create(14, 14, 20), // Jewel of Soul
-        Create(14, 16, 10), // Jewel of Life
-        Create(14, 22, 8), // Jewel of Creation
-        Create(14, 31, 6), // Jewel of Guardian
-        Create(14, 41, 5), // Gemstone
-        Create(14, 42, 4), // Jewel of Harmony
-        Create(14, 44, 2), // Higher refine stone
+        Create(12, 15, 25, RouletteRarity.Common), // Jewel of Chaos
+        Create(14, 13, 20, RouletteRarity.Uncommon), // Jewel of Bless
+        Create(14, 14, 20, RouletteRarity.Uncommon), // Jewel of Soul
+        Create(14, 16, 10, RouletteRarity.Rare), // Jewel of Life
+        Create(14, 22, 8, RouletteRarity.Rare), // Jewel of Creation
+        Create(14, 31, 6, RouletteRarity.Rare), // Jewel of Guardian
+        Create(14, 41, 5, RouletteRarity.Epic), // Gemstone
+        Create(14, 42, 4, RouletteRarity.Epic), // Jewel of Harmony
+        Create(14, 44, 2, RouletteRarity.Legendary), // Higher refine stone
     ];
 
-    private static RoulettePrize Create(byte group, short number, int weight) => new()
+    private static RoulettePrize Create(byte group, short number, int weight, RouletteRarity rarity) => new()
     {
         ItemGroup = group,
         ItemNumber = number,
         Weight = weight,
+        Rarity = rarity,
     };
 }

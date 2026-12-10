@@ -3557,7 +3557,16 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You need a lucky coin to spin the roulette..
+        ///   Looks up a localized string similar to {0} won {1} at the roulette!.
+        /// </summary>
+        public static string RouletteAnnouncement {
+            get {
+                return ResourceManager.GetString("RouletteAnnouncement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You don't have enough to spin the roulette..
         /// </summary>
         public static string RouletteNoCoin {
             get {

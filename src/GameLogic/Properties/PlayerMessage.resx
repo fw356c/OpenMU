@@ -1310,7 +1310,7 @@ Inventory Extensions: {18}</value>
     <value>The roulette is disabled.</value>
   </data>
   <data name="RouletteNoCoin" xml:space="preserve">
-    <value>You need a lucky coin to spin the roulette.</value>
+    <value>You don't have enough to spin the roulette.</value>
   </data>
   <data name="RouletteInventoryFull" xml:space="preserve">
     <value>Your inventory is full. Make space for the prize and spin again.</value>
@@ -1500,5 +1500,8 @@ Inventory Extensions: {18}</value>
   </data>
   <data name="KingOfMuPlayerRank" xml:space="preserve">
     <value>King of MU: {0}. {1} with {2} captures.</value>
+  </data>
+  <data name="RouletteAnnouncement" xml:space="preserve">
+    <value>{0} won {1} at the roulette!</value>
   </data>
 </root>

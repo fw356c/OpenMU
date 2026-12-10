@@ -28,4 +28,20 @@ public class RoulettePrize
     /// Gets or sets the weight of the prize: its chance is its weight divided by the sum of the weights of all prizes.
     /// </summary>
     public int Weight { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets the number of items of the prize; a stackable item is given as one stack.
+    /// </summary>
+    public byte Count { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets the rarity of the prize, which gives it its colour in the client and decides whether it is announced.
+    /// </summary>
+    public RouletteRarity Rarity { get; set; }
+
+    /// <inheritdoc />
+    public override string ToString()
+    {
+        return $"{this.ItemGroup}/{this.ItemNumber} +{this.ItemLevel} x{this.Count} ({this.Rarity}, {this.Weight})";
+    }
 }

@@ -209,3 +209,5 @@
   * [C1 FA 00 - JewelBankOpenRequest (by client)](C1-FA-00-JewelBankOpenRequest_by-client.md)
   * [C1 FA 01 - JewelBankDepositRequest (by client)](C1-FA-01-JewelBankDepositRequest_by-client.md)
   * [C1 FA 02 - JewelBankWithdrawRequest (by client)](C1-FA-02-JewelBankWithdrawRequest_by-client.md)
+  * [C1 FB 00 - RouletteOpenRequest (by client)](C1-FB-00-RouletteOpenRequest_by-client.md)
+  * [C1 FB 01 - RouletteSpinRequest (by client)](C1-FB-01-RouletteSpinRequest_by-client.md)

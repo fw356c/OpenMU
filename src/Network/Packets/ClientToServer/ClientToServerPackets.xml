@@ -4510,6 +4510,28 @@
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FB</Code>
+      <SubCode>00</SubCode>
+      <Name>RouletteOpenRequest</Name>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player opens the window of the roulette (custom extension).</SentWhen>
+      <CausedReaction>The server sends the prizes, the price of a spin and the balance of the player (RouletteInformation).</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FB</Code>
+      <SubCode>01</SubCode>
+      <Name>RouletteSpinRequest</Name>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player spins the roulette (custom extension).</SentWhen>
+      <CausedReaction>The server takes the price, draws a prize, puts it into the inventory and sends the result (RouletteResult).</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>FA</Code>
       <SubCode>00</SubCode>
       <Name>JewelBankOpenRequest</Name>
