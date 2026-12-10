@@ -17489,6 +17489,67 @@
     </Packet>
     <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>FC</Code>
+      <SubCode>00</SubCode>
+      <Name>InvasionStatus</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The client asked for the status of the invasions (custom extension).</SentWhen>
+      <CausedReaction>The client shows the monsters of the running invasions with how many of them are alive; none, if no invasion runs.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>MonsterCount</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Structure[]</Type>
+          <TypeName>InvasionMonster</TypeName>
+          <Name>Monsters</Name>
+          <ItemCountField>MonsterCount</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>InvasionMonster</Name>
+          <Description>The monsters of one kind which an invasion spawned on one map.</Description>
+          <Length>40</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>String</Type>
+              <Name>Invasion</Name>
+              <Length>32</Length>
+              <Description>The name of the invasion, in the language of the player.</Description>
+            </Field>
+            <Field>
+              <Index>32</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>MapNumber</Name>
+            </Field>
+            <Field>
+              <Index>34</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>MonsterNumber</Name>
+            </Field>
+            <Field>
+              <Index>36</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>Alive</Name>
+              <Description>How many of them are alive.</Description>
+            </Field>
+            <Field>
+              <Index>38</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>Total</Name>
+              <Description>How many of them were spawned.</Description>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
       <Code>FB</Code>
       <SubCode>00</SubCode>
       <Name>RouletteInformation</Name>

@@ -8647,6 +8647,60 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invasion status group handler.
+        /// </summary>
+        public static string InvasionStatusGroupHandler_Name {
+            get {
+                return ResourceManager.GetString("InvasionStatusGroupHandler_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the packets of the invasion status (custom extension FC)..
+        /// </summary>
+        public static string InvasionStatusGroupHandler_Description {
+            get {
+                return ResourceManager.GetString("InvasionStatusGroupHandler_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invasion status: request.
+        /// </summary>
+        public static string InvasionStatusRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("InvasionStatusRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the running invasions with their monsters which are alive..
+        /// </summary>
+        public static string InvasionStatusRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("InvasionStatusRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invasion status window.
+        /// </summary>
+        public static string InvasionStatusViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("InvasionStatusViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the running invasions with their monsters which are alive to the open source client..
+        /// </summary>
+        public static string InvasionStatusViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("InvasionStatusViewPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Jewel bank group handler.
         /// </summary>
         public static string JewelBankGroupHandler_Name {

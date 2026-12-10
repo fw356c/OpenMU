@@ -17,7 +17,7 @@ using MUnique.OpenMU.PlugIns;
 /// Base class for invasion plugins.
 /// </summary>
 /// <typeparam name="TConfiguration">The concrete configuration type.</typeparam>
-public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugIn<TConfiguration, InvasionGameServerState>, IPeriodicTaskPlugIn, IObjectAddedToMapPlugIn, ISupportCustomConfiguration<TConfiguration>
+public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugIn<TConfiguration, InvasionGameServerState>, IPeriodicTaskPlugIn, IObjectAddedToMapPlugIn, ISupportCustomConfiguration<TConfiguration>, IInvasionStatusSource
     where TConfiguration : PeriodicInvasionConfiguration
 {
     /// <summary>
@@ -54,6 +54,13 @@ public abstract class BaseInvasionPlugIn<TConfiguration> : PeriodicTaskBasePlugI
             var state = this.GetStateByGameContext(player.GameContext);
             await this.TrySendMapEventStateUpdateAsync(player, state).ConfigureAwait(false);
         }
+    }
+
+    /// <inheritdoc />
+    public IReadOnlyList<InvasionMonsterCount> GetMonsterCounts(IGameContext gameContext)
+    {
+        var state = this.GetStateByGameContext(gameContext);
+        return state.State == PeriodicTaskState.Started ? state.GetMonsterCounts() : [];
     }
 
     /// <summary>

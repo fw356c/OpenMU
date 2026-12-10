@@ -2861,4 +2861,10 @@
   <data name="JewelBankJewel_ItemLevel_Name" xml:space="preserve">
     <value>Item level</value>
   </data>
+  <data name="StartInvasionChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /startinvasion</value>
+  </data>
+  <data name="StartInvasionChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Starts the active invasions now, or the one whose name contains the argument, e.g. /startinvasion golden. For game masters.</value>
+  </data>
 </root>

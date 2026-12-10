@@ -5896,6 +5896,31 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="InvasionStatusRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The client asks which invasions run and which of their monsters are alive (custom extension), while its window is open and now and then for its button.
+    /// Causes reaction on server side: The server sends the monsters of the running invasions (InvasionStatus).
+    /// </remarks>
+    public static async ValueTask SendInvasionStatusRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = InvasionStatusRequestRef.Length;
+            var packet = new InvasionStatusRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="RouletteOpenRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

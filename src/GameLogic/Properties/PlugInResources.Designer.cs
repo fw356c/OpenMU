@@ -9331,6 +9331,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Chat command: /startinvasion.
+        /// </summary>
+        public static string StartInvasionChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("StartInvasionChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Starts the active invasions now, or the one whose name contains the argument, e.g. /startinvasion golden. For game masters..
+        /// </summary>
+        public static string StartInvasionChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("StartInvasionChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Item bank.
         /// </summary>
         public static string JewelBankFeaturePlugIn_Name {

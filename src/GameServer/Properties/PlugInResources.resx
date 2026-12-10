@@ -3005,4 +3005,22 @@
   <data name="RouletteViewPlugIn_Description" xml:space="preserve">
     <value>Sends the prizes and the result of a spin of the roulette to the open source client.</value>
   </data>
+  <data name="InvasionStatusGroupHandler_Name" xml:space="preserve">
+    <value>Invasion status group handler</value>
+  </data>
+  <data name="InvasionStatusGroupHandler_Description" xml:space="preserve">
+    <value>Handles the packets of the invasion status (custom extension FC).</value>
+  </data>
+  <data name="InvasionStatusRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Invasion status: request</value>
+  </data>
+  <data name="InvasionStatusRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Shows the running invasions with their monsters which are alive.</value>
+  </data>
+  <data name="InvasionStatusViewPlugIn_Name" xml:space="preserve">
+    <value>Invasion status window</value>
+  </data>
+  <data name="InvasionStatusViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the running invasions with their monsters which are alive to the open source client.</value>
+  </data>
 </root>

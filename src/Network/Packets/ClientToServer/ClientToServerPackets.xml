@@ -4510,6 +4510,17 @@
     </Packet>
     <Packet>
       <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FC</Code>
+      <SubCode>00</SubCode>
+      <Name>InvasionStatusRequest</Name>
+      <Length>4</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The client asks which invasions run and which of their monsters are alive (custom extension), while its window is open and now and then for its button.</SentWhen>
+      <CausedReaction>The server sends the monsters of the running invasions (InvasionStatus).</CausedReaction>
+      <Fields />
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
       <Code>FB</Code>
       <SubCode>00</SubCode>
       <Name>RouletteOpenRequest</Name>

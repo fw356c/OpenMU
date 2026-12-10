@@ -46512,6 +46512,167 @@ public readonly ref struct ActiveQuestListReadyRef
 
 
 /// <summary>
+/// Is sent by the server when: The client asked for the status of the invasions (custom extension).
+/// Causes reaction on client side: The client shows the monsters of the running invasions with how many of them are alive; none, if no invasion runs.
+/// </summary>
+public readonly ref struct InvasionStatusRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="InvasionStatusRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public InvasionStatusRef(Span<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="InvasionStatusRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private InvasionStatusRef(Span<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xFC;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x00;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCodeRef Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the monster count.
+    /// </summary>
+    public byte MonsterCount
+    {
+        get => this._data[5];
+        set => this._data[5] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="InvasionMonsterRef"/> of the specified index.
+    /// </summary>
+        public InvasionMonsterRef this[int index] => new (this._data[(6 + index * InvasionMonsterRef.Length)..]);
+
+    /// <summary>
+    /// Performs an implicit conversion from a Span of bytes to a <see cref="InvasionStatus"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator InvasionStatusRef(Span<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="InvasionStatus"/> to a Span of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Span<byte>(InvasionStatusRef packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="InvasionMonsterRef"/>.
+    /// </summary>
+    /// <param name="monstersCount">The count of <see cref="InvasionMonsterRef"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int monstersCount) => monstersCount * InvasionMonsterRef.Length + 6;
+
+
+/// <summary>
+/// The monsters of one kind which an invasion spawned on one map..
+/// </summary>
+public readonly ref struct InvasionMonsterRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="InvasionMonsterRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public InvasionMonsterRef(Span<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 40;
+
+    /// <summary>
+    /// Gets or sets the name of the invasion, in the language of the player.
+    /// </summary>
+    public string Invasion
+    {
+        get => this._data.ExtractString(0, 32, System.Text.Encoding.UTF8);
+        set => this._data.Slice(0, 32).WriteString(value, System.Text.Encoding.UTF8);
+    }
+
+    /// <summary>
+    /// Gets or sets the map number.
+    /// </summary>
+    public ushort MapNumber
+    {
+        get => ReadUInt16LittleEndian(this._data[32..]);
+        set => WriteUInt16LittleEndian(this._data[32..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the monster number.
+    /// </summary>
+    public ushort MonsterNumber
+    {
+        get => ReadUInt16LittleEndian(this._data[34..]);
+        set => WriteUInt16LittleEndian(this._data[34..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets how many of them are alive.
+    /// </summary>
+    public ushort Alive
+    {
+        get => ReadUInt16LittleEndian(this._data[36..]);
+        set => WriteUInt16LittleEndian(this._data[36..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets how many of them were spawned.
+    /// </summary>
+    public ushort Total
+    {
+        get => ReadUInt16LittleEndian(this._data[38..]);
+        set => WriteUInt16LittleEndian(this._data[38..], value);
+    }
+}
+}
+
+
+/// <summary>
 /// Is sent by the server when: The roulette was opened (custom extension).
 /// Causes reaction on client side: The client shows the window of the roulette with its prizes, the price of a spin and the balance of the player.
 /// </summary>

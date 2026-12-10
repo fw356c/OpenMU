@@ -10251,6 +10251,20 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for InvasionStatus.
+    /// </summary>
+    [Test]
+    public void InvasionStatus_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'MonsterCount' starts at index 5 with size 1
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'MonsterCount' has invalid negative index");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for RouletteInformation.
     /// </summary>
     [Test]

@@ -404,3 +404,4 @@
   * [C2 FA 00 - JewelBankBalances (by server)](C2-FA-00-JewelBankBalances_by-server.md)
   * [C2 FB 00 - RouletteInformation (by server)](C2-FB-00-RouletteInformation_by-server.md)
   * [C1 FB 01 - RouletteResult (by server)](C1-FB-01-RouletteResult_by-server.md)
+  * [C2 FC 00 - InvasionStatus (by server)](C2-FC-00-InvasionStatus_by-server.md)

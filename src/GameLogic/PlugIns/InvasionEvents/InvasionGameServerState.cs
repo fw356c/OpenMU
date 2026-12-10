@@ -18,6 +18,7 @@ public class InvasionGameServerState : PeriodicTaskGameServerState
     private readonly Dictionary<ushort, ushort> _selectedMaps = [];
     private readonly List<ushort> _announcedMapIds = [];
     private readonly ConcurrentDictionary<Monster, byte> _monsters = new();
+    private readonly ConcurrentDictionary<(ushort Map, short Monster), int> _spawnedCounts = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="InvasionGameServerState"/> class.
@@ -91,6 +92,24 @@ public class InvasionGameServerState : PeriodicTaskGameServerState
         this._mapIds.Clear();
         this._selectedMaps.Clear();
         this._announcedMapIds.Clear();
+        this._spawnedCounts.Clear();
+    }
+
+    /// <summary>
+    /// Gets the monsters of this invasion by map and kind, with how many of them are alive and how many were spawned.
+    /// </summary>
+    /// <returns>The counts, ordered by map and monster.</returns>
+    public IReadOnlyList<InvasionMonsterCount> GetMonsterCounts()
+    {
+        var alive = this._monsters.Keys
+            .Where(m => m.IsAlive)
+            .GroupBy(m => (Map: m.CurrentMap.MapId, Monster: (short)m.Definition.Number))
+            .ToDictionary(g => g.Key, g => g.Count());
+        return this._spawnedCounts
+            .Select(c => new InvasionMonsterCount(c.Key.Map, c.Key.Monster, alive.GetValueOrDefault(c.Key), c.Value))
+            .OrderBy(c => c.MapNumber)
+            .ThenBy(c => c.MonsterNumber)
+            .ToList();
     }
 
     /// <summary>
@@ -102,6 +121,7 @@ public class InvasionGameServerState : PeriodicTaskGameServerState
         if (this._monsters.TryAdd(monster, 0))
         {
             monster.Died += this.OnMonsterDied;
+            this._spawnedCounts.AddOrUpdate((monster.CurrentMap.MapId, (short)monster.Definition.Number), 1, (_, count) => count + 1);
         }
     }
 
