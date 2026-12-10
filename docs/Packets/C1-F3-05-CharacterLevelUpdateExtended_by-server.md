@@ -2,7 +2,7 @@
 
 ## Is sent when
 
-After a character leveled up.
+After a character leveled up, or was reset.
 
 ## Causes the following actions on the client side
 
@@ -13,7 +13,7 @@ Updates the level (and other related stats) in the game client and shows an effe
 | Index | Length | Data Type | Value | Description |
 |-------|--------|-----------|-------|-------------|
 | 0 | 1 |   Byte   | 0xC1  | [Packet type](PacketTypes.md) |
-| 1 | 1 |    Byte   |   32   | Packet header - length of the packet |
+| 1 | 1 |    Byte   |   34   | Packet header - length of the packet |
 | 2 | 1 |    Byte   | 0xF3  | Packet header - packet type identifier |
 | 3 | 1 |    Byte   | 0x05  | Packet header - sub packet type identifier |
 | 4 | 2 | ShortLittleEndian |  | Level |
@@ -26,3 +26,4 @@ Updates the level (and other related stats) in the game client and shows an effe
 | 26 | 2 | ShortLittleEndian |  | MaximumFruitPoints |
 | 28 | 2 | ShortLittleEndian |  | NegativeFruitPoints |
 | 30 | 2 | ShortLittleEndian |  | MaximumNegativeFruitPoints |
+| 32 | 2 | ShortLittleEndian |  | Resets; The number of resets of the character, so that the client shows a reset without a new login. A client which reads only 32 bytes ignores it. |

@@ -3479,11 +3479,12 @@ public static class ConnectionExtensions
     /// <param name="maximumFruitPoints">The maximum fruit points.</param>
     /// <param name="negativeFruitPoints">The negative fruit points.</param>
     /// <param name="maximumNegativeFruitPoints">The maximum negative fruit points.</param>
+    /// <param name="resets">The number of resets of the character, so that the client shows a reset without a new login. A client which reads only 32 bytes ignores it.</param>
     /// <remarks>
-    /// Is sent by the server when: After a character leveled up.
+    /// Is sent by the server when: After a character leveled up, or was reset.
     /// Causes reaction on client side: Updates the level (and other related stats) in the game client and shows an effect.
     /// </remarks>
-    public static async ValueTask SendCharacterLevelUpdateExtendedAsync(this IConnection? connection, ushort @level, ushort @levelUpPoints, uint @maximumHealth, uint @maximumMana, uint @maximumShield, uint @maximumAbility, ushort @fruitPoints, ushort @maximumFruitPoints, ushort @negativeFruitPoints, ushort @maximumNegativeFruitPoints)
+    public static async ValueTask SendCharacterLevelUpdateExtendedAsync(this IConnection? connection, ushort @level, ushort @levelUpPoints, uint @maximumHealth, uint @maximumMana, uint @maximumShield, uint @maximumAbility, ushort @fruitPoints, ushort @maximumFruitPoints, ushort @negativeFruitPoints, ushort @maximumNegativeFruitPoints, ushort @resets)
     {
         if (connection is null)
         {
@@ -3504,6 +3505,7 @@ public static class ConnectionExtensions
             packet.MaximumFruitPoints = @maximumFruitPoints;
             packet.NegativeFruitPoints = @negativeFruitPoints;
             packet.MaximumNegativeFruitPoints = @maximumNegativeFruitPoints;
+            packet.Resets = @resets;
 
             return packet.Header.Length;
         }

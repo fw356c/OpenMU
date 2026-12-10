@@ -3611,7 +3611,7 @@ public class PacketStructureTests
     public void CharacterLevelUpdateExtended_PacketSizeValidation()
     {
         // Fixed-length packet validation
-        const int expectedLength = 32;
+        const int expectedLength = 34;
         var actualLength = CharacterLevelUpdateExtendedRef.Length;
         
         Assert.That(actualLength, Is.EqualTo(expectedLength), 
@@ -3656,6 +3656,10 @@ public class PacketStructureTests
         // Validate field 'MaximumNegativeFruitPoints' boundary
         Assert.That(30 + 2, Is.LessThanOrEqualTo(expectedLength), 
             "Field 'MaximumNegativeFruitPoints' exceeds packet boundary");
+        
+        // Validate field 'Resets' boundary
+        Assert.That(32 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Resets' exceeds packet boundary");
     }
 
     /// <summary>

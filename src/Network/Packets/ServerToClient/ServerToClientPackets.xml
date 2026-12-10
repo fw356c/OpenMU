@@ -6961,9 +6961,9 @@
       <Code>F3</Code>
       <SubCode>05</SubCode>
       <Name>CharacterLevelUpdateExtended</Name>
-      <Length>32</Length>
+      <Length>34</Length>
       <Direction>ServerToClient</Direction>
-      <SentWhen>After a character leveled up.</SentWhen>
+      <SentWhen>After a character leveled up, or was reset.</SentWhen>
       <CausedReaction>Updates the level (and other related stats) in the game client and shows an effect.</CausedReaction>
       <Fields>
         <Field>
@@ -7015,6 +7015,12 @@
           <Index>30</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MaximumNegativeFruitPoints</Name>
+        </Field>
+        <Field>
+          <Index>32</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>Resets</Name>
+          <Description>The number of resets of the character, so that the client shows a reset without a new login. A client which reads only 32 bytes ignores it.</Description>
         </Field>
       </Fields>
     </Packet>

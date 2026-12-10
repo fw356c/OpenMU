@@ -17708,7 +17708,7 @@ public readonly ref struct CharacterInformationRef
 
 
 /// <summary>
-/// Is sent by the server when: After a character leveled up.
+/// Is sent by the server when: After a character leveled up, or was reset.
 /// Causes reaction on client side: Updates the level (and other related stats) in the game client and shows an effect.
 /// </summary>
 public readonly ref struct CharacterLevelUpdateExtendedRef
@@ -17761,7 +17761,7 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 32;
+    public static int Length => 34;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -17856,6 +17856,15 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     {
         get => ReadUInt16LittleEndian(this._data[30..]);
         set => WriteUInt16LittleEndian(this._data[30..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of resets of the character, so that the client shows a reset without a new login. A client which reads only 32 bytes ignores it.
+    /// </summary>
+    public ushort Resets
+    {
+        get => ReadUInt16LittleEndian(this._data[32..]);
+        set => WriteUInt16LittleEndian(this._data[32..], value);
     }
 
     /// <summary>
