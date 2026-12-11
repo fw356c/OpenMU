@@ -5,7 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands.Arguments;
 
 /// <summary>
-/// Arguments of the chat commands which add points to one specific stat, e.g. <c>/addstr</c>.
+/// Arguments of the chat commands which add points to one specific stat, e.g. <c>/f</c>.
 /// Which stat is meant is already defined by the command itself, so the amount is the
 /// only thing left to specify.
 /// </summary>

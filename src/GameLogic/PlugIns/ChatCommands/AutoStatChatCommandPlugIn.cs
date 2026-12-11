@@ -19,7 +19,10 @@ using MUnique.OpenMU.PlugIns;
 [ChatCommandHelp(Command, typeof(Arguments), MinimumStatus)]
 public class AutoStatChatCommandPlugIn : ChatCommandPlugInBase<AutoStatChatCommandPlugIn.Arguments>
 {
-    private const string Command = "/auto";
+    /// <summary>
+    /// The command key, also used by the single stat commands like <c>/f auto 500</c>.
+    /// </summary>
+    internal const string Command = "/auto";
 
     private const CharacterStatus MinimumStatus = CharacterStatus.Normal;
 

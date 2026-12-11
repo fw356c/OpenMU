@@ -65,7 +65,7 @@ public class StatIncreaseResultPlugIn : IStatIncreaseResultPlugIn
         }
 
         // The client adds one point for each successful response. So, when multiple points were added
-        // (e.g. by the chat command /addstr), one response is sent per point, in batches.
+        // (e.g. by the chat command /f), one response is sent per point, in batches.
         // This way the client shows the new stats without warping the character.
         var responseCount = Math.Max((int)addedPoints, 1);
         for (var i = 0; i < responseCount; i++)

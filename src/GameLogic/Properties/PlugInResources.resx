@@ -535,31 +535,31 @@
     <value>Add agility chat command</value>
   </data>
   <data name="AddAgilityStatChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Adds the specified amount of agility points to the character.</value>
+    <value>Adds the specified amount of agility points to the character. With "auto &lt;target&gt;" the level up points are added automatically until the target is reached, 0 turns it off.</value>
   </data>
   <data name="AddCommandStatChatCommandPlugIn_Name" xml:space="preserve">
     <value>Add command chat command</value>
   </data>
   <data name="AddCommandStatChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Adds the specified amount of command points to the character.</value>
+    <value>Adds the specified amount of command points to the character. With "auto &lt;target&gt;" the level up points are added automatically until the target is reached, 0 turns it off.</value>
   </data>
   <data name="AddEnergyStatChatCommandPlugIn_Name" xml:space="preserve">
     <value>Add energy chat command</value>
   </data>
   <data name="AddEnergyStatChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Adds the specified amount of energy points to the character.</value>
+    <value>Adds the specified amount of energy points to the character. With "auto &lt;target&gt;" the level up points are added automatically until the target is reached, 0 turns it off.</value>
   </data>
   <data name="AddStrengthStatChatCommandPlugIn_Name" xml:space="preserve">
     <value>Add strength chat command</value>
   </data>
   <data name="AddStrengthStatChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Adds the specified amount of strength points to the character.</value>
+    <value>Adds the specified amount of strength points to the character. With "auto &lt;target&gt;" the level up points are added automatically until the target is reached, 0 turns it off.</value>
   </data>
   <data name="AddVitalityStatChatCommandPlugIn_Name" xml:space="preserve">
     <value>Add vitality chat command</value>
   </data>
   <data name="AddVitalityStatChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Adds the specified amount of vitality points to the character.</value>
+    <value>Adds the specified amount of vitality points to the character. With "auto &lt;target&gt;" the level up points are added automatically until the target is reached, 0 turns it off.</value>
   </data>
   <data name="BanAccChatCommandPlugIn_Name" xml:space="preserve">
     <value>Ban Account command</value>

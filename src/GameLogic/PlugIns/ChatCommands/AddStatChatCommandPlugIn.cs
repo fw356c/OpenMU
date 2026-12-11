@@ -60,6 +60,32 @@ public class AddStatChatCommandPlugIn : ChatCommandPlugInBase<AddStatChatCommand
     }
 
     /// <summary>
+    /// Handles a command which is bound to one stat, e.g. <c>/f 10</c> or <c>/f auto 500</c>.
+    /// The amount form is handled as <c>/add &lt;stat&gt; &lt;amount&gt;</c>, the auto form is passed on
+    /// to the <c>/auto</c> command, so it only works while that command is active.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="command">The command as the player entered it.</param>
+    /// <param name="statType">The stat type, as <see cref="Arguments.StatType"/> expects it.</param>
+    /// <returns>The task.</returns>
+    protected async ValueTask HandleSingleStatCommandAsync(Player player, string command, string statType)
+    {
+        var parts = command.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length > 1 && parts[1].Equals("auto", StringComparison.OrdinalIgnoreCase))
+        {
+            var autoCommand = player.GameContext.PlugInManager.GetStrategy<IChatCommandPlugIn>(AutoStatChatCommandPlugIn.Command);
+            if (autoCommand is not null)
+            {
+                await autoCommand.HandleCommandAsync(player, string.Join(' ', [AutoStatChatCommandPlugIn.Command, statType, .. parts.Skip(2)])).ConfigureAwait(false);
+            }
+
+            return;
+        }
+
+        await base.HandleCommandAsync(player, string.Join(' ', [Command, statType, .. parts.Skip(1)])).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Arguments for this command.
     /// </summary>
     public class Arguments : ArgumentsBase

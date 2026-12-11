@@ -5,8 +5,6 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 
 using System.Runtime.InteropServices;
-using MUnique.OpenMU.AttributeSystem;
-using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands.Arguments;
 using MUnique.OpenMU.PlugIns;
 
@@ -17,9 +15,9 @@ using MUnique.OpenMU.PlugIns;
 [PlugIn]
 [Display(Name = nameof(PlugInResources.AddCommandStatChatCommandPlugIn_Name), Description = nameof(PlugInResources.AddCommandStatChatCommandPlugIn_Description), ResourceType = typeof(PlugInResources))]
 [ChatCommandHelp(Command, typeof(AddSingleStatChatCommandArgs), MinimumStatus)]
-public class AddCommandStatChatCommandPlugIn : AddStatChatCommandPlugIn, IDisabledByDefault
+public class AddCommandStatChatCommandPlugIn : AddStatChatCommandPlugIn
 {
-    private const string Command = "/addcmd";
+    private const string Command = "/c";
 
     private const CharacterStatus MinimumStatus = CharacterStatus.Normal;
 
@@ -32,7 +30,6 @@ public class AddCommandStatChatCommandPlugIn : AddStatChatCommandPlugIn, IDisabl
     /// <inheritdoc />
     public override async ValueTask HandleCommandAsync(Player player, string command)
     {
-        command = command.Insert(4, " ");
-        await base.HandleCommandAsync(player, command).ConfigureAwait(false);
+        await this.HandleSingleStatCommandAsync(player, command, "cmd").ConfigureAwait(false);
     }
 }
