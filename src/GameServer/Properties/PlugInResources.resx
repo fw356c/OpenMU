@@ -2909,6 +2909,12 @@
   <data name="AreaSkillAttackHandlerPlugInSeason2_Description" xml:space="preserve">
     <value>Handles area skill packets of game clients of season 2 (1.02c), which send the skill number in one byte.</value>
   </data>
+  <data name="AreaSkillAttackHandlerPlugInSeason3_Name" xml:space="preserve">
+    <value>Area Skill Attack Handler (Season 3+)</value>
+  </data>
+  <data name="AreaSkillAttackHandlerPlugInSeason3_Description" xml:space="preserve">
+    <value>Handles area skill packets of season 3 and later. Without it, the season 2 plugin would be used for these clients.</value>
+  </data>
   <data name="MapChangePlugInSeason2_Name" xml:space="preserve">
     <value>Map Change (Season 2)</value>
   </data>

@@ -8521,6 +8521,24 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Handles area skill packets of season 3 and later. Without it, the season 2 plugin would be used for these clients..
+        /// </summary>
+        public static string AreaSkillAttackHandlerPlugInSeason3_Description {
+            get {
+                return ResourceManager.GetString("AreaSkillAttackHandlerPlugInSeason3_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Area Skill Attack Handler (Season 3+).
+        /// </summary>
+        public static string AreaSkillAttackHandlerPlugInSeason3_Name {
+            get {
+                return ResourceManager.GetString("AreaSkillAttackHandlerPlugInSeason3_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sends teleports with the packet of season 3 and later. Without it, the season 2 plugin would be used for these clients..
         /// </summary>
         public static string TeleportPlugInSeason3_Description {
