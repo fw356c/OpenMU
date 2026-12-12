@@ -299,6 +299,24 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that Crywolf, the Valley of Loren and the Barracks are in the move window.
+    /// </summary>
+    [Test]
+    public void WarpListContainsCrywolfLorenAndBarracks()
+    {
+        Assert.Multiple(() =>
+        {
+            foreach (var (index, map) in new (int Index, int Map)[] { (26, 34), (24, 30), (35, 41) })
+            {
+                var warp = this._gameConfiguration.WarpList.FirstOrDefault(w => w.Index == index);
+                Assert.That(warp?.IsWarpable, Is.True, $"Warp {index} is warpable.");
+                Assert.That(warp?.Gate?.Map?.Number, Is.EqualTo(map), $"Warp {index} leads to map {map}.");
+                Assert.That(warp?.Gate?.Map?.IsActive, Is.True, $"Map {map} is active.");
+            }
+        });
+    }
+
+    /// <summary>
     /// Tests that the warp list contains only warps to active maps, e.g. no Elbeland.
     /// </summary>
     [Test]

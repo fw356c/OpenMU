@@ -51,6 +51,21 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
     private const int ResetLevel = 350;
 
     /// <summary>
+    /// The index of the Crywolf warp, as the season 6 data defines it.
+    /// </summary>
+    private const ushort CrywolfWarpIndex = 26;
+
+    /// <summary>
+    /// The index of the warp to the Valley of Loren, as the former server and the client data define it.
+    /// </summary>
+    private const ushort ValleyOfLorenWarpIndex = 24;
+
+    /// <summary>
+    /// The index of the warp to the Barracks of Balgass, which no other warp uses.
+    /// </summary>
+    private const ushort BarracksWarpIndex = 35;
+
+    /// <summary>
     /// The features which were introduced after season 2. The season 6 client shows them, but a season 2 server doesn't offer them.
     /// </summary>
     private static readonly Type[] FeaturesOfLaterSeasons =
@@ -235,6 +250,18 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
             await context.DeleteAsync(warp).ConfigureAwait(false);
         }
 
+        // Crywolf, the Valley of Loren and the Barracks are in the move window, too; the first two with the
+        // values of the former server, the Barracks for high level characters.
+        if (gameConfiguration.WarpList.FirstOrDefault(w => w.Index == CrywolfWarpIndex) is { } crywolf)
+        {
+            crywolf.IsWarpable = true;
+            crywolf.Costs = 0;
+            crywolf.LevelRequirement = 10;
+        }
+
+        AddWarp(context, gameConfiguration, ValleyOfLorenWarpIndex, "Loren", 0, 10, mapNumber: 30, x: 131, y: 92);
+        AddWarp(context, gameConfiguration, BarracksWarpIndex, "Barracks", 15000, 300, mapNumber: 41, x: 29, y: 79);
+
         // The NPCs and monster spots of the maps, as configured on a former server of the owner.
         await MonsterSetBaseImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
@@ -256,6 +283,27 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         await DropImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
         await context.SaveChangesAsync().ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Adds a warp to the spawn gate of a map at the given coordinates, unless the warp list has one with the index.
+    /// </summary>
+    private static void AddWarp(IContext context, GameConfiguration gameConfiguration, ushort index, string name, int costs, int levelRequirement, byte mapNumber, byte x, byte y)
+    {
+        var gate = gameConfiguration.Maps.FirstOrDefault(m => m.Number == mapNumber)?.ExitGates.FirstOrDefault(g => g.X1 == x && g.Y1 == y);
+        if (gate is null || gameConfiguration.WarpList.Any(w => w.Index == index))
+        {
+            return;
+        }
+
+        var warp = context.CreateNew<WarpInfo>();
+        warp.Index = index;
+        warp.Name = name;
+        warp.Costs = costs;
+        warp.LevelRequirement = levelRequirement;
+        warp.Gate = gate;
+        warp.IsWarpable = true;
+        gameConfiguration.WarpList.Add(warp);
     }
 
     /// <summary>
