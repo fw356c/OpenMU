@@ -82,6 +82,13 @@ public partial class ItemTable<TItem>
         }
     }
 
+    /// <summary>
+    /// Gets a value indicating whether the items are plain objects without an id, which are not persisted as entities.
+    /// </summary>
+    private static bool IsPlainObject { get; } =
+        !typeof(IIdentifiable).IsAssignableFrom(typeof(TItem))
+        && typeof(TItem).GetProperty("Id")?.PropertyType != typeof(Guid);
+
     /// <inheritdoc />
     protected override void OnInitialized()
     {
@@ -93,6 +100,16 @@ public partial class ItemTable<TItem>
         this._isInlineEditable = this._isEditable && isMemberOfAggregate && this.ValueExpression!.ScaffoldColumn();
         this._isAddingSupported = !isMemberOfAggregate;
         this._isCreatingSupported = isMemberOfAggregate;
+
+        // Objects without an id, e.g. the prizes in the custom configuration of a plugin, are no persisted entities:
+        // they can't be opened on an edit page nor be selected from the persistence context, so they are edited
+        // in place and new ones are created empty.
+        if (this._isEditable && IsPlainObject)
+        {
+            this._isInlineEditable = true;
+            this._isAddingSupported = false;
+            this._isCreatingSupported = true;
+        }
         this._isStartingCollapsed = this.Value is { Count: > 0 } value
                                     && (value.Count > this._searchThreshold || this.ValueExpression!.IsCollapsedByDefault());
         this._isCollapsed = this._isStartingCollapsed;
@@ -153,7 +170,7 @@ public partial class ItemTable<TItem>
         TItem? item = null;
         if (this._isInlineEditable)
         {
-            item = this.PersistenceContext.IsSupporting(typeof(TItem)) ? this.PersistenceContext.CreateNew<TItem>() : Activator.CreateInstance<TItem>();
+            item = !IsPlainObject && this.PersistenceContext.IsSupporting(typeof(TItem)) ? this.PersistenceContext.CreateNew<TItem>() : Activator.CreateInstance<TItem>();
             this.Value ??= new List<TItem>();
             this.Value.Add(item);
             return;
