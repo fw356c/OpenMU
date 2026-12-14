@@ -66,4 +66,7 @@
   <data name="GemstoneRefineryResult" xml:space="preserve">
     <value>{1} 个宝石中有 {0} 个被精炼成和谐宝石。</value>
   </data>
+  <data name="CoinBalances" xml:space="preserve">
+    <value>WCoin (C): {0} · WCoin (P): {1} · Goblin Points: {2}</value>
+  </data>
 </root>

@@ -2879,4 +2879,16 @@
   <data name="VaultPageStoringRestrictionPlugIn_Description" xml:space="preserve">
     <value>Prevents storing items on a page of the vault above the number of pages of the account, e.g. after its VIP ended.</value>
   </data>
+  <data name="ShowCoinBalancesAfterEnterWorldPlugIn_Name" xml:space="preserve">
+    <value>Show coin balances after entering the game</value>
+  </data>
+  <data name="ShowCoinBalancesAfterEnterWorldPlugIn_Description" xml:space="preserve">
+    <value>Sends the coins of the account (WCoin C, WCoin P and goblin points) when the player enters the game, so that the client can show them in its inventory window.</value>
+  </data>
+  <data name="CoinBalancesChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Coin balances chat command</value>
+  </data>
+  <data name="CoinBalancesChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Shows the coins of the account: WCoin C, WCoin P and goblin points. Usage: /saldo</value>
+  </data>
 </root>

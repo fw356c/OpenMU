@@ -4158,5 +4158,14 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("GemstoneRefineryResult", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WCoin (C): {0} · WCoin (P): {1} · Goblin Points: {2}.
+        /// </summary>
+        public static string CoinBalances {
+            get {
+                return ResourceManager.GetString("CoinBalances", resourceCulture);
+            }
+        }
     }
 }

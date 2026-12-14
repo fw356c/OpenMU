@@ -10427,5 +10427,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("VaultPageStoringRestrictionPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show coin balances after entering the game.
+        /// </summary>
+        public static string ShowCoinBalancesAfterEnterWorldPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ShowCoinBalancesAfterEnterWorldPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the coins of the account (WCoin C, WCoin P and goblin points) when the player enters the game, so that the client can show them in its inventory window..
+        /// </summary>
+        public static string ShowCoinBalancesAfterEnterWorldPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ShowCoinBalancesAfterEnterWorldPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coin balances chat command.
+        /// </summary>
+        public static string CoinBalancesChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CoinBalancesChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shows the coins of the account: WCoin C, WCoin P and goblin points. Usage: /saldo.
+        /// </summary>
+        public static string CoinBalancesChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CoinBalancesChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

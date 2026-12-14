@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.Roulette;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.CoinBalances;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Interfaces;
@@ -96,6 +97,11 @@ public class RouletteAction
         }
 
         await PayAsync(player, configuration, price).ConfigureAwait(false);
+        if (configuration.Currency is RouletteCurrency.WCoinC or RouletteCurrency.WCoinP or RouletteCurrency.GoblinPoints)
+        {
+            await player.ShowCoinBalancesAsync().ConfigureAwait(false);
+        }
+
         foreach (var item in added)
         {
             await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);

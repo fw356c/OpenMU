@@ -1510,4 +1510,7 @@ Inventory Extensions: {18}</value>
   <data name="GemstoneRefineryResult" xml:space="preserve">
     <value>{0} of {1} gemstones were refined into jewels of harmony.</value>
   </data>
+  <data name="CoinBalances" xml:space="preserve">
+    <value>WCoin (C): {0} · WCoin (P): {1} · Goblin Points: {2}</value>
+  </data>
 </root>
