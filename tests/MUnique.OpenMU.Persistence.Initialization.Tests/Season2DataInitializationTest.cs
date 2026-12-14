@@ -205,12 +205,37 @@ internal class Season2DataInitializationTest
     {
         var box = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 11);
         var kundunGroups = box.DropItems.Where(g => g.SourceItemLevel == 8).ToList();
-        var kris = kundunGroups.Single(g => g.PossibleItems.Any(i => i.Group == 0 && i.Number == 0));
+        var kris = kundunGroups.Where(g => g.PossibleItems.Any(i => i.Group == 0 && i.Number == 0)).ToList();
         Assert.Multiple(() =>
         {
-            Assert.That(kris.ItemType, Is.EqualTo(DataModel.Configuration.SpecialItemType.Excellent));
-            Assert.That(kris.ExcellentOptionsMaximumOptionsPerItem, Is.EqualTo(3));
+            Assert.That(kris.Select(g => g.ItemType).Distinct(), Is.EqualTo(new[] { DataModel.Configuration.SpecialItemType.Excellent }));
+
+            // 60% one option, 39% two options and 1% three options, each exactly.
+            Assert.That(kris.Select(g => g.ExcellentOptionsMaximumOptionsPerItem).Order(), Is.EqualTo(new int?[] { 1, 2, 3 }));
+            Assert.That(kris.Select(g => g.ExcellentOptionsAddChance).Distinct(), Is.EqualTo(new float?[] { 1.0f }));
+            var total = kris.Sum(g => g.Chance);
+            Assert.That(kris.Single(g => g.ExcellentOptionsMaximumOptionsPerItem == 2).Chance / total, Is.EqualTo(0.39).Within(0.0001));
             Assert.That(kundunGroups.Where(g => g.ItemType != DataModel.Configuration.SpecialItemType.Money).Sum(g => g.Chance), Is.EqualTo(1.0).Within(0.0001));
+        });
+    }
+
+    /// <summary>
+    /// Tests that the items of the box of kundun +5 are excellent, by the grade of their section: 89% one option,
+    /// 10% two options and 1% three options.
+    /// </summary>
+    [Test]
+    public void BoxOfKundun5ItemsAreExcellentByGrade()
+    {
+        var box = this._gameConfiguration.Items.Single(i => i.Group == 14 && i.Number == 11);
+        var groups = box.DropItems.Where(g => g.SourceItemLevel == 12 && g.ItemType != DataModel.Configuration.SpecialItemType.Money).ToList();
+        double ShareOf(int options) => groups.Where(g => g.ExcellentOptionsMaximumOptionsPerItem == options).Sum(g => g.Chance) / groups.Sum(g => g.Chance);
+        Assert.Multiple(() =>
+        {
+            Assert.That(groups.Select(g => g.ItemType).Distinct(), Is.EqualTo(new[] { DataModel.Configuration.SpecialItemType.Excellent }));
+            Assert.That(groups.Select(g => g.ExcellentOptionsAddChance).Distinct(), Is.EqualTo(new float?[] { 1.0f }));
+            Assert.That(ShareOf(1), Is.EqualTo(0.89).Within(0.0001));
+            Assert.That(ShareOf(2), Is.EqualTo(0.10).Within(0.0001));
+            Assert.That(ShareOf(3), Is.EqualTo(0.01).Within(0.0001));
         });
     }
 

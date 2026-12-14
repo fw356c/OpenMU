@@ -1,4 +1,4 @@
-// <copyright file="DropImporter.cs" company="MUnique">
+﻿// <copyright file="DropImporter.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -222,8 +222,30 @@ internal static partial class DropImporter
 
         var level = ParseIntOrDefault(columns[1]);
         var (minimumLevel, maximumLevel) = level > 0 ? (level, level) : optionRates.GetRange(LevelOptionTable, ParseIntOrDefault(columns[3]));
-        var (_, excellent) = optionRates.GetRange(ExcellentOptionTable, ParseIntOrDefault(columns[7]));
-        return new BagEntry(item, (byte)Math.Clamp(minimumLevel, 0, 15), (byte)Math.Clamp(maximumLevel, 0, 15), Math.Clamp(excellent, 0, 6));
+        // "*" takes the number of excellent options of the grade, e.g. the sections of the box of kundun +5
+        // with one, two and three options. A number is the index of a rate table, of which the highest count is taken.
+        int excellent;
+        bool isExactCount;
+        IReadOnlyList<(int Count, int Weight)>? excellentWeights = null;
+        if (columns[7].Trim() == "*")
+        {
+            excellent = ParseIntOrDefault(columns[2]);
+            isExactCount = true;
+        }
+        else
+        {
+            var excellentTableIndex = ParseIntOrDefault(columns[7]);
+            var (minimumExcellent, maximumExcellent) = optionRates.GetRange(ExcellentOptionTable, excellentTableIndex);
+            excellent = maximumExcellent;
+            isExactCount = minimumExcellent == maximumExcellent;
+            if (!isExactCount)
+            {
+                // E.g. the box of kundun table: 60% one option, 39% two and 1% three.
+                excellentWeights = optionRates.GetWeights(ExcellentOptionTable, excellentTableIndex);
+            }
+        }
+
+        return new BagEntry(item, (byte)Math.Clamp(minimumLevel, 0, 15), (byte)Math.Clamp(maximumLevel, 0, 15), Math.Clamp(excellent, 0, 6), isExactCount, excellentWeights);
     }
 
     private static ItemDefinition? FindActiveItem(GameConfiguration gameConfiguration, int index)
@@ -377,11 +399,24 @@ internal static partial class DropImporter
     {
         foreach (var section in bag.Sections.Where(s => s.Entries.Count > 0 && s.Chance > 0))
         {
-            var groups = section.Entries.GroupBy(e => (Item: byLevelOnly ? null : e.Item, e.MinimumLevel, e.MaximumLevel, e.ExcellentOptions));
+            var groups = section.Entries.GroupBy(e => (Item: byLevelOnly ? null : e.Item, e.MinimumLevel, e.MaximumLevel, e.ExcellentOptions, e.IsExactExcellentCount, e.ExcellentWeightsKey));
             foreach (var group in groups)
             {
                 var entries = group.ToList();
-                yield return (entries, section.Chance * entries.Count / section.Entries.Count);
+                var chance = section.Chance * entries.Count / section.Entries.Count;
+                if (entries[0].ExcellentWeights is not { Count: > 0 } weights)
+                {
+                    yield return (entries, chance);
+                    continue;
+                }
+
+                // One group per number of excellent options, with the share of its rate.
+                var totalWeight = weights.Sum(w => w.Weight);
+                foreach (var (count, weight) in weights)
+                {
+                    var variant = entries.Select(e => e with { ExcellentOptions = count, IsExactExcellentCount = true, ExcellentWeights = null }).ToList();
+                    yield return (variant, chance * weight / totalWeight);
+                }
             }
         }
     }
@@ -397,6 +432,11 @@ internal static partial class DropImporter
         if (first.ExcellentOptions > 0)
         {
             group.ExcellentOptionsMaximumOptionsPerItem = first.ExcellentOptions;
+            if (first.IsExactExcellentCount)
+            {
+                // Each option after the first one is added for sure, so the item gets exactly this number.
+                group.ExcellentOptionsAddChance = 1.0f;
+            }
         }
 
         foreach (var item in entries.Select(e => e.Item).Distinct())
@@ -420,6 +460,11 @@ internal static partial class DropImporter
         if (excellentOptions > 0)
         {
             group.ExcellentOptionsMaximumOptionsPerItem = excellentOptions;
+            if (entries[0].IsExactExcellentCount)
+            {
+                // Each option after the first one is added for sure, so the item gets exactly this number.
+                group.ExcellentOptionsAddChance = 1.0f;
+            }
         }
 
         foreach (var item in entries.Select(e => e.Item).Distinct())
@@ -539,7 +584,15 @@ internal static partial class DropImporter
     /// <param name="MinimumLevel">The minimum level.</param>
     /// <param name="MaximumLevel">The maximum level.</param>
     /// <param name="ExcellentOptions">The maximum number of excellent options; 0 for an item which isn't excellent.</param>
-    internal sealed record BagEntry(ItemDefinition Item, byte MinimumLevel, byte MaximumLevel, int ExcellentOptions);
+    /// <param name="IsExactExcellentCount">Whether the item gets exactly <paramref name="ExcellentOptions"/> excellent options.</param>
+    /// <param name="ExcellentWeights">The rates of the numbers of excellent options, if they are drawn by rates.</param>
+    internal sealed record BagEntry(ItemDefinition Item, byte MinimumLevel, byte MaximumLevel, int ExcellentOptions, bool IsExactExcellentCount = false, IReadOnlyList<(int Count, int Weight)>? ExcellentWeights = null)
+    {
+        /// <summary>
+        /// Gets a key of the <see cref="ExcellentWeights"/>, to group entries with the same rates.
+        /// </summary>
+        public string ExcellentWeightsKey => this.ExcellentWeights is null ? string.Empty : string.Join(",", this.ExcellentWeights);
+    }
 
     /// <summary>
     /// A part of a bag, from which one item drops with a chance.
@@ -564,6 +617,22 @@ internal static partial class DropImporter
     /// <param name="Tables">The rates of each table and index.</param>
     internal sealed record OptionRates(IReadOnlyDictionary<(int Table, int Index), int[]> Tables)
     {
+        /// <summary>
+        /// Gets the values which have a rate above 0, with their rate, e.g. the numbers of excellent options.
+        /// </summary>
+        /// <param name="table">The table.</param>
+        /// <param name="index">The index of the rates.</param>
+        /// <returns>The values with a rate above 0 and their rate.</returns>
+        public IReadOnlyList<(int Value, int Weight)> GetWeights(int table, int index)
+        {
+            if (!this.Tables.TryGetValue((table, index), out var rates))
+            {
+                return [];
+            }
+
+            return rates.Select((rate, value) => (Value: value, Weight: rate)).Where(r => r.Weight > 0).ToList();
+        }
+
         /// <summary>
         /// Gets the range of the values which have a rate above 0, e.g. the levels of a level table.
         /// </summary>
