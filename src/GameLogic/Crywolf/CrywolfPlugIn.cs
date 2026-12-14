@@ -48,6 +48,16 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
     private readonly SimpleElement _experienceMultiplier = new(1.0f, AggregateType.Multiplicate);
 
     /// <summary>
+    /// The bonus of the <see cref="Stats.BonusItemDropRate"/> of the players.
+    /// </summary>
+    private readonly SimpleElement _itemDropRateBonus = new(0, AggregateType.AddRaw);
+
+    /// <summary>
+    /// The bonus of the <see cref="Stats.CraftingBonusPercentage"/> of the players.
+    /// </summary>
+    private readonly SimpleElement _craftingBonus = new(0, AggregateType.AddRaw);
+
+    /// <summary>
     /// The attribute systems of the monsters and players, to which the multipliers are attached.
     /// </summary>
     private readonly ConditionalWeakTable<object, object> _attachedAttributeSystems = new();
@@ -179,6 +189,8 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
             {
                 attributes.RemoveElement(this._experienceMultiplier, Stats.ExperienceRate);
                 attributes.RemoveElement(this._experienceMultiplier, Stats.MasterExperienceRate);
+                attributes.RemoveElement(this._itemDropRateBonus, Stats.BonusItemDropRate);
+                attributes.RemoveElement(this._craftingBonus, Stats.CraftingBonusPercentage);
             }
 
             return ValueTask.CompletedTask;
@@ -186,7 +198,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
 
         if (previousState == PlayerState.CharacterSelection && currentState == PlayerState.EnteredWorld)
         {
-            this.TryAttachExperienceMultiplier(player);
+            this.TryAttachPlayerElements(player);
         }
 
         return ValueTask.CompletedTask;
@@ -236,9 +248,12 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         if (context.AreBenefitsApplied)
         {
             logger.LogInformation(
-                "The crywolf fortress is in peace. The benefits apply on all game servers: chaos mix success rate +{chaosRate} %, monster health {monsterHealth} %.",
+                "The crywolf fortress is in peace. The benefits apply on all game servers: chaos mix success rate +{chaosRate} % ({chaosMixes}), monster health {monsterHealth} %, experience +{experience} %, item drop rate +{itemDrop} %.",
                 definition.ChaosRateBenefit,
-                definition.MonsterHealthBenefitPercentage);
+                definition.ChaosRateBenefitForAllMixes ? "all mixes" : "event tickets",
+                definition.MonsterHealthBenefitPercentage,
+                definition.ExperienceBenefitPercentage,
+                definition.ItemDropBenefitPercentage);
         }
         else if (context.ArePenaltiesApplied)
         {
@@ -265,7 +280,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         return true;
     }
 
-    private void TryAttachExperienceMultiplier(Player player)
+    private void TryAttachPlayerElements(Player player)
     {
         if (player.Attributes is not { } attributes || this._attachedAttributeSystems.TryGetValue(attributes, out _))
         {
@@ -275,6 +290,8 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         this._attachedAttributeSystems.AddOrUpdate(attributes, this);
         attributes.AddElement(this._experienceMultiplier, Stats.ExperienceRate);
         attributes.AddElement(this._experienceMultiplier, Stats.MasterExperienceRate);
+        attributes.AddElement(this._itemDropRateBonus, Stats.BonusItemDropRate);
+        attributes.AddElement(this._craftingBonus, Stats.CraftingBonusPercentage);
     }
 
     /// <summary>
@@ -286,7 +303,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         {
             if (player.PlayerState.CurrentState == PlayerState.EnteredWorld)
             {
-                this.TryAttachExperienceMultiplier(player);
+                this.TryAttachPlayerElements(player);
             }
         }
 
@@ -321,6 +338,8 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         // attached to the monsters and players which came in the meantime, and get their values again.
         this._monsterHealthMultiplier.Value = 1;
         this._experienceMultiplier.Value = 1;
+        this._itemDropRateBonus.Value = 0;
+        this._craftingBonus.Value = 0;
         this._appliedEffects = null;
         this._attachedGameContexts.Clear();
     }
@@ -352,6 +371,18 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
             if (Math.Abs(this._experienceMultiplier.Value - experienceMultiplier) > float.Epsilon)
             {
                 this._experienceMultiplier.Value = experienceMultiplier;
+            }
+
+            var itemDropRateBonus = context.ItemDropRateBonus;
+            if (Math.Abs(this._itemDropRateBonus.Value - itemDropRateBonus) > float.Epsilon)
+            {
+                this._itemDropRateBonus.Value = itemDropRateBonus;
+            }
+
+            var craftingBonus = context.CraftingBonus;
+            if (Math.Abs(this._craftingBonus.Value - craftingBonus) > float.Epsilon)
+            {
+                this._craftingBonus.Value = craftingBonus;
             }
 
             var healthMultiplier = context.MonsterHealthMultiplier;

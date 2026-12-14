@@ -209,6 +209,24 @@ public class CrywolfContextTest
         Assert.That(context.ChaosRateBenefit, Is.EqualTo(5));
         Assert.That(context.MonsterHealthMultiplier, Is.EqualTo(0.9f));
         Assert.That(context.ExperienceMultiplier, Is.EqualTo(1f));
+        Assert.That(context.ItemDropRateBonus, Is.Zero);
+        Assert.That(context.CraftingBonus, Is.EqualTo(5), "it applies to all mixes by default");
+        Assert.That(context.EventTicketChaosRateBenefit, Is.Zero, "the tickets get it through the crafting bonus");
+    }
+
+    /// <summary>
+    /// Tests that the chaos rate benefit applies only to the event tickets, when it's configured like in the original game.
+    /// </summary>
+    [Test]
+    public async Task ChaosRateBenefitCanApplyToTicketsOnlyAsync()
+    {
+        var gameContext = (GameContext)GameContextTestHelper.CreateGameContext();
+        await SaveDataAsync(gameContext, data => data.LastBattleEnd = DateTime.UtcNow).ConfigureAwait(false);
+        var (context, _, _) = await CreateContextAsync(gameContext, configure: d => d.ChaosRateBenefitForAllMixes = false).ConfigureAwait(false);
+
+        Assert.That(context.ChaosRateBenefit, Is.EqualTo(5));
+        Assert.That(context.EventTicketChaosRateBenefit, Is.EqualTo(5));
+        Assert.That(context.CraftingBonus, Is.Zero);
     }
 
     /// <summary>

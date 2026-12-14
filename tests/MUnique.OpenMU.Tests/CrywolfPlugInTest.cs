@@ -96,6 +96,58 @@ public class CrywolfPlugInTest
         Assert.That(player.Attributes[Stats.ExperienceRate], Is.EqualTo(normalRate * 0.5f));
     }
 
+    /// <summary>
+    /// Tests that the benefits raise the experience, the item drop rate and the success rate of all mixes of the players
+    /// while the fortress is in peace.
+    /// </summary>
+    [Test]
+    public async Task BenefitsRaiseExperienceItemDropAndCraftingInPeaceAsync()
+    {
+        var (plugIn, gameContext) = await CreatePlugInAsync(
+            isOccupied: false,
+            d =>
+            {
+                d.ExperienceBenefitPercentage = 20;
+                d.ItemDropBenefitPercentage = 10;
+            },
+            execute: false).ConfigureAwait(false);
+        var player = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+        await plugIn.PlayerStateChangedAsync(player, PlayerState.CharacterSelection, PlayerState.EnteredWorld).ConfigureAwait(false);
+        var attributes = player.Attributes!;
+        var normalExperience = attributes[Stats.ExperienceRate];
+        var normalDrop = attributes[Stats.BonusItemDropRate];
+        var normalCrafting = attributes[Stats.CraftingBonusPercentage];
+
+        await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+        Assert.That(attributes[Stats.ExperienceRate], Is.EqualTo(normalExperience * 1.2f).Within(0.0001f));
+        Assert.That(attributes[Stats.BonusItemDropRate], Is.EqualTo(normalDrop + 0.1f).Within(0.0001f));
+        Assert.That(attributes[Stats.CraftingBonusPercentage], Is.EqualTo(normalCrafting + 5));
+
+        gameContext.PlugInManager.RegisterPlugIn<IPeriodicTaskPlugIn, CrywolfPlugIn>();
+        gameContext.PlugInManager.DeactivatePlugIn<CrywolfPlugIn>();
+
+        Assert.That(attributes[Stats.ExperienceRate], Is.EqualTo(normalExperience));
+        Assert.That(attributes[Stats.BonusItemDropRate], Is.EqualTo(normalDrop));
+        Assert.That(attributes[Stats.CraftingBonusPercentage], Is.EqualTo(normalCrafting));
+    }
+
+    /// <summary>
+    /// Tests that the crafting bonus of the players isn't raised, when the chaos rate benefit applies only to the event tickets.
+    /// </summary>
+    [Test]
+    public async Task CraftingBonusIsKeptWhenTheBenefitAppliesToTicketsOnlyAsync()
+    {
+        var (plugIn, gameContext) = await CreatePlugInAsync(isOccupied: false, d => d.ChaosRateBenefitForAllMixes = false, execute: false).ConfigureAwait(false);
+        var player = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+        await plugIn.PlayerStateChangedAsync(player, PlayerState.CharacterSelection, PlayerState.EnteredWorld).ConfigureAwait(false);
+        var normalCrafting = player.Attributes![Stats.CraftingBonusPercentage];
+
+        await plugIn.ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+        Assert.That(player.Attributes[Stats.CraftingBonusPercentage], Is.EqualTo(normalCrafting));
+    }
+
     private static bool IsDropCancelled(CrywolfPlugIn plugIn, Player killer, byte group, short number)
     {
         var item = new MUnique.OpenMU.Persistence.BasicModel.Item { Definition = new ItemDefinition { Group = group, Number = number } };

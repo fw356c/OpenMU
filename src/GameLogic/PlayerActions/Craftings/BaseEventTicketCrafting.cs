@@ -103,7 +103,7 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
                 MinimumAmount = 1,
             }));
 
-        var crywolfBenefit = CrywolfPlugIn.GetContext(player.GameContext)?.ChaosRateBenefit ?? 0;
+        var crywolfBenefit = CrywolfPlugIn.GetContext(player.GameContext)?.EventTicketChaosRateBenefit ?? 0;
         successRateByItems = (byte)Math.Min(this.GetSuccessRate(item1.Level) + crywolfBenefit, this.MaximumSuccessRate);
         return default;
     }

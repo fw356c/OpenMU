@@ -306,15 +306,34 @@ public class CrywolfEventDefinition
 
     /// <summary>
     /// Gets or sets a value indicating whether the benefits apply on all game servers, while the fortress is
-    /// in peace after it has been defended: <see cref="ChaosRateBenefit"/> and <see cref="MonsterHealthBenefitPercentage"/>.
+    /// in peace after it has been defended: <see cref="ChaosRateBenefit"/>, <see cref="MonsterHealthBenefitPercentage"/>,
+    /// <see cref="ExperienceBenefitPercentage"/> and <see cref="ItemDropBenefitPercentage"/>.
     /// </summary>
     public bool IsBenefitActive { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets the additional success rate in percent of the chaos machine mixes of the tickets
-    /// of Devil Square, Blood Castle and Illusion Temple, while the benefits apply.
+    /// Gets or sets the additional success rate in percent of the chaos machine mixes, while the benefits apply.
+    /// It applies to the tickets of Devil Square, Blood Castle and Illusion Temple, or to all mixes,
+    /// see <see cref="ChaosRateBenefitForAllMixes"/>.
     /// </summary>
     public byte ChaosRateBenefit { get; set; } = 5;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the <see cref="ChaosRateBenefit"/> applies to all mixes, like the
+    /// gemstone refinery, instead of only to the event tickets like in the original game.
+    /// Like any crafting bonus, it doesn't change mixes which always succeed or always fail.
+    /// </summary>
+    public bool ChaosRateBenefitForAllMixes { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the additional experience of killed monsters in percent, while the benefits apply. 0 disables it.
+    /// </summary>
+    public int ExperienceBenefitPercentage { get; set; }
+
+    /// <summary>
+    /// Gets or sets the additional item drop rate in percent, while the benefits apply. 0 disables it.
+    /// </summary>
+    public int ItemDropBenefitPercentage { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum health of the monsters in percent of their normal maximum health, while the benefits apply.

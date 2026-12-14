@@ -147,12 +147,29 @@ public sealed class CrywolfContext : IEventStateProvider, IDisposable
     /// <summary>
     /// Gets the multiplier of the experience of killed monsters.
     /// </summary>
-    public float ExperienceMultiplier => this.ArePenaltiesApplied ? this._definition.ExperiencePenaltyPercentage / 100f : 1f;
+    public float ExperienceMultiplier => this.ArePenaltiesApplied
+        ? this._definition.ExperiencePenaltyPercentage / 100f
+        : this.AreBenefitsApplied ? 1f + (this._definition.ExperienceBenefitPercentage / 100f) : 1f;
 
     /// <summary>
-    /// Gets the additional success rate in percent of the chaos machine mixes of the event tickets, which is also shown to the player.
+    /// Gets the bonus which is added to the item drop rate of the players, e.g. 0.1 for 10 % more item drops.
+    /// </summary>
+    public float ItemDropRateBonus => this.AreBenefitsApplied ? this._definition.ItemDropBenefitPercentage / 100f : 0f;
+
+    /// <summary>
+    /// Gets the additional success rate in percent of the chaos machine mixes, which is also shown to the player.
     /// </summary>
     public byte ChaosRateBenefit => this.AreBenefitsApplied ? this._definition.ChaosRateBenefit : (byte)0;
+
+    /// <summary>
+    /// Gets the additional success rate in percent of the event ticket mixes, if the <see cref="ChaosRateBenefit"/> applies only to them.
+    /// </summary>
+    public byte EventTicketChaosRateBenefit => this._definition.ChaosRateBenefitForAllMixes ? (byte)0 : this.ChaosRateBenefit;
+
+    /// <summary>
+    /// Gets the crafting bonus in percentage points of the players, if the <see cref="ChaosRateBenefit"/> applies to all mixes.
+    /// </summary>
+    public byte CraftingBonus => this._definition.ChaosRateBenefitForAllMixes ? this.ChaosRateBenefit : (byte)0;
 
     /// <inheritdoc />
     public bool IsEventRunning => this.State is >= CrywolfState.Notify2 and <= CrywolfState.End;
