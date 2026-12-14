@@ -1096,4 +1096,7 @@ Inventarerweiterungen: {18}</value>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
     <value>Von dieser Seite des Tresors können nur Gegenstände entnommen werden.</value>
   </data>
+  <data name="GemstoneRefineryResult" xml:space="preserve">
+    <value>{0} von {1} Edelsteinen wurden zu Juwelen der Harmonie veredelt.</value>
+  </data>
 </root>

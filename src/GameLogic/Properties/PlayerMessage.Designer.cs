@@ -4149,5 +4149,14 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("VaultPageWithdrawOnly", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} gemstones were refined into jewels of harmony..
+        /// </summary>
+        public static string GemstoneRefineryResult {
+            get {
+                return ResourceManager.GetString("GemstoneRefineryResult", resourceCulture);
+            }
+        }
     }
 }

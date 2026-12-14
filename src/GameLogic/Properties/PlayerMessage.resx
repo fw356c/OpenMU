@@ -1507,4 +1507,7 @@ Inventory Extensions: {18}</value>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
     <value>Items can only be withdrawn from this page of the vault.</value>
   </data>
+  <data name="GemstoneRefineryResult" xml:space="preserve">
+    <value>{0} of {1} gemstones were refined into jewels of harmony.</value>
+  </data>
 </root>

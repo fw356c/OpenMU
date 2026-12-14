@@ -63,4 +63,7 @@
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
     <value>此仓库页面只能取出物品。</value>
   </data>
+  <data name="GemstoneRefineryResult" xml:space="preserve">
+    <value>{1} 个宝石中有 {0} 个被精炼成和谐宝石。</value>
+  </data>
 </root>

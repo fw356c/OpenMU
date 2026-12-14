@@ -1507,4 +1507,7 @@ Extensões de inventário: {18}</value>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
     <value>Desta página do baú só é possível retirar itens.</value>
   </data>
+  <data name="GemstoneRefineryResult" xml:space="preserve">
+    <value>{0} de {1} Gemstones refinadas em Jewel of Harmony.</value>
+  </data>
 </root>

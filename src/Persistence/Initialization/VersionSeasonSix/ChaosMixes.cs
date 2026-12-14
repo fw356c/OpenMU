@@ -723,13 +723,16 @@ public class ChaosMixes : InitializerBase
         var crafting = this.Context.CreateNew<ItemCrafting>();
         crafting.Name = LocalizedString.FromResource(() => CraftingNames.GemstoneRefinery);
         crafting.Number = 33;
+        crafting.ItemCraftingHandlerClassName = typeof(GemstoneRefineryCrafting).FullName!;
         crafting.SimpleCraftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
+
+        // The success rate of each gemstone; any number of gemstones are refined at once.
         crafting.SimpleCraftingSettings.SuccessPercent = 80;
 
         // Requirements:
         var gemstone = this.Context.CreateNew<ItemCraftingRequiredItem>();
         gemstone.MinimumAmount = 1;
-        gemstone.MaximumAmount = 1;
+        gemstone.MaximumAmount = 32;
         gemstone.SuccessResult = MixResult.Disappear;
         gemstone.FailResult = MixResult.Disappear;
         gemstone.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Gemstone"));
