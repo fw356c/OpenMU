@@ -212,3 +212,4 @@
   * [C1 FB 00 - RouletteOpenRequest (by client)](C1-FB-00-RouletteOpenRequest_by-client.md)
   * [C1 FB 01 - RouletteSpinRequest (by client)](C1-FB-01-RouletteSpinRequest_by-client.md)
   * [C1 FC 00 - InvasionStatusRequest (by client)](C1-FC-00-InvasionStatusRequest_by-client.md)
+  * [C1 FD 00 - VaultPageChangeRequest (by client)](C1-FD-00-VaultPageChangeRequest_by-client.md)

@@ -52,6 +52,7 @@ internal sealed class BasicModelConverter
             Account value => this.Convert(value),
             AccountAttributeGrant value => this.Convert(value),
             AccountExternalLink value => this.Convert(value),
+            AccountVaultPage value => this.Convert(value),
             AppearanceData value => this.Convert(value),
             AreaSkillSettings value => this.Convert(value),
             AttributeDefinition value => this.Convert(value),
@@ -236,6 +237,14 @@ internal sealed class BasicModelConverter
             }
         }
 
+        if (source.VaultPages is { } vaultPagesItems)
+        {
+            foreach (var item in vaultPagesItems)
+            {
+                target.VaultPages.Add((MUnique.OpenMU.DataModel.Entities.AccountVaultPage)this.ConvertObject(item)!);
+            }
+        }
+
         return target;
     }
 
@@ -274,6 +283,21 @@ internal sealed class BasicModelConverter
         target.Notifications = source.Notifications;
         target.CodeHash = source.CodeHash;
         target.CodeExpiresAt = source.CodeExpiresAt;
+        return target;
+    }
+
+    private BasicModel.AccountVaultPage Convert(AccountVaultPage source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.AccountVaultPage)converted;
+        }
+
+        var target = new BasicModel.AccountVaultPage();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.Number = source.Number;
+        target.Storage = (MUnique.OpenMU.DataModel.Entities.ItemStorage)this.ConvertObject(source.Storage)!;
         return target;
     }
 

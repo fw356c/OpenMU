@@ -8807,5 +8807,59 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("JewelBankViewPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vault pages group handler.
+        /// </summary>
+        public static string VaultPagesGroupHandler_Name {
+            get {
+                return ResourceManager.GetString("VaultPagesGroupHandler_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group handler of the packets of the vault pages, a custom extension of the open source client..
+        /// </summary>
+        public static string VaultPagesGroupHandler_Description {
+            get {
+                return ResourceManager.GetString("VaultPagesGroupHandler_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vault page change request handler.
+        /// </summary>
+        public static string VaultPageChangeRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VaultPageChangeRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request to switch the page of the opened vault..
+        /// </summary>
+        public static string VaultPageChangeRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VaultPageChangeRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show vault pages.
+        /// </summary>
+        public static string ShowVaultPagesPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ShowVaultPagesPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the opened page of the vault and the number of pages to the client..
+        /// </summary>
+        public static string ShowVaultPagesPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ShowVaultPagesPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

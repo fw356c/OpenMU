@@ -131,6 +131,27 @@ public partial class Account : MUnique.OpenMU.DataModel.Entities.Account, IIdent
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="VaultPages" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("vaultPages")]
+    public ICollection<AccountVaultPage> RawVaultPages { get; } = new List<AccountVaultPage>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.AccountVaultPage> VaultPages
+    {
+        get => base.VaultPages ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.AccountVaultPage, AccountVaultPage>(this.RawVaultPages);
+        protected set
+        {
+            this.VaultPages.Clear();
+            foreach (var item in value)
+            {
+                this.VaultPages.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw object of <see cref="Vault" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("vault")]

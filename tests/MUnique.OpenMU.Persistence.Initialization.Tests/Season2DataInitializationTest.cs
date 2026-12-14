@@ -433,6 +433,9 @@ internal class Season2DataInitializationTest
             Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.CashShopFeaturePlugIn)), Is.False);
             Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.Gens.GensFeaturePlugIn)), Is.False);
             Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.MuHelper.MuHelperFeaturePlugIn)), Is.True);
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.VaultExtensionDeliveryPlugIn)), Is.False);
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.InventoryExtensionDeliveryPlugIn)), Is.False);
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.VaultPages.VaultPagesFeaturePlugIn)), Is.True);
             Assert.That(this._gameConfiguration.MaximumMasterLevel, Is.EqualTo(0));
         });
     }

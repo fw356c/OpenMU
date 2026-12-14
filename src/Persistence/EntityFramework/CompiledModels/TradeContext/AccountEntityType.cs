@@ -22,7 +22,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
                 typeof(MUnique.OpenMU.Persistence.EntityFramework.Model.Account),
                 baseEntityType,
                 propertyCount: 20,
-                navigationCount: 5,
+                navigationCount: 6,
                 unnamedIndexCount: 1,
                 keyCount: 1);
 

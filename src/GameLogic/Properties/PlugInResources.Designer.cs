@@ -10391,5 +10391,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("JewelBankJewel_ItemLevel_Name", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vault pages.
+        /// </summary>
+        public static string VaultPagesFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("VaultPagesFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Several vaults per account, which the client switches with the arrows of its vault window. Accounts without VIP have fewer pages than accounts with VIP; the items on the pages above can only be withdrawn..
+        /// </summary>
+        public static string VaultPagesFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("VaultPagesFeaturePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vault pages: withdraw only above the page count.
+        /// </summary>
+        public static string VaultPageStoringRestrictionPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VaultPageStoringRestrictionPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prevents storing items on a page of the vault above the number of pages of the account, e.g. after its VIP ended..
+        /// </summary>
+        public static string VaultPageStoringRestrictionPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VaultPageStoringRestrictionPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

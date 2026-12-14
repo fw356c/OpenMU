@@ -221,6 +221,14 @@ public class Account
     [MemberOfAggregate]
     public virtual ICollection<ItemBankBalance> ItemBankBalances { get; protected set; } = null!;
 
+    /// <summary>
+    /// Gets or sets the additional pages of the vault, which all characters of the account share.
+    /// The first page is <see cref="Vault"/>.
+    /// </summary>
+    [MemberOfAggregate]
+    [HiddenAtCreation]
+    public virtual ICollection<AccountVaultPage> VaultPages { get; protected set; } = null!;
+
     /// <inheritdoc />
     public override string ToString()
     {

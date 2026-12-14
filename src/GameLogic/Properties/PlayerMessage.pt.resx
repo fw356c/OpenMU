@@ -1504,4 +1504,7 @@ Extensões de inventário: {18}</value>
   <data name="RouletteAnnouncement" xml:space="preserve">
     <value>{0} ganhou {1} na roleta!</value>
   </data>
+  <data name="VaultPageWithdrawOnly" xml:space="preserve">
+    <value>Desta página do baú só é possível retirar itens.</value>
+  </data>
 </root>

@@ -4140,5 +4140,14 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("KingOfMuPlayerRank", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Items can only be withdrawn from this page of the vault..
+        /// </summary>
+        public static string VaultPageWithdrawOnly {
+            get {
+                return ResourceManager.GetString("VaultPageWithdrawOnly", resourceCulture);
+            }
+        }
     }
 }

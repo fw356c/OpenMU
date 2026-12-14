@@ -4606,6 +4606,24 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FD</Code>
+      <SubCode>00</SubCode>
+      <Name>VaultPageChangeRequest</Name>
+      <Length>5</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player switches the page of the opened vault (custom extension).</SentWhen>
+      <CausedReaction>The server opens the page and sends its items (vault content) and the page information (VaultPageInformation).</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Page</Name>
+          <Description>The number of the page, starting at 1.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>

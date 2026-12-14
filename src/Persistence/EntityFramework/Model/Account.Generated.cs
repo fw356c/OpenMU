@@ -70,6 +70,15 @@ internal partial class Account : MUnique.OpenMU.DataModel.Entities.Account, IIde
     public override ICollection<MUnique.OpenMU.DataModel.Entities.ItemBankBalance> ItemBankBalances => base.ItemBankBalances ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.ItemBankBalance, ItemBankBalance>(this.RawItemBankBalances);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="VaultPages" />.
+    /// </summary>
+    public ICollection<AccountVaultPage> RawVaultPages { get; } = new EntityFramework.List<AccountVaultPage>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.AccountVaultPage> VaultPages => base.VaultPages ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.AccountVaultPage, AccountVaultPage>(this.RawVaultPages);
+
+    /// <summary>
     /// Gets or sets the identifier of <see cref="Vault"/>.
     /// </summary>
     public Guid? VaultId { get; set; }

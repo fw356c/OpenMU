@@ -1093,4 +1093,7 @@ Inventarerweiterungen: {18}</value>
   <data name="MossMerchantRareReward" xml:space="preserve">
     <value>{0} hat bei Moss dem Spieler einen seltenen Gegenstand gewonnen!</value>
   </data>
+  <data name="VaultPageWithdrawOnly" xml:space="preserve">
+    <value>Von dieser Seite des Tresors können nur Gegenstände entnommen werden.</value>
+  </data>
 </root>

@@ -2867,4 +2867,16 @@
   <data name="StartInvasionChatCommandPlugIn_Description" xml:space="preserve">
     <value>Starts the active invasions now, or the one whose name contains the argument, e.g. /startinvasion golden. For game masters.</value>
   </data>
+  <data name="VaultPagesFeaturePlugIn_Name" xml:space="preserve">
+    <value>Vault pages</value>
+  </data>
+  <data name="VaultPagesFeaturePlugIn_Description" xml:space="preserve">
+    <value>Several vaults per account, which the client switches with the arrows of its vault window. Accounts without VIP have fewer pages than accounts with VIP; the items on the pages above can only be withdrawn.</value>
+  </data>
+  <data name="VaultPageStoringRestrictionPlugIn_Name" xml:space="preserve">
+    <value>Vault pages: withdraw only above the page count</value>
+  </data>
+  <data name="VaultPageStoringRestrictionPlugIn_Description" xml:space="preserve">
+    <value>Prevents storing items on a page of the vault above the number of pages of the account, e.g. after its VIP ended.</value>
+  </data>
 </root>

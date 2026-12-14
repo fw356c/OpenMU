@@ -10769,4 +10769,36 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="VaultPageInformation" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="page">The number of the opened page, starting at 1.</param>
+    /// <param name="pageCount">The number of pages which can be opened, including those which only allow to withdraw items.</param>
+    /// <param name="usablePageCount">The number of pages which allow to store items; the pages above only allow to withdraw items.</param>
+    /// <remarks>
+    /// Is sent by the server when: The vault was opened or its page was switched (custom extension).
+    /// Causes reaction on client side: The client shows the number of the page and the page count in the vault window, with the arrows to switch the page.
+    /// </remarks>
+    public static async ValueTask SendVaultPageInformationAsync(this IConnection? connection, byte @page, byte @pageCount, byte @usablePageCount)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VaultPageInformationRef.Length;
+            var packet = new VaultPageInformationRef(connection.Output.GetSpan(length)[..length]);
+            packet.Page = @page;
+            packet.PageCount = @pageCount;
+            packet.UsablePageCount = @usablePageCount;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

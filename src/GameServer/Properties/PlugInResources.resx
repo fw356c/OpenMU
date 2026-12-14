@@ -3029,4 +3029,22 @@
   <data name="InvasionStatusViewPlugIn_Description" xml:space="preserve">
     <value>Sends the running invasions with their monsters which are alive to the open source client.</value>
   </data>
+  <data name="VaultPagesGroupHandler_Name" xml:space="preserve">
+    <value>Vault pages group handler</value>
+  </data>
+  <data name="VaultPagesGroupHandler_Description" xml:space="preserve">
+    <value>The group handler of the packets of the vault pages, a custom extension of the open source client.</value>
+  </data>
+  <data name="VaultPageChangeRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Vault page change request handler</value>
+  </data>
+  <data name="VaultPageChangeRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to switch the page of the opened vault.</value>
+  </data>
+  <data name="ShowVaultPagesPlugIn_Name" xml:space="preserve">
+    <value>Show vault pages</value>
+  </data>
+  <data name="ShowVaultPagesPlugIn_Description" xml:space="preserve">
+    <value>Sends the opened page of the vault and the number of pages to the client.</value>
+  </data>
 </root>

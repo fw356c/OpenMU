@@ -6055,4 +6055,32 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="VaultPageChangeRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="page">The number of the page, starting at 1.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player switches the page of the opened vault (custom extension).
+    /// Causes reaction on server side: The server opens the page and sends its items (vault content) and the page information (VaultPageInformation).
+    /// </remarks>
+    public static async ValueTask SendVaultPageChangeRequestAsync(this IConnection? connection, byte @page)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = VaultPageChangeRequestRef.Length;
+            var packet = new VaultPageChangeRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.Page = @page;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

@@ -1504,4 +1504,7 @@ Inventory Extensions: {18}</value>
   <data name="RouletteAnnouncement" xml:space="preserve">
     <value>{0} won {1} at the roulette!</value>
   </data>
+  <data name="VaultPageWithdrawOnly" xml:space="preserve">
+    <value>Items can only be withdrawn from this page of the vault.</value>
+  </data>
 </root>

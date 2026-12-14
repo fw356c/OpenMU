@@ -75,6 +75,10 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         typeof(LuckyCoinFeaturePlugIn),
         typeof(DoppelgangerFeaturePlugIn),
         typeof(ImperialGuardianFeaturePlugIn),
+
+        // No extended vault and no inventory extensions: the vault has pages instead (VaultPagesFeaturePlugIn).
+        typeof(VaultExtensionDeliveryPlugIn),
+        typeof(InventoryExtensionDeliveryPlugIn),
     ];
 
     /// <summary>

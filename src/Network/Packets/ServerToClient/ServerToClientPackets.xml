@@ -17741,6 +17741,36 @@
         </Structure>
       </Structures>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FD</Code>
+      <SubCode>00</SubCode>
+      <Name>VaultPageInformation</Name>
+      <Length>7</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The vault was opened or its page was switched (custom extension).</SentWhen>
+      <CausedReaction>The client shows the number of the page and the page count in the vault window, with the arrows to switch the page.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Page</Name>
+          <Description>The number of the opened page, starting at 1.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>Byte</Type>
+          <Name>PageCount</Name>
+          <Description>The number of pages which can be opened, including those which only allow to withdraw items.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Byte</Type>
+          <Name>UsablePageCount</Name>
+          <Description>The number of pages which allow to store items; the pages above only allow to withdraw items.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>

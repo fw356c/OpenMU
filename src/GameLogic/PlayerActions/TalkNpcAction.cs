@@ -116,6 +116,7 @@ public class TalkNpcAction
                 var waitingItemCount = character.WaitingItems?.Count ?? 0;
                 player.Vault = new Storage(warehouseSize, 0, 0, player.Account.Vault, player.PutAsideWhenLoaded(character));
                 await player.InvokeViewPlugInAsync<IShowVaultPlugIn>(p => p.ShowVaultAsync()).ConfigureAwait(false);
+                await VaultPages.VaultPagesAction.OnVaultOpenedAsync(player).ConfigureAwait(false);
                 if ((character.WaitingItems?.Count ?? 0) > waitingItemCount
                     && WaitingItemsDeliveryPlugIn.GetActive(player.GameContext) is { } delivery)
                 {
