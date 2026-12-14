@@ -2891,4 +2891,10 @@
   <data name="CoinBalancesChatCommandPlugIn_Description" xml:space="preserve">
     <value>Shows the coins of the account: WCoin C, WCoin P and goblin points. Usage: /saldo</value>
   </data>
+  <data name="CastleSiegeOwnerBenefitPlugIn_Name" xml:space="preserve">
+    <value>Castle Siege: benefits of the castle owner</value>
+  </data>
+  <data name="CastleSiegeOwnerBenefitPlugIn_Description" xml:space="preserve">
+    <value>Additional experience, item drop rate and chaos machine success rate for all members of the alliance which owns the castle.</value>
+  </data>
 </root>

@@ -10463,5 +10463,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CoinBalancesChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle Siege: benefits of the castle owner.
+        /// </summary>
+        public static string CastleSiegeOwnerBenefitPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleSiegeOwnerBenefitPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Additional experience, item drop rate and chaos machine success rate for all members of the alliance which owns the castle..
+        /// </summary>
+        public static string CastleSiegeOwnerBenefitPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleSiegeOwnerBenefitPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
