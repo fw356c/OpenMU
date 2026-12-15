@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.PlugIns;
 
@@ -413,6 +414,20 @@ internal class Season2DataInitializationTest
         Assert.That(connectServers.Single(c => c.ClientListenerPort == 44405).Client!.Season, Is.EqualTo(6));
         Assert.That(connectServers.Single(c => c.ClientListenerPort == 44406).Client!.Season, Is.EqualTo(2));
         Assert.That(connectServers.Single(c => c.ClientListenerPort == 44407).Client!.Season, Is.EqualTo(106));
+    }
+
+    /// <summary>
+    /// Tests that the key of the season 2 data is kept, although season 2 has no updates of its own: the update
+    /// service reads it at each start of an existing database.
+    /// </summary>
+    [Test]
+    public async Task InitializationKeyIsKeptAsync()
+    {
+        using var context = this._contextProvider.CreateNewContext();
+        var states = (await context.GetAsync<ConfigurationUpdateState>().ConfigureAwait(false)).ToList();
+
+        Assert.That(states.Select(state => state.InitializationKey), Is.EqualTo(new[] { VersionSeason2.DataInitialization.Id }));
+        Assert.That(await DataUpdateService.DetermineInitializationKeyAsync(context).ConfigureAwait(false), Is.EqualTo(VersionSeason2.DataInitialization.Id));
     }
 
     /// <summary>

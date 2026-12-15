@@ -202,10 +202,16 @@ public class DataUpdateService
         }
 
         // Now it's getting tricky ...
-        var clientDefinitions = await context.GetAsync<GameClientDefinition>(cancellationToken).ConfigureAwait(false);
+        var clientDefinitions = (await context.GetAsync<GameClientDefinition>(cancellationToken).ConfigureAwait(false)).ToList();
         if (clientDefinitions.FirstOrDefault() is not { } clientDefinition)
         {
             throw new InvalidOperationException("No data installed");
+        }
+
+        // The data of season 2 has the clients of season 6 as well, so its own client decides before any other.
+        if (clientDefinitions.Any(client => client is { Season: 2, Episode: 0 }))
+        {
+            return VersionSeason2.DataInitialization.Id;
         }
 
         return (clientDefinition.Season, clientDefinition.Episode) switch

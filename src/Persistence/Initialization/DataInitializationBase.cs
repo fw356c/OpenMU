@@ -266,6 +266,11 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
     /// </summary>
     private async ValueTask AddAllUpdateEntriesAsync(PlugInManager plugInManager)
     {
+        // The key of the data is kept even without updates (e.g. season 2 has none of its own): the update service
+        // reads it at each start, and guessing it from the client definitions fails for a version it doesn't know.
+        var updateState = this.Context.CreateNew<ConfigurationUpdateState>();
+        updateState.InitializationKey = this.Key;
+
         var updates = plugInManager.GetStrategyProvider<Guid, IConfigurationUpdatePlugIn>()
                           ?.AvailableStrategies.Where(up => up.DataInitializationKey == this.Key)
                           .ToList();
@@ -275,9 +280,6 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
         }
 
         await NewDatabaseUpdates.InstallAsync(this.Context, this.GameConfiguration, updates).ConfigureAwait(false);
-
-        var updateState = this.Context.CreateNew<ConfigurationUpdateState>();
-        updateState.InitializationKey = this.Key;
     }
 
     private async ValueTask CreateConnectServerDefinitionAsync()
