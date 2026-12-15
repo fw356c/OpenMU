@@ -69,5 +69,5 @@ O script para sozinho, sem criar nada, em três casos:
 2. **Admin Panel:** o `docker-compose.yml` já o deixa só na própria VM (porta 8080). Não abra para a
    internet; acesse por túnel SSH: `ssh -L 8080:localhost:8080 ubuntu@<ip>` e abra
    `http://localhost:8080` no navegador.
-3. **Servidor:** instalar o Docker e subir o `deploy/season2/docker-compose.yml` (passo a passo à
-   parte).
+3. **Servidor:** entre na VM por SSH e siga o `../VPS.md`. O `install-vps.sh` instala e sobe tudo
+   com um comando.

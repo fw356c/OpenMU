@@ -1,0 +1,170 @@
+#!/usr/bin/env bash
+# Installs the server of the season 2 fork on a fresh Ubuntu VPS (22.04 or 24.04, ARM or x86), or updates it
+# when it runs again. Run it as the user "ubuntu" (it uses sudo):
+#
+#   curl -fsSL https://raw.githubusercontent.com/fw356c/OpenMU/season2/deploy/season2/install-vps.sh -o install-vps.sh
+#   bash install-vps.sh
+#
+# What it does:
+#   1. installs Docker, Compose and git, and a swap file on machines with little memory (the build needs it);
+#   2. gets the branch season2 of the fork into /opt/openmu-season2/src and builds the image of the server on this
+#      machine, so it is always the newest code and fits the processor (the Oracle Always Free VM is ARM);
+#   3. writes /opt/openmu-season2/server/.env once, with random passwords and the public address of this machine;
+#   4. opens the ports of the game in the firewall of the machine (the cloud's firewall is opened in its console);
+#   5. starts the server, its database and the daily backup, and waits until the connect server answers.
+#
+# Running it again updates the server: it gets the newest commits, builds again and restarts; .env and the
+# database stay. Settings (as variables in front of the command): PUBLIC_IP (else asked from api.ipify.org),
+# REPO_URL, BRANCH, INSTALL_DIR, and SKIP_BUILD=1 to keep the image built before (e.g. to change only .env).
+
+set -euo pipefail
+
+REPO_URL="${REPO_URL:-https://github.com/fw356c/OpenMU.git}"
+BRANCH="${BRANCH:-season2}"
+INSTALL_DIR="${INSTALL_DIR:-/opt/openmu-season2}"
+IMAGE="openmu-season2:local"
+# The ports the clients connect to: connect servers (season 6, season 2, MuMain), game servers, chat server.
+GAME_PORTS=(44405 44406 44407 45901 45902 45903 45904 45905 45906 45980)
+
+log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
+fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
+
+[[ $EUID -ne 0 ]] || fail "rode como o usuário normal (ubuntu), não como root; o script usa sudo quando precisa."
+. /etc/os-release
+[[ "${ID:-}" == "ubuntu" ]] || fail "este script é para Ubuntu (achei ${PRETTY_NAME:-desconhecido})."
+
+log "1/5 Pacotes: Docker, Compose e git"
+sudo apt-get update -qq
+packages=(git curl ca-certificates)
+# A Docker which is installed already (e.g. Docker's own docker-ce) stays; else Ubuntu's.
+if ! command -v docker >/dev/null; then
+    packages+=(docker.io docker-compose-v2)
+    # BuildKit for the Dockerfile's $BUILDPLATFORM; docker.io brings it itself where there is no such package.
+    apt-cache show docker-buildx >/dev/null 2>&1 && packages+=(docker-buildx)
+fi
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${packages[@]}" >/dev/null
+sudo systemctl enable --now docker >/dev/null 2>&1 || sudo service docker start >/dev/null 2>&1 || true
+sudo docker compose version >/dev/null 2>&1 || fail "o Docker está instalado, mas sem o Compose (docker compose); instale o plugin e rode de novo."
+docker_cmd=(sudo docker)
+
+# The build of the server needs about 2-3 GB of memory; a swap file covers small machines.
+mem_mb=$(awk '/MemTotal/ {print int($2 / 1024)}' /proc/meminfo)
+if (( mem_mb < 3500 )) && ! swapon --show | grep -q .; then
+    log "Pouca memória (${mem_mb} MB): criando swap de 4 GB"
+    sudo fallocate -l 4G /swapfile
+    sudo chmod 600 /swapfile
+    sudo mkswap /swapfile >/dev/null
+    sudo swapon /swapfile
+    grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
+fi
+
+log "2/5 Código do servidor ($BRANCH) e imagem"
+sudo mkdir -p "$INSTALL_DIR"
+sudo chown "$USER": "$INSTALL_DIR"
+if [[ -d "$INSTALL_DIR/src/.git" ]]; then
+    git -C "$INSTALL_DIR/src" fetch --depth 1 origin "$BRANCH"
+    git -C "$INSTALL_DIR/src" reset --hard FETCH_HEAD
+else
+    git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$INSTALL_DIR/src"
+fi
+commit=$(git -C "$INSTALL_DIR/src" rev-parse --short HEAD)
+echo "Commit: $commit ($(git -C "$INSTALL_DIR/src" log -1 --format=%s))"
+if [[ "${SKIP_BUILD:-}" == 1 ]] && sudo docker image inspect "$IMAGE" >/dev/null 2>&1; then
+    echo "SKIP_BUILD=1: usando a imagem $IMAGE que já existe."
+else
+echo "Compilando a imagem; a primeira vez leva de 10 a 20 minutos..."
+# BuildKit (docker-buildx): the Dockerfile builds on the machine's own platform ($BUILDPLATFORM).
+DOCKER_BUILDKIT=1 "${docker_cmd[@]}" build --progress=plain -t "$IMAGE" -f "$INSTALL_DIR/src/src/Startup/Dockerfile" "$INSTALL_DIR/src/src" 2>&1 \
+    | grep --line-buffered -E '^#[0-9]+ (\[|DONE|ERROR)|error' || true
+"${docker_cmd[@]}" image inspect "$IMAGE" >/dev/null 2>&1 || fail "a compilação da imagem falhou; rode de novo para ver o erro completo."
+fi
+
+log "3/5 Configuração (.env)"
+server_dir="$INSTALL_DIR/server"
+mkdir -p "$server_dir/backups"
+cp "$INSTALL_DIR/src/deploy/season2/docker-compose.yml" "$server_dir/docker-compose.yml"
+env_file="$server_dir/.env"
+if [[ ! -f "$env_file" ]]; then
+    public_ip="${PUBLIC_IP:-$(curl -fsS --max-time 10 https://api.ipify.org || true)}"
+    [[ "$public_ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "não descobri o IP público; rode de novo com PUBLIC_IP=<ip> bash install-vps.sh"
+    random() { head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | cut -c "1-$1"; }
+    cat >"$env_file" <<EOF
+# Written by install-vps.sh. Passwords are random; keep this file private (chmod 600).
+DB_ADMIN_PW=$(random 32)
+DB_ADMIN_USER=postgres
+OPENMU_ADMIN_USER=admin
+OPENMU_ADMIN_PASSWORD=$(random 20)
+PUBLIC_IP=$public_ip
+OPENMU_IMAGE=$IMAGE
+BACKUP_KEEP_DAYS=7
+TZ=America/Sao_Paulo
+EOF
+    chmod 600 "$env_file"
+    echo "Criado $env_file (IP público $public_ip)."
+else
+    # Kept as it is: the database's password is in it. The image is the local one from now on.
+    sed -i "s|^OPENMU_IMAGE=.*|OPENMU_IMAGE=$IMAGE|" "$env_file"
+    echo "Mantido $env_file."
+fi
+
+log "4/5 Firewall da máquina"
+if sudo ufw status 2>/dev/null | grep -q "Status: active"; then
+    for port in "${GAME_PORTS[@]}"; do sudo ufw allow "$port/tcp" >/dev/null; done
+    echo "Portas liberadas no ufw."
+elif sudo iptables -S INPUT 2>/dev/null | grep -q -- "-j REJECT"; then
+    # The Ubuntu images of Oracle Cloud reject everything but SSH in INPUT: accept the game's ports before that.
+    for port in "${GAME_PORTS[@]}"; do
+        sudo iptables -C INPUT -p tcp --dport "$port" -j ACCEPT 2>/dev/null \
+            || sudo iptables -I INPUT 1 -p tcp --dport "$port" -j ACCEPT
+    done
+    if command -v netfilter-persistent >/dev/null; then
+        sudo netfilter-persistent save >/dev/null 2>&1
+    else
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iptables-persistent >/dev/null
+        sudo netfilter-persistent save >/dev/null 2>&1
+    fi
+    echo "Portas liberadas no iptables (e salvas para depois de reiniciar)."
+else
+    echo "Nenhum firewall ativo na máquina."
+fi
+
+log "5/5 Subindo o servidor"
+cd "$server_dir"
+"${docker_cmd[@]}" compose up -d --remove-orphans
+echo "Esperando o connect server (a primeira subida cria os dados do Season 2 e leva alguns minutos)..."
+# Docker takes the port before the server listens, so an open port says nothing: the connect server greets
+# every new connection with a packet (C1 ...), which only the running server sends.
+connect_server_greets() {
+    timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/44407 && head -c 1 <&3 | od -An -tx1' 2>/dev/null | grep -q c1
+}
+for _ in $(seq 1 120); do
+    if connect_server_greets; then ready=1; break; fi
+    if [[ "$(sudo docker inspect -f '{{.State.Restarting}}' openmu-season2 2>/dev/null)" == true ]]; then
+        sudo docker compose logs --tail 40 openmu
+        fail "o servidor está caindo e reiniciando (log acima); veja: cd $server_dir && sudo docker compose logs openmu"
+    fi
+    sleep 5
+done
+[[ "${ready:-}" == 1 ]] || fail "o servidor não respondeu em 10 minutos; veja: cd $server_dir && sudo docker compose logs --tail 100 openmu"
+
+public_ip=$(sed -n 's/^PUBLIC_IP=//p' "$env_file")
+admin_user=$(sed -n 's/^OPENMU_ADMIN_USER=//p' "$env_file")
+admin_pw=$(sed -n 's/^OPENMU_ADMIN_PASSWORD=//p' "$env_file")
+cat <<EOF
+
+$(printf '\033[1;32m')Servidor no ar (commit $commit).$(printf '\033[0m')
+
+  Cliente (config.ini, seção [CONNECTION SETTINGS]):  ServerIP=$public_ip   ServerPort=44407
+
+  Admin Panel (só por túnel SSH, do seu PC):
+      ssh -L 8080:localhost:8080 ubuntu@$public_ip
+      e abra http://localhost:8080   usuário: $admin_user   senha: $admin_pw
+
+  Na nuvem, libere as portas TCP 44405-44407, 45901-45906 e 45980 (na Oracle: Security List da subnet).
+
+  Comandos úteis (em $server_dir):
+      sudo docker compose logs -f openmu      # log do servidor
+      sudo docker compose restart openmu      # reiniciar
+      bash ~/install-vps.sh                   # atualizar para o código mais novo
+  Backups diários do banco: $server_dir/backups
+EOF
