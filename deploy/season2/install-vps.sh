@@ -7,15 +7,16 @@
 #
 # What it does:
 #   1. installs Docker, Compose and git, and a swap file on machines with little memory (the build needs it);
-#   2. gets the branch season2 of the fork into /opt/openmu-season2/src and builds the image of the server on this
-#      machine, so it is always the newest code and fits the processor (the Oracle Always Free VM is ARM);
+#   2. gets the branch season2 of the fork into /opt/openmu-season2/src (the compose file) and pulls the image of the
+#      server which GitHub Actions publishes for each push, for x86 and ARM (IMAGE_SOURCE=build builds it here);
 #   3. writes /opt/openmu-season2/server/.env once, with random passwords and the public address of this machine;
 #   4. opens the ports of the game in the firewall of the machine (the cloud's firewall is opened in its console);
 #   5. starts the server, its database and the daily backup, and waits until the connect server answers.
 #
 # Running it again updates the server: it gets the newest commits, builds again and restarts; .env and the
 # database stay. Settings (as variables in front of the command): PUBLIC_IP (else asked from api.ipify.org),
-# REPO_URL, BRANCH, INSTALL_DIR, and SKIP_BUILD=1 to keep the image built before (e.g. to change only .env).
+# REPO_URL, BRANCH, INSTALL_DIR, IMAGE_SOURCE=pull|build (pull by default), PUBLISHED_IMAGE, and
+# SKIP_BUILD=1 to keep the image built before (e.g. to change only .env).
 
 set -euo pipefail
 
@@ -23,6 +24,7 @@ REPO_URL="${REPO_URL:-https://github.com/fw356c/OpenMU.git}"
 BRANCH="${BRANCH:-season2}"
 INSTALL_DIR="${INSTALL_DIR:-/opt/openmu-season2}"
 IMAGE="openmu-season2:local"
+PUBLISHED_IMAGE="${PUBLISHED_IMAGE:-ghcr.io/fw356c/openmu:season2}"
 # The ports the clients connect to: connect servers (season 6, season 2, MuMain), game servers, chat server.
 GAME_PORTS=(44405 44406 44407 45901 45902 45903 45904 45905 45906 45980)
 
@@ -69,14 +71,21 @@ else
 fi
 commit=$(git -C "$INSTALL_DIR/src" rev-parse --short HEAD)
 echo "Commit: $commit ($(git -C "$INSTALL_DIR/src" log -1 --format=%s))"
+# The image which the workflow "Season 2 server image" publishes for each push, for x86 and ARM: a few minutes,
+# where building it here takes 10-20 (and the small x86 VM of Oracle couldn't). IMAGE_SOURCE=build builds it here.
+image_source="${IMAGE_SOURCE:-pull}"
 if [[ "${SKIP_BUILD:-}" == 1 ]] && sudo docker image inspect "$IMAGE" >/dev/null 2>&1; then
     echo "SKIP_BUILD=1: usando a imagem $IMAGE que já existe."
+elif [[ "$image_source" == pull ]]; then
+    IMAGE="$PUBLISHED_IMAGE"
+    echo "Baixando a imagem pronta $IMAGE (gerada pelo GitHub Actions a cada push no $BRANCH)..."
+    "${docker_cmd[@]}" pull -q "$IMAGE" >/dev/null || fail "não consegui baixar $IMAGE; rode com IMAGE_SOURCE=build para compilar aqui."
 else
-echo "Compilando a imagem; a primeira vez leva de 10 a 20 minutos..."
-# BuildKit (docker-buildx): the Dockerfile builds on the machine's own platform ($BUILDPLATFORM).
-DOCKER_BUILDKIT=1 "${docker_cmd[@]}" build --progress=plain -t "$IMAGE" -f "$INSTALL_DIR/src/src/Startup/Dockerfile" "$INSTALL_DIR/src/src" 2>&1 \
-    | grep --line-buffered -E '^#[0-9]+ (\[|DONE|ERROR)|error' || true
-"${docker_cmd[@]}" image inspect "$IMAGE" >/dev/null 2>&1 || fail "a compilação da imagem falhou; rode de novo para ver o erro completo."
+    echo "Compilando a imagem; a primeira vez leva de 10 a 20 minutos..."
+    # BuildKit (docker-buildx): the Dockerfile builds on the machine's own platform ($BUILDPLATFORM).
+    DOCKER_BUILDKIT=1 "${docker_cmd[@]}" build --progress=plain -t "$IMAGE" -f "$INSTALL_DIR/src/src/Startup/Dockerfile" "$INSTALL_DIR/src/src" 2>&1 \
+        | grep --line-buffered -E '^#[0-9]+ (\[|DONE|ERROR)|error' || true
+    "${docker_cmd[@]}" image inspect "$IMAGE" >/dev/null 2>&1 || fail "a compilação da imagem falhou; rode de novo para ver o erro completo."
 fi
 
 log "3/5 Configuração (.env)"
@@ -87,6 +96,9 @@ env_file="$server_dir/.env"
 if [[ ! -f "$env_file" ]]; then
     public_ip="${PUBLIC_IP:-$(curl -fsS --max-time 10 https://api.ipify.org || true)}"
     [[ "$public_ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "não descobri o IP público; rode de novo com PUBLIC_IP=<ip> bash install-vps.sh"
+    # On small machines (e.g. Oracle's x86 VM with 1 GB) the .NET runtime keeps less memory: workstation GC,
+    # which conserves memory, instead of the server GC of ASP.NET.
+    if (( mem_mb < 2500 )); then gc_server=0; gc_conserve=7; else gc_server=1; gc_conserve=0; fi
     random() { head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | cut -c "1-$1"; }
     cat >"$env_file" <<EOF
 # Written by install-vps.sh. Passwords are random; keep this file private (chmod 600).
@@ -98,11 +110,13 @@ PUBLIC_IP=$public_ip
 OPENMU_IMAGE=$IMAGE
 BACKUP_KEEP_DAYS=7
 TZ=America/Sao_Paulo
+DOTNET_GC_SERVER=$gc_server
+DOTNET_GC_CONSERVE_MEMORY=$gc_conserve
 EOF
     chmod 600 "$env_file"
     echo "Criado $env_file (IP público $public_ip)."
 else
-    # Kept as it is: the database's password is in it. The image is the local one from now on.
+    # Kept as it is: the database's password is in it. Only the image follows this run.
     sed -i "s|^OPENMU_IMAGE=.*|OPENMU_IMAGE=$IMAGE|" "$env_file"
     echo "Mantido $env_file."
 fi
@@ -131,13 +145,13 @@ fi
 log "5/5 Subindo o servidor"
 cd "$server_dir"
 "${docker_cmd[@]}" compose up -d --remove-orphans
-echo "Esperando o connect server (a primeira subida cria os dados do Season 2 e leva alguns minutos)..."
+echo "Esperando o connect server (a primeira subida cria os dados do Season 2: de 1 a 15 minutos, conforme a máquina)..."
 # Docker takes the port before the server listens, so an open port says nothing: the connect server greets
 # every new connection with a packet (C1 ...), which only the running server sends.
 connect_server_greets() {
     timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/44407 && head -c 1 <&3 | od -An -tx1' 2>/dev/null | grep -q c1
 }
-for _ in $(seq 1 120); do
+for _ in $(seq 1 360); do
     if connect_server_greets; then ready=1; break; fi
     if [[ "$(sudo docker inspect -f '{{.State.Restarting}}' openmu-season2 2>/dev/null)" == true ]]; then
         sudo docker compose logs --tail 40 openmu
@@ -145,7 +159,7 @@ for _ in $(seq 1 120); do
     fi
     sleep 5
 done
-[[ "${ready:-}" == 1 ]] || fail "o servidor não respondeu em 10 minutos; veja: cd $server_dir && sudo docker compose logs --tail 100 openmu"
+[[ "${ready:-}" == 1 ]] || fail "o servidor não respondeu em 30 minutos; veja: cd $server_dir && sudo docker compose logs --tail 100 openmu"
 
 public_ip=$(sed -n 's/^PUBLIC_IP=//p' "$env_file")
 admin_user=$(sed -n 's/^OPENMU_ADMIN_USER=//p' "$env_file")

@@ -63,9 +63,11 @@ bash install-vps.sh
 O script:
 
 1. Instala Docker, Compose e git, e cria swap se a máquina tiver pouca memória.
-2. Baixa o código do branch `season2` e **compila o servidor na própria VM**: de 10 a 20 minutos na
-   primeira vez. Isso garante o código mais novo e o processador certo (a VM da Oracle é ARM).
-3. Cria `/opt/openmu-season2/server/.env` com senhas aleatórias e o IP público da VM.
+2. Baixa a imagem pronta do servidor, que o GitHub Actions gera a cada push no `season2` para x86 e
+   ARM. Leva poucos minutos. Com `IMAGE_SOURCE=build bash install-vps.sh` ele compila na própria
+   máquina em vez de baixar.
+3. Cria `/opt/openmu-season2/server/.env` com senhas aleatórias e o IP público da VM. Em máquina com
+   pouca RAM (como a VM x86 gratuita da Oracle, de 1 GB), liga o modo econômico de memória do .NET.
 4. Libera as portas do jogo no firewall do Ubuntu. As imagens da Oracle bloqueiam tudo menos o SSH.
 5. Sobe o servidor, o banco PostgreSQL e o backup diário, e espera o servidor responder.
 

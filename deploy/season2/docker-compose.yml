@@ -30,6 +30,9 @@ services:
       OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:-}
       OPENMU_ADMIN_PASSWORD: ${OPENMU_ADMIN_PASSWORD:-}
       TZ: ${TZ:-America/Sao_Paulo}
+      # 0 and a conserve level (1-9) keep the memory low on small machines; install-vps.sh sets them there.
+      DOTNET_gcServer: ${DOTNET_GC_SERVER:-1}
+      DOTNET_GCConserveMemory: ${DOTNET_GC_CONSERVE_MEMORY:-0}
     volumes:
       - adminpanel-keys:/app/data-protection-keys
     depends_on:
