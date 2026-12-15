@@ -102,7 +102,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
                 valueGenerated: ValueGenerated.OnAdd,
                 maxLength: 3);
             languageIsoCode.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
-            languageIsoCode.AddAnnotation("Relational:DefaultValue", "en");
+            languageIsoCode.AddAnnotation("Relational:DefaultValue", "pt");
 
             var lastSeenDate = runtimeEntityType.AddProperty(
                 "LastSeenDate",

@@ -73,9 +73,10 @@ public class Account
 
     /// <summary>
     /// Gets or sets the iso code (ISO 639-2/3) of the preferred language of the player.
+    /// Portuguese by default, because the players of this server speak it; "/language" changes it.
     /// </summary>
-    [DefaultValue("en")]
-    public string LanguageIsoCode { get; set; } = "en";
+    [DefaultValue("pt")]
+    public string LanguageIsoCode { get; set; } = "pt";
 
     /// <summary>
     /// Gets or sets the date and time until which the chat ban is in effect.

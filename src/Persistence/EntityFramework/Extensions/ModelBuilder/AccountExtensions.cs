@@ -22,6 +22,6 @@ internal static class AccountExtensions
         builder.Property(account => account.LoginName).HasMaxLength(10).IsRequired();
         builder.HasIndex(account => account.LoginName).IsUnique();
 
-        builder.Property(account => account.LanguageIsoCode).HasMaxLength(3).IsRequired().HasDefaultValue("en");
+        builder.Property(account => account.LanguageIsoCode).HasMaxLength(3).IsRequired().HasDefaultValue("pt");
     }
 }

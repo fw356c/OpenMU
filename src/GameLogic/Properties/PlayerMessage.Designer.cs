@@ -4167,5 +4167,32 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CoinBalances", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You don't have the required item in your inventory..
+        /// </summary>
+        public static string ItemRegistrationRequiredItemMissing {
+            get {
+                return ResourceManager.GetString("ItemRegistrationRequiredItemMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You have reached the maximum inventory money limit..
+        /// </summary>
+        public static string ItemRegistrationMoneyLimitReached {
+            get {
+                return ResourceManager.GetString("ItemRegistrationMoneyLimitReached", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Registration for this NPC is not yet available. It can be expanded in the future..
+        /// </summary>
+        public static string ItemRegistrationNotAvailable {
+            get {
+                return ResourceManager.GetString("ItemRegistrationNotAvailable", resourceCulture);
+            }
+        }
     }
 }

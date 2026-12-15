@@ -1513,4 +1513,13 @@ Inventory Extensions: {18}</value>
   <data name="CoinBalances" xml:space="preserve">
     <value>WCoin (C): {0} · WCoin (P): {1} · Goblin Points: {2}</value>
   </data>
+  <data name="ItemRegistrationRequiredItemMissing" xml:space="preserve">
+    <value>You don't have the required item in your inventory.</value>
+  </data>
+  <data name="ItemRegistrationMoneyLimitReached" xml:space="preserve">
+    <value>You have reached the maximum inventory money limit.</value>
+  </data>
+  <data name="ItemRegistrationNotAvailable" xml:space="preserve">
+    <value>Registration for this NPC is not yet available. It can be expanded in the future.</value>
+  </data>
 </root>

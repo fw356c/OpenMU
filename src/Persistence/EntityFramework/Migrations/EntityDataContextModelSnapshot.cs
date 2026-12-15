@@ -55,7 +55,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(3)
                         .HasColumnType("character varying(3)")
-                        .HasDefaultValue("en");
+                        .HasDefaultValue("pt");
 
                     b.Property<DateTime>("LastSeenDate")
                         .HasColumnType("timestamp with time zone");
