@@ -343,6 +343,20 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests the levels of the move window: the towns of the start from level 1, the Valley of Loren from 100 and Crywolf from 300.
+    /// </summary>
+    [Test]
+    public void WarpLevelsOfTheMoveWindow()
+    {
+        int? Level(int index) => this._gameConfiguration.WarpList.FirstOrDefault(w => w.Index == index)?.LevelRequirement;
+
+        Assert.That(Level(2), Is.EqualTo(1), "Lorencia");
+        Assert.That(Level(3), Is.EqualTo(1), "Noria");
+        Assert.That(Level(24), Is.EqualTo(100), "Valley of Loren");
+        Assert.That(Level(26), Is.EqualTo(300), "Crywolf");
+    }
+
+    /// <summary>
     /// Tests that the warp list contains only warps to active maps, e.g. no Elbeland.
     /// </summary>
     [Test]

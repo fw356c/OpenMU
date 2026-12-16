@@ -754,6 +754,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 warp levels.
+        /// </summary>
+        public static string UpdateSeason2WarpLevelsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2WarpLevelsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update lets Lorencia and Noria be warped to from level 1, the Valley of Loren from level 100 and Crywolf from level 300..
+        /// </summary>
+        public static string UpdateSeason2WarpLevelsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2WarpLevelsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add Kanturu data.
         /// </summary>
         public static string AddKanturuDataUpdatePlugIn_Name {

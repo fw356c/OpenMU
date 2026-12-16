@@ -23,6 +23,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.PvpEvents;
 using MUnique.OpenMU.GameLogic.PlugIns.StartItems;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Network.PlugIns;
+using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -260,11 +261,17 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         {
             crywolf.IsWarpable = true;
             crywolf.Costs = 0;
-            crywolf.LevelRequirement = 10;
+            crywolf.LevelRequirement = UpdateSeason2WarpLevelsPlugIn.CrywolfLevel;
         }
 
-        AddWarp(context, gameConfiguration, ValleyOfLorenWarpIndex, "Loren", 0, 10, mapNumber: 30, x: 131, y: 92);
+        AddWarp(context, gameConfiguration, ValleyOfLorenWarpIndex, "Loren", 0, UpdateSeason2WarpLevelsPlugIn.ValleyOfLorenLevel, mapNumber: 30, x: 131, y: 92);
         AddWarp(context, gameConfiguration, BarracksWarpIndex, "Barracks", 15000, 300, mapNumber: 41, x: 29, y: 79);
+
+        // The towns of the start, Lorencia and Noria, can be warped to from the first level.
+        foreach (var town in gameConfiguration.WarpList.Where(w => UpdateSeason2WarpLevelsPlugIn.TownWarpIndexes.Contains(w.Index)))
+        {
+            town.LevelRequirement = UpdateSeason2WarpLevelsPlugIn.TownLevel;
+        }
 
         // The NPCs and monster spots of the maps, as configured on a former server of the owner.
         await MonsterSetBaseImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
