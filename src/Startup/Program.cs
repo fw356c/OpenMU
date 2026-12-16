@@ -740,12 +740,13 @@ internal sealed class Program : IDisposable
         {
             var inMemoryProvider = new InMemoryPersistenceContextProvider();
             contextProvider = inMemoryProvider;
-            await this.InitializeDataAsync(version, loggerFactory, contextProvider).ConfigureAwait(false);
+            await this.InitializeDataAsync(version, loggerFactory, contextProvider, createTestAccounts: true).ConfigureAwait(false);
             inMemoryProvider.ChangePublisher = changePublisher;
         }
         else
         {
-            contextProvider = await this.PrepareRepositoryProviderAsync(args.Contains("-reinit"), version, loggerFactory, changeListener).ConfigureAwait(false);
+            // -notestaccounts: a public server gets no test accounts, whose names and passwords are known (testgm is a game master).
+            contextProvider = await this.PrepareRepositoryProviderAsync(args.Contains("-reinit"), !args.Contains("-notestaccounts"), version, loggerFactory, changeListener).ConfigureAwait(false);
         }
 
         await this.ReadSystemConfigurationAsync(contextProvider).ConfigureAwait(false);
@@ -753,7 +754,7 @@ internal sealed class Program : IDisposable
         return contextProvider;
     }
 
-    private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
+    private async Task<IMigratableDatabaseContextProvider> PrepareRepositoryProviderAsync(bool reinit, bool createTestAccounts, string version, ILoggerFactory loggerFactory, IConfigurationChangeListener changeListener)
     {
         var contextProvider = new PersistenceContextProvider(loggerFactory, changeListener);
         if (reinit || !await contextProvider.DatabaseExistsAsync().ConfigureAwait(false))
@@ -771,7 +772,7 @@ internal sealed class Program : IDisposable
                 ? "Building the schema on the externally-provisioned database (no drop/create)..."
                 : "The database is getting (re-)initialized...");
             using var update = await contextProvider.ReCreateDatabaseAsync(dropExistingDatabase: !assumeExternallyProvisioned).ConfigureAwait(false);
-            await this.InitializeDataAsync(version, loggerFactory, contextProvider).ConfigureAwait(false);
+            await this.InitializeDataAsync(version, loggerFactory, contextProvider, createTestAccounts).ConfigureAwait(false);
             this._logger.Information("...initialization finished.");
 
             // The data initialization installs the configuration updates itself.
@@ -888,7 +889,7 @@ internal sealed class Program : IDisposable
         }
     }
 
-    private async Task InitializeDataAsync(string version, ILoggerFactory loggerFactory, IPersistenceContextProvider contextProvider)
+    private async Task InitializeDataAsync(string version, ILoggerFactory loggerFactory, IPersistenceContextProvider contextProvider, bool createTestAccounts)
     {
         var serviceContainer = new ServiceContainer();
         serviceContainer.AddService(typeof(ILoggerFactory), loggerFactory);
@@ -900,6 +901,6 @@ internal sealed class Program : IDisposable
         var plugInManager = new PlugInManager(null, loggerFactory, serviceContainer, referenceHandler);
         plugInManager.DiscoverAndRegisterPlugInsOf<IDataInitializationPlugIn>();
         var initialization = plugInManager.GetStrategy<IDataInitializationPlugIn>(version) ?? throw new Exception("Data initialization plugin not found");
-        await initialization.CreateInitialDataAsync(3, true).ConfigureAwait(false);
+        await initialization.CreateInitialDataAsync(3, createTestAccounts).ConfigureAwait(false);
     }
 }

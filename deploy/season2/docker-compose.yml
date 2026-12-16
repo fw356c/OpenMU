@@ -13,7 +13,8 @@ services:
     restart: unless-stopped
     # Appended to the entry point (-autostart). -version:season2 selects the data of season 2 when the database is
     # created; -resolveIP is the address which the connect server gives to the clients for the game servers.
-    command: ["-version:season2", "-resolveIP:${PUBLIC_IP:-127.0.0.1}"]
+    # -notestaccounts: no test accounts with known passwords (testgm is a game master) on a public server.
+    command: ["-version:season2", "-notestaccounts", "-resolveIP:${PUBLIC_IP:-127.0.0.1}"]
     ports:
       - "127.0.0.1:8080:8080"     # admin panel, only on this machine
       - "44405:44405"             # connect server (season 6 client)
