@@ -15,8 +15,17 @@ using MUnique.OpenMU.Web.Shared.Services;
 public class DateTimeFieldBuilder : BaseComponentBuilder, IComponentBuilder
 {
     /// <inheritdoc/>
-    public int BuildComponent(object model, PropertyInfo propertyInfo, RenderTreeBuilder treeBuilder, int currentIndex, IChangeNotificationService notificationService) => this.BuildField<DateTime, DateTimeField>(model, propertyInfo, treeBuilder, currentIndex, notificationService);
+    public int BuildComponent(object model, PropertyInfo propertyInfo, RenderTreeBuilder treeBuilder, int currentIndex, IChangeNotificationService notificationService)
+    {
+        if (propertyInfo.PropertyType == typeof(DateTime))
+        {
+            return this.BuildField<DateTime, DateTimeField>(model, propertyInfo, treeBuilder, currentIndex, notificationService);
+        }
+
+        // An optional date, e.g. the end of an attribute grant of an account (VIP); without a field it wasn't editable.
+        return this.BuildField<DateTime?, NullableDateTimeField>(model, propertyInfo, treeBuilder, currentIndex, notificationService);
+    }
 
     /// <inheritdoc/>
-    public bool CanBuildComponent(PropertyInfo propertyInfo) => propertyInfo.PropertyType == typeof(DateTime);
+    public bool CanBuildComponent(PropertyInfo propertyInfo) => propertyInfo.PropertyType == typeof(DateTime) || propertyInfo.PropertyType == typeof(DateTime?);
 }
