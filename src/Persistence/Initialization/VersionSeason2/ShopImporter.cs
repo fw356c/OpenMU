@@ -50,23 +50,34 @@ internal static class ShopImporter
             }
 
             var entries = ParseShop(new StringReader(file)).ToList();
-            if (CreateStore(context, gameConfiguration, entries) is not { } store)
+            var items = CreateItems(context, gameConfiguration, entries);
+            if (items.Count == 0)
             {
                 continue;
             }
 
-            if (npc.MerchantStore is { } oldStore)
+            // An NPC which has a store keeps it with the new items: deleting the store deletes the NPC itself in the
+            // database (the NPC's reference to its store cascades), and with it its spawns.
+            if (npc.MerchantStore is { } store)
             {
-                foreach (var item in oldStore.Items.ToList())
+                foreach (var item in store.Items.ToList())
                 {
+                    store.Items.Remove(item);
                     await context.DeleteAsync(item).ConfigureAwait(false);
                 }
-
-                await context.DeleteAsync(oldStore).ConfigureAwait(false);
+            }
+            else
+            {
+                store = context.CreateNew<ItemStorage>();
+                store.SetGuid(npc.Number);
+                npc.MerchantStore = store;
             }
 
-            store.SetGuid(npc.Number);
-            npc.MerchantStore = store;
+            foreach (var item in items)
+            {
+                store.Items.Add(item);
+            }
+
             count++;
         }
 
@@ -113,7 +124,7 @@ internal static class ShopImporter
         }
     }
 
-    private static ItemStorage? CreateStore(IContext context, GameConfiguration gameConfiguration, IEnumerable<Entry> entries)
+    private static List<Item> CreateItems(IContext context, GameConfiguration gameConfiguration, IEnumerable<Entry> entries)
     {
         var occupied = new bool[StoreColumns, StoreRows];
         var items = new List<Item>();
@@ -136,18 +147,7 @@ internal static class ShopImporter
             items.Add(item);
         }
 
-        if (items.Count == 0)
-        {
-            return null;
-        }
-
-        var store = context.CreateNew<ItemStorage>();
-        foreach (var item in items)
-        {
-            store.Items.Add(item);
-        }
-
-        return store;
+        return items;
     }
 
     private static void AddOption(IContext context, Item item, ItemOptionType optionType, byte level)
