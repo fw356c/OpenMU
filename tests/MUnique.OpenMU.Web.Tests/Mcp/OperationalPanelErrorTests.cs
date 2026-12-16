@@ -51,7 +51,7 @@ public sealed class OperationalPanelErrorTests
         context.Services.AddSingleton(Mock.Of<IPersistenceContextProvider>());
         context.Services.AddSingleton(Mock.Of<IDataSource<GameConfiguration>>());
         context.Services.AddSingleton<IModalService>(new TestModalService(true));
-        context.Services.AddSingleton(new ServerWriteOperations(provider.Object, AdminOperationTestServices.CreateExecutor(audit: new InMemoryAdminAuditRepository { RejectWrites = true }), new AdminWriteSettings()));
+        context.Services.AddSingleton(new ServerWriteOperations(provider.Object, AdminOperationTestServices.CreateExecutor(audit: new InMemoryAdminAuditRepository { RejectWrites = true }), new AdminWriteSettings(), Mock.Of<IPersistenceContextProvider>()));
         var component = context.Render<ServerItem>(parameters => parameters.Add(p => p.Server, server.Object));
         await component.Find("button." + buttonClass).ClickAsync(new Microsoft.AspNetCore.Components.Web.MouseEventArgs()).ConfigureAwait(false);
         toast.Verify(t => t.ShowError(It.Is<string>(message => message.Contains("Audit storage is unavailable", StringComparison.Ordinal)), null), Times.Once);
@@ -84,7 +84,7 @@ public sealed class OperationalPanelErrorTests
         server.SetupGet(s => s.Id).Returns(4);
         var provider = new Mock<IServerProvider>();
         provider.SetupGet(p => p.Servers).Returns(new List<IManageableServer> { server.Object });
-        var operations = new ServerWriteOperations(provider.Object, AdminOperationTestServices.CreateExecutor(frontend: "api"), new AdminWriteSettings());
+        var operations = new ServerWriteOperations(provider.Object, AdminOperationTestServices.CreateExecutor(frontend: "api"), new AdminWriteSettings(), Mock.Of<IPersistenceContextProvider>());
         var error = Assert.ThrowsAsync<AdminOperationException>(async () => await operations.SendMessageAsync(scenario == "missing" ? 9 : 4, scenario == "long" ? new string('x', 513) : scenario == "empty" ? "" : "Hello", MessageType.GoldenCenter, default).ConfigureAwait(false));
         var boundary = new ExceptionContext(new ActionContext(new DefaultHttpContext(), new RouteData(), new ActionDescriptor()), new List<IFilterMetadata>()) { Exception = error! };
         new AdminOperationExceptionFilter().OnException(boundary);
