@@ -1,9 +1,10 @@
-// <copyright file="InvasionConfigurationDefaults.cs" company="MUnique">
+﻿// <copyright file="InvasionConfigurationDefaults.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 
 /// <summary>
@@ -18,8 +19,8 @@ internal static class InvasionConfigurationDefaults
     {
         TaskDuration = TimeSpan.FromMinutes(30),
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
-        StartMessage = "[{mapName}] Golden invasion!",
-        EndMessage = "[{mapName}] Golden invasion has ended.",
+        StartMessage = AnnouncementTranslations.Translated("[{mapName}] Golden invasion!"),
+        EndMessage = AnnouncementTranslations.Translated("[{mapName}] Golden invasion has ended."),
         Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(0, 30)).ToList(),
         Mobs =
         [
@@ -42,8 +43,8 @@ internal static class InvasionConfigurationDefaults
     {
         TaskDuration = TimeSpan.FromMinutes(30),
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
-        StartMessage = "[{mapName}] Red Dragon invasion!",
-        EndMessage = "[{mapName}] Red Dragon invasion has ended.",
+        StartMessage = AnnouncementTranslations.Translated("[{mapName}] Red Dragon invasion!"),
+        EndMessage = AnnouncementTranslations.Translated("[{mapName}] Red Dragon invasion has ended."),
         Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(1, 30)).ToList(),
         Mobs =
         [
@@ -58,8 +59,8 @@ internal static class InvasionConfigurationDefaults
     {
         TaskDuration = TimeSpan.FromMinutes(30),
         PreStartMessageDelay = TimeSpan.FromSeconds(3),
-        StartMessage = "[{mapName}] White Wizard corps invasion!",
-        EndMessage = "[{mapName}] White Wizard corps invasion has ended.",
+        StartMessage = AnnouncementTranslations.Translated("[{mapName}] White Wizard corps invasion!"),
+        EndMessage = AnnouncementTranslations.Translated("[{mapName}] White Wizard corps invasion has ended."),
         ForceSingleMap = true,
         Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromHours(4), new TimeOnly(2, 30)).ToList(),
         Mobs =

@@ -334,6 +334,8 @@
   <data name="AddShieldRatioAttributesPlugIn_Description" xml:space="preserve"><value>Adds the configurable shield damage ratio and over-shield burst threshold.</value></data>
   <data name="SystemConfigurationAddedPlugInBase_Name" xml:space="preserve"><value>Add System Configuration</value></data>
   <data name="SystemConfigurationAddedPlugInBase_Description" xml:space="preserve"><value>This update adds the new system configuration.</value></data>
+  <data name="AddPortugueseAnnouncementsUpdatePlugIn_Name" xml:space="preserve"><value>Add Portuguese announcements</value></data>
+  <data name="AddPortugueseAnnouncementsUpdatePlugIn_Description" xml:space="preserve"><value>This update adds the Portuguese texts to the announcements of the events in the plugin configurations.</value></data>
   <data name="AddKanturuDataUpdatePlugIn_Name" xml:space="preserve"><value>Add Kanturu data</value></data>
   <data name="AddKanturuDataUpdatePlugIn_Description" xml:space="preserve"><value>This update adds the Kanturu Refinery Tower event configuration.</value></data>
   <data name="StandardizeEventEnterDurationPlugInBase_Name" xml:space="preserve"><value>Standardize event entrance duration</value></data>

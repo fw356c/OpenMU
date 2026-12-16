@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 
+using MUnique.OpenMU.GameLogic.PlugIns;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Configuration;
@@ -127,6 +128,6 @@ public class NpcChatCommandPlugIn : ChatCommandPlugInBase<NpcChatCommandPlugIn.A
         /// Gets or sets the message to show when the player does not have the required VIP level for this command (excluding GM).
         /// </summary>
         [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.NpcChatCommandConfiguration_InsufficientVipLevelMessage_Name), Description = nameof(PlugInResources.NpcChatCommandConfiguration_InsufficientVipLevelMessage_Description))]
-        public LocalizedString InsufficientVipLevelMessage { get; set; } = "Insufficient VIP level to use this command";
+        public LocalizedString InsufficientVipLevelMessage { get; set; } = AnnouncementTranslations.Translated("Insufficient VIP level to use this command");
     }
 }

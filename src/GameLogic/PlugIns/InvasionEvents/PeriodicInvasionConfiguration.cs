@@ -1,9 +1,10 @@
-// <copyright file="PeriodicInvasionConfiguration.cs" company="MUnique">
+﻿// <copyright file="PeriodicInvasionConfiguration.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.InvasionEvents;
 
+using MUnique.OpenMU.GameLogic.PlugIns;
 using System.ComponentModel.DataAnnotations;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 
@@ -19,8 +20,8 @@ public class PeriodicInvasionConfiguration : PeriodicTaskConfiguration
     /// </summary>
     public PeriodicInvasionConfiguration()
     {
-        this.StartMessage = "Invasion has started!";
-        this.EndMessage = "Invasion has ended!";
+        this.StartMessage = AnnouncementTranslations.Translated("Invasion has started!");
+        this.EndMessage = AnnouncementTranslations.Translated("Invasion has ended!");
     }
 
     /// <summary>

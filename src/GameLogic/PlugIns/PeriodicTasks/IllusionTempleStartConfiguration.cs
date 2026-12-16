@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 
+using MUnique.OpenMU.GameLogic.PlugIns;
 /// <summary>
 /// The Illusion temple start configuration.
 /// </summary>
@@ -16,8 +17,8 @@ public class IllusionTempleStartConfiguration : MiniGameStartConfiguration
         new()
         {
             PreStartMessageDelay = TimeSpan.Zero,
-            EntranceOpenedMessage = "Illusion Temple entrance is open and closes in {0} minute(s).",
-            EntranceClosedMessage = "Illusion Temple entrance closed.",
+            EntranceOpenedMessage = AnnouncementTranslations.Translated("Illusion Temple entrance is open and closes in {0} minute(s)."),
+            EntranceClosedMessage = AnnouncementTranslations.Translated("Illusion Temple entrance closed."),
             TaskDuration = TimeSpan.FromMinutes(15),
             Timetable = GenerateTimeSequence(TimeSpan.FromHours(4), startLimit: new TimeOnly(3, 30)).ToList(),
         };

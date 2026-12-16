@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 
+using MUnique.OpenMU.GameLogic.PlugIns;
 using System.Collections.Concurrent;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices;
@@ -149,18 +150,18 @@ public class ClearInventoryChatCommandPlugIn : ChatCommandPlugInBase<ClearInvent
         /// Gets or sets the message to show the confirmation message.
         /// </summary>
         [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ClearInventoryConfiguration_ConfirmationMessage_Name), Description = nameof(PlugInResources.ClearInventoryConfiguration_ConfirmationMessage_Description))]
-        public LocalizedString ConfirmationMessage { get; set; } = "Confirmation: run again within 10 seconds to confirm inventory clearing";
+        public LocalizedString ConfirmationMessage { get; set; } = AnnouncementTranslations.Translated("Confirmation: run again within 10 seconds to confirm inventory clearing");
 
         /// <summary>
         /// Gets or sets the message to show when the player does not have enough money to run the command.
         /// </summary>
         [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ClearInventoryConfiguration_NotEnoughMoneyMessage_Name), Description = nameof(PlugInResources.ClearInventoryConfiguration_NotEnoughMoneyMessage_Description))]
-        public LocalizedString NotEnoughMoneyMessage { get; set; } = "Not enough money to run command";
+        public LocalizedString NotEnoughMoneyMessage { get; set; } = AnnouncementTranslations.Translated("Not enough money to run command");
 
         /// <summary>
         /// Gets or sets the message to show when the inventory is cleared.
         /// </summary>
         [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.ClearInventoryConfiguration_InventoryClearedMessage_Name), Description = nameof(PlugInResources.ClearInventoryConfiguration_InventoryClearedMessage_Description))]
-        public LocalizedString InventoryClearedMessage { get; set; } = "Inventory cleared";
+        public LocalizedString InventoryClearedMessage { get; set; } = AnnouncementTranslations.Translated("Inventory cleared");
     }
 }

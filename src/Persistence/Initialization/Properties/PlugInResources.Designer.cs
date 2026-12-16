@@ -736,6 +736,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Portuguese announcements.
+        /// </summary>
+        public static string AddPortugueseAnnouncementsUpdatePlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddPortugueseAnnouncementsUpdatePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the Portuguese texts to the announcements of the events in the plugin configurations..
+        /// </summary>
+        public static string AddPortugueseAnnouncementsUpdatePlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddPortugueseAnnouncementsUpdatePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add Kanturu data.
         /// </summary>
         public static string AddKanturuDataUpdatePlugIn_Name {
