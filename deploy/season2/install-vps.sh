@@ -27,7 +27,7 @@ INSTALL_DIR="${INSTALL_DIR:-/opt/openmu-season2}"
 IMAGE="openmu-season2:local"
 PUBLISHED_IMAGE="${PUBLISHED_IMAGE:-ghcr.io/fw356c/openmu:season2}"
 # The ports the clients connect to: connect servers (season 6, season 2, MuMain), game servers, chat server.
-GAME_PORTS=(44405 44406 44407 45901 45902 45903 45904 45905 45906 45980)
+GAME_PORTS=(44405 44406 44407 45901 45902 45903 45904 45905 45906 45907 45908 45909 45980)
 
 log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
@@ -201,7 +201,7 @@ $(printf '\033[1;32m')Servidor no ar (commit $commit).$(printf '\033[0m')
       ssh -L 8080:localhost:8080 ubuntu@$public_ip
       e abra http://localhost:8080   usuário: $admin_user   senha: $admin_pw
 
-  Na nuvem, libere as portas TCP 44405-44407, 45901-45906 e 45980 (na Oracle: Security List da subnet).
+  Na nuvem, libere as portas TCP 44405-44407, 45901-45909 e 45980 (na Oracle: Security List da subnet).
 
   Comandos úteis (em $server_dir):
       sudo docker compose logs -f openmu      # log do servidor

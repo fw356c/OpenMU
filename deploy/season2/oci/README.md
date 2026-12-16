@@ -64,7 +64,7 @@ O script para sozinho, sem criar nada, em três casos:
 
 1. **Portas:** liberar no Security List da subnet (Ingress Rules) e no firewall do Ubuntu, todas TCP:
    - 44407: connect server do cliente MuMain;
-   - 45901-45906: game servers;
+   - 45901-45909: game servers;
    - 45980: chat server.
 2. **Admin Panel:** o `docker-compose.yml` já o deixa só na própria VM (porta 8080). Não abra para a
    internet; acesse por túnel SSH: `ssh -L 8080:localhost:8080 ubuntu@<ip>` e abra

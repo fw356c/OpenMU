@@ -20,7 +20,7 @@ services:
       - "44405:44405"             # connect server (season 6 client)
       - "44406:44406"             # connect server (season 2 client)
       - "44407:44407"             # connect server (open source client, MuMain)
-      - "45901-45906:45901-45906" # game servers
+      - "45901-45909:45901-45909" # game servers: 3 servers, each with a port per client (season 2, season 6, MuMain)
       - "45980:45980"             # chat server
     environment:
       DB_HOST: database

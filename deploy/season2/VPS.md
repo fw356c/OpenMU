@@ -36,7 +36,7 @@ Rules**. Uma regra para cada linha, todas com Source CIDR `0.0.0.0/0` e protocol
 | Porta(s) | Para quê |
 |---|---|
 | 44405-44407 | connect servers (o cliente MuMain usa a 44407) |
-| 45901-45906 | game servers |
+| 45901-45909 | game servers |
 | 45980 | chat |
 
 **Não** abra a 8080 (Admin Panel) nem a 5432 ou a 5433 (banco). O Admin Panel é acessado por túnel
@@ -122,6 +122,6 @@ Se for continuar com o Claude Code rodando no seu computador, cole isto para ele
 > Servidor MU Online OpenMU do fork `fw356c/OpenMU`, branch `season2`. O deploy está em
 > `deploy/season2` (`docker-compose.yml`, `install-vps.sh`, `VPS.md`, `oci/launch-a1-instance.sh` e
 > `oci/README.md`). A conta da Oracle Cloud tem região principal Brazil Southeast (Vinhedo). Quero a
-> VM gratuita ARM, 2 OCPU e 12 GB, Ubuntu 24.04, com as portas 44405-44407, 45901-45906 e 45980 abertas
+> VM gratuita ARM, 2 OCPU e 12 GB, Ubuntu 24.04, com as portas 44405-44407, 45901-45909 e 45980 abertas
 > e o Admin Panel só por túnel SSH. Siga o `VPS.md`. Explique o caminho antes de fazer mudanças
 > grandes.
