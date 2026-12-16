@@ -9,7 +9,7 @@ desliga).
   `guild`), com as senhas padrão do `ConnectionSettings.xml`.
 - `season2-initial.dump`: o banco `openmu` (`pg_dump -Fc`).
 
-Foram gerados pela imagem `ghcr.io/fw356c/openmu:season2` do commit `f6b4691`, com o
+Foram gerados pela imagem `ghcr.io/fw356c/openmu:season2` do commit `49903cb`, com o
 `docker-compose.yml` desta pasta (`-version:season2 -notestaccounts`). Migrations e atualizações mais
 novas o servidor aplica sozinho ao subir. Para gerar de novo: suba o servidor numa máquina com memória
 de sobra e o banco vazio, espere "...initialization finished", pare o serviço `openmu` e rode:
