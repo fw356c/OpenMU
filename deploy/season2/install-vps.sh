@@ -15,7 +15,8 @@
 #
 # Running it again updates the server: it gets the newest commits, builds again and restarts; .env and the
 # database stay. Settings (as variables in front of the command): PUBLIC_IP (else asked from api.ipify.org),
-# REPO_URL, BRANCH, INSTALL_DIR, IMAGE_SOURCE=pull|build (pull by default), PUBLISHED_IMAGE, and
+# REPO_URL, BRANCH, INSTALL_DIR, IMAGE_SOURCE=pull|build (pull by default), PUBLISHED_IMAGE,
+# SEED_DATABASE=1|0 (restore the published initial data into an empty database; by default below 2.5 GB), and
 # SKIP_BUILD=1 to keep the image built before (e.g. to change only .env).
 
 set -euo pipefail
@@ -144,6 +145,32 @@ fi
 
 log "5/5 Subindo o servidor"
 cd "$server_dir"
+db_user=$(sed -n 's/^DB_ADMIN_USER=//p' "$env_file")
+db_user="${db_user:-postgres}"
+# Creating the data of season 2 takes about a minute on a fair machine, but hours on a small one (Oracle's x86 VM
+# with 1 GB swaps all the time): there an empty database gets the initial data of season 2 which is published with
+# deploy/season2/seed instead (no accounts; the server applies newer migrations and updates itself). SEED_DATABASE=1 or 0.
+seed_database="${SEED_DATABASE:-auto}"
+if [[ "$seed_database" == auto ]]; then
+    if (( mem_mb < 2500 )); then seed_database=1; else seed_database=0; fi
+fi
+if [[ "$seed_database" == 1 ]]; then
+    "${docker_cmd[@]}" compose up -d database
+    for _ in $(seq 1 60); do
+        "${docker_cmd[@]}" compose exec -T database pg_isready -U "$db_user" >/dev/null 2>&1 && break
+        sleep 2
+    done
+    if [[ "$("${docker_cmd[@]}" compose exec -T database psql -U "$db_user" -tAc "select 1 from pg_database where datname = 'openmu'")" != 1 ]]; then
+        echo "Banco vazio: restaurando os dados iniciais do Season 2 (em vez de criá-los nesta máquina pequena)..."
+        seed_dir="$INSTALL_DIR/src/deploy/season2/seed"
+        # The roles exist on a database which was seeded before; their errors don't matter then.
+        "${docker_cmd[@]}" compose exec -T database psql -q -U "$db_user" -d postgres <"$seed_dir/season2-roles.sql" >/dev/null 2>&1 || true
+        "${docker_cmd[@]}" compose exec -T database createdb -U "$db_user" openmu
+        "${docker_cmd[@]}" compose exec -T database pg_restore -U "$db_user" -d openmu <"$seed_dir/season2-initial.dump" \
+            || fail "a restauração dos dados iniciais falhou."
+        echo "Dados iniciais restaurados."
+    fi
+fi
 "${docker_cmd[@]}" compose up -d --remove-orphans
 echo "Esperando o connect server (a primeira subida cria os dados do Season 2: de 1 a 15 minutos, conforme a máquina)..."
 # Docker takes the port before the server listens, so an open port says nothing: the connect server greets

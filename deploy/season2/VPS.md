@@ -69,7 +69,9 @@ O script:
 3. Cria `/opt/openmu-season2/server/.env` com senhas aleatórias e o IP público da VM. Em máquina com
    pouca RAM (como a VM x86 gratuita da Oracle, de 1 GB), liga o modo econômico de memória do .NET.
 4. Libera as portas do jogo no firewall do Ubuntu. As imagens da Oracle bloqueiam tudo menos o SSH.
-5. Sobe o servidor, o banco PostgreSQL e o backup diário, e espera o servidor responder.
+5. Sobe o servidor, o banco PostgreSQL e o backup diário, e espera o servidor responder. Em máquina
+   com menos de 2,5 GB de RAM, ele restaura os dados iniciais prontos de `seed/` num banco vazio, em
+   vez de o servidor criá-los: na VM x86 gratuita da Oracle, criar os dados levaria horas.
 
 No final ele mostra o IP, a senha do Admin Panel e os comandos úteis.
 
