@@ -1,10 +1,12 @@
 ﻿@using System.ComponentModel.DataAnnotations
 @using System.Diagnostics.CodeAnalysis
+@using System.Globalization
 @inherits NotifyableInputBase<DateTime>
 
     <div class="mb-3">
         <FieldLabel Text="@Label" ValueExpression="@this.ValueExpression" />
-        <input type="datetime-local" @bind="CurrentValue" id="@this.FieldIdentifier.FieldName" class="form-control @CssClass" />
+        <input type="datetime-local" value="@FormatValue(this.CurrentValue)" @onchange="@(e => this.CurrentValueAsString = e.Value?.ToString())" id="@this.FieldIdentifier.FieldName" class="form-control @CssClass" />
+        <div class="form-text">UTC</div>
         <ValidationMessage For=@this.ValueExpression />
     </div>
 
@@ -20,7 +22,8 @@
     /// <inheritdoc />
     protected override bool TryParseValueFromString(string? value, [MaybeNullWhen(false)] out DateTime result, [NotNullWhen(false)] out string? validationErrorMessage)
     {
-        if (DateTime.TryParse(value, out result))
+        // The database only accepts UTC times; the input has no time zone, so it's entered in UTC.
+        if (DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out result))
         {
             validationErrorMessage = null;
             return true;
@@ -29,4 +32,6 @@
         validationErrorMessage = Resources.WrongFormat;
         return false;
     }
+
+    private static string FormatValue(DateTime value) => value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
 }
