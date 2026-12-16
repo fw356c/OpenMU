@@ -170,6 +170,11 @@
                 this._storageType = StorageType.Vault;
                 this._numberOfExtensions = (byte)(account.IsVaultExtended ? 1 : 0);
                 break;
+            case AccountVaultPage:
+                // A further page of the vault (the vault pages of season 2) has the size of the vault, without extensions.
+                this._storageType = StorageType.Vault;
+                this._numberOfExtensions = 0;
+                break;
             case Character character:
                 this._storageType = StorageType.Inventory;
                 this._numberOfExtensions = Math.Min((byte)character.InventoryExtensions, InventoryConstants.MaximumNumberOfExtensions);
