@@ -37,15 +37,34 @@ fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
 [[ "${ID:-}" == "ubuntu" ]] || fail "este script é para Ubuntu (achei ${PRETTY_NAME:-desconhecido})."
 
 log "1/5 Pacotes: Docker, Compose e git"
-sudo apt-get update -qq
-packages=(git curl ca-certificates)
+# apt-get update with retries: Ubuntu's mirrors fail now and then ("Mirror sync in progress?"). A failed update
+# isn't fatal: the package lists of the last update still work for the installation.
+apt_update() {
+    local attempt
+    for attempt in 1 2 3; do
+        sudo apt-get update -qq && return 0
+        echo "    apt-get update falhou (tentativa $attempt de 3); tentando de novo em 20 s..."
+        sleep 20
+    done
+    echo "    Aviso: apt-get update falhou; seguindo com as listas de pacotes que já existem."
+}
+
+packages=()
+command -v git >/dev/null || packages+=(git)
+command -v curl >/dev/null || packages+=(curl)
+[[ -e /etc/ssl/certs/ca-certificates.crt ]] || packages+=(ca-certificates)
 # A Docker which is installed already (e.g. Docker's own docker-ce) stays; else Ubuntu's.
 if ! command -v docker >/dev/null; then
     packages+=(docker.io docker-compose-v2)
     # BuildKit for the Dockerfile's $BUILDPLATFORM; docker.io brings it itself where there is no such package.
     apt-cache show docker-buildx >/dev/null 2>&1 && packages+=(docker-buildx)
 fi
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${packages[@]}" >/dev/null
+if ((${#packages[@]} > 0)); then
+    apt_update
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${packages[@]}" >/dev/null
+else
+    echo "    Docker, git e curl já estão instalados."
+fi
 sudo systemctl enable --now docker >/dev/null 2>&1 || sudo service docker start >/dev/null 2>&1 || true
 sudo docker compose version >/dev/null 2>&1 || fail "o Docker está instalado, mas sem o Compose (docker compose); instale o plugin e rode de novo."
 docker_cmd=(sudo docker)
@@ -135,6 +154,7 @@ elif sudo iptables -S INPUT 2>/dev/null | grep -q -- "-j REJECT"; then
     if command -v netfilter-persistent >/dev/null; then
         sudo netfilter-persistent save >/dev/null 2>&1
     else
+        apt_update
         sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq iptables-persistent >/dev/null
         sudo netfilter-persistent save >/dev/null 2>&1
     fi
