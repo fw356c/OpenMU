@@ -228,6 +228,10 @@ public static class PlayerTestHelper
         accountMock.Setup(mock => mock.VaultPages).Returns(new List<AccountVaultPage>());
         accountMock.SetupProperty(mock => mock.Vault);
         accountMock.Setup(mock => mock.UnlockedCharacterClasses).Returns(new List<CharacterClass>());
+
+        // New accounts are Portuguese on this server; the tests expect the neutral (English) messages.
+        // The player takes the language of the account when it's assigned.
+        accountMock.Object.LanguageIsoCode = "en";
         player.Account = accountMock.Object;
         await player.PlayerState.TryAdvanceToAsync(PlayerState.LoginScreen).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.Authenticated).ConfigureAwait(false);

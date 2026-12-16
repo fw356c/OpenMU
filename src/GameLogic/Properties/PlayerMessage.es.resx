@@ -1531,4 +1531,13 @@ Extensiones de inventario: {18}</value>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Configuraciones de plugins y eventos cambiadas: {0}.</value>
   </data>
+  <data name="ItemRegistrationRequiredItemMissing" xml:space="preserve">
+    <value>No tienes el objeto necesario en tu inventario.</value>
+  </data>
+  <data name="ItemRegistrationMoneyLimitReached" xml:space="preserve">
+    <value>Has alcanzado el límite máximo de zen en tu inventario.</value>
+  </data>
+  <data name="ItemRegistrationNotAvailable" xml:space="preserve">
+    <value>El registro en este NPC aún no está disponible.</value>
+  </data>
 </root>

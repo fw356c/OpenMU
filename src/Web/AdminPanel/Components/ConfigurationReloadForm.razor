@@ -1,10 +1,12 @@
-@using MUnique.OpenMU.Persistence
+﻿@using MUnique.OpenMU.Persistence
 @using MUnique.OpenMU.Web.AdminPanel.Operations
 @using MUnique.OpenMU.Web.AdminPanel.Properties
 @inject ServerWriteOperations Operations
+@inject IPersistenceContextProvider ContextProvider
 
 @* Reads parts of the configuration again from the database into the running game servers, without a restart. *@
-@if (this.Operations.CanReloadConfiguration)
+@* Only where the game servers run in the same process. *@
+@if (this.ContextProvider is IConfigurationReloader)
 {
 <div class="row g-2 align-items-center">
     <div class="col-md-3">

@@ -955,6 +955,33 @@
     }
   },
   {
+    "Name": "configuration_reload",
+    "InputSchema": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "description": "MerchantStores, Drops or PlugIns.",
+          "type": "string",
+          "enum": [
+            "MerchantStores",
+            "Drops",
+            "PlugIns"
+          ]
+        }
+      },
+      "required": [
+        "scope"
+      ]
+    },
+    "Annotations": {
+      "title": null,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
+  {
     "Name": "content_list",
     "InputSchema": {
       "type": "object",

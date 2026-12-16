@@ -17,9 +17,6 @@ using MUnique.OpenMU.Persistence.AdminAuth;
 /// <param name="contextProvider">The persistence context provider, which reloads the configuration.</param>
 public sealed class ServerWriteOperations(IServerProvider servers, AdminOperationExecutor executor, AdminWriteSettings settings, IPersistenceContextProvider contextProvider)
 {
-    /// <summary>Gets a value indicating whether the configuration can be reloaded, i.e. the game servers run in this process.</summary>
-    public bool CanReloadConfiguration => contextProvider is IConfigurationReloader;
-
     /// <summary>Reads merchant stores, drops or plugin configurations again from the database into the running game servers.</summary>
     /// <param name="scope">What is reloaded.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
