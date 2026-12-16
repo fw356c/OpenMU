@@ -1,4 +1,4 @@
-// <copyright file="OfflinePlayer.cs" company="MUnique">
+﻿// <copyright file="OfflinePlayer.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -91,6 +91,11 @@ public class OfflinePlayer : Player
     /// Gets the start timestamp of the offline session.
     /// </summary>
     public DateTime StartTimestamp { get; internal set; }
+
+    /// <summary>
+    /// Gets the duration after which the session ends, e.g. the hours of /offlevel; <c>null</c> is no limit.
+    /// </summary>
+    public TimeSpan? MaximumDuration { get; init; }
 
     /// <summary>
     /// Gets or sets the position the intelligence hunts around. For a plain offline player this is
@@ -253,6 +258,13 @@ public class OfflinePlayer : Player
             return false;
         }
     }
+
+    /// <summary>
+    /// Determines whether the <see cref="MaximumDuration"/> of the session is over.
+    /// </summary>
+    /// <param name="utcNow">The current time.</param>
+    /// <returns><c>true</c> if the session should end.</returns>
+    internal bool IsTimeUp(DateTime utcNow) => this.MaximumDuration is { } duration && utcNow - this.StartTimestamp >= duration;
 
     /// <summary>
     /// Stops the offline player and removes it from the world.

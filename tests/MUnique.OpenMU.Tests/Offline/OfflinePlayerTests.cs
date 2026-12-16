@@ -1,4 +1,4 @@
-// <copyright file="OfflinePlayerTests.cs" company="MUnique">
+﻿// <copyright file="OfflinePlayerTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -54,6 +54,32 @@ public class OfflinePlayerTests
 
         // Assert
         Assert.That(player.PlayerState.CurrentState, Is.EqualTo(PlayerState.Finished));
+    }
+
+    /// <summary>
+    /// Tests that a session with a maximum duration, e.g. the hours of /offlevel, is over after that duration.
+    /// </summary>
+    [Test]
+    public void TimeIsUpAfterMaximumDuration()
+    {
+        var player = new OfflinePlayer(this._gameContext) { MaximumDuration = TimeSpan.FromHours(4) };
+        var start = new DateTime(2026, 12, 16, 10, 0, 0, DateTimeKind.Utc);
+        player.StartTimestamp = start;
+
+        Assert.That(player.IsTimeUp(start.AddHours(3).AddMinutes(59)), Is.False);
+        Assert.That(player.IsTimeUp(start.AddHours(4)), Is.True);
+    }
+
+    /// <summary>
+    /// Tests that a session without a maximum duration, e.g. of a bot, never ends by time.
+    /// </summary>
+    [Test]
+    public void TimeIsNeverUpWithoutMaximumDuration()
+    {
+        var player = new OfflinePlayer(this._gameContext);
+        player.StartTimestamp = new DateTime(2026, 12, 16, 10, 0, 0, DateTimeKind.Utc);
+
+        Assert.That(player.IsTimeUp(player.StartTimestamp.AddDays(30)), Is.False);
     }
 
     private async ValueTask<OfflinePlayer> CreateOfflinePlayerAsync()

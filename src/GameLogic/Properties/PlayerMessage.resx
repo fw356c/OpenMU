@@ -1522,4 +1522,7 @@ Inventory Extensions: {18}</value>
   <data name="ItemRegistrationNotAvailable" xml:space="preserve">
     <value>Registration for this NPC is not yet available. It can be expanded in the future.</value>
   </data>
+  <data name="OfflineLevelingTimeLimit" xml:space="preserve">
+    <value>Offline leveling ends after {0} hours.</value>
+  </data>
 </root>

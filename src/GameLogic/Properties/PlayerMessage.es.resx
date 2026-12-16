@@ -1513,4 +1513,7 @@ Extensiones de inventario: {18}</value>
   <data name="CoinBalances" xml:space="preserve">
     <value>WCoin (C): {0} · WCoin (P): {1} · Goblin Points: {2}</value>
   </data>
+  <data name="OfflineLevelingTimeLimit" xml:space="preserve">
+    <value>El leveo offline termina en {0} horas.</value>
+  </data>
 </root>

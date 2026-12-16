@@ -1,4 +1,4 @@
-// <copyright file="OfflinePlayerMuHelper.cs" company="MUnique">
+﻿// <copyright file="OfflinePlayerMuHelper.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -177,6 +177,17 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
 
         if (this._player.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {
+            return;
+        }
+
+        if (this._player.IsTimeUp(DateTime.UtcNow))
+        {
+            if (this._player.Account?.LoginName is { } accountName)
+            {
+                this._player.Logger.LogInformation("Offline session of {0} reached its time limit.", accountName);
+                await this._player.GameContext.OfflinePlayerManager.StopAsync(accountName).ConfigureAwait(false);
+            }
+
             return;
         }
 

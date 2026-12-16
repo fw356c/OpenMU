@@ -1522,4 +1522,7 @@ Extensões de inventário: {18}</value>
   <data name="ItemRegistrationNotAvailable" xml:space="preserve">
     <value>O registro neste NPC ainda não está disponível.</value>
   </data>
+  <data name="OfflineLevelingTimeLimit" xml:space="preserve">
+    <value>O upar offline termina em {0} horas.</value>
+  </data>
 </root>

@@ -3782,6 +3782,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Offline leveling ends after {0} hours..
+        /// </summary>
+        public static string OfflineLevelingTimeLimit {
+            get {
+                return ResourceManager.GetString("OfflineLevelingTimeLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You already got the reward of today. Come back tomorrow..
         /// </summary>
         public static string DailyRewardAlreadyClaimed {

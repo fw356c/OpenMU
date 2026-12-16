@@ -1,4 +1,4 @@
-// <copyright file="OfflineLevelingChatCommandPlugIn.cs" company="MUnique">
+﻿// <copyright file="OfflineLevelingChatCommandPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -17,6 +17,7 @@ using MUnique.OpenMU.PlugIns;
 ///   <item>Disconnects the real client connection.</item>
 ///   <item>Creates a silent ghost player on the current map using the character's MU Helper config.</item>
 ///   <item>On next login the ghost is automatically stopped before character selection.</item>
+///   <item>The session ends after the configured hours, so characters don't level forever.</item>
 /// </list>
 /// </summary>
 [Guid("A1C4E7F2-3B8D-4A09-8E5C-2D6F0B3A7E14")]
@@ -26,15 +27,23 @@ using MUnique.OpenMU.PlugIns;
     Description = nameof(PlugInResources.OfflineLevelingChatCommandPlugIn_Description),
     ResourceType = typeof(PlugInResources))]
 [ChatCommandHelp(Command, CharacterStatus.Normal)]
-public sealed class OfflineLevelingChatCommandPlugIn : IChatCommandPlugIn
+public sealed class OfflineLevelingChatCommandPlugIn : IChatCommandPlugIn, ISupportCustomConfiguration<OfflineLevelingConfiguration>, ISupportDefaultCustomConfiguration
 {
     private const string Command = "/offlevel";
+
+    /// <summary>
+    /// Gets or sets the configuration.
+    /// </summary>
+    public OfflineLevelingConfiguration? Configuration { get; set; }
 
     /// <inheritdoc />
     public string Key => Command;
 
     /// <inheritdoc />
     public CharacterStatus MinCharacterStatusRequirement => CharacterStatus.Normal;
+
+    /// <inheritdoc />
+    public object CreateDefaultConfig() => new OfflineLevelingConfiguration();
 
     /// <inheritdoc />
     public async ValueTask HandleCommandAsync(Player player, string command)
@@ -84,9 +93,16 @@ public sealed class OfflineLevelingChatCommandPlugIn : IChatCommandPlugIn
             return;
         }
 
+        var configuration = this.Configuration ??= new OfflineLevelingConfiguration();
+        var hours = player.Attributes?[Stats.IsVip] > 0 ? configuration.VipHours : configuration.Hours;
         await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.OfflineLevelingStarted)).ConfigureAwait(false);
+        if (hours > 0)
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.OfflineLevelingTimeLimit), hours).ConfigureAwait(false);
+        }
 
-        if (!await manager.StartAsync(player, loginName).ConfigureAwait(false))
+        TimeSpan? maximumDuration = hours > 0 ? TimeSpan.FromHours(hours) : null;
+        if (!await manager.StartAsync(player, loginName, gameContext => new OfflinePlayer(gameContext) { MaximumDuration = maximumDuration }, true).ConfigureAwait(false))
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.OfflineLevelingFailed)).ConfigureAwait(false);
         }
