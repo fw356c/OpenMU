@@ -1,4 +1,4 @@
-// <copyright file="ServerWriteOperations.cs" company="MUnique">
+﻿// <copyright file="ServerWriteOperations.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -7,14 +7,41 @@ namespace MUnique.OpenMU.Web.AdminPanel.Operations;
 using System.Text.Json.Nodes;
 using System.Threading;
 using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
 
 /// <summary>Operates listeners and sends messages through the shared server interfaces.</summary>
 /// <param name="servers">The server registry.</param>
 /// <param name="executor">The authorized audit executor.</param>
 /// <param name="settings">The operation limits.</param>
-public sealed class ServerWriteOperations(IServerProvider servers, AdminOperationExecutor executor, AdminWriteSettings settings)
+/// <param name="contextProvider">The persistence context provider, which reloads the configuration.</param>
+public sealed class ServerWriteOperations(IServerProvider servers, AdminOperationExecutor executor, AdminWriteSettings settings, IPersistenceContextProvider contextProvider)
 {
+    /// <summary>Gets a value indicating whether the configuration can be reloaded, i.e. the game servers run in this process.</summary>
+    public bool CanReloadConfiguration => contextProvider is IConfigurationReloader;
+
+    /// <summary>Reads merchant stores, drops or plugin configurations again from the database into the running game servers.</summary>
+    /// <param name="scope">What is reloaded.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The number of reloaded configuration objects.</returns>
+    [AdminOperation(AdminRole.Operator, ReadOnly = false)]
+    public ValueTask<JsonObject> ReloadConfigurationAsync(ConfigurationReloadScope scope, CancellationToken cancellationToken)
+        => executor.ExecuteAsync(
+            AdminRoles.Operator,
+            "configuration_reload",
+            new { scope = scope.ToString() },
+            async _ =>
+            {
+                if (contextProvider is not IConfigurationReloader reloader || !Enum.IsDefined(scope))
+                {
+                    throw new AdminOperationException("The configuration can only be reloaded where the game servers run in the same process.", AdminOperationErrorKind.InvalidInput);
+                }
+
+                var count = await reloader.ReloadAsync(scope, cancellationToken).ConfigureAwait(false);
+                return AdminReadResult.From(new { scope = scope.ToString(), reloaded = count });
+            },
+            cancellationToken);
+
     /// <summary>Starts a listener selected by its actual identifier and type.</summary>
     /// <param name="serverId">The stable server identifier.</param>
     /// <param name="serverType">The server type, required because identifiers are per type.</param>

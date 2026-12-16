@@ -1,0 +1,55 @@
+@using MUnique.OpenMU.Persistence
+@using MUnique.OpenMU.Web.AdminPanel.Operations
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+@inject ServerWriteOperations Operations
+
+@* Reads parts of the configuration again from the database into the running game servers, without a restart. *@
+@if (this.Operations.CanReloadConfiguration)
+{
+<div class="row g-2 align-items-center">
+    <div class="col-md-3">
+        <span class="form-label mb-0">@Resources.ReloadConfiguration</span>
+    </div>
+    <div class="col-md-9">
+        <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.MerchantStores))">@Resources.ReloadMerchantStores</button>
+        <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.Drops))">@Resources.ReloadDrops</button>
+        <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.PlugIns))">@Resources.ReloadPlugIns</button>
+        <button type="button" class="btn btn-primary" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.PlugIns))">@Resources.ReloadAll</button>
+        @if (_result is not null)
+        {
+            <span class="ms-2">@_result</span>
+        }
+    </div>
+</div>
+}
+
+@code {
+    private bool _isBusy;
+
+    private string? _result;
+
+    private async Task ReloadAsync(params ConfigurationReloadScope[] scopes)
+    {
+        this._isBusy = true;
+        this._result = null;
+        try
+        {
+            var results = new List<string>();
+            foreach (var scope in scopes)
+            {
+                var result = await this.Operations.ReloadConfigurationAsync(scope, default).ConfigureAwait(true);
+                results.Add($"{scope}: {result["reloaded"]}");
+            }
+
+            this._result = string.Format(Resources.ReloadDone, string.Join(", ", results));
+        }
+        catch (Exception ex)
+        {
+            this._result = ex.Message;
+        }
+        finally
+        {
+            this._isBusy = false;
+        }
+    }
+}

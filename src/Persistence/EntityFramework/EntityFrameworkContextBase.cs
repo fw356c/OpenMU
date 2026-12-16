@@ -733,6 +733,12 @@ internal class EntityFrameworkContextBase : IContext, IConfigurationEditContext
                 return;
             }
 
+            if (this.GetChangedItemStorageIds() is { Count: > 0 } changedItemStorageIds)
+            {
+                // Items aren't configuration, but those of merchant stores are, e.g. when they are edited in the admin panel.
+                await this._changeListener.ItemStoragesChangedAsync(changedItemStorageIds).ConfigureAwait(false);
+            }
+
             var changedEntries = this.Context.ChangeTracker.Entries()
                 .Where(entity => entity.State != EntityState.Unchanged
                                  && PublishesConfigurationChanges(entity.Metadata))
@@ -783,6 +789,55 @@ internal class EntityFrameworkContextBase : IContext, IConfigurationEditContext
             {
                 this._logger.LogError(ex, "Unexpected error when accepting all saved changes.");
             }
+        }
+    }
+
+    /// <summary>
+    /// Gets the ids of the item storages whose items were changed by the save: items, and their options and set groups.
+    /// </summary>
+    /// <returns>The ids of the item storages.</returns>
+    private HashSet<Guid> GetChangedItemStorageIds()
+    {
+        var storageIds = new HashSet<Guid>();
+        Dictionary<Guid, Guid?>? storageOfItem = null;
+        foreach (var entry in this.Context.ChangeTracker.Entries())
+        {
+            if (entry.State == EntityState.Unchanged)
+            {
+                continue;
+            }
+
+            switch (entry.Entity)
+            {
+                case Model.Item:
+                    if (GetGuid(entry, nameof(Model.Item.ItemStorageId)) is { } storageId)
+                    {
+                        storageIds.Add(storageId);
+                    }
+
+                    break;
+                case Model.ItemOptionLink or Model.ItemItemOfItemSet:
+                    storageOfItem ??= this.Context.ChangeTracker.Entries<Model.Item>()
+                        .ToDictionary(e => e.Entity.Id, e => GetGuid(e, nameof(Model.Item.ItemStorageId)));
+                    if (GetGuid(entry, "ItemId") is { } itemId
+                        && storageOfItem.TryGetValue(itemId, out var storageIdOfItem)
+                        && storageIdOfItem is { } itemStorageId)
+                    {
+                        storageIds.Add(itemStorageId);
+                    }
+
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        return storageIds;
+
+        static Guid? GetGuid(EntityEntry entry, string propertyName)
+        {
+            var property = entry.Property(propertyName);
+            return (Guid?)(property.CurrentValue ?? property.OriginalValue);
         }
     }
 

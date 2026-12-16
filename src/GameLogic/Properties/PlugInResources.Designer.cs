@@ -10481,5 +10481,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CastleSiegeOwnerBenefitPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat command: /reload.
+        /// </summary>
+        public static string ReloadChatCommandPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ReloadChatCommandPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reads the shops, drops or events (plugin configurations) again from the database without a restart.
+        /// </summary>
+        public static string ReloadChatCommandPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ReloadChatCommandPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

@@ -2800,4 +2800,22 @@
   <data name="Quests" xml:space="preserve">
     <value>Missões</value>
   </data>
+  <data name="ReloadConfiguration" xml:space="preserve">
+    <value>Recarregar sem reiniciar</value>
+  </data>
+  <data name="ReloadMerchantStores" xml:space="preserve">
+    <value>Lojas</value>
+  </data>
+  <data name="ReloadDrops" xml:space="preserve">
+    <value>Drops</value>
+  </data>
+  <data name="ReloadPlugIns" xml:space="preserve">
+    <value>Eventos e plugins</value>
+  </data>
+  <data name="ReloadAll" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
+  <data name="ReloadDone" xml:space="preserve">
+    <value>Recarregado: {0}</value>
+  </data>
 </root>

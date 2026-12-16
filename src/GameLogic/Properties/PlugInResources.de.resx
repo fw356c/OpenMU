@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -2276,5 +2276,11 @@
   </data>
   <data name="MossRewardItem_ClearOverrides_Caption" xml:space="preserve">
     <value>Standardwerte verwenden</value>
+  </data>
+  <data name="ReloadChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat-Befehl: /reload</value>
+  </data>
+  <data name="ReloadChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Liest Läden, Drops oder Events (Plugin-Konfigurationen) ohne Neustart neu aus der Datenbank, z.B. /reload shops, /reload drops, /reload events oder /reload all.</value>
   </data>
 </root>

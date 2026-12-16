@@ -38,4 +38,10 @@ public interface IConfigurationChangeListener
     /// <param name="parent">The parent, if available.</param>
     /// <param name="parentCollectionNavigation">The parent collection navigation, if available.</param>
     ValueTask ConfigurationRemovedAsync(Type type, Guid id, object? parent, INavigationBase? parentCollectionNavigation);
+
+    /// <summary>
+    /// Items of item storages have changed, e.g. of a merchant store.
+    /// </summary>
+    /// <param name="itemStorageIds">The ids of the item storages.</param>
+    ValueTask ItemStoragesChangedAsync(IReadOnlyCollection<Guid> itemStorageIds);
 }

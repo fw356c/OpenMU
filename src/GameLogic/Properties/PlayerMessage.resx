@@ -1525,4 +1525,19 @@ Inventory Extensions: {18}</value>
   <data name="OfflineLevelingTimeLimit" xml:space="preserve">
     <value>Offline leveling ends after {0} hours.</value>
   </data>
+  <data name="ReloadUsage" xml:space="preserve">
+    <value>Usage: /reload shops, drops, events or all.</value>
+  </data>
+  <data name="ReloadNotSupported" xml:space="preserve">
+    <value>This server can not reload its configuration.</value>
+  </data>
+  <data name="ReloadedMerchantStores" xml:space="preserve">
+    <value>Shops reloaded: {0}.</value>
+  </data>
+  <data name="ReloadedDrops" xml:space="preserve">
+    <value>Drop groups reloaded: {0}.</value>
+  </data>
+  <data name="ReloadedPlugIns" xml:space="preserve">
+    <value>Changed plugin and event configurations: {0}.</value>
+  </data>
 </root>

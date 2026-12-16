@@ -2897,4 +2897,10 @@
   <data name="CastleSiegeOwnerBenefitPlugIn_Description" xml:space="preserve">
     <value>Additional experience, item drop rate and chaos machine success rate for all members of the alliance which owns the castle.</value>
   </data>
+  <data name="ReloadChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Chat command: /reload</value>
+  </data>
+  <data name="ReloadChatCommandPlugIn_Description" xml:space="preserve">
+    <value>Reads the shops, drops or events (plugin configurations) again from the database without a restart, e.g. /reload lojas, /reload drops, /reload eventos or /reload tudo.</value>
+  </data>
 </root>

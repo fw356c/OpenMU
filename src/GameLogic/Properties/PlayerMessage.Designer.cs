@@ -4203,5 +4203,50 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ItemRegistrationNotAvailable", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usage: /reload shops, drops, events or all..
+        /// </summary>
+        public static string ReloadUsage {
+            get {
+                return ResourceManager.GetString("ReloadUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This server can not reload its configuration..
+        /// </summary>
+        public static string ReloadNotSupported {
+            get {
+                return ResourceManager.GetString("ReloadNotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shops reloaded: {0}..
+        /// </summary>
+        public static string ReloadedMerchantStores {
+            get {
+                return ResourceManager.GetString("ReloadedMerchantStores", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drop groups reloaded: {0}..
+        /// </summary>
+        public static string ReloadedDrops {
+            get {
+                return ResourceManager.GetString("ReloadedDrops", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changed plugin and event configurations: {0}..
+        /// </summary>
+        public static string ReloadedPlugIns {
+            get {
+                return ResourceManager.GetString("ReloadedPlugIns", resourceCulture);
+            }
+        }
     }
 }

@@ -1105,4 +1105,19 @@ Inventarerweiterungen: {18}</value>
   <data name="OfflineLevelingTimeLimit" xml:space="preserve">
     <value>Das Offline-Leveln endet nach {0} Stunden.</value>
   </data>
+  <data name="ReloadUsage" xml:space="preserve">
+    <value>Verwendung: /reload shops, drops, events oder all.</value>
+  </data>
+  <data name="ReloadNotSupported" xml:space="preserve">
+    <value>Dieser Server kann seine Konfiguration nicht neu laden.</value>
+  </data>
+  <data name="ReloadedMerchantStores" xml:space="preserve">
+    <value>Läden neu geladen: {0}.</value>
+  </data>
+  <data name="ReloadedDrops" xml:space="preserve">
+    <value>Drop-Gruppen neu geladen: {0}.</value>
+  </data>
+  <data name="ReloadedPlugIns" xml:space="preserve">
+    <value>Geänderte Plugin- und Event-Konfigurationen: {0}.</value>
+  </data>
 </root>

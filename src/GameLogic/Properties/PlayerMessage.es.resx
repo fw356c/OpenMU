@@ -1516,4 +1516,19 @@ Extensiones de inventario: {18}</value>
   <data name="OfflineLevelingTimeLimit" xml:space="preserve">
     <value>El leveo offline termina en {0} horas.</value>
   </data>
+  <data name="ReloadUsage" xml:space="preserve">
+    <value>Uso: /reload lojas, drops, eventos o tudo.</value>
+  </data>
+  <data name="ReloadNotSupported" xml:space="preserve">
+    <value>Este servidor no puede recargar la configuración.</value>
+  </data>
+  <data name="ReloadedMerchantStores" xml:space="preserve">
+    <value>Tiendas recargadas: {0}.</value>
+  </data>
+  <data name="ReloadedDrops" xml:space="preserve">
+    <value>Grupos de drop recargados: {0}.</value>
+  </data>
+  <data name="ReloadedPlugIns" xml:space="preserve">
+    <value>Configuraciones de plugins y eventos cambiadas: {0}.</value>
+  </data>
 </root>

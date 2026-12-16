@@ -15,7 +15,7 @@ using Npgsql;
 /// <summary>
 /// The persistence context provider for the persistence implemented with entity framework core.
 /// </summary>
-public class PersistenceContextProvider : IMigratableDatabaseContextProvider
+public class PersistenceContextProvider : IMigratableDatabaseContextProvider, IConfigurationReloader
 {
     private readonly ILoggerFactory _loggerFactory;
     private IConfigurationChangeListener? _changeListener;
@@ -248,6 +248,12 @@ public class PersistenceContextProvider : IMigratableDatabaseContextProvider
     {
         return new GuildServerContext(new GuildContext(), this.RepositoryProvider, this._loggerFactory.CreateLogger<GuildServerContext>());
     }
+
+    /// <inheritdoc />
+    public ValueTask<int> ReloadAsync(ConfigurationReloadScope scope, CancellationToken cancellationToken = default)
+        => this._changeListener is IConfigurationReloader reloader
+            ? reloader.ReloadAsync(scope, cancellationToken)
+            : ValueTask.FromResult(0);
 
     /// <inheritdoc/>
     public IContext CreateNewTypedContext(Type editType, bool useCache, DataModel.Configuration.GameConfiguration? gameConfiguration = null)

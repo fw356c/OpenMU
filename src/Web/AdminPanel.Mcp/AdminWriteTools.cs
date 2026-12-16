@@ -1,4 +1,4 @@
-// <copyright file="AdminWriteTools.cs" company="MUnique">
+﻿// <copyright file="AdminWriteTools.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -13,6 +13,7 @@ using ModelContextProtocol.Server;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
 
 /// <summary>Audited administrative actions, registered only when writes are explicitly enabled.</summary>
@@ -22,6 +23,21 @@ public sealed class AdminWriteTools
     private AdminWriteTools()
     {
     }
+
+    /// <summary>Read merchant stores, drops or plugin configurations again from the database into the running game servers.</summary>
+    /// <param name="operations">The shared admin operations.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <param name="scope">MerchantStores, Drops or PlugIns.</param>
+    /// <returns>The safe operation result.</returns>
+    [McpServerTool(Name = "configuration_reload", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = false, UseStructuredContent = true)]
+    [Description("Read merchant stores, drops or plugin configurations (e.g. event schedules) again from the database into the running game servers, without a restart.")]
+    [Authorize(Roles = "Operator")]
+    [ExposesOperation(typeof(ServerWriteOperations), nameof(ServerWriteOperations.ReloadConfigurationAsync))]
+    public static ValueTask<JsonObject> ConfigurationReloadAsync(
+        [FromServices] ServerWriteOperations operations,
+        CancellationToken cancellationToken,
+        [Description("MerchantStores, Drops or PlugIns.")] ConfigurationReloadScope scope)
+        => AdminToolExecution.ExecuteAsync(() => operations.ReloadConfigurationAsync(scope, cancellationToken));
 
     /// <summary>Start a listener by its identifier and type from server_overview.</summary>
     /// <param name="operations">The shared admin operations.</param>

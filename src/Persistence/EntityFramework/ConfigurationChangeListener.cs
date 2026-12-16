@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework;
 
 using System.Collections;
 using System.IO;
+using System.Threading;
 using Microsoft.EntityFrameworkCore.Metadata;
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
@@ -15,10 +16,11 @@ using MUnique.OpenMU.Interfaces;
 /// Class which listens to changes within the <see cref="GameConfiguration"/>,
 /// updates the cached instances and publishes them to the <see cref="IConfigurationChangePublisher"/>.
 /// </summary>
-public class ConfigurationChangeListener : IConfigurationChangeListener
+public class ConfigurationChangeListener : IConfigurationChangeListener, IConfigurationReloader
 {
     private readonly Lazy<IPersistenceContextProvider> _contextProvider;
     private readonly IConfigurationChangePublisher _changePublisher;
+    private readonly ConfigurationReloader _reloader;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ConfigurationChangeListener"/> class.
@@ -29,6 +31,18 @@ public class ConfigurationChangeListener : IConfigurationChangeListener
     {
         this._contextProvider = contextProvider;
         this._changePublisher = changePublisher;
+        this._reloader = new ConfigurationReloader(() => this._contextProvider.Value, changePublisher);
+    }
+
+    /// <inheritdoc />
+    public ValueTask<int> ReloadAsync(ConfigurationReloadScope scope, CancellationToken cancellationToken = default)
+        => this._reloader.ReloadAsync(scope, cancellationToken);
+
+    /// <inheritdoc />
+    public async ValueTask ItemStoragesChangedAsync(IReadOnlyCollection<Guid> itemStorageIds)
+    {
+        // Only merchant stores are part of the configuration; the reloader skips the others, e.g. inventories.
+        await this._reloader.ReloadMerchantStoresAsync(itemStorageIds, default).ConfigureAwait(false);
     }
 
     /// <inheritdoc />

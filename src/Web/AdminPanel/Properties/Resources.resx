@@ -2839,4 +2839,22 @@
   <data name="Quests" xml:space="preserve">
     <value>Quests</value>
   </data>
+  <data name="ReloadConfiguration" xml:space="preserve">
+    <value>Reload without restart</value>
+  </data>
+  <data name="ReloadMerchantStores" xml:space="preserve">
+    <value>Shops</value>
+  </data>
+  <data name="ReloadDrops" xml:space="preserve">
+    <value>Drops</value>
+  </data>
+  <data name="ReloadPlugIns" xml:space="preserve">
+    <value>Events and plugins</value>
+  </data>
+  <data name="ReloadAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="ReloadDone" xml:space="preserve">
+    <value>Reloaded: {0}</value>
+  </data>
 </root>
