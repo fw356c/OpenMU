@@ -90,11 +90,18 @@ public partial class ItemTable<TItem>
         && typeof(TItem).GetProperty("Id")?.PropertyType != typeof(Guid);
 
     /// <summary>
-    /// Gets a value indicating whether the items are plain objects, which are not persisted as entities: types without
-    /// an id which the persistence context doesn't know. Entities of the data model have no id there either (e.g. the
-    /// attributes of an account), but the context knows them and creates them as entities.
+    /// Gets a value indicating whether the item type belongs to the data model (e.g. the attributes of an account or the
+    /// character classes): its entities have no id there either, but they're persisted.
     /// </summary>
-    private bool IsPlainObject => HasNoId && this.PersistenceContext?.IsSupporting(typeof(TItem)) is not true;
+    private static bool IsDataModelType { get; } =
+        typeof(TItem).Assembly == typeof(MUnique.OpenMU.DataModel.Configuration.GameConfiguration).Assembly
+        || typeof(TItem).Assembly == typeof(MUnique.OpenMU.AttributeSystem.AttributeDefinition).Assembly;
+
+    /// <summary>
+    /// Gets a value indicating whether the items are plain objects, which are not persisted as entities: types without
+    /// an id outside of the data model, like the prizes of a plugin configuration.
+    /// </summary>
+    private bool IsPlainObject => HasNoId && !IsDataModelType && this.PersistenceContext?.IsSupporting(typeof(TItem)) is not true;
 
     /// <inheritdoc />
     protected override void OnInitialized()
