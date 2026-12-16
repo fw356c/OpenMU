@@ -83,11 +83,18 @@ public partial class ItemTable<TItem>
     }
 
     /// <summary>
-    /// Gets a value indicating whether the items are plain objects without an id, which are not persisted as entities.
+    /// Gets a value indicating whether the item type has no id, like the objects of a plugin configuration.
     /// </summary>
-    private static bool IsPlainObject { get; } =
+    private static bool HasNoId { get; } =
         !typeof(IIdentifiable).IsAssignableFrom(typeof(TItem))
         && typeof(TItem).GetProperty("Id")?.PropertyType != typeof(Guid);
+
+    /// <summary>
+    /// Gets a value indicating whether the items are plain objects, which are not persisted as entities: types without
+    /// an id which the persistence context doesn't know. Entities of the data model have no id there either (e.g. the
+    /// attributes of an account), but the context knows them and creates them as entities.
+    /// </summary>
+    private bool IsPlainObject => HasNoId && this.PersistenceContext?.IsSupporting(typeof(TItem)) is not true;
 
     /// <inheritdoc />
     protected override void OnInitialized()
@@ -104,7 +111,7 @@ public partial class ItemTable<TItem>
         // Objects without an id, e.g. the prizes in the custom configuration of a plugin, are no persisted entities:
         // they can't be opened on an edit page nor be selected from the persistence context, so they are edited
         // in place and new ones are created empty.
-        if (this._isEditable && IsPlainObject)
+        if (this._isEditable && this.IsPlainObject)
         {
             this._isInlineEditable = true;
             this._isAddingSupported = false;
@@ -170,7 +177,7 @@ public partial class ItemTable<TItem>
         TItem? item = null;
         if (this._isInlineEditable)
         {
-            item = !IsPlainObject && this.PersistenceContext.IsSupporting(typeof(TItem)) ? this.PersistenceContext.CreateNew<TItem>() : Activator.CreateInstance<TItem>();
+            item = this.PersistenceContext?.IsSupporting(typeof(TItem)) is true ? this.PersistenceContext.CreateNew<TItem>() : Activator.CreateInstance<TItem>();
             this.Value ??= new List<TItem>();
             this.Value.Add(item);
             return;
