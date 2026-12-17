@@ -9,7 +9,29 @@ do Admin Panel pela rede interna, com uma chave que só libera as funções do s
 Cabe na VM grátis pequena da Oracle (VM.Standard.E2.1.Micro, 1 GB): `install-site.sh` usa nginx, PHP-FPM e
 MariaDB com pouca memória, um swap de 2 GB e um cache de páginas de 1 minuto (cerca de 250 MB em uso).
 
+## Jeito rápido: o Claude Code do seu PC faz tudo
+
+Com a OCI CLI configurada no PC, cole isto numa sessão do Claude Code aberta no clone do fork (branch `season2`):
+
+> Quero subir o site do meu servidor MU na Oracle seguindo `deploy/site/SITE.md`. A VM do servidor do jogo
+> tem o IP público `<IP da VM do MU>` e entro nela com `ssh -i <caminho da chave> ubuntu@<IP>`. Use a mesma
+> chave para a VM nova do site. Antes de começar, me diga em poucas linhas o que vai fazer. Depois:
+> 1. rode `deploy/site/oci/launch-site-instance.sh` com `MU_PUBLIC_IP=<IP da VM do MU>` e
+>    `SSH_PUBLIC_KEY_FILE=<a chave pública correspondente>`; ele cria a VM, abre as portas e mostra os IPs;
+> 2. me mostre o IP público do site e espere eu dizer que apontei o DuckDNS e qual é o subdomínio;
+> 3. na VM do servidor, rode `install-vps.sh` (baixando de novo do GitHub) com `SITE_IP=<IP privado do site>`;
+> 4. na VM do site, baixe e rode `install-site.sh` com `DOMAIN` e `PANEL_URL` (IP privado do servidor, porta
+>    8080) e confira `curl -s -o /dev/null -w '%{http_code}' <PANEL_URL>/api/website/status` lá dentro (401 = ok);
+> 5. termine me dizendo o endereço do site e onde está a senha do WordPress.
+> Nunca me peça senhas, tokens ou a chave da API no chat. A chave da API eu crio no painel e informo eu mesmo,
+> rodando `KEEP_API_KEY=0 bash install-site.sh` na VM do site. Não mexa em nada além disso na conta da Oracle.
+
+Ficam com você, porque são logins e segredos: o subdomínio no DuckDNS (passo 3 abaixo) e a chave da API
+(passo 5 abaixo, depois `ssh` na VM do site e `KEEP_API_KEY=0 bash install-site.sh`).
+
 ## 1. A VM do site
+
+O script `oci/launch-site-instance.sh` faz este passo e o seguinte pela OCI CLI. No console:
 
 Na Oracle: Build > Create a VM instance.
 
