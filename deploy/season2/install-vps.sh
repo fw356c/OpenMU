@@ -173,12 +173,13 @@ if [[ -n "$site_ip" ]]; then
     [[ -n "$private_ip" ]] || fail "não achei o IP privado desta máquina na rota para $site_ip."
     for key in SITE_IP PANEL_SITE_BIND; do sed -i "/^$key=/d" "$env_file"; done
     printf 'SITE_IP=%s\nPANEL_SITE_BIND=%s:8080\n' "$site_ip" "$private_ip" >>"$env_file"
-    # Docker's published ports pass DOCKER-USER, not INPUT: everyone but the website is dropped there.
+    # Docker's published ports pass DOCKER-USER, not INPUT: everyone but the website is dropped there. Only the
+    # packets towards the panel (ctdir ORIGINAL): its answers come from the container's address, not the website's.
     sudo iptables -N DOCKER-USER 2>/dev/null || true
     while read -r rule; do
         sudo iptables -D DOCKER-USER ${rule#-A DOCKER-USER }
     done < <(sudo iptables -S DOCKER-USER | grep -- '--comment openmu-site-panel' || true)
-    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst "$private_ip" --ctorigdstport 8080 \
+    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctdir ORIGINAL --ctorigdst "$private_ip" --ctorigdstport 8080 \
         ! -s "$site_ip" -m comment --comment openmu-site-panel -j DROP
     command -v netfilter-persistent >/dev/null && sudo netfilter-persistent save >/dev/null 2>&1 || true
     echo "Painel aberto para o site: http://$private_ip:8080, só para $site_ip."
