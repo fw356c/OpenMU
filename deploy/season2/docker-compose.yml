@@ -5,7 +5,8 @@
 #   docker compose up -d      # starts everything; the first start creates the season 2 data
 #   docker compose logs -f openmu
 #
-# The admin panel is only reachable on this machine: http://localhost:8080
+# The admin panel is only reachable on this machine: http://localhost:8080 (and, with PANEL_SITE_BIND, from the
+# website's VM in the private network of the cloud, for the website API).
 services:
   openmu:
     image: ${OPENMU_IMAGE:-ghcr.io/fw356c/openmu:season2}
@@ -17,6 +18,7 @@ services:
     command: ["-version:season2", "-notestaccounts", "-resolveIP:${PUBLIC_IP:-127.0.0.1}"]
     ports:
       - "127.0.0.1:8080:8080"     # admin panel, only on this machine
+      - "${PANEL_SITE_BIND:-127.0.0.1:18080}:8080" # admin panel for the website: <private IP>:8080 (install-vps.sh with SITE_IP)
       - "44405:44405"             # connect server (season 6 client)
       - "44406:44406"             # connect server (season 2 client)
       - "44407:44407"             # connect server (open source client, MuMain)

@@ -1,0 +1,90 @@
+# Site do servidor (WordPress) numa segunda VM — passo a passo
+
+O site roda numa VM separada da do servidor do jogo, na mesma conta e na mesma rede (VCN) da Oracle. Ele usa
+WordPress com o tema [OpenMU Classic](https://github.com/nolt/openmu-wp-classic-theme) e o plugin
+[OpenMU WP Connect](https://github.com/nolt/openmu-wp-connect): status, ranking, armory, eventos, mini games e
+login, cadastro e troca de senha com a conta do jogo. O site nunca acessa o banco do jogo; ele chama a API de site
+do Admin Panel pela rede interna, com uma chave que só libera as funções do site.
+
+Cabe na VM grátis pequena da Oracle (VM.Standard.E2.1.Micro, 1 GB): `install-site.sh` usa nginx, PHP-FPM e
+MariaDB com pouca memória, um swap de 2 GB e um cache de páginas de 1 minuto (cerca de 250 MB em uso).
+
+## 1. A VM do site
+
+Na Oracle: Build > Create a VM instance.
+
+- **Image:** Canonical Ubuntu 24.04 (a normal).
+- **Shape:** Specialty and previous generation > **VM.Standard.E2.1.Micro** (Always Free).
+- **Networking:** a **mesma VCN e a mesma subnet pública** da VM do servidor, com "Assign a public IPv4 address".
+- **SSH keys:** pode usar a mesma chave da VM do servidor.
+
+Anote o **IP público** e o **IP privado** (Instance details > Primary VNIC) desta VM, e o **IP privado** da VM
+do servidor.
+
+## 2. Portas na nuvem (Security List)
+
+Na Security List da subnet, **Add Ingress Rules**, protocolo TCP:
+
+| Origem (Source CIDR) | Porta | Para quê |
+|---|---|---|
+| `0.0.0.0/0` | 80 | site (e a validação do certificado HTTPS) |
+| `0.0.0.0/0` | 443 | site com HTTPS |
+| `<IP privado da VM do site>/32` | 8080 | API do painel, só para o site |
+
+A porta 8080 **nunca** com origem `0.0.0.0/0`: é o Admin Panel.
+
+## 3. Endereço grátis (DuckDNS)
+
+1. Entre em duckdns.org (login com GitHub ou Google).
+2. Crie um subdomínio, por exemplo `meumu` → `meumu.duckdns.org`.
+3. Em "current ip", coloque o **IP público da VM do site** e clique em update ip.
+
+Depois dá para trocar por um domínio próprio: aponte o domínio para o mesmo IP e rode o script com o novo `DOMAIN`.
+
+## 4. Abrir o painel para o site (na VM do servidor)
+
+```bash
+cd ~ && curl -fsSL https://raw.githubusercontent.com/fw356c/OpenMU/season2/deploy/season2/install-vps.sh -o install-vps.sh
+SITE_IP=<IP privado da VM do site> bash install-vps.sh
+```
+
+O painel passa a ouvir também no IP privado da VM do servidor, e o firewall da máquina só deixa a VM do site
+chegar nele. O `SITE_IP` fica guardado no `.env`: as próximas atualizações não precisam dele.
+
+## 5. Chave da API (no Admin Panel)
+
+Admin Panel > **API keys** > **Create API key**:
+
+1. Application: `Site`; Role: **Web Manager**; Submit.
+2. Na janela "Website functions", marque tudo **menos "Grant cash shop coins"**; Submit.
+3. A chave aparece uma vez só: copie. Não mande a chave em chat nem em print.
+
+## 6. Instalar o site (na VM do site)
+
+```bash
+cd ~ && curl -fsSL https://raw.githubusercontent.com/fw356c/OpenMU/season2/deploy/site/install-site.sh -o install-site.sh
+DOMAIN=meumu.duckdns.org PANEL_URL=http://<IP privado da VM do servidor>:8080 ADMIN_EMAIL=seu@email bash install-site.sh
+```
+
+No fim, ele pede a chave do passo 5 (não aparece na tela) e mostra o endereço do site e a senha do painel do
+WordPress (`/wp-admin`). As senhas ficam em `/opt/openmu-site/site.env`.
+
+Se o HTTPS falhar (DNS ainda não atualizado, porta 80 fechada), o site fica em HTTP: corrija e rode o script de
+novo, que ele pega o certificado e passa o site para HTTPS.
+
+## Manutenção
+
+- **Atualizar** WordPress, tema e plugin: `bash ~/install-site.sh` (sem variáveis; ele lembra as da primeira vez).
+- **Trocar a chave da API:** `KEEP_API_KEY=0 bash ~/install-site.sh`.
+- **Backup:** o banco do site vai todo dia, às 04:30, para `/opt/openmu-site/backups` (7 dias).
+- O certificado HTTPS renova sozinho.
+
+## Se o site mostrar dados de demonstração
+
+O plugin mostra dados de exemplo enquanto não consegue falar com o servidor. Confira, nesta ordem:
+
+1. A chave (passo 5) foi informada: `sudo grep -c OPENMU_WP_CONNECT_API_KEY /var/www/openmu-site/wp-config.php` dá 1.
+2. O painel responde da VM do site: `curl -s -o /dev/null -w '%{http_code}\n' http://<IP privado do servidor>:8080/api/website/status`
+   dá `401` (sem chave) e não `000`.
+3. A regra da porta 8080 na Security List tem como origem o IP privado da VM do site.
+4. Na VM do servidor, o `.env` tem `SITE_IP` e `PANEL_SITE_BIND` (passo 4).

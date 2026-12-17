@@ -108,6 +108,10 @@ Todos os comandos abaixo rodam na VM, na pasta `/opt/openmu-season2/server`.
 | Backups | ficam em `backups/`, um por dia, os últimos 7 |
 | Restaurar um backup | veja o comentário no `docker-compose.yml` |
 
+## Site do servidor
+
+O site (WordPress) roda numa segunda VM grátis, na mesma rede: veja [`../site/SITE.md`](../site/SITE.md).
+
 ## Se o jogo não conectar
 
 1. Na VM, `sudo docker compose ps`: tudo deve estar `running`.

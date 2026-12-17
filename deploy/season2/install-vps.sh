@@ -17,7 +17,8 @@
 # database stay. Settings (as variables in front of the command): PUBLIC_IP (else asked from api.ipify.org),
 # REPO_URL, BRANCH, INSTALL_DIR, IMAGE_SOURCE=pull|build (pull by default), PUBLISHED_IMAGE,
 # SEED_DATABASE=1|0 (restore the published initial data into an empty database; by default below 2.5 GB), and
-# SKIP_BUILD=1 to keep the image built before (e.g. to change only .env).
+# SKIP_BUILD=1 to keep the image built before (e.g. to change only .env), and SITE_IP=<private IP of the website's
+# VM> to open the admin panel to that VM only (website API; see deploy/site/install-site.sh).
 
 set -euo pipefail
 
@@ -163,6 +164,26 @@ else
     echo "Nenhum firewall ativo na máquina."
 fi
 
+# The website's VM calls the website API of the admin panel over the private network of the cloud: the panel
+# listens on this machine's private address too, and only the website's address may reach it there.
+site_ip="${SITE_IP:-$(sed -n 's/^SITE_IP=//p' "$env_file")}"
+if [[ -n "$site_ip" ]]; then
+    [[ "$site_ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "SITE_IP=$site_ip não é um IP."
+    private_ip=$(ip -4 route get "$site_ip" | sed -n 's/.* src \([0-9.]*\).*/\1/p')
+    [[ -n "$private_ip" ]] || fail "não achei o IP privado desta máquina na rota para $site_ip."
+    for key in SITE_IP PANEL_SITE_BIND; do sed -i "/^$key=/d" "$env_file"; done
+    printf 'SITE_IP=%s\nPANEL_SITE_BIND=%s:8080\n' "$site_ip" "$private_ip" >>"$env_file"
+    # Docker's published ports pass DOCKER-USER, not INPUT: everyone but the website is dropped there.
+    sudo iptables -N DOCKER-USER 2>/dev/null || true
+    while read -r rule; do
+        sudo iptables -D DOCKER-USER ${rule#-A DOCKER-USER }
+    done < <(sudo iptables -S DOCKER-USER | grep -- '--comment openmu-site-panel' || true)
+    sudo iptables -I DOCKER-USER -p tcp -m conntrack --ctorigdst "$private_ip" --ctorigdstport 8080 \
+        ! -s "$site_ip" -m comment --comment openmu-site-panel -j DROP
+    command -v netfilter-persistent >/dev/null && sudo netfilter-persistent save >/dev/null 2>&1 || true
+    echo "Painel aberto para o site: http://$private_ip:8080, só para $site_ip."
+fi
+
 log "5/5 Subindo o servidor"
 cd "$server_dir"
 db_user=$(sed -n 's/^DB_ADMIN_USER=//p' "$env_file")
@@ -222,6 +243,13 @@ $(printf '\033[1;32m')Servidor no ar (commit $commit).$(printf '\033[0m')
       e abra http://localhost:8080   usuário: $admin_user   senha: $admin_pw
 
   Na nuvem, libere as portas TCP 44405-44407, 45901-45909 e 45980 (na Oracle: Security List da subnet).
+EOF
+if [[ -n "${site_ip:-}" ]]; then
+    cat <<EOF
+  Site: PANEL_URL=http://$private_ip:8080 no install-site.sh; na Security List, a porta 8080 só com origem $site_ip/32.
+EOF
+fi
+cat <<EOF
 
   Comandos úteis (em $server_dir):
       sudo docker compose logs -f openmu      # log do servidor
