@@ -11,24 +11,66 @@ body.s2-skin {
 }
 
 /* ---- Header: the art of the background, the menu bar with its icons ------------------------- */
-.s2-skin .s2-header__top { background: none; }
-.s2-skin .s2-header__in { min-height: 360px; }
+/* Like the template: the art is 363 px high above the menu; the menu picture has 68 px of ornament (transparent
+ * around it) above its dark bar, so the menu is pulled up by that much and the ornament sits on the art. */
+.s2-skin .s2-header__top { position: relative; background: none; }
+.s2-skin .s2-header__in { position: relative; display: block; min-height: 431px; padding: 0; }
+.s2-skin .s2-header__brand { position: absolute; top: 96px; left: 0; right: 0; text-align: center; pointer-events: none; }
+.s2-skin .s2-header__brand a { pointer-events: auto; }
+.s2-skin .s2-header__title {
+	display: inline-block;
+	font-size: clamp(2.2rem, 5vw, 3.8rem);
+	letter-spacing: 0.08em;
+	filter: drop-shadow(0 3px 6px #000) drop-shadow(0 0 18px rgb(0 0 0 / 80%));
+}
+.s2-skin .s2-header__title a {
+	background: linear-gradient(180deg, #fff6d8 10%, #e9c77a 45%, #9a6a22 60%, #f3d999 85%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.s2-skin .s2-header__tagline { color: #e9c77a; }
+.s2-skin .s2-header__side { position: static; }
+.s2-skin .s2-countdown { position: absolute; top: 24px; right: 0; }
+.s2-skin .s2-badge { position: absolute; right: 0; bottom: 92px; }
+
 .s2-skin .s2-menu {
+	position: relative;
+	z-index: 1;
+	margin-top: -68px !important;
+	padding-top: 68px;
 	border: 0;
-	background: url(../../../../uploads/openmu-season2-skin/bb-images/menu-bg.png) center top / 1918px 165px no-repeat;
+	background:
+		url(../../../../uploads/openmu-season2-skin/bb-images/menu-bg.png) center top / 1918px 165px no-repeat,
+		linear-gradient(180deg, transparent 68px, #0b121d 68px);
 	box-shadow: none;
 }
-.s2-skin .s2-menu__in { min-height: 120px; align-items: flex-start; padding-top: 14px; }
-.s2-skin .s2-nav .wp-block-navigation__container { gap: 0 4px; }
-.s2-skin .s2-nav .wp-block-navigation-item,
-.s2-skin .s2-nav .wp-block-pages-list__item {
-	min-width: 92px;
-	padding-top: 58px;
-	background: center 0 / 52px 52px no-repeat;
+.s2-skin .s2-menu__in { min-height: 97px; align-items: center; justify-content: center; gap: 24px; }
+.s2-skin .s2-nav { flex: 0 1 auto; }
+.s2-skin .s2-nav .wp-block-navigation__container { gap: 0; justify-content: center; }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item) {
+	min-width: 0;
+	padding: 8px 0 0;
+	border-right: 1px solid #1b2631;
+	background: center 6px / 46px 46px no-repeat;
 	text-align: center;
 }
-.s2-skin .s2-nav .wp-block-navigation-item__content,
-.s2-skin .s2-nav .wp-block-pages-list__item__link { padding: 4px 6px; color: #c6d3e2; font-size: 0.72rem; }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):last-child { border-right: 0; }
+.s2-skin .s2-nav :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link) {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	height: 74px;
+	padding: 0 16px 6px;
+	color: #c6e4f5;
+	font-size: 0.72rem;
+	letter-spacing: 0.04em;
+}
+.s2-skin .s2-nav :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link):hover,
+.s2-skin .s2-nav [aria-current="page"] { color: #ffeed8; }
+.s2-skin .s2-nav [aria-current="page"]::after,
+.s2-skin .s2-nav .current-menu-item > .wp-block-navigation-item__content::after { bottom: 0; }
+/* The template's eight menu icons, in turn. */
 .s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 1) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-1.png); }
 .s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 2) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-2.png); }
 .s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 3) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-3.png); }
@@ -37,7 +79,6 @@ body.s2-skin {
 .s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 6) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-6.png); }
 .s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 7) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-7.png); }
 .s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 8) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-8.png); }
-.s2-skin .s2-play { margin-top: 18px; }
 
 /* Status badge: the round emblem with the bar. */
 .s2-skin .s2-badge {
