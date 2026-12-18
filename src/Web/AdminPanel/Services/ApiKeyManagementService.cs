@@ -276,6 +276,7 @@ public class ApiKeyManagementService
             (WebsitePermissions.Character, p => p.Character, p => p.Character = true),
             (WebsitePermissions.Login, p => p.Login, p => p.Login = true),
             (WebsitePermissions.ChangePassword, p => p.ChangePassword, p => p.ChangePassword = true),
+            (WebsitePermissions.Overview, p => p.Overview, p => p.Overview = true),
             (WebsitePermissions.CashShopGrant, p => p.CashShopGrant, p => p.CashShopGrant = true),
         ];
 
@@ -302,6 +303,9 @@ public class ApiKeyManagementService
 
         [Display(ResourceType = typeof(Resources), Name = nameof(Resources.WebsitePermissionChangePassword))]
         public bool ChangePassword { get; set; }
+
+        [Display(ResourceType = typeof(Resources), Name = nameof(Resources.WebsitePermissionOverview))]
+        public bool Overview { get; set; }
 
         [Display(ResourceType = typeof(Resources), Name = nameof(Resources.WebsitePermissionCashShopGrant))]
         public bool CashShopGrant { get; set; }

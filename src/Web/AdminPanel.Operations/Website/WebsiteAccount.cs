@@ -18,4 +18,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Operations.Website;
 /// <paramref name="IsOnline"/>, because it's logged off from the login server, but its character is still in the game.
 /// </param>
 /// <param name="Characters">The characters of the account.</param>
-public sealed record WebsiteAccount(string LoginName, string State, bool IsOnline, bool IsOfflineLeveling, IReadOnlyList<WebsiteCharacterSummary> Characters);
+/// <param name="IsVip">A value indicating whether the account is a VIP now.</param>
+/// <param name="VipUntil">The timestamp (UTC) until which the account is a VIP; <c>null</c>, if it isn't a VIP or if the VIP doesn't expire.</param>
+public sealed record WebsiteAccount(string LoginName, string State, bool IsOnline, bool IsOfflineLeveling, IReadOnlyList<WebsiteCharacterSummary> Characters, bool IsVip = false, DateTime? VipUntil = null);

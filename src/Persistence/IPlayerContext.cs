@@ -287,6 +287,13 @@ public interface IPlayerContext : IContext
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Gets the characters with the game master status, without loading their accounts.
+    /// </summary>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The game master characters, ordered by name; characters of templates are not included.</returns>
+    ValueTask<IReadOnlyList<GameMasterSummary>> GetGameMastersAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Gets the identifiers of the accounts of characters, without loading the accounts.
     /// </summary>
     /// <param name="characterNames">The names of the characters.</param>

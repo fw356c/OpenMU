@@ -87,6 +87,16 @@ public sealed class WebsiteController(WebsiteOperations operations, WebsiteLogin
         => operations.EventsAsync(cancellationToken);
 
     /// <summary>
+    /// Gets the overview of the server for the front page: the totals, the castle owner, the best guilds and the staff.
+    /// </summary>
+    /// <param name="guilds">The number of guilds of the guild ranking, up to 100.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The overview.</returns>
+    [HttpGet("overview")]
+    public ValueTask<WebsiteOverview> GetOverviewAsync([FromQuery] int guilds = 10, CancellationToken cancellationToken = default)
+        => operations.OverviewAsync(guilds, cancellationToken);
+
+    /// <summary>
     /// Gets the public profile of a character, with its equipped items, e.g. for an armory.
     /// </summary>
     /// <param name="name">The exact name of the character.</param>

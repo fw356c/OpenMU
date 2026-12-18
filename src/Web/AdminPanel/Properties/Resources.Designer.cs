@@ -8503,6 +8503,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Server overview (totals, castle owner, guild ranking, staff).
+        /// </summary>
+        public static string WebsitePermissionOverview {
+            get {
+                return ResourceManager.GetString("WebsitePermissionOverview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Grant cash shop coins.
         /// </summary>
         public static string WebsitePermissionCashShopGrant {

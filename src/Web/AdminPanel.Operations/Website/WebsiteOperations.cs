@@ -58,6 +58,11 @@ public sealed class WebsiteOperations(
     /// </summary>
     internal const int MaximumRankingCount = AdminReadResult.MaximumRows;
 
+    /// <summary>
+    /// The maximum number of guilds which are read for the guild ranking.
+    /// </summary>
+    private const int MaximumGuilds = 10_000;
+
     /// <summary>Reads the public state of the game servers.</summary>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The game servers with their state and number of players.</returns>
@@ -222,6 +227,73 @@ public sealed class WebsiteOperations(
         return result;
     }
 
+    /// <summary>Reads the overview of the server for the front page of a website.</summary>
+    /// <param name="guildCount">The number of guilds of the guild ranking, up to <see cref="MaximumRankingCount"/>.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The totals, the castle owner, the best guilds and the staff.</returns>
+    /// <remarks>
+    /// The guilds are ranked by their score, then by their number of members and their name. The castle owner is the
+    /// saved state of the castle siege. The staff are the game master characters; one is online when its account is in the game.
+    /// </remarks>
+    [AdminOperation("WebManager")]
+    [NotExposedToAgents("Public projection for websites; agents use server_overview and the guild tools.")]
+    public async ValueTask<WebsiteOverview> OverviewAsync(int guildCount, CancellationToken cancellationToken)
+    {
+        await executor.RequireOperationAsync(AdminRoles.WebManager, WebsitePermissions.Overview, cancellationToken).ConfigureAwait(false);
+        if (guildCount is < 0 or > MaximumRankingCount)
+        {
+            throw new AdminOperationException($"The {nameof(guildCount)} must be between 0 and {MaximumRankingCount}.", AdminOperationErrorKind.InvalidInput);
+        }
+
+        var gameConfiguration = await configurations.GetOwnerAsync(Guid.Empty, cancellationToken).ConfigureAwait(false);
+        AccountStatistics accountStatistics;
+        IReadOnlyList<GameMasterSummary> gameMasters;
+        using (var playerContext = persistence.CreateNewPlayerContext(gameConfiguration))
+        {
+            accountStatistics = await playerContext.GetAccountStatisticsAsync(DateTime.UtcNow, cancellationToken).ConfigureAwait(false);
+            gameMasters = await playerContext.GetGameMastersAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        Guid? castleOwnerId;
+        using (var siegeContext = persistence.CreateNewTypedContext(typeof(CastleSiegeData), false, gameConfiguration))
+        {
+            var siegeData = await siegeContext.GetAsync<CastleSiegeData>(cancellationToken).ConfigureAwait(false);
+            castleOwnerId = siegeData.FirstOrDefault(data => data.OwnerGuildId is not null)?.OwnerGuildId;
+        }
+
+        using var guildContext = persistence.CreateNewGuildContext();
+        var guildStatistics = await guildContext.GetGuildStatisticsAsync(cancellationToken).ConfigureAwait(false);
+        var masters = await guildContext.GetGuildMasterNamesAsync(cancellationToken).ConfigureAwait(false);
+
+        // A server has few guilds; all of them are read to rank them by score, which isn't indexed.
+        var guilds = await guildContext.GetGuildsOrderedByNameAsync(0, MaximumGuilds, cancellationToken).ConfigureAwait(false);
+        WebsiteGuild ToWebsiteGuild(DataModel.Entities.Guild guild, int rank)
+            => new(
+                rank,
+                guild.Name ?? string.Empty,
+                masters.GetValueOrDefault(guild.Id),
+                guild.Members.Count,
+                guild.Score,
+                guild.Logo is { Length: > 0 } logo && logo.Any(b => b != 0) ? Convert.ToHexString(logo) : null);
+        var ranking = guilds
+            .OrderByDescending(guild => guild.Score)
+            .ThenByDescending(guild => guild.Members.Count)
+            .ThenBy(guild => guild.Name, StringComparer.OrdinalIgnoreCase)
+            .Take(guildCount)
+            .Select((guild, index) => ToWebsiteGuild(guild, index + 1))
+            .ToList();
+        var castleOwner = castleOwnerId is { } ownerId && guilds.FirstOrDefault(guild => guild.Id == ownerId) is { } owner
+            ? ToWebsiteGuild(owner, 0)
+            : null;
+
+        var onlineAccounts = (await loginServer.GetSnapshotAsync().ConfigureAwait(false)).Keys.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var staff = gameMasters
+            .Take(AdminReadResult.MaximumRows)
+            .Select(gameMaster => new WebsiteStaffMember(gameMaster.CharacterName, onlineAccounts.Contains(gameMaster.LoginName)))
+            .ToList();
+        return new WebsiteOverview(accountStatistics.AccountCount, accountStatistics.CharacterCount, guildStatistics.GuildCount, castleOwner, ranking, staff);
+    }
+
     /// <summary>Reads the public profile of a character, with its equipped items.</summary>
     /// <param name="characterName">The exact name of the character.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
@@ -357,7 +429,8 @@ public sealed class WebsiteOperations(
 
         // A game server which doesn't answer must not prevent the login.
         var isOfflineLeveling = await this.IsOfflineLevelingAsync(account.LoginName, cancellationToken).ConfigureAwait(false) ?? false;
-        return new WebsiteLoginResult(WebsiteLoginStatus.Succeeded, new WebsiteAccount(account.LoginName, state!.Value.ToString(), isOnline, isOfflineLeveling, characters));
+        var (isVip, vipUntil) = GetVip(account, DateTime.UtcNow);
+        return new WebsiteLoginResult(WebsiteLoginStatus.Succeeded, new WebsiteAccount(account.LoginName, state!.Value.ToString(), isOnline, isOfflineLeveling, characters, isVip, vipUntil));
     }
 
     /// <summary>Changes the password of a game account, after checking its current password.</summary>
@@ -450,6 +523,30 @@ public sealed class WebsiteOperations(
                 loginThrottle.CancelAttempt(loginName);
             }
         }
+    }
+
+    /// <summary>
+    /// Gets whether an account is a VIP and until when, by its grants of <see cref="Stats.IsVip"/> and its own attribute.
+    /// </summary>
+    /// <param name="account">The account.</param>
+    /// <param name="utcNow">The current timestamp (UTC).</param>
+    /// <returns>Whether the account is a VIP, and the end of its VIP; <c>null</c>, if it isn't a VIP or the VIP doesn't expire.</returns>
+    private static (bool IsVip, DateTime? VipUntil) GetVip(Account account, DateTime utcNow)
+    {
+        if (account.Attributes.Any(attribute => attribute.Definition == Stats.IsVip && attribute.Value > 0))
+        {
+            return (true, null);
+        }
+
+        var grants = account.AttributeGrants
+            .Where(grant => grant.Attribute == Stats.IsVip && grant.Value > 0 && grant.IsValidAt(utcNow))
+            .ToList();
+        if (grants.Count == 0)
+        {
+            return (false, null);
+        }
+
+        return grants.Any(grant => grant.ValidUntil is null) ? (true, null) : (true, grants.Max(grant => grant.ValidUntil));
     }
 
     /// <summary>Grants cash shop coins to an account, e.g. after a payment on the website.</summary>

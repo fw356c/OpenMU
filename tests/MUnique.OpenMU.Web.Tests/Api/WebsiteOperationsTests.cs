@@ -475,6 +475,129 @@ public class WebsiteOperationsTests
         Assert.That((await operations.LoginAsync("player", "right1", CancellationToken.None).ConfigureAwait(false)).Status, Is.EqualTo(WebsiteLoginStatus.LockedOut));
     }
 
+    /// <summary>
+    /// The overview counts accounts, characters and guilds, ranks the guilds by score and members,
+    /// names the castle owner with its master and lists the game masters with their online state.
+    /// </summary>
+    [Test]
+    public async Task OverviewRanksGuildsAndListsStaffAsync()
+    {
+        var persistence = new InMemoryPersistenceContextProvider();
+        GameConfiguration gameConfiguration = new MUnique.OpenMU.Persistence.BasicModel.GameConfiguration();
+        using (var context = persistence.CreateNewPlayerContext(gameConfiguration))
+        {
+            var player = context.CreateNew<Account>();
+            player.LoginName = "player";
+            foreach (var name in new[] { "Alpha", "Beta", "Gamma" })
+            {
+                var character = context.CreateNew<Character>();
+                character.Name = name;
+                player.Characters.Add(character);
+            }
+
+            var staff = context.CreateNew<Account>();
+            staff.LoginName = "staff";
+            var gameMaster = context.CreateNew<Character>();
+            gameMaster.Name = "Admin";
+            gameMaster.CharacterStatus = CharacterStatus.GameMaster;
+            staff.Characters.Add(gameMaster);
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        await AddToGuildAsync(persistence, gameConfiguration, "Small", "Alpha").ConfigureAwait(false);
+        await AddToGuildAsync(persistence, gameConfiguration, "Big", "Beta", "Gamma").ConfigureAwait(false);
+        Guid bigId;
+        using (var guildContext = persistence.CreateNewGuildContext())
+        {
+            var guilds = await guildContext.GetGuildsOrderedByNameAsync(0, 10).ConfigureAwait(false);
+            bigId = guilds.Single(g => g.Name == "Big").Id;
+            var small = guilds.Single(g => g.Name == "Small");
+            var stored = await guildContext.GetByIdAsync<DataModel.Entities.Guild>(small.Id).ConfigureAwait(false);
+            stored!.Score = 50;
+            stored.Logo = new byte[32];
+            stored.Logo[0] = 0x12;
+            var master = (await guildContext.GetByIdAsync<DataModel.Entities.Guild>(bigId).ConfigureAwait(false))!.Members.First();
+            master.Status = GuildPosition.GuildMaster;
+            await guildContext.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        using (var siegeContext = persistence.CreateNewTypedContext(typeof(CastleSiegeData), false, gameConfiguration))
+        {
+            var siege = siegeContext.CreateNew<CastleSiegeData>();
+            siege.OwnerGuildId = bigId;
+            siege.IsOccupied = true;
+            await siegeContext.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        var operations = CreateOperations(WebManager(WebsitePermissions.Overview), persistence, gameConfiguration, new WebsiteRankingCache(), ["staff"]);
+
+        var overview = await operations.OverviewAsync(10, CancellationToken.None).ConfigureAwait(false);
+
+        Assert.That((overview.Accounts, overview.Characters, overview.Guilds), Is.EqualTo((2, 4, 2)));
+        Assert.That(overview.GuildRanking.Select(g => (g.Rank, g.Name, g.Members, g.Score)), Is.EqualTo(new[] { (1, "Small", 1, 50), (2, "Big", 2, 0) }));
+        Assert.That(overview.GuildRanking[0].Logo, Is.EqualTo("12" + new string('0', 62)));
+        Assert.That(overview.GuildRanking[1].Logo, Is.Null);
+        Assert.That(overview.CastleOwner, Is.Not.Null);
+        Assert.That((overview.CastleOwner!.Name, overview.CastleOwner.Master), Is.EqualTo(("Big", "Beta")));
+        Assert.That(overview.Staff, Is.EqualTo(new[] { new WebsiteStaffMember("Admin", true) }));
+        Assert.That((await operations.OverviewAsync(1, CancellationToken.None).ConfigureAwait(false)).GuildRanking, Has.Count.EqualTo(1));
+    }
+
+    /// <summary>
+    /// The overview needs its own function of the key.
+    /// </summary>
+    [Test]
+    public void OverviewNeedsItsFunction()
+    {
+        var operations = CreateOperations(WebManager(WebsitePermissions.Ranking));
+
+        var error = Assert.ThrowsAsync<AdminOperationException>(async () => await operations.OverviewAsync(10, CancellationToken.None).ConfigureAwait(false));
+        Assert.That(error!.Kind, Is.EqualTo(AdminOperationErrorKind.Forbidden));
+    }
+
+    /// <summary>
+    /// The login tells whether the account is a VIP and until when; an expired grant doesn't count.
+    /// </summary>
+    [Test]
+    public async Task LoginTellsVipAsync()
+    {
+        var persistence = new InMemoryPersistenceContextProvider();
+        GameConfiguration gameConfiguration = new MUnique.OpenMU.Persistence.BasicModel.GameConfiguration();
+        var until = DateTime.UtcNow.AddDays(10);
+        using (var context = persistence.CreateNewPlayerContext(gameConfiguration))
+        {
+            foreach (var (loginName, validUntil) in new[] { ("vip", (DateTime?)until), ("expired", DateTime.UtcNow.AddDays(-1)), ("forever", null), ("normal", DateTime.MinValue) })
+            {
+                var account = context.CreateNew<Account>();
+                account.LoginName = loginName;
+                account.PasswordHash = BCrypt.Net.BCrypt.HashPassword("right1");
+                if (validUntil != DateTime.MinValue)
+                {
+                    var grant = context.CreateNew<AccountAttributeGrant>();
+                    grant.Attribute = Stats.IsVip;
+                    grant.Value = 1;
+                    grant.ValidUntil = validUntil;
+                    account.AttributeGrants.Add(grant);
+                }
+            }
+
+            await context.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        var operations = CreateOperations(WebManager(WebsitePermissions.Login), persistence, gameConfiguration);
+
+        async Task<(bool, DateTime?)> VipOfAsync(string loginName)
+        {
+            var account = (await operations.LoginAsync(loginName, "right1", CancellationToken.None).ConfigureAwait(false)).Account!;
+            return (account.IsVip, account.VipUntil);
+        }
+
+        Assert.That(await VipOfAsync("vip").ConfigureAwait(false), Is.EqualTo((true, (DateTime?)until)));
+        Assert.That(await VipOfAsync("expired").ConfigureAwait(false), Is.EqualTo((false, (DateTime?)null)));
+        Assert.That(await VipOfAsync("forever").ConfigureAwait(false), Is.EqualTo((true, (DateTime?)null)));
+        Assert.That(await VipOfAsync("normal").ConfigureAwait(false), Is.EqualTo((false, (DateTime?)null)));
+    }
+
     private static CharacterClass AddClass(IContext context, GameConfiguration gameConfiguration, byte number, string name)
     {
         var characterClass = context.CreateNew<CharacterClass>();
@@ -522,6 +645,9 @@ public class WebsiteOperationsTests
         => CreateOperations(actor, persistence, gameConfiguration, new WebsiteRankingCache(), servers);
 
     private static WebsiteOperations CreateOperations(AdminActor actor, IPersistenceContextProvider persistence, GameConfiguration gameConfiguration, WebsiteRankingCache rankingCache, params IManageableServer[] servers)
+        => CreateOperations(actor, persistence, gameConfiguration, rankingCache, [], servers);
+
+    private static WebsiteOperations CreateOperations(AdminActor actor, IPersistenceContextProvider persistence, GameConfiguration gameConfiguration, WebsiteRankingCache rankingCache, string[] onlineAccounts, params IManageableServer[] servers)
     {
         var serverProvider = new Mock<IServerProvider>();
         serverProvider.Setup(p => p.Servers).Returns(servers.ToList());
@@ -531,7 +657,7 @@ public class WebsiteOperationsTests
         var accounts = new AccountWriteOperations(persistence, configurations.Object, Mock.Of<ILoginServer>(), executor);
         var miniGames = new MiniGameReadOperations(persistence, configurations.Object);
         var loginServer = new Mock<ILoginServer>();
-        loginServer.Setup(l => l.GetSnapshotAsync()).ReturnsAsync(new Dictionary<string, byte>());
+        loginServer.Setup(l => l.GetSnapshotAsync()).ReturnsAsync(onlineAccounts.ToDictionary(name => name, _ => (byte)0));
         return new WebsiteOperations(serverProvider.Object, persistence, configurations.Object, accounts, rankingCache, miniGames, loginServer.Object, new WebsiteLoginThrottle(), new CashShopCoinService(persistence, configurations.Object), NullLogger<WebsiteOperations>.Instance, executor);
     }
 }

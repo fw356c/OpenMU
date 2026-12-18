@@ -449,6 +449,23 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<GameMasterSummary>> GetGameMastersAsync(CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            return await (from account in this.Context.Set<Account>()
+                          from character in account.RawCharacters
+                          where !account.IsTemplate && character.CharacterStatus == DataModel.Entities.CharacterStatus.GameMaster
+                          orderby character.Name
+                          select new GameMasterSummary(character.Name, account.LoginName))
+                .AsNoTracking()
+                .ToListAsync(cancellationToken)
+                .ConfigureAwait(false);
+        }
+    }
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyDictionary<string, Guid>> GetAccountIdsByCharacterNamesAsync(
         IReadOnlyCollection<string> characterNames,
         CancellationToken cancellationToken = default)

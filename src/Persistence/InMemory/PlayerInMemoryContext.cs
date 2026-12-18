@@ -324,6 +324,21 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    public async ValueTask<IReadOnlyList<GameMasterSummary>> GetGameMastersAsync(CancellationToken cancellationToken = default)
+    {
+        var accounts = await this.Provider.GetRepository<Account>()
+            .GetAllAsync(cancellationToken)
+            .ConfigureAwait(false);
+        return accounts
+            .Where(account => !account.IsTemplate)
+            .SelectMany(account => account.Characters
+                .Where(character => character.CharacterStatus == DataModel.Entities.CharacterStatus.GameMaster)
+                .Select(character => new GameMasterSummary(character.Name, account.LoginName)))
+            .OrderBy(gameMaster => gameMaster.CharacterName, StringComparer.Ordinal)
+            .ToList();
+    }
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyDictionary<string, Guid>> GetAccountIdsByCharacterNamesAsync(
         IReadOnlyCollection<string> characterNames,
         CancellationToken cancellationToken = default)
