@@ -1,0 +1,270 @@
+/* MU Season 2 Dark: restyles OpenMU Classic into a dark blue portal with red accents.
+ * The windows of the parent theme and of the plugins (.is-style-mu-window) and the boxes of the plugin
+ * OpenMU Season 2 (.s2-box) share one look: a dark panel with a title bar. */
+
+:root {
+	--s2-bg: #060a12;
+	--s2-panel: #0c1322;
+	--s2-panel-2: #101a2e;
+	--s2-edge: #1d2a45;
+	--s2-edge-hi: #2c3f66;
+	--s2-red: #d4202a;
+	--s2-red-hi: #ff4a4a;
+	--s2-text: #c7cfdd;
+	--s2-quiet: #7f8aa3;
+	--s2-gold: #f0c96a;
+	--cls-text: var(--s2-text);
+	--cls-quiet: var(--s2-quiet);
+	--cls-gold: var(--s2-gold);
+}
+
+body {
+	background: radial-gradient(ellipse at 50% 0, #14203a 0, var(--s2-bg) 60%) fixed, var(--s2-bg);
+	color: var(--s2-text);
+}
+
+/* ---- Windows and boxes ---------------------------------------------------------------------- */
+.is-style-mu-window,
+.s2-box {
+	position: relative;
+	padding: 0 0 12px;
+	border: 1px solid var(--s2-edge);
+	border-image: none;
+	border-radius: 4px;
+	background: linear-gradient(180deg, var(--s2-panel-2), var(--s2-panel));
+	box-shadow: 0 8px 24px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 255 255 / 4%);
+	color: var(--s2-text);
+}
+.is-style-mu-window::before { content: none; }
+.is-style-mu-window > :not(:first-child),
+.s2-box__body { padding-inline: 14px; }
+.is-style-mu-window > .mu-window__title,
+.is-style-mu-window > :is(h2, h3, h4):first-child,
+.s2-box__title {
+	position: relative;
+	inset: auto;
+	overflow: visible;
+	white-space: normal;
+	margin: 0 0 10px;
+	padding: 11px 14px 11px 18px;
+	border-bottom: 1px solid var(--s2-edge);
+	background: linear-gradient(90deg, #1a2744, #0f1729 70%);
+	color: #e9edf5;
+	font: 700 0.8rem/1.2 var(--cls-head);
+	letter-spacing: 0.12em;
+	text-align: left;
+	text-transform: uppercase;
+	text-shadow: 0 1px 2px #000;
+}
+.is-style-mu-window > .mu-window__title::before,
+.is-style-mu-window > :is(h2, h3, h4):first-child::before,
+.s2-box__title::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 8px;
+	bottom: 8px;
+	width: 3px;
+	border-radius: 2px;
+	background: var(--s2-red);
+	box-shadow: 0 0 8px var(--s2-red);
+}
+/* A window inside a window loses its own panel (the plugin's windows inside a box of the template). */
+.is-style-mu-window .is-style-mu-window,
+.s2-box .is-style-mu-window {
+	border: 0;
+	padding: 0;
+	background: none;
+	box-shadow: none;
+}
+.is-style-mu-window .is-style-mu-window > .mu-window__title,
+.is-style-mu-window .is-style-mu-window > :is(h2, h3, h4):first-child { display: none; }
+.is-style-mu-window .is-style-mu-window > * { padding-inline: 0; }
+
+/* ---- Tables --------------------------------------------------------------------------------- */
+.s2-table,
+.is-style-mu-window table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+}
+.s2-table th,
+.is-style-mu-window th {
+	padding: 6px 4px;
+	color: var(--s2-quiet);
+	font-weight: 600;
+	font-size: 0.7rem;
+	letter-spacing: 0.06em;
+	text-align: left;
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--s2-edge);
+}
+.s2-table td,
+.is-style-mu-window td {
+	padding: 7px 4px;
+	border-bottom: 1px solid rgb(255 255 255 / 5%);
+	vertical-align: middle;
+}
+.s2-table tr:last-child td,
+.is-style-mu-window tr:last-child td { border-bottom: 0; }
+.s2-table td:last-child,
+.s2-table th:last-child { text-align: right; }
+.s2-table--pairs td:first-child { color: var(--s2-quiet); }
+.s2-table--pairs td:last-child { color: #fff; font-weight: 600; }
+.s2-rank { width: 1.5em; color: var(--s2-gold); font-weight: 700; }
+.s2-name { display: block; color: #fff; font-weight: 600; }
+.s2-sub { display: block; color: var(--s2-quiet); font-size: 0.72rem; }
+.s2-on { color: #3ee07a !important; }
+.s2-off { color: var(--s2-quiet) !important; font-weight: 400 !important; }
+.s2-note { margin: 4px 0; color: var(--s2-quiet); font-size: 0.82rem; }
+
+/* The sidebar ranking of the plugin is narrow: no horizontal scroll, the place column stays visible. */
+.s2-side .openmu-ranking table { table-layout: auto; }
+.s2-side .openmu-ranking :is(th, td):is(:nth-child(3), :nth-child(6)) { display: none; }
+.s2-side .openmu-ranking :is(th, td) { padding-inline: 3px; }
+.s2-side .openmu-ranking { overflow: visible !important; }
+.s2-side .openmu-ranking > * { overflow: visible !important; }
+
+/* ---- Guild marks and Castle Siege ----------------------------------------------------------- */
+.s2-mark {
+	display: block;
+	border: 1px solid var(--s2-edge-hi);
+	background: #000;
+	image-rendering: pixelated;
+}
+.s2-mark--none { background: repeating-linear-gradient(45deg, #111a2c 0 4px, #0c1322 4px 8px); }
+.s2-castle { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 10px; }
+.s2-castle .s2-mark { box-shadow: 0 0 18px rgb(212 32 42 / 35%); }
+.s2-castle--free p { margin: 0; color: var(--s2-quiet); font-size: 0.82rem; }
+
+/* ---- Server status line --------------------------------------------------------------------- */
+.s2-status { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 0.85rem; }
+.s2-status__lamp { width: 10px; height: 10px; border-radius: 50%; background: #555; }
+.s2-status.is-online .s2-status__lamp { background: #3ee07a; box-shadow: 0 0 8px #3ee07a; }
+.s2-status.is-offline .s2-status__lamp { background: var(--s2-red); box-shadow: 0 0 8px var(--s2-red); }
+.s2-status__text { color: #fff; font-weight: 700; }
+.s2-status__players { margin-left: auto; color: var(--s2-quiet); }
+
+/* ---- VIP of the account --------------------------------------------------------------------- */
+.s2-vip {
+	margin: 0;
+	padding: 9px 12px;
+	border: 1px solid var(--s2-edge);
+	border-radius: 4px;
+	background: var(--s2-panel);
+	font-size: 0.82rem;
+	text-align: center;
+}
+.s2-vip--active { border-color: #8a6a1c; color: var(--s2-gold); font-weight: 700; box-shadow: inset 0 0 14px rgb(240 201 106 / 15%); }
+.s2-vip a { color: var(--s2-red-hi); }
+
+/* ---- Shortcut banners ----------------------------------------------------------------------- */
+.s2-shortcuts { display: grid; gap: 8px; }
+.s2-shortcut {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	padding: 14px 16px;
+	border: 1px solid rgb(255 255 255 / 12%);
+	border-radius: 4px;
+	color: #fff;
+	text-decoration: none;
+	text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+	transition: transform 0.15s, filter 0.15s;
+}
+.s2-shortcut::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / 14%) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat;
+	transition: background-position 0.5s;
+}
+.s2-shortcut:hover { transform: translateY(-1px); filter: brightness(1.12); }
+.s2-shortcut:hover::after { background-position: 150% 0; }
+.s2-shortcut b { display: block; font: 700 1.15rem/1.1 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; }
+.s2-shortcut small { display: block; margin-top: 3px; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.s2-shortcut--download { background: linear-gradient(120deg, #4f8f1a, #a4c639); }
+.s2-shortcut--register { background: linear-gradient(120deg, #8e0f19, #e23a3a); }
+.s2-shortcut--vip { background: linear-gradient(120deg, #8a5a0b, #e3b341); }
+.s2-shortcut--coins { background: linear-gradient(120deg, #3b1f7a, #8a4fe0); }
+
+/* ---- Top bar and hero ----------------------------------------------------------------------- */
+.cls-topbar::before { background: rgb(6 10 18 / 88%); border-bottom: 1px solid var(--s2-edge); }
+.cls-nav .wp-block-navigation-item__content:hover,
+.cls-nav [aria-current="page"] { color: #fff; }
+.cls-nav .current-menu-item > .wp-block-navigation-item__content::after,
+.cls-nav [aria-current="page"]::after { background: var(--s2-red); box-shadow: 0 0 10px var(--s2-red); }
+
+.s2-hero {
+	position: relative;
+	min-height: 300px;
+	margin-top: 0 !important;
+	background: url(../../../openmu-classic/assets/img/login-knight.webp) 62% 22% / cover no-repeat;
+}
+.s2-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgb(6 10 18 / 10%) 30%, var(--s2-bg) 100%), linear-gradient(90deg, rgb(6 10 18 / 70%), transparent 60%);
+	pointer-events: none;
+}
+.s2-hero__in { position: relative; z-index: 1; min-height: 300px; padding: 2rem 0 2.2rem; gap: 1.5rem; }
+.s2-hero__title { margin: 0; font: 700 clamp(2rem, 5vw, 3.4rem)/1 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
+.s2-hero__title a { color: #fff; text-decoration: none; }
+.s2-hero__tagline { margin: 0.4rem 0 0; color: var(--s2-gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; text-shadow: 0 1px 4px #000; }
+
+/* ---- Countdown ------------------------------------------------------------------------------ */
+.s2-countdown {
+	display: grid;
+	gap: 6px;
+	padding: 10px 14px 12px;
+	border: 1px solid var(--s2-edge-hi);
+	border-radius: 4px;
+	background: rgb(8 13 24 / 85%);
+	text-align: center;
+	box-shadow: 0 6px 24px rgb(0 0 0 / 55%);
+}
+.s2-countdown__title { color: #fff; font: 700 0.85rem/1 var(--cls-head); letter-spacing: 0.18em; text-transform: uppercase; }
+.s2-countdown__cells { display: flex; gap: 6px; }
+.s2-countdown__cell { min-width: 54px; padding: 6px 4px; border-radius: 3px; background: linear-gradient(180deg, #1a2744, #0f1729); }
+.s2-countdown__cell b { display: block; color: #fff; font: 700 1.5rem/1 var(--cls-head); }
+.s2-countdown__cell small { color: var(--s2-quiet); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.s2-countdown__date { color: var(--s2-quiet); font-size: 0.75rem; }
+
+/* ---- Portal --------------------------------------------------------------------------------- */
+.s2-page { padding-top: 0 !important; }
+.s2-portal { gap: 16px; }
+.s2-side { display: grid; gap: 14px; align-content: start; }
+.s2-side > * { margin: 0 !important; }
+.cls-portal--three.s2-portal { grid-template-columns: 260px minmax(0, 1fr) 270px; }
+
+/* News */
+.cls-news .cls-post { padding-block: 12px; border-bottom: 1px solid rgb(255 255 255 / 6%); }
+.cls-news .wp-block-post-title a { color: #fff; }
+.cls-news .wp-block-post-title a:hover { color: var(--s2-red-hi); }
+.cls-tag a { background: var(--s2-red) !important; color: #fff !important; }
+
+/* Buttons: flat with a red edge instead of the stone sprite. */
+.wp-block-button__link,
+.cls-btn {
+	border: 1px solid var(--s2-red) !important;
+	border-radius: 3px !important;
+	background: linear-gradient(180deg, #1b2540, #0d1424) !important;
+	color: #fff !important;
+	box-shadow: 0 0 10px rgb(212 32 42 / 25%);
+}
+.wp-block-button__link:hover,
+.cls-btn:hover { background: linear-gradient(180deg, #2a1420, #160b12) !important; }
+
+@media (max-width: 1100px) {
+	.cls-portal--three.s2-portal { grid-template-columns: 240px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+	.cls-portal--three.s2-portal { grid-template-columns: minmax(0, 1fr); }
+	.s2-hero__in { justify-content: center; text-align: center; }
+}
+
+/* Sidebar mini game boxes: one fixed mini game each, so no selector form. */
+.s2-side .openmu-minigame-ranking form { display: none; }
+/* The events box shows the schedule of the first game server only; the others repeat it. */
+.s2-events .openmu-events__server ~ .openmu-events__server { display: none; }

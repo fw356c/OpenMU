@@ -1,0 +1,299 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Log in"
+msgstr "Entrar"
+
+msgid "Login name"
+msgstr "Login"
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Use the login name and password of your game account."
+msgstr "Use o login e a senha da sua conta do jogo."
+
+msgid "Create an account"
+msgstr "Criar uma conta"
+
+msgid "3 to 10 characters, no spaces."
+msgstr "De 3 a 10 caracteres, sem espaços."
+
+msgid "3 to 20 characters, without national characters."
+msgstr "De 3 a 20 caracteres, sem acentos."
+
+msgid "Repeat the password"
+msgstr "Repita a senha"
+
+msgid "E-mail (optional)"
+msgstr "E-mail (opcional)"
+
+msgid "Create account"
+msgstr "Criar conta"
+
+msgid "Account %s"
+msgstr "Conta %s"
+
+msgid "Account state: %s"
+msgstr "Estado da conta: %s"
+
+msgid "A character of this account is leveling offline. End offline leveling before you change the password."
+msgstr "Um personagem desta conta está no offlevel. Termine o offlevel antes de trocar a senha."
+
+msgid "You are in the game now. Leave the game to change the password."
+msgstr "Você está no jogo agora. Saia do jogo para trocar a senha."
+
+msgid "You are not in the game now."
+msgstr "Você não está no jogo agora."
+
+msgid "Data as of %1$s. Your session on the site ends at %2$s."
+msgstr "Dados de %1$s. Sua sessão no site termina às %2$s."
+
+msgid "Characters"
+msgstr "Personagens"
+
+msgid "There is no character named \"%s\" on your account."
+msgstr "Não há personagem chamado \"%s\" na sua conta."
+
+msgid "No characters yet. Create one in the game."
+msgstr "Nenhum personagem ainda. Crie um no jogo."
+
+msgid "Character"
+msgstr "Personagem"
+
+msgid "Class"
+msgstr "Classe"
+
+msgid "Level"
+msgstr "Level"
+
+msgid "Resets"
+msgstr "Resets"
+
+msgid "Zen"
+msgstr "Zen"
+
+msgid "Location"
+msgstr "Local"
+
+msgid "Map %d"
+msgstr "Mapa %d"
+
+msgid "Change password"
+msgstr "Trocar senha"
+
+msgid "Current password"
+msgstr "Senha atual"
+
+msgid "New password"
+msgstr "Nova senha"
+
+msgid "Repeat the new password"
+msgstr "Repita a nova senha"
+
+msgid "Refresh data"
+msgstr "Atualizar dados"
+
+msgid "The site does not keep your password, so it needs it again to read the current data."
+msgstr "O site não guarda a sua senha, por isso pede de novo para ler os dados atuais."
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Log out"
+msgstr "Sair"
+
+msgid "Character name"
+msgstr "Nome do personagem"
+
+msgid "Show character"
+msgstr "Ver personagem"
+
+msgid "No character named \"%s\"."
+msgstr "Nenhum personagem chamado \"%s\"."
+
+msgid "Today %s"
+msgstr "Hoje %s"
+
+msgid "Tomorrow %s"
+msgstr "Amanhã %s"
+
+msgid "The event schedule is not available right now."
+msgstr "A agenda de eventos não está disponível agora."
+
+msgid "No events are planned at the moment."
+msgstr "Nenhum evento agendado no momento."
+
+msgid "Server %d"
+msgstr "Servidor %d"
+
+msgid "No events are planned on this server."
+msgstr "Nenhum evento agendado neste servidor."
+
+msgid "in %s"
+msgstr "em %s"
+
+msgid "starting now"
+msgstr "começando agora"
+
+msgid "The mini game ranking is not available right now."
+msgstr "O ranking de mini games não está disponível agora."
+
+msgid "last %d day"
+msgid_plural "last %d days"
+msgstr[0] "último %d dia"
+msgstr[1] "últimos %d dias"
+
+msgid "Mini game"
+msgstr "Mini game"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Nobody has finished this mini game in this period yet."
+msgstr "Ninguém terminou este mini game neste período ainda."
+
+msgid "Place"
+msgstr "Pos."
+
+msgid "Total score"
+msgstr "Pontos"
+
+msgid "Best score"
+msgstr "Melhor"
+
+msgid "Games"
+msgstr "Partidas"
+
+msgid "The ranking is not available right now."
+msgstr "O ranking não está disponível agora."
+
+msgid "No characters in this ranking yet."
+msgstr "Nenhum personagem neste ranking ainda."
+
+msgid "Guild"
+msgstr "Guild"
+
+msgid "Server online"
+msgstr "Servidor online"
+
+msgid "%d player in game"
+msgid_plural "%d players in game"
+msgstr[0] "%d jogador no jogo"
+msgstr[1] "%d jogadores no jogo"
+
+msgid "Server offline"
+msgstr "Servidor offline"
+
+msgid "Leave this field empty"
+msgstr "Deixe este campo vazio"
+
+msgid "Sign in"
+msgstr "Entrar"
+
+msgid "Too many failed attempts. Try again in %d minute."
+msgid_plural "Too many failed attempts. Try again in %d minutes."
+msgstr[0] "Muitas tentativas erradas. Tente de novo em %d minuto."
+msgstr[1] "Muitas tentativas erradas. Tente de novo em %d minutos."
+
+msgid "Too many failed attempts. Try again later."
+msgstr "Muitas tentativas erradas. Tente de novo mais tarde."
+
+msgid "Too many accounts were created from your address. Try again in %d minute."
+msgid_plural "Too many accounts were created from your address. Try again in %d minutes."
+msgstr[0] "Muitas contas criadas do seu endereço. Tente de novo em %d minuto."
+msgstr[1] "Muitas contas criadas do seu endereço. Tente de novo em %d minutos."
+
+msgid "Too many accounts were created from your address. Try again later."
+msgstr "Muitas contas criadas do seu endereço. Tente de novo mais tarde."
+
+msgid "You are logged in."
+msgstr "Você entrou."
+
+msgid "Your account data is up to date."
+msgstr "Os dados da sua conta estão atualizados."
+
+msgid "You are logged out."
+msgstr "Você saiu."
+
+msgid "Your account has been created. You can log in now, on the site and in the game."
+msgstr "Sua conta foi criada. Já pode entrar, no site e no jogo."
+
+msgid "Your password has been changed. Use the new one in the game too."
+msgstr "Sua senha foi trocada. Use a nova no jogo também."
+
+msgid "Wrong login name or password."
+msgstr "Login ou senha errados."
+
+msgid "The current password is wrong."
+msgstr "A senha atual está errada."
+
+msgid "A character of this account is offline leveling. Stop the offline leveling in the game first, then change the password."
+msgstr "Um personagem desta conta está no offlevel. Pare o offlevel no jogo e depois troque a senha."
+
+msgid "Your account is in the game now. Leave the game, then change the password."
+msgstr "Sua conta está no jogo agora. Saia do jogo e depois troque a senha."
+
+msgid "The new password must have 3 to 20 characters: letters, digits and common symbols (no national characters)."
+msgstr "A nova senha deve ter de 3 a 20 caracteres: letras, números e símbolos comuns (sem acentos)."
+
+msgid "The password must have 3 to 20 characters: letters, digits and common symbols (no national characters)."
+msgstr "A senha deve ter de 3 a 20 caracteres: letras, números e símbolos comuns (sem acentos)."
+
+msgid "The login name must have 3 to 10 characters: letters, digits and common symbols, no spaces."
+msgstr "O login deve ter de 3 a 10 caracteres: letras, números e símbolos comuns, sem espaços."
+
+msgid "The two passwords are not the same."
+msgstr "As duas senhas não são iguais."
+
+msgid "The e-mail address is not valid."
+msgstr "O e-mail não é válido."
+
+msgid "The server did not accept these account details."
+msgstr "O servidor não aceitou esses dados da conta."
+
+msgid "This login name is already taken."
+msgstr "Este login já está em uso."
+
+msgid "Please confirm that you are not a robot."
+msgstr "Confirme que você não é um robô."
+
+msgid "This function is not enabled for the site on the game server."
+msgstr "Esta função não está liberada para o site no servidor do jogo."
+
+msgid "The game server is not available right now. Try again later."
+msgstr "O servidor do jogo não está disponível agora. Tente de novo mais tarde."
+
+msgid "Your session has ended. Log in again."
+msgstr "Sua sessão terminou. Entre de novo."
+
+msgid "The form has expired. Please try again."
+msgstr "O formulário expirou. Tente de novo."
+
+msgid "This form was sent from another site and was not accepted. Use the form on this page."
+msgstr "Este formulário veio de outro site e não foi aceito. Use o formulário desta página."
+
+msgid "Master level"
+msgstr "Master level"
+
+msgid "Equipment"
+msgstr "Equipamento"
+
+msgid "%s: empty"
+msgstr "%s: vazio"
+
+msgid "Your characters"
+msgstr "Seus personagens"
+
+msgid "‹ All characters"
+msgstr "‹ Todos os personagens"
+
+msgid "%1$s – %2$s, level %3$d"
+msgstr "%1$s – %2$s, level %3$d"
+
+msgid "The equipment of this character cannot be read from the game server right now."
+msgstr "O equipamento deste personagem não pode ser lido do servidor agora."

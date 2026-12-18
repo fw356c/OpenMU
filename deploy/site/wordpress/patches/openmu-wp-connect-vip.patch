@@ -1,0 +1,12 @@
+--- a/includes/account.php	2026-12-18 00:06:38.461891963 +0000
++++ b/includes/account.php	2026-12-18 00:06:38.477794387 +0000
+@@ -137,6 +137,9 @@
+ 		'isOnline'          => ! empty( $answer['isOnline'] ),
+ 		'isOfflineLeveling' => ! empty( $answer['isOfflineLeveling'] ),
+ 		'characters'        => $characters,
++		// Season 2 fork: the VIP of the account (OpenMU fork fw356c/OpenMU, branch season2).
++		'isVip'             => ! empty( $answer['isVip'] ),
++		'vipUntil'          => is_string( $answer['vipUntil'] ?? null ) ? $answer['vipUntil'] : '',
+ 	);
+ }
+ 

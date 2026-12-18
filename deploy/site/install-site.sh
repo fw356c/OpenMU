@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Installs the website of the season 2 server (WordPress with the theme OpenMU Classic and the plugin OpenMU WP
-# Connect) on a fresh Ubuntu VM (22.04 or 24.04, ARM or x86), or updates it when it runs again. Made for Oracle's
+# Installs the website of the season 2 server (WordPress with the theme OpenMU Classic, the plugin OpenMU WP Connect
+# and our part in deploy/site/wordpress: the child theme MU Season 2 Dark, the plugin OpenMU Season 2 and the
+# Portuguese translations) on a fresh Ubuntu VM (22.04 or 24.04, ARM or x86), or updates it when it runs again. Made for Oracle's
 # small x86 VM (1 GB): nginx, PHP-FPM and MariaDB with little memory, a swap file and a short page cache.
 # Run it as the user "ubuntu" (it uses sudo):
 #
@@ -10,8 +11,10 @@
 # DOMAIN: the address of the site; its DNS must point to the public IP of this VM (for HTTPS).
 # PANEL_URL: the admin panel of the game server as this VM reaches it: the private IP of the game server's VM in
 #   the same VCN and port 8080 (the game server opens it with SITE_IP, see deploy/season2/VPS.md).
-# Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), THEME_REF and PLUGIN_REF (commits of the theme and the
-#   plugin), INSTALL_DIR (/opt/openmu-site), SKIP_TLS=1 (no certificate, plain HTTP).
+# Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), CLIENT_URL (the download link of the client, kept for later
+#   runs), THEME_REF and PLUGIN_REF (commits of the theme and the plugin), SITE_REF (branch of our part, season2),
+#   SITE_FILES (a local copy of deploy/site/wordpress instead), INSTALL_DIR (/opt/openmu-site), SKIP_TLS=1 (no
+#   certificate, plain HTTP).
 #
 # The API key of the panel is asked on the terminal (it is not shown and doesn't land in the shell history) and kept
 # in wp-config.php. Running it again updates WordPress, the theme and the plugin and asks for the key only while
@@ -28,6 +31,9 @@ PLUGIN_REPO="https://github.com/nolt/openmu-wp-connect.git"
 # The commits checked with this script; newer ones may change pages or settings.
 THEME_REF="${THEME_REF:-34d0e06775069fb08033e2a41ce3e1d20d1e44a6}"
 PLUGIN_REF="${PLUGIN_REF:-f6e0cc44d9c11dacd2c6923dd4f50e3a3f06b78d}"
+# Our theme, plugin and translations: deploy/site/wordpress of this branch (SITE_FILES=<folder> uses a local copy).
+SITE_REPO="${SITE_REPO:-https://github.com/fw356c/OpenMU.git}"
+SITE_REF="${SITE_REF:-season2}"
 
 log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
@@ -69,7 +75,7 @@ if (( mem_mb < 3500 )) && ! swapon --show | grep -q .; then
     grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
 fi
 packages=(nginx mariadb-server php-fpm php-mysql php-curl php-xml php-mbstring php-zip php-gd php-intl
-    certbot git curl ca-certificates cron)
+    certbot git curl ca-certificates cron patch)
 missing=()
 for package in "${packages[@]}"; do dpkg -s "$package" >/dev/null 2>&1 || missing+=("$package"); done
 if ((${#missing[@]} > 0)); then
@@ -283,7 +289,7 @@ if [[ "$(wp option get siteurl)" != "$site_url" ]]; then
 fi
 wp config set OPENMU_WP_CONNECT_API_URL "$PANEL_URL"
 
-log "6/7 Tema OpenMU Classic e plugin OpenMU WP Connect"
+log "6/7 Temas, plugins e tradução"
 sudo mkdir -p "$INSTALL_DIR/src"
 fetch_repo() { # <url> <dir> <commit>
     if [[ ! -d "$2/.git" ]]; then sudo git init -q "$2"; fi
@@ -303,7 +309,75 @@ for item in plugins/openmu-wp-connect:openmu-wp-connect themes/openmu-classic:op
 done
 wp plugin activate openmu-wp-connect
 # The first activation of the theme creates the pages of the portal, in the language of the site.
-[[ "$(wp theme list --status=active --field=name)" == openmu-classic ]] || wp theme activate openmu-classic
+active_theme=$(wp theme list --status=active --field=name)
+[[ "$active_theme" == openmu-classic || "$active_theme" == openmu-season2 ]] || wp theme activate openmu-classic
+
+# Our part (deploy/site/wordpress of the fork): the child theme MU Season 2 Dark, the plugin OpenMU Season 2 with
+# the blocks of the portal, the Portuguese translations and the patch which keeps the VIP of the login.
+site_files="${SITE_FILES:-}"
+if [[ -z "$site_files" ]]; then
+    site_files="$INSTALL_DIR/src/openmu-season2-site"
+    if [[ -d "$site_files/.git" ]]; then
+        sudo git -C "$site_files" fetch -q --depth 1 --filter=blob:none origin "$SITE_REF"
+        sudo git -C "$site_files" reset -q --hard FETCH_HEAD
+    else
+        sudo git clone -q --depth 1 --filter=blob:none --sparse --branch "$SITE_REF" "$SITE_REPO" "$site_files"
+        sudo git -C "$site_files" sparse-checkout set deploy/site/wordpress
+    fi
+    site_files="$site_files/deploy/site/wordpress"
+fi
+sudo test -d "$site_files/themes/openmu-season2" || fail "não achei o tema MU Season 2 Dark em $site_files."
+sudo patch -s -p1 -d "$WEB_ROOT/wp-content/plugins/openmu-wp-connect" <"$site_files/patches/openmu-wp-connect-vip.patch" \
+    || fail "o ajuste do VIP não encaixou no plugin OpenMU WP Connect ($PLUGIN_REF)."
+for item in themes/openmu-season2 plugins/openmu-season2; do
+    target="$WEB_ROOT/wp-content/$item"
+    sudo rm -rf "$target.new"
+    sudo cp -r "$site_files/$item" "$target.new"
+    sudo rm -rf "$target"
+    sudo mv "$target.new" "$target"
+    sudo chown -R www-data: "$target"
+done
+if sudo test -d "$site_files/languages"; then
+    sudo mkdir -p "$WEB_ROOT/wp-content/languages"
+    sudo cp -r "$site_files/languages/." "$WEB_ROOT/wp-content/languages/"
+    sudo chown -R www-data: "$WEB_ROOT/wp-content/languages"
+fi
+wp plugin activate openmu-season2
+[[ "$(wp theme list --status=active --field=name)" == openmu-season2 ]] || wp theme activate openmu-season2
+# The pages which the theme created in English get Portuguese titles, and the Commands page our commands, as long as
+# nobody changed them; the Download page gets the link of the client (CLIENT_URL) while it still has the theme's text.
+for page in home:Home:Início news:News:Notícias events:Events:Eventos commands:Commands:Comandos account:Account:Conta; do
+    IFS=: read -r slug english portuguese <<<"$page"
+    id=$(wp post list --post_type=page --name="$slug" --field=ID)
+    [[ -n "$id" && "$(wp post get "$id" --field=post_title)" == "$english" ]] && wp post update "$id" --post_title="$portuguese"
+done
+id=$(wp post list --post_type=page --name=commands --field=ID)
+if [[ -n "$id" ]] && wp post get "$id" --field=post_content | grep -q "/battlesoccer"; then
+    # A copy WordPress (www-data) can read: the installation folder is only for root.
+    sudo cat "$site_files/content/commands.html" >/tmp/openmu-commands.html
+    wp post update "$id" /tmp/openmu-commands.html
+    rm -f /tmp/openmu-commands.html
+fi
+client_url="${CLIENT_URL:-$(setting CLIENT_URL)}"
+if [[ -n "$client_url" ]]; then
+    sudo sed -i '/^CLIENT_URL=/d' "$env_file"
+    echo "CLIENT_URL=$client_url" | sudo tee -a "$env_file" >/dev/null
+    id=$(wp post list --post_type=page --name=download --field=ID)
+    if [[ -n "$id" ]] && wp post get "$id" --field=post_content | grep -q "Launcher only\|Download the game"; then
+        escaped=${client_url//\\/\\\\}; escaped=${escaped//#/\\#}; escaped=${escaped//&/\\&}
+        sudo cat "$site_files/content/download.html" | sed "s#{{CLIENT_URL}}#$escaped#" >/tmp/openmu-download.html
+        wp post update "$id" /tmp/openmu-download.html
+        rm -f /tmp/openmu-download.html
+    fi
+fi
+# The pages of the VIP and Moedas buttons, once; their text is edited in WordPress afterwards.
+for page in "vip:VIP:<!-- wp:paragraph --><p>Conta VIP: mais experiência e mais drop para todos os personagens da conta.</p><!-- /wp:paragraph -->" \
+    "moedas:Moedas:<!-- wp:paragraph --><p>Em breve.</p><!-- /wp:paragraph -->"; do
+    slug=${page%%:*}; rest=${page#*:}; title=${rest%%:*}; content=${rest#*:}
+    if [[ -z "$(wp post list --post_type=page --name="$slug" --field=ID)" ]]; then
+        wp post create --post_type=page --post_status=publish --post_name="$slug" --post_title="$title" --post_content="$content" --menu_order=90
+    fi
+done
 
 if [[ "${KEEP_API_KEY:-1}" == 0 ]] || ! wp config has OPENMU_WP_CONNECT_API_KEY; then
     echo

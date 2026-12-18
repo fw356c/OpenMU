@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Account"
+msgstr "Conta"
+
+msgid "Logged in as %s"
+msgstr "Conectado como %s"
+
+msgid "%1$s, level %2$s"
+msgstr "%1$s, level %2$s"
+
+msgid "No characters yet: create one in the game."
+msgstr "Nenhum personagem ainda: crie um no jogo."
+
+msgid "My account"
+msgstr "Minha conta"
+
+msgid "Log out"
+msgstr "Sair"
+
+msgid "One account for the game and this site: log in to see your characters or change your password."
+msgstr "Uma conta só para o jogo e o site: entre para ver seus personagens ou trocar a senha."
+
+msgid "Log in"
+msgstr "Entrar"
+
+msgid "Register"
+msgstr "Registrar"
+
+msgid "Download the game"
+msgstr "Baixar o jogo"
+
+msgid "Create an account"
+msgstr "Criar conta"
+
+msgid "MU Online"
+msgstr "MU Online"
+
+msgctxt "system message prefix as in the game"
+msgid "[Notice]"
+msgstr "[Aviso]"
+
+msgid "Latest news"
+msgstr "Últimas notícias"
+
+msgid "player online"
+msgid_plural "players online"
+msgstr[0] "jogador online"
+msgstr[1] "jogador online"
+
+msgid "Online"
+msgstr "Online"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "server"
+msgstr "servidor"
+
+msgctxt "pattern category"
+msgid "MU Online"
+msgstr "MU Online"
+
+msgid "Home"
+msgstr "Início"
+
+msgid "News"
+msgstr "Notícias"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Ranking"
+msgstr "Ranking"
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Armory"
+msgstr "Armory"
+
+msgid "Mini games"
+msgstr "Mini games"
+
+msgid "Commands"
+msgstr "Comandos"
+
+msgid "Launcher only"
+msgstr "Só o launcher"
+
+msgid "Character"
+msgstr "Personagem"
+
+msgid "Chat"
+msgstr "Chat"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "Hotkeys"
+msgstr "Atalhos"
+
+msgid "Pick one. All of them connect to the same server."
+msgstr "Escolha um. Todos conectam no mesmo servidor."
+
+msgid "MU Online is a trademark of Webzen Inc.; the game graphics on this site belong to Webzen. This server runs on %s."
+msgstr "MU Online é uma marca da Webzen Inc.; as imagens do jogo neste site pertencem à Webzen. Este servidor roda o %s."
+
+msgid "Choose your class"
+msgstr "Escolha sua classe"
+
+msgid "Read more »"
+msgstr "Leia mais »"
+
+msgid "No news yet."
+msgstr "Nenhuma notícia ainda."
+
+msgid "All news"
+msgstr "Todas as notícias"
+
+msgid "Play now"
+msgstr "Jogar agora"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Search the news…"
+msgstr "Buscar nas notícias…"
+
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr "Página não encontrada"
+
+msgid "Page not found"
+msgstr "Página não encontrada"
+
+msgid "You cannot move to this place. The page may have been moved or removed."
+msgstr "Você não pode se mover para este lugar. A página pode ter sido movida ou removida."
+
+msgid "Back to the front page"
+msgstr "Voltar para o início"
+
+msgid "Nothing found here."
+msgstr "Nada encontrado aqui."
+
+msgid "Server"
+msgstr "Servidor"
+
+msgid "Version"
+msgstr "Versão"
+
+msgid "Experience"
+msgstr "Experiência"
+
+msgid "Item drop"
+msgstr "Drop"
+
+msgid "Max level"
+msgstr "Level máximo"
+
+msgid "Top players"
+msgstr "Top players"
+
+msgid "Full ranking »"
+msgstr "Ranking completo »"
+
+msgid "All events »"
+msgstr "Todos os eventos »"

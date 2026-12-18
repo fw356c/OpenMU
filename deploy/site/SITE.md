@@ -2,8 +2,17 @@
 
 O site roda numa VM separada da do servidor do jogo, na mesma conta e na mesma rede (VCN) da Oracle. Ele usa
 WordPress com o tema [OpenMU Classic](https://github.com/nolt/openmu-wp-classic-theme) e o plugin
-[OpenMU WP Connect](https://github.com/nolt/openmu-wp-connect): status, ranking, armory, eventos, mini games e
-login, cadastro e troca de senha com a conta do jogo. O site nunca acessa o banco do jogo; ele chama a API de site
+[OpenMU WP Connect](https://github.com/nolt/openmu-wp-connect) (status, ranking, armory, eventos, mini games e
+login, cadastro e troca de senha com a conta do jogo), e com a nossa parte em `wordpress/`:
+
+- **tema MU Season 2 Dark** (`wordpress/themes/openmu-season2`), filho do OpenMU Classic: portal escuro de três
+  colunas, com a contagem da inauguração no topo;
+- **plugin OpenMU Season 2** (`wordpress/plugins/openmu-season2`): Server info com as nossas rates e os totais,
+  ranking de guilds com as marcas, Castle Siege, staff, VIP da conta e os botões Download, Registrar, VIP e Moedas.
+  As rates, a data da inauguração e os links ficam em **Configurações > MU Season 2** no WordPress;
+- **tradução pt_BR** do tema e do plugin (`wordpress/i18n`, gerada com `build.py`), páginas em português e a
+  página de Comandos com os comandos do servidor;
+- um ajuste (`wordpress/patches`) que faz o login do site guardar o VIP da conta. O site nunca acessa o banco do jogo; ele chama a API de site
 do Admin Panel pela rede interna, com uma chave que só libera as funções do site.
 
 Cabe na VM grátis pequena da Oracle (VM.Standard.E2.1.Micro, 1 GB): `install-site.sh` usa nginx, PHP-FPM e
@@ -78,7 +87,9 @@ chegar nele. O `SITE_IP` fica guardado no `.env`: as próximas atualizações n�
 Admin Panel > **API keys** > **Create API key**:
 
 1. Application: `Site`; Role: **Web Manager**; Submit.
-2. Na janela "Website functions", marque tudo **menos "Grant cash shop coins"**; Submit.
+2. Na janela "Website functions", marque tudo **menos "Grant cash shop coins"**; Submit. "Server overview" é a
+   função dos quadros de guilds, Castle Siege, staff e totais: numa chave criada antes dela, edite a chave em
+   API keys > Change e marque essa função.
 3. A chave aparece uma vez só: copie. Não mande a chave em chat nem em print.
 
 ## 6. Instalar o site (na VM do site)
@@ -95,6 +106,9 @@ Se o HTTPS falhar (DNS ainda não atualizado, porta 80 fechada), o site fica em 
 novo, que ele pega o certificado e passa o site para HTTPS.
 
 ## Manutenção
+
+- **Link do cliente:** `CLIENT_URL=<link> bash ~/install-site.sh` coloca o link na página Download (uma vez; depois
+  o texto da página é editado no WordPress).
 
 - **Atualizar** WordPress, tema e plugin: `bash ~/install-site.sh` (sem variáveis; ele lembra as da primeira vez).
 - **Trocar a chave da API:** `KEEP_API_KEY=0 bash ~/install-site.sh`.
