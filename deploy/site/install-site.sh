@@ -13,8 +13,9 @@
 #   the same VCN and port 8080 (the game server opens it with SITE_IP, see deploy/season2/VPS.md).
 # Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), CLIENT_URL (the download link of the client, kept for later
 #   runs), THEME_REF and PLUGIN_REF (commits of the theme and the plugin), SITE_REF (branch of our part, season2),
-#   SITE_FILES (a local copy of deploy/site/wordpress instead), INSTALL_DIR (/opt/openmu-site), SKIP_TLS=1 (no
-#   certificate, plain HTTP).
+#   SITE_FILES (a local copy of deploy/site/wordpress instead), SKIN_ZIP (the zip of the owner's licensed site
+#   template "darks"; else the first ~/darks*.zip; kept for later runs; SKIN=0 removes the skin), INSTALL_DIR
+#   (/opt/openmu-site), SKIP_TLS=1 (no certificate, plain HTTP).
 #
 # The API key of the panel is asked on the terminal (it is not shown and doesn't land in the shell history) and kept
 # in wp-config.php. Running it again updates WordPress, the theme and the plugin and asks for the key only while
@@ -75,7 +76,7 @@ if (( mem_mb < 3500 )) && ! swapon --show | grep -q .; then
     grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
 fi
 packages=(nginx mariadb-server php-fpm php-mysql php-curl php-xml php-mbstring php-zip php-gd php-intl
-    certbot git curl ca-certificates cron patch)
+    certbot git curl ca-certificates cron patch unzip)
 missing=()
 for package in "${packages[@]}"; do dpkg -s "$package" >/dev/null 2>&1 || missing+=("$package"); done
 if ((${#missing[@]} > 0)); then
@@ -341,6 +342,30 @@ if sudo test -d "$site_files/languages"; then
     sudo mkdir -p "$WEB_ROOT/wp-content/languages"
     sudo cp -r "$site_files/languages/." "$WEB_ROOT/wp-content/languages/"
     sudo chown -R www-data: "$WEB_ROOT/wp-content/languages"
+fi
+# The skin: the images of the owner's licensed site template (darks), from its zip on this VM (SKIN_ZIP, else the
+# first ~/darks*.zip). They stay on this VM (a copy in $INSTALL_DIR) and never go into the repository.
+skin_zip="${SKIN_ZIP:-$(ls ~/darks*.zip 2>/dev/null | head -n 1 || true)}"
+if [[ -n "$skin_zip" && -f "$skin_zip" ]]; then
+    sudo cp "$skin_zip" "$INSTALL_DIR/skin.zip"
+fi
+skin_dir="$WEB_ROOT/wp-content/uploads/openmu-season2-skin"
+if [[ "${SKIN:-1}" == 0 ]]; then
+    sudo rm -rf "$skin_dir"
+    echo "Skin desligada."
+elif sudo test -f "$INSTALL_DIR/skin.zip"; then
+    skin_tmp=$(mktemp -d)
+    sudo unzip -q -o "$INSTALL_DIR/skin.zip" '*/assets/bb-images/*' '*/assets/images/full-class/*' -d "$skin_tmp"
+    sudo rm -rf "$skin_dir.new"
+    sudo mkdir -p "$skin_dir.new"
+    sudo find "$skin_tmp" -type d -path '*/assets/bb-images' -exec cp -r {} "$skin_dir.new/bb-images" \;
+    sudo find "$skin_tmp" -type d -path '*/assets/images/full-class' -exec cp -r {} "$skin_dir.new/full-class" \;
+    sudo rm -rf "$skin_tmp"
+    sudo test -d "$skin_dir.new/bb-images" || fail "o zip $INSTALL_DIR/skin.zip não tem assets/bb-images do tema."
+    sudo rm -rf "$skin_dir"
+    sudo mv "$skin_dir.new" "$skin_dir"
+    sudo chown -R www-data: "$skin_dir"
+    echo "Skin instalada (imagens do tema em $skin_dir)."
 fi
 wp plugin activate openmu-season2
 [[ "$(wp theme list --status=active --field=name)" == openmu-season2 ]] || wp theme activate openmu-season2

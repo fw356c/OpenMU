@@ -188,7 +188,7 @@ function openmu_season2_render_castle_siege(): string {
 	}
 	$owner = $overview['castleOwner'] ?? null;
 	if ( ! is_array( $owner ) ) {
-		return openmu_season2_box( 'Castle Siege', '<div class="s2-castle s2-castle--free">' . openmu_season2_guild_mark( null, 72 ) . '<p>O castelo ainda não tem dono.</p></div>', 's2-box--castle' );
+		return openmu_season2_box( 'Castle Siege', '<div class="s2-castle s2-castle--free">' . openmu_season2_guild_mark( null, 72 ) . '</div>' . openmu_season2_note( 'O castelo ainda não tem dono.' ), 's2-box--castle' );
 	}
 	$html  = '<div class="s2-castle">' . openmu_season2_guild_mark( $owner['logo'] ?? null, 72 ) . '</div>';
 	$html .= '<table class="s2-table s2-table--pairs"><tbody>'
@@ -286,6 +286,49 @@ function openmu_season2_render_shortcuts(): string {
 }
 
 /**
+ * Status badge of the header: the name of the site, online or offline and the players in the game.
+ */
+function openmu_season2_render_status_badge(): string {
+	$status  = openmu_season2_status();
+	$online  = is_array( $status ) && array_filter( (array) ( $status['servers'] ?? array() ), fn( $s ) => is_array( $s ) && ! empty( $s['isOnline'] ) );
+	$players = is_array( $status ) ? (int) ( $status['players'] ?? 0 ) : 0;
+	return '<div class="s2-badge ' . ( $online ? 'is-online' : 'is-offline' ) . '">'
+		. '<span class="s2-badge__name">' . esc_html( get_bloginfo( 'name' ) ) . '<i aria-hidden="true"></i></span>'
+		. '<span class="s2-badge__players">' . ( $online ? esc_html( sprintf( 'Online: %s', number_format_i18n( $players ) ) ) : 'Offline' ) . '</span></div>';
+}
+
+/**
+ * The "Jogar agora" button of the menu bar, to the Download page.
+ */
+function openmu_season2_render_play_button(): string {
+	return '<a class="s2-play" href="' . esc_url( home_url( '/download/' ) ) . '">Jogar agora</a>';
+}
+
+/**
+ * The classes of Season 2 with their art from the skin (uploads/openmu-season2-skin/full-class); nothing without it.
+ */
+function openmu_season2_render_classes(): string {
+	$uploads = wp_upload_dir( null, false );
+	$folder  = '/openmu-season2-skin/full-class/';
+	$classes = array(
+		'dw' => array( 'Dark Wizard', 'Magias de área e muito dano à distância.' ),
+		'dk' => array( 'Dark Knight', 'Força bruta, muita vida e golpes em área.' ),
+		'fe' => array( 'Elf', 'Arco, buffs de ataque e defesa e invocações.' ),
+		'mg' => array( 'Magic Gladiator', 'Espada e magia. Liberado com um personagem level 220 na conta.' ),
+		'dl' => array( 'Dark Lord', 'Comando, Dark Raven e Dark Horse. Liberado com um personagem level 250 na conta.' ),
+	);
+	$items = '';
+	foreach ( $classes as $code => $class ) {
+		if ( ! is_file( $uploads['basedir'] . $folder . $code . '.png' ) ) {
+			return '';
+		}
+		$items .= '<figure class="s2-class"><img src="' . esc_url( $uploads['baseurl'] . $folder . $code . '.png' ) . '" alt="' . esc_attr( $class[0] ) . '" loading="lazy">'
+			. '<figcaption><b>' . esc_html( $class[0] ) . '</b><span>' . esc_html( $class[1] ) . '</span></figcaption></figure>';
+	}
+	return openmu_season2_box( 'Classes', '<div class="s2-classes">' . $items . '</div>', 's2-box--classes' );
+}
+
+/**
  * Registers the blocks (rendered on the server; the theme places them in its templates and styles them) and the
  * countdown script.
  */
@@ -300,6 +343,9 @@ function openmu_season2_register(): void {
 		'vip'           => 'openmu_season2_render_vip',
 		'countdown'     => 'openmu_season2_render_countdown',
 		'shortcuts'     => 'openmu_season2_render_shortcuts',
+		'status-badge'  => 'openmu_season2_render_status_badge',
+		'play-button'   => 'openmu_season2_render_play_button',
+		'classes'       => 'openmu_season2_render_classes',
 	);
 	foreach ( $blocks as $name => $callback ) {
 		register_block_type(

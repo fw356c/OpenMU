@@ -135,7 +135,7 @@ body {
 .s2-mark--none { background: repeating-linear-gradient(45deg, #111a2c 0 4px, #0c1322 4px 8px); }
 .s2-castle { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 10px; }
 .s2-castle .s2-mark { box-shadow: 0 0 18px rgb(212 32 42 / 35%); }
-.s2-castle--free p { margin: 0; color: var(--s2-quiet); font-size: 0.82rem; }
+.s2-box--castle .s2-note { text-align: center; }
 
 /* ---- Server status line --------------------------------------------------------------------- */
 .s2-status { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 0.85rem; }
@@ -279,3 +279,63 @@ body {
 .s2-side .openmu-minigame-ranking form { display: none; }
 /* The events box shows the schedule of the first game server only; the others repeat it. */
 .s2-events .openmu-events__server ~ .openmu-events__server { display: none; }
+
+/* ---- Header: art, title, countdown and status, then the menu bar ---------------------------- */
+/* The parent's hero of the inner pages: the header has the art already. */
+.cls-hero { display: none !important; }
+.s2-header { position: relative; margin: 0 !important; }
+.s2-header__top {
+	background: linear-gradient(180deg, rgb(6 10 18 / 10%) 40%, rgb(6 10 18 / 95%)), url(../../../openmu-classic/assets/img/login-knight.webp) 62% 22% / cover no-repeat;
+}
+.s2-header__in { min-height: 300px; padding: 1.8rem 0 1.4rem; gap: 1.2rem; }
+.s2-header__title { margin: 0; font: 700 clamp(2rem, 5vw, 3.4rem)/1 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
+.s2-header__title a { color: #fff; text-decoration: none; }
+.s2-header__tagline { margin: 0.4rem 0 0; color: var(--s2-gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; text-shadow: 0 1px 4px #000; }
+.s2-header__side { display: grid; gap: 10px; justify-items: end; }
+.s2-header__side > * { margin: 0 !important; }
+
+.s2-menu { border-block: 1px solid var(--s2-edge); background: linear-gradient(180deg, #0f1729, #080d18); box-shadow: 0 6px 18px rgb(0 0 0 / 50%); }
+.s2-menu__in { min-height: 64px; gap: 1rem; }
+.s2-nav { flex: 1; }
+.s2-play {
+	flex-shrink: 0;
+	padding: 0.6em 1.4em;
+	border: 1px solid var(--s2-red);
+	border-radius: 3px;
+	background: linear-gradient(180deg, #8e0f19, #50070d);
+	color: #fff !important;
+	font: 700 0.8rem/1 var(--cls-head);
+	letter-spacing: 0.1em;
+	text-decoration: none;
+	text-transform: uppercase;
+	box-shadow: 0 0 14px rgb(212 32 42 / 40%);
+}
+.s2-play:hover { filter: brightness(1.15); }
+
+/* Status badge */
+.s2-badge {
+	display: grid;
+	min-width: 220px;
+	padding: 10px 16px;
+	border: 1px solid var(--s2-edge-hi);
+	border-radius: 4px;
+	background: rgb(8 13 24 / 85%);
+}
+.s2-badge__name { display: flex; align-items: center; gap: 8px; color: #fff; font: 700 0.85rem/1.2 var(--cls-head); letter-spacing: 0.08em; text-transform: uppercase; }
+.s2-badge__name i { width: 10px; height: 10px; border-radius: 50%; background: var(--s2-red); box-shadow: 0 0 8px var(--s2-red); }
+.s2-badge.is-online .s2-badge__name i { background: #3ee07a; box-shadow: 0 0 8px #3ee07a; }
+.s2-badge__players { color: var(--s2-quiet); font-size: 0.8rem; }
+
+/* Classes */
+.s2-classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 10px; }
+.s2-class { margin: 0; text-align: center; }
+.s2-class img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: contain; filter: drop-shadow(0 6px 10px #000); transition: transform 0.2s; }
+.s2-class:hover img { transform: translateY(-4px); }
+.s2-class figcaption b { display: block; margin-top: 6px; color: #fff; font: 700 0.75rem/1.2 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; }
+.s2-class figcaption span { display: block; margin-top: 3px; color: var(--s2-quiet); font-size: 0.7rem; line-height: 1.35; }
+.s2-main { display: grid; gap: 14px; align-content: start; }
+.s2-main > * { margin: 0 !important; }
+@media (max-width: 760px) {
+	.s2-header__in { justify-content: center; text-align: center; }
+	.s2-header__side { justify-items: center; }
+}

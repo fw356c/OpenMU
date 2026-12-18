@@ -1,0 +1,134 @@
+/* MU Season 2 Dark, skin: the images of the owner's licensed site template ("darks"), which install-site.sh puts in
+ * wp-content/uploads/openmu-season2-skin. They are not part of the repository; this file is only loaded when they
+ * are there (functions.php). The paths are relative to this file: themes/openmu-season2/assets/css. */
+
+body.s2-skin {
+	background:
+		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-top.jpg) center top no-repeat,
+		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-bottom.jpg) center bottom no-repeat,
+		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-repeat.jpg) center repeat-y,
+		#050a14;
+}
+
+/* ---- Header: the art of the background, the menu bar with its icons ------------------------- */
+.s2-skin .s2-header__top { background: none; }
+.s2-skin .s2-header__in { min-height: 360px; }
+.s2-skin .s2-menu {
+	border: 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/menu-bg.png) center top / 1918px 165px no-repeat;
+	box-shadow: none;
+}
+.s2-skin .s2-menu__in { min-height: 120px; align-items: flex-start; padding-top: 14px; }
+.s2-skin .s2-nav .wp-block-navigation__container { gap: 0 4px; }
+.s2-skin .s2-nav .wp-block-navigation-item,
+.s2-skin .s2-nav .wp-block-pages-list__item {
+	min-width: 92px;
+	padding-top: 58px;
+	background: center 0 / 52px 52px no-repeat;
+	text-align: center;
+}
+.s2-skin .s2-nav .wp-block-navigation-item__content,
+.s2-skin .s2-nav .wp-block-pages-list__item__link { padding: 4px 6px; color: #c6d3e2; font-size: 0.72rem; }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 1) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-1.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 2) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-2.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 3) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-3.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 4) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-4.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 5) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-5.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 6) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-6.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 7) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-7.png); }
+.s2-skin .s2-nav :is(.wp-block-navigation-item, .wp-block-pages-list__item):nth-child(8n + 8) { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-8.png); }
+.s2-skin .s2-play { margin-top: 18px; }
+
+/* Status badge: the round emblem with the bar. */
+.s2-skin .s2-badge {
+	width: 324px;
+	min-height: 115px;
+	padding: 36px 20px 30px 118px;
+	border: 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/server-block-bg.png) 0 0 / 324px 115px no-repeat;
+	box-sizing: border-box;
+}
+.s2-skin .s2-badge__name { color: #e9c77a; }
+
+/* ---- Boxes: the dark block with the title plate and the ornament ----------------------------- */
+.s2-skin .is-style-mu-window,
+.s2-skin .s2-box {
+	padding-bottom: 18px;
+	border: 0;
+	border-radius: 0;
+	outline: 1px solid rgb(198 228 245 / 7%);
+	background: #060b16 url(../../../../uploads/openmu-season2-skin/bb-images/sidebar-block-bg.png) center bottom no-repeat;
+	box-shadow: none;
+}
+.s2-skin .is-style-mu-window > .mu-window__title,
+.s2-skin .is-style-mu-window > :is(h2, h3, h4):first-child,
+.s2-skin .s2-box__title {
+	height: 62px;
+	margin: 0 0 16px;
+	padding: 0 58px 0 18px;
+	border: 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/sidebar-title-bg.jpg) center / cover no-repeat;
+	box-shadow: 0 7px 7px -2px rgb(0 0 0 / 40%);
+	color: #fff;
+	font-size: 0.82rem;
+	letter-spacing: 0.1em;
+	line-height: 62px;
+	text-align: center;
+	white-space: nowrap;
+	overflow: visible;
+}
+.s2-skin .is-style-mu-window > .mu-window__title::before,
+.s2-skin .is-style-mu-window > :is(h2, h3, h4):first-child::before,
+.s2-skin .s2-box__title::before {
+	inset: auto;
+	left: auto;
+	right: -10px;
+	top: -12px;
+	bottom: auto;
+	width: 64px;
+	height: 76px;
+	border-radius: 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/sidebar-title-img.png) no-repeat;
+	box-shadow: none;
+}
+.s2-skin .is-style-mu-window .is-style-mu-window { outline: 0; background: none; padding: 0; }
+
+/* ---- Shortcut banners: the sprites of the template (two buttons per picture) ----------------- */
+.s2-skin .s2-shortcuts { gap: 4px; }
+.s2-skin .s2-shortcut {
+	height: 113px;
+	padding: 36px 0 0 35px;
+	border: 0;
+	border-radius: 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/right-sidebar-buttons.png) 0 0 / 317px 239px no-repeat;
+	box-sizing: border-box;
+}
+.s2-skin .s2-shortcut::after { content: none; }
+.s2-skin .s2-shortcut b { font-size: 1.35rem; font-weight: 400; }
+.s2-skin .s2-shortcut--download { height: 125px; padding-top: 46px; }
+.s2-skin .s2-shortcut--register { background-position: 0 -125px; }
+.s2-skin .s2-shortcut--vip { height: 125px; padding-top: 46px; background-image: url(../../../../uploads/openmu-season2-skin/bb-images/right-sidebar-buttons3.png); }
+.s2-skin .s2-shortcut--coins { background-image: url(../../../../uploads/openmu-season2-skin/bb-images/right-sidebar-buttons3.png); background-position: 0 -125px; }
+
+/* ---- Castle Siege: the mark in the round frame ---------------------------------------------- */
+.s2-skin .s2-castle {
+	width: 153px;
+	height: 162px;
+	margin: 0 auto 6px;
+	padding: 0;
+	justify-content: center;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/siege.png) center / 153px 162px no-repeat;
+}
+.s2-skin .s2-castle .s2-mark { width: 74px; height: 74px; border: 0; border-radius: 50%; box-shadow: none; }
+
+/* ---- Portal: the widths of the template's columns -------------------------------------------- */
+.s2-skin .cls-portal--three.s2-portal { grid-template-columns: 290px minmax(0, 1fr) 317px; gap: 14px; }
+.s2-skin .s2-page { padding-top: 18px !important; }
+.s2-skin .s2-header__title { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+@media (max-width: 1100px) {
+	.s2-skin .cls-portal--three.s2-portal { grid-template-columns: 290px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+	.s2-skin .cls-portal--three.s2-portal { grid-template-columns: minmax(0, 1fr); }
+	.s2-skin .s2-menu { background-size: cover; }
+}
