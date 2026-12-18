@@ -292,7 +292,7 @@ wp config set OPENMU_WP_CONNECT_API_URL "$PANEL_URL"
 log "6/7 Temas, plugins e tradução"
 sudo mkdir -p "$INSTALL_DIR/src"
 fetch_repo() { # <url> <dir> <commit>
-    if [[ ! -d "$2/.git" ]]; then sudo git init -q "$2"; fi
+    sudo test -d "$2/.git" || sudo git init -q "$2"
     sudo git -C "$2" fetch -q --depth 1 "$1" "$3"
     sudo git -C "$2" checkout -q --force FETCH_HEAD
 }
@@ -317,7 +317,7 @@ active_theme=$(wp theme list --status=active --field=name)
 site_files="${SITE_FILES:-}"
 if [[ -z "$site_files" ]]; then
     site_files="$INSTALL_DIR/src/openmu-season2-site"
-    if [[ -d "$site_files/.git" ]]; then
+    if sudo test -d "$site_files/.git"; then
         sudo git -C "$site_files" fetch -q --depth 1 --filter=blob:none origin "$SITE_REF"
         sudo git -C "$site_files" reset -q --hard FETCH_HEAD
     else
@@ -327,7 +327,7 @@ if [[ -z "$site_files" ]]; then
     site_files="$site_files/deploy/site/wordpress"
 fi
 sudo test -d "$site_files/themes/openmu-season2" || fail "não achei o tema MU Season 2 Dark em $site_files."
-sudo patch -s -p1 -d "$WEB_ROOT/wp-content/plugins/openmu-wp-connect" <"$site_files/patches/openmu-wp-connect-vip.patch" \
+sudo patch -s -p1 -d "$WEB_ROOT/wp-content/plugins/openmu-wp-connect" -i "$site_files/patches/openmu-wp-connect-vip.patch" \
     || fail "o ajuste do VIP não encaixou no plugin OpenMU WP Connect ($PLUGIN_REF)."
 for item in themes/openmu-season2 plugins/openmu-season2; do
     target="$WEB_ROOT/wp-content/$item"
