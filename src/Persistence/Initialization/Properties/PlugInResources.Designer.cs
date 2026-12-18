@@ -754,6 +754,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 speed limits.
+        /// </summary>
+        public static string UpdateSeason2SpeedLimitsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2SpeedLimitsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update raises the maximum of the attack speed and the magic speed from 200 to 3300, so that agility keeps making characters faster..
+        /// </summary>
+        public static string UpdateSeason2SpeedLimitsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2SpeedLimitsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 warp levels.
         /// </summary>
         public static string UpdateSeason2WarpLevelsPlugIn_Name {

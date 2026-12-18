@@ -5,9 +5,11 @@
 namespace MUnique.OpenMU.Persistence.Initialization.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.PlugIns;
@@ -354,6 +356,19 @@ internal class Season2DataInitializationTest
         Assert.That(Level(3), Is.EqualTo(1), "Noria");
         Assert.That(Level(24), Is.EqualTo(100), "Valley of Loren");
         Assert.That(Level(26), Is.EqualTo(300), "Crywolf");
+    }
+
+    /// <summary>
+    /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
+    /// characters faster (a Dark Wizard's magic speed is agility / 10).
+    /// </summary>
+    [Test]
+    public void SpeedsGoUpTo3300()
+    {
+        float? Maximum(AttributeDefinition definition) => this._gameConfiguration.Attributes.Single(a => a == definition).MaximumValue;
+
+        Assert.That(Maximum(Stats.AttackSpeed), Is.EqualTo(3300), "Attack speed");
+        Assert.That(Maximum(Stats.MagicSpeed), Is.EqualTo(3300), "Magic speed");
     }
 
     /// <summary>
