@@ -339,3 +339,55 @@ body {
 	.s2-header__in { justify-content: center; text-align: center; }
 	.s2-header__side { justify-items: center; }
 }
+
+/* ---- Forms in the look of the site template: dark fields with a thin blue edge, small capital labels ---- */
+:is(input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"],
+	input[type="number"], input[type="tel"], input[type="date"], input:not([type]), textarea, select) {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 12px 15px;
+	border: 1px solid #28334c !important;
+	border-image: none !important;
+	border-radius: 5px;
+	background: #060b16 !important;
+	box-shadow: none !important;
+	color: #c6e4f5;
+	font-size: 0.85rem;
+}
+:is(input, textarea, select):focus { border-color: #425173 !important; outline: 0; }
+:is(input, textarea)::placeholder { color: rgb(255 255 255 / 50%); }
+:is(.openmu-account, .openmu-armory, .openmu-minigame-ranking__filter) label {
+	color: #517a91;
+	font-size: 0.7rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Account page: each form is a block like the template's "info-block-item". */
+.openmu-account__forms { gap: 18px; align-items: start; }
+.openmu-account__form {
+	display: block;
+	padding: 20px;
+	border: 1px solid #28334c;
+	border-radius: 5px;
+	background: #060b16;
+}
+.openmu-account__form > p,
+.openmu-account__form .openmu-account__field { margin: 0 0 14px; }
+.openmu-account__form label { display: block; margin-bottom: 8px; }
+.openmu-account__form small,
+.openmu-account__form .description,
+.openmu-account__form [id$="-help"] { display: block; margin-top: 6px; color: #517a91; font-size: 0.72rem; }
+.openmu-account__form button[type="submit"] { width: 100%; margin-top: 6px; }
+.openmu-account__title,
+.openmu-account section > h3 {
+	margin: 0 0 18px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #28334c;
+	color: #fff1bb;
+	font: 700 0.95rem/1.2 var(--cls-head);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	font-variant: normal;
+}
+.openmu-account__message { padding: 12px 16px; border: 1px solid #28334c; border-radius: 5px; background: rgb(6 11 22 / 70%); }
