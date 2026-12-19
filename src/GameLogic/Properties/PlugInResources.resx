@@ -2903,4 +2903,64 @@
   <data name="ReloadChatCommandPlugIn_Description" xml:space="preserve">
     <value>Reads the shops, drops or events (plugin configurations) again from the database without a restart, e.g. /reload lojas, /reload drops, /reload eventos or /reload tudo.</value>
   </data>
+  <data name="CustomJewelConfiguration_SuccessRatePercentage_Caption" xml:space="preserve">
+    <value>Success rate (%)</value>
+  </data>
+  <data name="CustomJewelConfiguration_MaximumItemLevel_Caption" xml:space="preserve">
+    <value>Maximum item level</value>
+  </data>
+  <data name="CustomJewelConfiguration_MaximumExcellentOptions_Caption" xml:space="preserve">
+    <value>Maximum excellent options</value>
+  </data>
+  <data name="CustomJewelConfiguration_OnWeapons_Caption" xml:space="preserve">
+    <value>On weapons and shields</value>
+  </data>
+  <data name="CustomJewelConfiguration_OnArmors_Caption" xml:space="preserve">
+    <value>On armors</value>
+  </data>
+  <data name="CustomJewelConfiguration_OnWings_Caption" xml:space="preserve">
+    <value>On wings</value>
+  </data>
+  <data name="JewelOfLevelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Level</value>
+  </data>
+  <data name="JewelOfLevelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Raises the level of an item by one, up to the configured maximum (+15).</value>
+  </data>
+  <data name="JewelOfSkillConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Skill</value>
+  </data>
+  <data name="JewelOfSkillConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Gives an item its skill, if it can have one.</value>
+  </data>
+  <data name="JewelOfLuckConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Luck</value>
+  </data>
+  <data name="JewelOfLuckConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Gives an item luck, if it can have it.</value>
+  </data>
+  <data name="JewelOfAdditionalConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Additional</value>
+  </data>
+  <data name="JewelOfAdditionalConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Raises the additional option of an item by one level, up to +28, or adds it.</value>
+  </data>
+  <data name="JewelOfExcellentConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Excellent</value>
+  </data>
+  <data name="JewelOfExcellentConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Gives an item one more excellent option, by chance, up to the configured maximum.</value>
+  </data>
+  <data name="JewelOfAncientConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Ancient</value>
+  </data>
+  <data name="JewelOfAncientConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Makes an item which isn't ancient yet a part of one of its ancient sets, with the bonus option of the set.</value>
+  </data>
+  <data name="JewelOfFullConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Full</value>
+  </data>
+  <data name="JewelOfFullConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Gives an item the maximum level (+15), its skill, luck, +28 and excellent options up to the maximum at once.</value>
+  </data>
 </root>

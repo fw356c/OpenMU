@@ -10499,5 +10499,185 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ReloadChatCommandPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success rate (%).
+        /// </summary>
+        public static string CustomJewelConfiguration_SuccessRatePercentage_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_SuccessRatePercentage_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum item level.
+        /// </summary>
+        public static string CustomJewelConfiguration_MaximumItemLevel_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_MaximumItemLevel_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum excellent options.
+        /// </summary>
+        public static string CustomJewelConfiguration_MaximumExcellentOptions_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_MaximumExcellentOptions_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On weapons and shields.
+        /// </summary>
+        public static string CustomJewelConfiguration_OnWeapons_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_OnWeapons_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On armors.
+        /// </summary>
+        public static string CustomJewelConfiguration_OnArmors_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_OnArmors_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On wings.
+        /// </summary>
+        public static string CustomJewelConfiguration_OnWings_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_OnWings_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Level.
+        /// </summary>
+        public static string JewelOfLevelConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfLevelConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raises the level of an item by one, up to the configured maximum (+15)..
+        /// </summary>
+        public static string JewelOfLevelConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfLevelConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Skill.
+        /// </summary>
+        public static string JewelOfSkillConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfSkillConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives an item its skill, if it can have one..
+        /// </summary>
+        public static string JewelOfSkillConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfSkillConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Luck.
+        /// </summary>
+        public static string JewelOfLuckConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfLuckConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives an item luck, if it can have it..
+        /// </summary>
+        public static string JewelOfLuckConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfLuckConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Additional.
+        /// </summary>
+        public static string JewelOfAdditionalConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfAdditionalConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raises the additional option of an item by one level, up to +28, or adds it..
+        /// </summary>
+        public static string JewelOfAdditionalConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfAdditionalConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Excellent.
+        /// </summary>
+        public static string JewelOfExcellentConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfExcellentConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives an item one more excellent option, by chance, up to the configured maximum..
+        /// </summary>
+        public static string JewelOfExcellentConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfExcellentConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Ancient.
+        /// </summary>
+        public static string JewelOfAncientConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfAncientConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes an item which isn't ancient yet a part of one of its ancient sets, with the bonus option of the set..
+        /// </summary>
+        public static string JewelOfAncientConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfAncientConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Full.
+        /// </summary>
+        public static string JewelOfFullConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfFullConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives an item the maximum level (+15), its skill, luck, +28 and excellent options up to the maximum at once..
+        /// </summary>
+        public static string JewelOfFullConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfFullConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

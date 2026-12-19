@@ -21,4 +21,64 @@
   <data name="MossMerchantSchedule_EndMessage" xml:space="preserve">
     <value>O Moss Merchant foi embora!</value>
   </data>
+  <data name="CustomJewelConfiguration_SuccessRatePercentage_Caption" xml:space="preserve">
+    <value>Chance de sucesso (%)</value>
+  </data>
+  <data name="CustomJewelConfiguration_MaximumItemLevel_Caption" xml:space="preserve">
+    <value>Level máximo do item</value>
+  </data>
+  <data name="CustomJewelConfiguration_MaximumExcellentOptions_Caption" xml:space="preserve">
+    <value>Máximo de opções excellent</value>
+  </data>
+  <data name="CustomJewelConfiguration_OnWeapons_Caption" xml:space="preserve">
+    <value>Em armas e escudos</value>
+  </data>
+  <data name="CustomJewelConfiguration_OnArmors_Caption" xml:space="preserve">
+    <value>Em armaduras</value>
+  </data>
+  <data name="CustomJewelConfiguration_OnWings_Caption" xml:space="preserve">
+    <value>Em asas</value>
+  </data>
+  <data name="JewelOfLevelConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Level</value>
+  </data>
+  <data name="JewelOfLevelConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Sobe o level do item em 1, até o máximo configurado (+15).</value>
+  </data>
+  <data name="JewelOfSkillConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Skill</value>
+  </data>
+  <data name="JewelOfSkillConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Dá o skill ao item, se ele puder ter.</value>
+  </data>
+  <data name="JewelOfLuckConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Luck</value>
+  </data>
+  <data name="JewelOfLuckConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Dá luck ao item, se ele puder ter.</value>
+  </data>
+  <data name="JewelOfAdditionalConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Additional</value>
+  </data>
+  <data name="JewelOfAdditionalConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Sobe a opção adicional do item em um nível, até +28, ou adiciona a opção.</value>
+  </data>
+  <data name="JewelOfExcellentConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Excellent</value>
+  </data>
+  <data name="JewelOfExcellentConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Dá mais uma opção excellent ao item, sorteada, até o máximo configurado.</value>
+  </data>
+  <data name="JewelOfAncientConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Ancient</value>
+  </data>
+  <data name="JewelOfAncientConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Transforma em ancient um item que ainda não é, num dos sets dele, com a opção bônus do set.</value>
+  </data>
+  <data name="JewelOfFullConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Full</value>
+  </data>
+  <data name="JewelOfFullConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Dá de uma vez ao item o level máximo (+15), o skill, a luck, +28 e as opções excellent até o máximo.</value>
+  </data>
 </root>

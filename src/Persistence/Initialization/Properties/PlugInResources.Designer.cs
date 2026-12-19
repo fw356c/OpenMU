@@ -754,6 +754,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Season 2 custom jewels.
+        /// </summary>
+        public static string AddSeason2CustomJewelsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddSeason2CustomJewelsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the jewels of level, skill, luck, additional, excellent, ancient and full and their prizes of the roulette..
+        /// </summary>
+        public static string AddSeason2CustomJewelsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddSeason2CustomJewelsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

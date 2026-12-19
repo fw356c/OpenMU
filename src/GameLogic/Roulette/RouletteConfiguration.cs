@@ -51,7 +51,7 @@ public class RouletteConfiguration
     public IList<RoulettePrize> Prizes { get; set; } = CreateDefaultPrizes();
 
     /// <summary>
-    /// Creates the default prizes, the jewels.
+    /// Creates the default prizes, the jewels and the custom jewels.
     /// </summary>
     /// <returns>The default prizes.</returns>
     public static IList<RoulettePrize> CreateDefaultPrizes() =>
@@ -65,6 +65,23 @@ public class RouletteConfiguration
         Create(14, 41, 5, RouletteRarity.Epic), // Gemstone
         Create(14, 42, 4, RouletteRarity.Epic), // Jewel of Harmony
         Create(14, 44, 2, RouletteRarity.Legendary), // Higher refine stone
+        .. CreateCustomJewelPrizes(),
+    ];
+
+    /// <summary>
+    /// Creates the prizes of the custom jewels of the Season 2 server (item group 14, numbers 180 to 186): the stronger
+    /// a jewel, the rarer it is.
+    /// </summary>
+    /// <returns>The prizes of the custom jewels.</returns>
+    public static IList<RoulettePrize> CreateCustomJewelPrizes() =>
+    [
+        Create(14, 180, 6, RouletteRarity.Rare), // Jewel of Level
+        Create(14, 181, 6, RouletteRarity.Rare), // Jewel of Skill
+        Create(14, 182, 6, RouletteRarity.Rare), // Jewel of Luck
+        Create(14, 183, 5, RouletteRarity.Rare), // Jewel of Additional
+        Create(14, 184, 3, RouletteRarity.Epic), // Jewel of Excellent
+        Create(14, 185, 2, RouletteRarity.Epic), // Jewel of Ancient
+        Create(14, 186, 1, RouletteRarity.Legendary), // Jewel of Full
     ];
 
     private static RoulettePrize Create(byte group, short number, int weight, RouletteRarity rarity) => new()

@@ -359,6 +359,41 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the custom jewels (group 14, numbers 180 to 186) exist and are prizes of the roulette.
+    /// </summary>
+    [Test]
+    public void CustomJewelsExistAndArePrizesOfTheRoulette()
+    {
+        var jewels = this._gameConfiguration.Items.Where(i => i.Group == 14 && i.Number is >= 180 and <= 186).OrderBy(i => i.Number).ToList();
+        Assert.That(jewels.Select(i => i.Name.ValueInNeutralLanguage), Is.EqualTo(new[] { "Jewel of Level", "Jewel of Skill", "Jewel of Luck", "Jewel of Additional", "Jewel of Excellent", "Jewel of Ancient", "Jewel of Full" }));
+
+        var roulette = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID)
+            .GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance);
+        Assert.That(roulette!.Prizes.Where(p => p.ItemGroup == 14 && p.ItemNumber is >= 180 and <= 186).Select(p => p.ItemNumber), Is.EquivalentTo(Enumerable.Range(180, 7)));
+    }
+
+    /// <summary>
+    /// Tests that the update adds the custom jewels to the prizes of a stored roulette configuration which lacks them,
+    /// and keeps the other prizes.
+    /// </summary>
+    [Test]
+    public void UpdateAddsCustomJewelsToStoredRoulettePrizes()
+    {
+        var plugInConfiguration = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID);
+        var configuration = plugInConfiguration.GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance)!;
+        var otherPrizes = configuration.Prizes.Count(p => p.ItemNumber is < 180 or > 186);
+        configuration.Prizes = configuration.Prizes.Where(p => p.ItemNumber is < 180 or > 186).ToList();
+        plugInConfiguration.SetConfiguration(configuration, PlainConfigurationReferenceHandler.Instance);
+
+        AddSeason2CustomJewelsPlugIn.AddRoulettePrizes(this._gameConfiguration);
+        AddSeason2CustomJewelsPlugIn.AddRoulettePrizes(this._gameConfiguration);
+
+        var updated = plugInConfiguration.GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance)!;
+        Assert.That(updated.Prizes.Count(p => p.ItemNumber is >= 180 and <= 186), Is.EqualTo(7), "Each jewel once.");
+        Assert.That(updated.Prizes.Count(p => p.ItemNumber is < 180 or > 186), Is.EqualTo(otherPrizes));
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>
