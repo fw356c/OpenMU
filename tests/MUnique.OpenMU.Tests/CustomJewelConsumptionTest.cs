@@ -63,7 +63,7 @@ public class CustomJewelConsumptionTest
     }
 
     /// <summary>
-    /// The jewel of additional gives the option its highest level (+28) at once; on +28 it does nothing and stays.
+    /// The jewel of additional gives the option its highest level (+16) at once; on +16 it does nothing and stays.
     /// </summary>
     [Test]
     public async ValueTask JewelOfAdditionalGivesTheHighestLevelAtOnceAsync()
@@ -152,7 +152,7 @@ public class CustomJewelConsumptionTest
     }
 
     /// <summary>
-    /// The jewel of full gives everything at once: +15, skill, luck, +28 and all excellent options.
+    /// The jewel of full gives everything at once: +15, skill, luck, +16 and all excellent options.
     /// </summary>
     [Test]
     public async ValueTask JewelOfFullGivesEverythingAsync()

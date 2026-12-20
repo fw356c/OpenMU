@@ -2943,7 +2943,7 @@
     <value>Jewel of Additional</value>
   </data>
   <data name="JewelOfAdditionalConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Gives an item the highest additional option (+28) at once, or raises its additional option to the highest level.</value>
+    <value>Gives an item the highest additional option (+16) at once, or raises its additional option to the highest level.</value>
   </data>
   <data name="JewelOfExcellentConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Excellent</value>
@@ -2967,6 +2967,6 @@
     <value>Jewel of Full</value>
   </data>
   <data name="JewelOfFullConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Gives an item the maximum level (+15), its skill, luck, +28 and excellent options up to the maximum at once.</value>
+    <value>Gives an item the maximum level (+15), its skill, luck, +16 and excellent options up to the maximum at once.</value>
   </data>
 </root>

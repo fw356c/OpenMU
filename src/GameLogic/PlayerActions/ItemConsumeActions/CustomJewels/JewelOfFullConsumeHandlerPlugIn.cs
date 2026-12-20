@@ -11,7 +11,7 @@ using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The Jewel of Full: gives an item everything at once: the configured maximum level (+15), its skill, luck, the highest additional option (+28) and excellent options up to the configured maximum.
+/// The Jewel of Full: gives an item everything at once: the configured maximum level (+15), its skill, luck, the highest additional option (+16) and excellent options up to the configured maximum.
 /// </summary>
 [Guid("A0C1E7B2-4D3F-4A8E-9B61-1C2D3E4F5A07")]
 [PlugIn]

@@ -10618,7 +10618,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Gives an item the highest additional option (+28) at once, or raises its additional option to the highest level..
+        ///   Looks up a localized string similar to Gives an item the highest additional option (+16) at once, or raises its additional option to the highest level..
         /// </summary>
         public static string JewelOfAdditionalConsumeHandlerPlugIn_Description {
             get {
@@ -10672,7 +10672,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Gives an item the maximum level (+15), its skill, luck, +28 and excellent options up to the maximum at once..
+        ///   Looks up a localized string similar to Gives an item the maximum level (+15), its skill, luck, +16 and excellent options up to the maximum at once..
         /// </summary>
         public static string JewelOfFullConsumeHandlerPlugIn_Description {
             get {

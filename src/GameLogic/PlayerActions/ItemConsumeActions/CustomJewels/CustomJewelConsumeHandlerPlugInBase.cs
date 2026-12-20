@@ -97,7 +97,7 @@ public abstract class CustomJewelConsumeHandlerPlugInBase : BaseConsumeHandlerPl
         => item.Definition!.PossibleItemOptions.SelectMany(o => o.PossibleOptions).FirstOrDefault(o => o.OptionType == ItemOptionTypes.Luck);
 
     /// <summary>
-    /// Gets the options of the additional damage, defense or recovery ("+4" to "+28") which the item can have.
+    /// Gets the options of the additional damage, defense or recovery ("+4" to "+16" in season 2) which the item can have.
     /// </summary>
     /// <param name="item">The item.</param>
     /// <returns>The options with levels.</returns>

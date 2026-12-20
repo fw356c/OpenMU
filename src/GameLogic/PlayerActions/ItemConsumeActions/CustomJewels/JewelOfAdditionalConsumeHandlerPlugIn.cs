@@ -10,7 +10,7 @@ using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The Jewel of Additional: gives an item the highest additional option (+28 damage, defense or recovery) at once, or raises its additional option to the highest level.
+/// The Jewel of Additional: gives an item the highest additional option (+16 damage, defense or recovery) at once, or raises its additional option to the highest level.
 /// </summary>
 [Guid("A0C1E7B2-4D3F-4A8E-9B61-1C2D3E4F5A04")]
 [PlugIn]
