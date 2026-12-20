@@ -110,6 +110,28 @@ public class CustomJewelConsumptionTest
     }
 
     /// <summary>
+    /// The jewel of additional gives a wing the recovery of health, when the wing can have it, at its highest level.
+    /// </summary>
+    [Test]
+    public async ValueTask JewelOfAdditionalGivesWingsHealthRecoveryAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.SelectedCharacter!.Attributes.Add(new StatAttribute(Stats.Level, 100));
+        var wing = new BasicModel.Item { Definition = CreateWing(), Durability = 200 };
+        await player.Inventory!.AddItemAsync(TargetSlot, wing).ConfigureAwait(false);
+
+        // The damage option comes first, so that a pick of the first or of a random option would often get it.
+        for (var round = 0; round < 10; round++)
+        {
+            wing.ItemOptions.Clear();
+            Assert.That(await ConsumeAsync(new JewelOfAdditionalConsumeHandlerPlugIn(), player, wing).ConfigureAwait(false), Is.True);
+            var option = wing.ItemOptions.Single(o => o.ItemOption?.OptionType == ItemOptionTypes.Option);
+            Assert.That(option.ItemOption!.PowerUpDefinition!.TargetAttribute, Is.EqualTo(Stats.HealthRecoveryMultiplier));
+            Assert.That(option.Level, Is.EqualTo(HighestOptionLevel));
+        }
+    }
+
+    /// <summary>
     /// The jewel of wing does nothing to an item which isn't a wing.
     /// </summary>
     [Test]
@@ -249,6 +271,24 @@ public class CustomJewelConsumptionTest
         }
 
         wing.PossibleItemOptions.Add(wingOptions);
+
+        var additional = new BasicModel.ItemOptionDefinition { MaximumOptionsPerItem = 1 };
+        foreach (var attribute in new[] { Stats.PhysicalBaseDmg, Stats.HealthRecoveryMultiplier })
+        {
+            var option = new BasicModel.IncreasableItemOption
+            {
+                OptionType = ItemOptionTypes.Option,
+                PowerUpDefinition = new BasicModel.PowerUpDefinition { TargetAttribute = attribute },
+            };
+            for (var level = 2; level <= HighestOptionLevel; level++)
+            {
+                option.LevelDependentOptions.Add(new BasicModel.ItemOptionOfLevel { Level = level });
+            }
+
+            additional.PossibleOptions.Add(option);
+        }
+
+        wing.PossibleItemOptions.Add(additional);
         return wing;
     }
 

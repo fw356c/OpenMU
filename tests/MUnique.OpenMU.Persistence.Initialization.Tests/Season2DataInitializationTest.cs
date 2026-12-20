@@ -406,6 +406,14 @@ internal class Season2DataInitializationTest
         var firstWings = new (byte, short)[] { (12, 0), (12, 1), (12, 2) };
         var secondAndThirdWingsAndCapes = new (byte, short)[] { (12, 3), (12, 4), (12, 5), (12, 6), (13, 30), (12, 36), (12, 37), (12, 38), (12, 39), (12, 40) };
         Assert.That(firstWings.Where(HasWingOptions), Is.Empty, "First wings");
+
+        // The jewels of additional and full find the recovery of health of wings by its attribute.
+        Assert.That(
+            new short[] { 3, 4, 5, 36, 37, 38, 39, 40 }.Where(n => !this._gameConfiguration.Items.Single(i => i.Group == 12 && i.Number == n)
+                .PossibleItemOptions.SelectMany(o => o.PossibleOptions)
+                .Any(o => o.OptionType == ItemOptionTypes.Option && o.PowerUpDefinition?.TargetAttribute == Stats.HealthRecoveryMultiplier)),
+            Is.Empty,
+            "Wings with the recovery of health");
         Assert.That(secondAndThirdWingsAndCapes.Where(w => !HasWingOptions(w)), Is.Empty, "Second and third wings, capes");
     }
 

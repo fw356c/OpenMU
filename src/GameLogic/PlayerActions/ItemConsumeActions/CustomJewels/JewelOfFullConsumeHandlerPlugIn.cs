@@ -43,7 +43,7 @@ public class JewelOfFullConsumeHandlerPlugIn : CustomJewelConsumeHandlerPlugInBa
             AddOption(item, luck, 0, context);
         }
 
-        RaiseAdditionalOption(item, true, context);
+        this.RaiseAdditionalOption(item, true, context);
         while (ExcellentOptionCountOf(item) < this.EffectiveConfiguration.MaximumExcellentOptions && AddRandomExcellentOption(item, context))
         {
             // One more excellent option per round, until the maximum or all options of the item.

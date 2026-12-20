@@ -39,6 +39,9 @@
   <data name="CustomJewelConfiguration_OnWings_Caption" xml:space="preserve">
     <value>Em asas</value>
   </data>
+  <data name="CustomJewelConfiguration_HealthRecoveryOnWings_Caption" xml:space="preserve">
+    <value>Sempre recuperação de HP como opção adicional das asas</value>
+  </data>
   <data name="JewelOfLevelConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Level</value>
   </data>

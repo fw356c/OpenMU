@@ -10555,6 +10555,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Always health recovery as additional option of wings.
+        /// </summary>
+        public static string CustomJewelConfiguration_HealthRecoveryOnWings_Caption {
+            get {
+                return ResourceManager.GetString("CustomJewelConfiguration_HealthRecoveryOnWings_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Jewel of Level.
         /// </summary>
         public static string JewelOfLevelConsumeHandlerPlugIn_Name {

@@ -2921,6 +2921,9 @@
   <data name="CustomJewelConfiguration_OnWings_Caption" xml:space="preserve">
     <value>On wings</value>
   </data>
+  <data name="CustomJewelConfiguration_HealthRecoveryOnWings_Caption" xml:space="preserve">
+    <value>Always health recovery as additional option of wings</value>
+  </data>
   <data name="JewelOfLevelConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Level</value>
   </data>

@@ -47,4 +47,11 @@ public class CustomJewelConfiguration
     /// </summary>
     [Display(Name = nameof(PlugInResources.CustomJewelConfiguration_OnWings_Caption), ResourceType = typeof(PlugInResources))]
     public bool OnWings { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the jewels of additional and full give a wing which has no additional
+    /// option yet always the recovery of health, if the wing can have it, instead of a random one of its options.
+    /// </summary>
+    [Display(Name = nameof(PlugInResources.CustomJewelConfiguration_HealthRecoveryOnWings_Caption), ResourceType = typeof(PlugInResources))]
+    public bool HealthRecoveryOnWings { get; set; } = true;
 }

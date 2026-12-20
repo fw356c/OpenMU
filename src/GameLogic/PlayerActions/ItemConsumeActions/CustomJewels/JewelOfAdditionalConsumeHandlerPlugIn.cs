@@ -24,5 +24,5 @@ public class JewelOfAdditionalConsumeHandlerPlugIn : CustomJewelConsumeHandlerPl
     protected internal override bool CanImprove(Item item) => CanRaiseAdditionalOption(item);
 
     /// <inheritdoc />
-    protected internal override void Improve(Item item, IContext context) => RaiseAdditionalOption(item, true, context);
+    protected internal override void Improve(Item item, IContext context) => this.RaiseAdditionalOption(item, true, context);
 }

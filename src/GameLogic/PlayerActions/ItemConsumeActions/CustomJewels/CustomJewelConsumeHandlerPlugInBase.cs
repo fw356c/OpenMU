@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions.CustomJewels;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
@@ -202,13 +203,15 @@ public abstract class CustomJewelConsumeHandlerPlugInBase : BaseConsumeHandlerPl
     }
 
     /// <summary>
-    /// Raises the additional option of the item by one level, or adds it with the first level.
+    /// Raises the additional option of the item by one level, or adds it with the first level. A wing gets the
+    /// recovery of health as new option, if it can have it and <see cref="CustomJewelConfiguration.HealthRecoveryOnWings"/>
+    /// is set; other items get a random one of their additional options.
     /// </summary>
     /// <param name="item">The item.</param>
     /// <param name="toHighestLevel">If set to <c>true</c>, the option gets its highest level at once.</param>
     /// <param name="context">The persistence context.</param>
     /// <returns><c>true</c>, if the option changed.</returns>
-    protected static bool RaiseAdditionalOption(Item item, bool toHighestLevel, IContext context)
+    protected bool RaiseAdditionalOption(Item item, bool toHighestLevel, IContext context)
     {
         if (item.ItemOptions.FirstOrDefault(o => o.ItemOption?.OptionType == ItemOptionTypes.Option) is { ItemOption: { } option } link)
         {
@@ -222,7 +225,11 @@ public abstract class CustomJewelConsumeHandlerPlugInBase : BaseConsumeHandlerPl
             return true;
         }
 
-        if (AdditionalOptionsOf(item).SelectRandom() is not { } newOption)
+        var newOptions = AdditionalOptionsOf(item);
+        var healthRecovery = item.IsWing() && this.EffectiveConfiguration.HealthRecoveryOnWings
+            ? newOptions.FirstOrDefault(IsHealthRecovery)
+            : null;
+        if ((healthRecovery ?? newOptions.SelectRandom()) is not { } newOption)
         {
             return false;
         }
@@ -257,6 +264,10 @@ public abstract class CustomJewelConsumeHandlerPlugInBase : BaseConsumeHandlerPl
         var definitionMaximum = item.Definition!.MaximumItemLevel;
         return definitionMaximum > 0 ? Math.Min(definitionMaximum, this.EffectiveConfiguration.MaximumItemLevel) : this.EffectiveConfiguration.MaximumItemLevel;
     }
+
+    private static bool IsHealthRecovery(IncreasableItemOption option)
+        => option.PowerUpDefinition?.TargetAttribute == Stats.HealthRecoveryMultiplier
+           || option.LevelDependentOptions.Any(o => o.PowerUpDefinition?.TargetAttribute == Stats.HealthRecoveryMultiplier);
 
     private bool IsTarget(Item item)
     {
