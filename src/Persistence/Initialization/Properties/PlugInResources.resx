@@ -338,6 +338,8 @@
   <data name="AddPortugueseAnnouncementsUpdatePlugIn_Description" xml:space="preserve"><value>This update adds the Portuguese texts to the announcements of the events in the plugin configurations.</value></data>
   <data name="AddSeason2CustomJewelsPlugIn_Name" xml:space="preserve"><value>Add Season 2 custom jewels</value></data>
   <data name="AddSeason2CustomJewelsPlugIn_Description" xml:space="preserve"><value>This update adds the jewels of level, skill, luck, additional, excellent, ancient and full and their prizes of the roulette.</value></data>
+  <data name="AddSeason2JewelOfWingPlugIn_Name" xml:space="preserve"><value>Add Season 2 Jewel of Wing</value></data>
+  <data name="AddSeason2JewelOfWingPlugIn_Description" xml:space="preserve"><value>This update adds the Jewel of Wing, which gives wings of the second and third level and capes their excellent wing options, and its prize of the roulette.</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Name" xml:space="preserve"><value>Update Season 2 speed limits</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Description" xml:space="preserve"><value>This update raises the maximum of the attack speed and the magic speed from 200 to 3300, so that agility keeps making characters faster.</value></data>
   <data name="UpdateSeason2WarpLevelsPlugIn_Name" xml:space="preserve"><value>Update Season 2 warp levels</value></data>

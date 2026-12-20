@@ -117,6 +117,16 @@ public abstract class CustomJewelConsumeHandlerPlugInBase : BaseConsumeHandlerPl
             .ToList();
 
     /// <summary>
+    /// Gets the excellent wing options (of wings of the second and third level and capes) which the item can have and doesn't have yet.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <returns>The missing wing options.</returns>
+    protected static IReadOnlyList<IncreasableItemOption> MissingWingOptionsOf(Item item)
+        => item.Definition!.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
+            .Where(o => o.OptionType == ItemOptionTypes.Wing && item.ItemOptions.All(link => !Equals(link.ItemOption, o)))
+            .ToList();
+
+    /// <summary>
     /// Gets the number of excellent options of the item.
     /// </summary>
     /// <param name="item">The item.</param>
@@ -166,6 +176,23 @@ public abstract class CustomJewelConsumeHandlerPlugInBase : BaseConsumeHandlerPl
     protected static bool AddRandomExcellentOption(Item item, IContext context)
     {
         if (MissingExcellentOptionsOf(item).SelectRandom() is not { } option)
+        {
+            return false;
+        }
+
+        AddOption(item, option, 0, context);
+        return true;
+    }
+
+    /// <summary>
+    /// Adds an excellent wing option, which the item doesn't have yet, by chance.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <param name="context">The persistence context.</param>
+    /// <returns><c>true</c>, if an option was added.</returns>
+    protected static bool AddRandomWingOption(Item item, IContext context)
+    {
+        if (MissingWingOptionsOf(item).SelectRandom() is not { } option)
         {
             return false;
         }

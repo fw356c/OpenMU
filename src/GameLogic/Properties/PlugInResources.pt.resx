@@ -61,7 +61,7 @@
     <value>Jewel of Additional</value>
   </data>
   <data name="JewelOfAdditionalConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Sobe a opção adicional do item em um nível, até +28, ou adiciona a opção.</value>
+    <value>Dá de uma vez ao item a opção adicional máxima (+28), ou sobe a opção que ele já tem até o máximo.</value>
   </data>
   <data name="JewelOfExcellentConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Excellent</value>
@@ -74,6 +74,12 @@
   </data>
   <data name="JewelOfAncientConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Transforma em ancient um item que ainda não é, num dos sets dele, com a opção bônus do set.</value>
+  </data>
+  <data name="JewelOfWingConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Wing</value>
+  </data>
+  <data name="JewelOfWingConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Dá a uma asa de 2º ou 3º nível ou a uma capa mais uma das opções excellent de asa dela.</value>
   </data>
   <data name="JewelOfFullConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Full</value>

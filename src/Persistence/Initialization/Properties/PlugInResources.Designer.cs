@@ -772,6 +772,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Season 2 Jewel of Wing.
+        /// </summary>
+        public static string AddSeason2JewelOfWingPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddSeason2JewelOfWingPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the Jewel of Wing, which gives wings of the second and third level and capes their excellent wing options, and its prize of the roulette..
+        /// </summary>
+        public static string AddSeason2JewelOfWingPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddSeason2JewelOfWingPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

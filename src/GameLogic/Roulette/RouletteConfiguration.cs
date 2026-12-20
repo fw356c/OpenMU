@@ -82,6 +82,7 @@ public class RouletteConfiguration
         Create(14, 184, 3, RouletteRarity.Epic), // Jewel of Excellent
         Create(14, 185, 2, RouletteRarity.Epic), // Jewel of Ancient
         Create(14, 186, 1, RouletteRarity.Legendary), // Jewel of Full
+        Create(14, 187, 2, RouletteRarity.Epic), // Jewel of Wing
     ];
 
     private static RoulettePrize Create(byte group, short number, int weight, RouletteRarity rarity) => new()

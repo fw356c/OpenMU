@@ -2943,7 +2943,7 @@
     <value>Jewel of Additional</value>
   </data>
   <data name="JewelOfAdditionalConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Raises the additional option of an item by one level, up to +28, or adds it.</value>
+    <value>Gives an item the highest additional option (+28) at once, or raises its additional option to the highest level.</value>
   </data>
   <data name="JewelOfExcellentConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Excellent</value>
@@ -2956,6 +2956,12 @@
   </data>
   <data name="JewelOfAncientConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Makes an item which isn't ancient yet a part of one of its ancient sets, with the bonus option of the set.</value>
+  </data>
+  <data name="JewelOfWingConsumeHandlerPlugIn_Name" xml:space="preserve">
+    <value>Jewel of Wing</value>
+  </data>
+  <data name="JewelOfWingConsumeHandlerPlugIn_Description" xml:space="preserve">
+    <value>Gives a wing of the second or third level or a cape one more of its excellent wing options.</value>
   </data>
   <data name="JewelOfFullConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Jewel of Full</value>

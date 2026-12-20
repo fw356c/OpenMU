@@ -359,17 +359,17 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that the custom jewels (group 14, numbers 180 to 186) exist and are prizes of the roulette.
+    /// Tests that the custom jewels (group 14, numbers 180 to 187) exist and are prizes of the roulette.
     /// </summary>
     [Test]
     public void CustomJewelsExistAndArePrizesOfTheRoulette()
     {
-        var jewels = this._gameConfiguration.Items.Where(i => i.Group == 14 && i.Number is >= 180 and <= 186).OrderBy(i => i.Number).ToList();
-        Assert.That(jewels.Select(i => i.Name.ValueInNeutralLanguage), Is.EqualTo(new[] { "Jewel of Level", "Jewel of Skill", "Jewel of Luck", "Jewel of Additional", "Jewel of Excellent", "Jewel of Ancient", "Jewel of Full" }));
+        var jewels = this._gameConfiguration.Items.Where(i => i.Group == 14 && i.Number is >= 180 and <= 187).OrderBy(i => i.Number).ToList();
+        Assert.That(jewels.Select(i => i.Name.ValueInNeutralLanguage), Is.EqualTo(new[] { "Jewel of Level", "Jewel of Skill", "Jewel of Luck", "Jewel of Additional", "Jewel of Excellent", "Jewel of Ancient", "Jewel of Full", "Jewel of Wing" }));
 
         var roulette = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID)
             .GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance);
-        Assert.That(roulette!.Prizes.Where(p => p.ItemGroup == 14 && p.ItemNumber is >= 180 and <= 186).Select(p => p.ItemNumber), Is.EquivalentTo(Enumerable.Range(180, 7)));
+        Assert.That(roulette!.Prizes.Where(p => p.ItemGroup == 14 && p.ItemNumber is >= 180 and <= 187).Select(p => p.ItemNumber), Is.EquivalentTo(Enumerable.Range(180, 8)));
     }
 
     /// <summary>
@@ -381,16 +381,32 @@ internal class Season2DataInitializationTest
     {
         var plugInConfiguration = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID);
         var configuration = plugInConfiguration.GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance)!;
-        var otherPrizes = configuration.Prizes.Count(p => p.ItemNumber is < 180 or > 186);
-        configuration.Prizes = configuration.Prizes.Where(p => p.ItemNumber is < 180 or > 186).ToList();
+        var otherPrizes = configuration.Prizes.Count(p => p.ItemNumber is < 180 or > 187);
+        configuration.Prizes = configuration.Prizes.Where(p => p.ItemNumber is < 180 or > 187).ToList();
         plugInConfiguration.SetConfiguration(configuration, PlainConfigurationReferenceHandler.Instance);
 
         AddSeason2CustomJewelsPlugIn.AddRoulettePrizes(this._gameConfiguration);
         AddSeason2CustomJewelsPlugIn.AddRoulettePrizes(this._gameConfiguration);
 
         var updated = plugInConfiguration.GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance)!;
-        Assert.That(updated.Prizes.Count(p => p.ItemNumber is >= 180 and <= 186), Is.EqualTo(7), "Each jewel once.");
-        Assert.That(updated.Prizes.Count(p => p.ItemNumber is < 180 or > 186), Is.EqualTo(otherPrizes));
+        Assert.That(updated.Prizes.Count(p => p.ItemNumber is >= 180 and <= 187), Is.EqualTo(8), "Each jewel once.");
+        Assert.That(updated.Prizes.Count(p => p.ItemNumber is < 180 or > 187), Is.EqualTo(otherPrizes));
+    }
+
+    /// <summary>
+    /// Tests that the wings of the second and third level and the capes have the wing options which the Jewel of Wing
+    /// gives, and the wings of the first level don't.
+    /// </summary>
+    [Test]
+    public void SecondAndThirdWingsAndCapesHaveWingOptions()
+    {
+        bool HasWingOptions((byte Group, short Number) wing) => this._gameConfiguration.Items.Single(i => i.Group == wing.Group && i.Number == wing.Number)
+            .PossibleItemOptions.SelectMany(o => o.PossibleOptions).Any(o => o.OptionType == ItemOptionTypes.Wing);
+
+        var firstWings = new (byte, short)[] { (12, 0), (12, 1), (12, 2) };
+        var secondAndThirdWingsAndCapes = new (byte, short)[] { (12, 3), (12, 4), (12, 5), (12, 6), (13, 30), (12, 36), (12, 37), (12, 38), (12, 39), (12, 40) };
+        Assert.That(firstWings.Where(HasWingOptions), Is.Empty, "First wings");
+        Assert.That(secondAndThirdWingsAndCapes.Where(w => !HasWingOptions(w)), Is.Empty, "Second and third wings, capes");
     }
 
     /// <summary>

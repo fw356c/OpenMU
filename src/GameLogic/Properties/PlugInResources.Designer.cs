@@ -10618,7 +10618,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Raises the additional option of an item by one level, up to +28, or adds it..
+        ///   Looks up a localized string similar to Gives an item the highest additional option (+28) at once, or raises its additional option to the highest level..
         /// </summary>
         public static string JewelOfAdditionalConsumeHandlerPlugIn_Description {
             get {
@@ -10677,6 +10677,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string JewelOfFullConsumeHandlerPlugIn_Description {
             get {
                 return ResourceManager.GetString("JewelOfFullConsumeHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jewel of Wing.
+        /// </summary>
+        public static string JewelOfWingConsumeHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("JewelOfWingConsumeHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gives a wing of the second or third level or a cape one more of its excellent wing options..
+        /// </summary>
+        public static string JewelOfWingConsumeHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("JewelOfWingConsumeHandlerPlugIn_Description", resourceCulture);
             }
         }
     }

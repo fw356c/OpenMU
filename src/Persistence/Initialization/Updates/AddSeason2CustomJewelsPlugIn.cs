@@ -12,8 +12,8 @@ using MUnique.OpenMU.GameLogic.Roulette;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// Adds the custom jewels to a Season 2 database: the items (group 14, numbers 180 to 186) of the jewels of level,
-/// skill, luck, additional, excellent, ancient and full, which the consume handlers in
+/// Adds the custom jewels to a Season 2 database: the items (group 14, numbers 180 to 187) of the jewels of level,
+/// skill, luck, additional, excellent, ancient, full and wing, which the consume handlers in
 /// <see cref="CustomJewelConsumeHandlerPlugInBase"/> apply to items, and their prizes of the roulette. Items and
 /// prizes which exist already stay as they are.
 /// </summary>
@@ -44,6 +44,7 @@ public class AddSeason2CustomJewelsPlugIn : UpdatePlugInBase
         "Jewel of Excellent",
         "Jewel of Ancient",
         "Jewel of Full",
+        "Jewel of Wing",
     ];
 
     /// <inheritdoc />

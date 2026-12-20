@@ -28,6 +28,8 @@ public class CustomJewelConsumptionTest
 
     private const int ExcellentOptionCount = 6;
 
+    private const int WingOptionCount = 3;
+
     /// <summary>
     /// The jewel of level raises the level by one, up to +15; on a +15 item it does nothing and stays.
     /// </summary>
@@ -61,20 +63,62 @@ public class CustomJewelConsumptionTest
     }
 
     /// <summary>
-    /// The jewel of additional adds the option with its first level and raises it up to the highest (+28).
+    /// The jewel of additional gives the option its highest level (+28) at once; on +28 it does nothing and stays.
     /// </summary>
     [Test]
-    public async ValueTask JewelOfAdditionalRaisesUpTo28Async()
+    public async ValueTask JewelOfAdditionalGivesTheHighestLevelAtOnceAsync()
     {
         var (player, item) = await CreatePlayerWithItemAsync().ConfigureAwait(false);
 
-        for (var level = 1; level <= HighestOptionLevel; level++)
+        Assert.That(await ConsumeAsync(new JewelOfAdditionalConsumeHandlerPlugIn(), player, item).ConfigureAwait(false), Is.True);
+        Assert.That(item.ItemOptions.Single(o => o.ItemOption?.OptionType == ItemOptionTypes.Option).Level, Is.EqualTo(HighestOptionLevel));
+        Assert.That(await ConsumeAsync(new JewelOfAdditionalConsumeHandlerPlugIn(), player, item).ConfigureAwait(false), Is.False);
+    }
+
+    /// <summary>
+    /// The jewel of additional raises an option which the item has already to the highest level.
+    /// </summary>
+    [Test]
+    public async ValueTask JewelOfAdditionalRaisesAnExistingOptionToTheHighestLevelAsync()
+    {
+        var (player, item) = await CreatePlayerWithItemAsync().ConfigureAwait(false);
+        var option = item.Definition!.PossibleItemOptions.SelectMany(o => o.PossibleOptions).Single(o => o.OptionType == ItemOptionTypes.Option);
+        item.ItemOptions.Add(new BasicModel.ItemOptionLink { ItemOption = option, Level = 2 });
+
+        Assert.That(await ConsumeAsync(new JewelOfAdditionalConsumeHandlerPlugIn(), player, item).ConfigureAwait(false), Is.True);
+        Assert.That(item.ItemOptions.Single(o => o.ItemOption?.OptionType == ItemOptionTypes.Option).Level, Is.EqualTo(HighestOptionLevel));
+    }
+
+    /// <summary>
+    /// The jewel of wing adds one different wing option per jewel to a wing, until the wing has all of them.
+    /// </summary>
+    [Test]
+    public async ValueTask JewelOfWingAddsWingOptionsUntilAllAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.SelectedCharacter!.Attributes.Add(new StatAttribute(Stats.Level, 100));
+        var wing = new BasicModel.Item { Definition = CreateWing(), Durability = 200 };
+        await player.Inventory!.AddItemAsync(TargetSlot, wing).ConfigureAwait(false);
+
+        for (var count = 1; count <= WingOptionCount; count++)
         {
-            Assert.That(await ConsumeAsync(new JewelOfAdditionalConsumeHandlerPlugIn(), player, item).ConfigureAwait(false), Is.True);
-            Assert.That(item.ItemOptions.Single(o => o.ItemOption?.OptionType == ItemOptionTypes.Option).Level, Is.EqualTo(level));
+            Assert.That(await ConsumeAsync(new JewelOfWingConsumeHandlerPlugIn(), player, wing).ConfigureAwait(false), Is.True);
+            Assert.That(wing.ItemOptions.Where(o => o.ItemOption?.OptionType == ItemOptionTypes.Wing).Select(o => o.ItemOption!.Number).Distinct().Count(), Is.EqualTo(count));
         }
 
-        Assert.That(await ConsumeAsync(new JewelOfAdditionalConsumeHandlerPlugIn(), player, item).ConfigureAwait(false), Is.False);
+        Assert.That(await ConsumeAsync(new JewelOfWingConsumeHandlerPlugIn(), player, wing).ConfigureAwait(false), Is.False);
+    }
+
+    /// <summary>
+    /// The jewel of wing does nothing to an item which isn't a wing.
+    /// </summary>
+    [Test]
+    public async ValueTask JewelOfWingDoesNothingToOtherItemsAsync()
+    {
+        var (player, item) = await CreatePlayerWithItemAsync().ConfigureAwait(false);
+
+        Assert.That(await ConsumeAsync(new JewelOfWingConsumeHandlerPlugIn(), player, item).ConfigureAwait(false), Is.False);
+        Assert.That(item.ItemOptions, Is.Empty);
     }
 
     /// <summary>
@@ -188,6 +232,24 @@ public class CustomJewelConsumptionTest
         var item = new BasicModel.Item { Definition = CreateSword(player), Durability = 20 };
         await player.Inventory!.AddItemAsync(TargetSlot, item).ConfigureAwait(false);
         return (player, item);
+    }
+
+    private static ItemDefinition CreateWing()
+    {
+        var wing = new BasicModel.ItemDefinition { Group = 12, Number = 4, Width = 5, Height = 3, MaximumItemLevel = 15, Durability = 200 };
+        var slot = new BasicModel.ItemSlotType();
+        slot.ItemSlots.Add(InventoryConstants.WingsSlot);
+        wing.ItemSlot = slot;
+        wing.QualifiedCharacters.Add(new BasicModel.CharacterClass { Number = 0 });
+
+        var wingOptions = new BasicModel.ItemOptionDefinition { MaximumOptionsPerItem = 1 };
+        for (var number = 1; number <= WingOptionCount; number++)
+        {
+            wingOptions.PossibleOptions.Add(new BasicModel.IncreasableItemOption { OptionType = ItemOptionTypes.Wing, Number = number });
+        }
+
+        wing.PossibleItemOptions.Add(wingOptions);
+        return wing;
     }
 
     private static ItemDefinition CreateSword(Player player)
