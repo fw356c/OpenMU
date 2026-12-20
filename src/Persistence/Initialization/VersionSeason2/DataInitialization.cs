@@ -248,8 +248,11 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         SetTimetable(gameConfiguration, typeof(GoldenInvasionPlugIn), everyFourHours.Select(h => new TimeOnly(h, 25)));
         SetTimetable(gameConfiguration, typeof(WhiteWizardInvasionPlugIn), everyFourHours.Select(h => new TimeOnly(h, 50)));
 
-        // The custom jewels of level, skill, luck, additional, excellent, ancient and full (prizes of the roulette).
+        // The custom jewels of level, skill, luck, additional, excellent, ancient, full and wing (prizes of the roulette).
         AddSeason2CustomJewelsPlugIn.AddJewelItems(context, gameConfiguration);
+
+        // The chaos machine makes and takes no wings of the summoner and the rage fighter, which season 2 doesn't have.
+        await UpdateSeason2WingMixesPlugIn.RemoveNonSeason2WingsAsync(context, gameConfiguration).ConfigureAwait(false);
 
         // Agility keeps making characters faster, like on the servers of the former main.
         UpdateSeason2SpeedLimitsPlugIn.RaiseSpeedLimits(gameConfiguration);

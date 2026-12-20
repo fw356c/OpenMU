@@ -790,6 +790,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 wing mixes.
+        /// </summary>
+        public static string UpdateSeason2WingMixesPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2WingMixesPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update removes the wings of the summoner and the capes of the rage fighter, classes which season 2 doesn&apos;t have, from the mixes of the chaos machine..
+        /// </summary>
+        public static string UpdateSeason2WingMixesPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2WingMixesPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

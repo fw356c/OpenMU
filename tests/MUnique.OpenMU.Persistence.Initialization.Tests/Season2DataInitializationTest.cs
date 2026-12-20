@@ -410,6 +410,23 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the chaos machine makes and takes no wings of the summoner and the rage fighter, which season 2
+    /// doesn't have, but still makes the second and third wings of the other classes and the Cape of Lord.
+    /// </summary>
+    [Test]
+    public void ChaosMachineMakesNoWingsOfClassesWhichSeason2DoesntHave()
+    {
+        var settings = this._gameConfiguration.Monsters.SelectMany(m => m.ItemCraftings).Select(c => c.SimpleCraftingSettings).OfType<DataModel.Configuration.ItemCrafting.SimpleCraftingSettings>().ToList();
+        var results = settings.SelectMany(s => s.ResultItems).Select(r => r.ItemDefinition).OfType<ItemDefinition>().ToList();
+        var ingredients = settings.SelectMany(s => s.RequiredItems).SelectMany(r => r.PossibleItems).ToList();
+        var nonSeason2Wings = new short[] { 41, 42, 43, 49, 50 };
+
+        Assert.That(results.Concat(ingredients).Where(i => i.Group == 12 && nonSeason2Wings.Contains(i.Number)), Is.Empty);
+        Assert.That(results.Where(i => i.Group == 12).Select(i => (int)i.Number), Is.SupersetOf(new[] { 0, 1, 2, 3, 4, 5, 6, 36, 37, 38, 39, 40 }));
+        Assert.That(results.Any(i => i.Group == 13 && i.Number == 30), Is.True, "Cape of Lord");
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>
