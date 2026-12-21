@@ -10706,5 +10706,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("JewelOfWingConsumeHandlerPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damage rates.
+        /// </summary>
+        public static string DamageRatesPlugIn_Name {
+            get {
+                return ResourceManager.GetString("DamageRatesPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The rates of the final damage of players against players and monsters, in general, per class and per class against each class, and of the reflected damage..
+        /// </summary>
+        public static string DamageRatesPlugIn_Description {
+            get {
+                return ResourceManager.GetString("DamageRatesPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

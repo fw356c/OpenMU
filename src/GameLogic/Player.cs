@@ -1925,6 +1925,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         void ReflectDamage(int reflectedDamage, IAttackable attackable)
         {
+            if (this.GameContext.FeaturePlugIns.GetPlugIn<DamageRates.DamageRatesPlugIn>()?.Configuration is { } damageRates)
+            {
+                var rate = attackable is Player ? damageRates.ReflectPvpRate : damageRates.ReflectPvmRate;
+                reflectedDamage = (int)(reflectedDamage * (long)rate / 100);
+            }
+
             if (reflectedDamage <= 0)
             {
                 return;

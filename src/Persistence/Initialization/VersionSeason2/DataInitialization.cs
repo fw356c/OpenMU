@@ -257,6 +257,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // Agility keeps making characters faster, like on the servers of the former main.
         UpdateSeason2SpeedLimitsPlugIn.RaiseSpeedLimits(gameConfiguration);
 
+        // The combat formulas of the MuAegis server, for characters with up to 32767 points in each stat.
+        UpdateSeason2CombatFormulasPlugIn.ApplyFormulas(context, gameConfiguration);
+
         // The warp list (the move window and /move) only lists the maps of season 2.
         foreach (var warp in gameConfiguration.WarpList.Where(w => w.Gate?.Map?.IsActive == false).ToList())
         {

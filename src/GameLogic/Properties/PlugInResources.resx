@@ -2972,4 +2972,10 @@
   <data name="JewelOfFullConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Gives an item the maximum level (+15), its skill, luck, +16 and excellent options up to the maximum at once.</value>
   </data>
+  <data name="DamageRatesPlugIn_Name" xml:space="preserve">
+    <value>Damage rates</value>
+  </data>
+  <data name="DamageRatesPlugIn_Description" xml:space="preserve">
+    <value>The rates of the final damage of players against players and monsters, in general, per class and per class against each class, and of the reflected damage.</value>
+  </data>
 </root>

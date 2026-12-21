@@ -435,6 +435,32 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests the combat formulas of the MuAegis server: the skill multiplier up to 500%, the defense of the classes, the soul
+    /// barrier up to 40% and the swell life as a multiplier of the maximum health up to 1.5.
+    /// </summary>
+    [Test]
+    public void CombatFormulasAreThoseOfMuAegis()
+    {
+        float Operand(int classNumber, AttributeDefinition target, AttributeDefinition input) => this._gameConfiguration.CharacterClasses
+            .Single(c => c.Number == classNumber).AttributeCombinations.First(r => r.TargetAttribute == target && r.InputAttribute == input).InputOperand;
+
+        Assert.That(this._gameConfiguration.Attributes.Single(a => a == Stats.SkillMultiplier).MaximumValue, Is.EqualTo(5f));
+        Assert.That(Operand(4, Stats.SkillMultiplier, Stats.TotalEnergy), Is.EqualTo(1f / 1500));
+        Assert.That(Operand(0, Stats.DefenseBase, Stats.TotalAgility), Is.EqualTo(1f / 5));
+        Assert.That(Operand(6, Stats.DefenseBase, Stats.TotalAgility), Is.EqualTo(1f / 5));
+        Assert.That(Operand(8, Stats.DefenseBase, Stats.TotalAgility), Is.EqualTo(1f / 7));
+        Assert.That(Operand(12, Stats.DefenseBase, Stats.TotalAgility), Is.EqualTo(1f / 4));
+        Assert.That(Operand(16, Stats.DefenseBase, Stats.TotalAgility), Is.EqualTo(1f / 6));
+        Assert.That(Operand(10, Stats.AttackSpeed, Stats.TotalAgility), Is.EqualTo(1f / 35));
+
+        var soulBarrier = this._gameConfiguration.MagicEffects.Single(e => e.Number == 4).PowerUpDefinitions.Single(p => p.TargetAttribute == Stats.SoulBarrierReceiveDecrement);
+        Assert.That(soulBarrier.Boost!.MaximumValue, Is.EqualTo(0.4f));
+        var swellLife = this._gameConfiguration.MagicEffects.Single(e => e.Number == 130).PowerUpDefinitions.Single();
+        Assert.That(swellLife.TargetAttribute, Is.EqualTo(Stats.MaximumHealth));
+        Assert.That(swellLife.Boost!.MaximumValue, Is.EqualTo(1.5f));
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>

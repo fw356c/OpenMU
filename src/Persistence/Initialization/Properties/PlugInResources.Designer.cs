@@ -808,6 +808,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 combat formulas.
+        /// </summary>
+        public static string UpdateSeason2CombatFormulasPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2CombatFormulasPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update gives the classes the combat formulas of the MuAegis server for characters with up to 32767 points in each stat: skill damage of the dark knight and the dark lord up to 500%, defense, defense rate, attack rates, speeds, soul barrier and swell life..
+        /// </summary>
+        public static string UpdateSeason2CombatFormulasPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2CombatFormulasPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

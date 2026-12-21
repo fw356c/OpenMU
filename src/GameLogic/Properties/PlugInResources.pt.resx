@@ -90,4 +90,10 @@
   <data name="JewelOfFullConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Dá de uma vez ao item o level máximo (+15), o skill, a luck, +16 e as opções excellent até o máximo.</value>
   </data>
+  <data name="DamageRatesPlugIn_Name" xml:space="preserve">
+    <value>Taxas de dano</value>
+  </data>
+  <data name="DamageRatesPlugIn_Description" xml:space="preserve">
+    <value>As taxas do dano final dos jogadores contra jogadores e monstros, no geral, por classe e por classe contra cada classe, e do dano refletido.</value>
+  </data>
 </root>

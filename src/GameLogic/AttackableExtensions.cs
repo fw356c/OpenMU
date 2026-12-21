@@ -330,6 +330,17 @@ public static class AttackableExtensions
             }
         }
 
+        // The rates of the class of the player; the pets (the raven of the dark lord) keep their damage.
+        if (dmg > 0 && attacker is Player && attackerPlayer?.SelectedCharacter?.CharacterClass is { } attackerClass
+            && attackerPlayer.GameContext.FeaturePlugIns.GetPlugIn<DamageRates.DamageRatesPlugIn>()?.Configuration is { } damageRates)
+        {
+            int? defenderClass = defender is Player defenderPlayer ? defenderPlayer.SelectedCharacter?.CharacterClass?.Number : null;
+            if (!isPvp || defenderClass is not null)
+            {
+                dmg = damageRates.Apply(dmg, attackerClass.Number, defenderClass);
+            }
+        }
+
         return defender.GetHitInfo((uint)dmg, attributes, attacker, (uint)manaToll, skill, (uint)petDamage);
     }
 
@@ -389,7 +400,17 @@ public static class AttackableExtensions
 
         var duration = target is Player ? skillEntry.PowerUpDurationPvp! : skillEntry.PowerUpDuration!;
         var powerUps = target is Player ? skillEntry.PowerUpsPvp! : skillEntry.PowerUps!;
-        await target.ApplyMagicEffectAsync(attacker, skillEntry.Skill!.MagicEffectDef!, duration, hitInfo, powerUps).ConfigureAwait(false);
+        var effectDefinition = skillEntry.Skill!.MagicEffectDef!;
+        if (target is Player { SelectedCharacter.CharacterClass: { } targetClass } targetPlayer
+            && targetPlayer.GameContext.FeaturePlugIns.GetPlugIn<DamageRates.DamageRatesPlugIn>()?.Configuration is { } damageRates
+            && damageRates.BuffRateFor(effectDefinition.Number, targetClass.Number) is var rate
+            && Math.Abs(rate - 1f) > float.Epsilon)
+        {
+            // The buff gives the class of the target its rate of the power; the mana toll of the soul barrier stays.
+            powerUps = [.. powerUps.Select(p => p.Target == Stats.SoulBarrierManaTollPerHit ? p : (p.Target, (IElement)new DamageRates.ScaledElement(p.BuffPowerUp, rate)))];
+        }
+
+        await target.ApplyMagicEffectAsync(attacker, effectDefinition, duration, hitInfo, powerUps).ConfigureAwait(false);
     }
 
     /// <summary>
