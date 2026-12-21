@@ -512,7 +512,8 @@ internal class Season2DataInitializationTest
         Assert.Multiple(() =>
         {
             Assert.That(coin.IsActive, Is.True);
-            Assert.That(lorencia.DropItemGroups.Any(g => g.PossibleItems.Contains(coin) && g.Chance > 0), Is.True);
+            Assert.That(lorencia.DropItemGroups.Where(g => g.PossibleItems.Contains(coin)).Select(g => g.Chance), Is.EqualTo(new[] { 0.0005 }));
+            Assert.That(lorencia.DropItemGroups.Where(g => g.PossibleItems.Contains(coin)).Select(g => g.MinimumMonsterLevel), Is.EqualTo(new byte?[] { 72 }));
         });
     }
 

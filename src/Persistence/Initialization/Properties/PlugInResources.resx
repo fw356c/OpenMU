@@ -346,6 +346,8 @@
   <data name="UpdateSeason2CombatFormulasPlugIn_Description" xml:space="preserve"><value>This update gives the classes the combat formulas of the MuAegis server for characters with up to 32767 points in each stat: skill damage of the dark knight and the dark lord up to 500%, defense, defense rate, attack rates, speeds, soul barrier and swell life.</value></data>
   <data name="UpdateSeason2NoShieldPotionsPlugIn_Name" xml:space="preserve"><value>Update Season 2: no shield potions</value></data>
   <data name="UpdateSeason2NoShieldPotionsPlugIn_Description" xml:space="preserve"><value>This update takes the potions of the shield (SD) out of the game: no drops, no chaos machine mixes, no in-game shop, and the ones which players have do nothing.</value></data>
+  <data name="UpdateSeason2LuckyCoinDropPlugIn_Name" xml:space="preserve"><value>Update Season 2 lucky coin drop</value></data>
+  <data name="UpdateSeason2LuckyCoinDropPlugIn_Description" xml:space="preserve"><value>This update lowers the chance of the lucky coin to drop from a monster from 0.5% to 0.05%, and lets it drop only from monsters of level 72 (Tarkan) and higher.</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Name" xml:space="preserve"><value>Update Season 2 speed limits</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Description" xml:space="preserve"><value>This update raises the maximum of the attack speed and the magic speed from 200 to 3300, so that agility keeps making characters faster.</value></data>
   <data name="UpdateSeason2WarpLevelsPlugIn_Name" xml:space="preserve"><value>Update Season 2 warp levels</value></data>

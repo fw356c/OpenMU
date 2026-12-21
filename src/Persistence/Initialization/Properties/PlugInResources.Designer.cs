@@ -844,6 +844,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 lucky coin drop.
+        /// </summary>
+        public static string UpdateSeason2LuckyCoinDropPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2LuckyCoinDropPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update lowers the chance of the lucky coin to drop from a monster from 0.5% to 0.05%, and lets it drop only from monsters of level 72 (Tarkan) and higher..
+        /// </summary>
+        public static string UpdateSeason2LuckyCoinDropPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2LuckyCoinDropPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

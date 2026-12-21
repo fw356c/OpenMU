@@ -10,6 +10,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.Initialization.Items;
+using MUnique.OpenMU.Persistence.Initialization.Updates;
 
 /// <summary>
 /// Initializes the game configuration for Season 2.
@@ -74,7 +75,7 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     /// <summary>
     /// The chance that a killed monster drops a lucky coin: 0.5 %.
     /// </summary>
-    private const double LuckyCoinDropChance = 0.005;
+    private const double LuckyCoinDropChance = UpdateSeason2LuckyCoinDropPlugIn.DropChance;
 
     /// <summary>
     /// The minimum character level of the items of level 380 which are activated as exception.
@@ -191,7 +192,7 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         dropItemGroup.Description = "Lucky coin (roulette)";
         dropItemGroup.PossibleItems.Add(coin);
         dropItemGroup.Chance = LuckyCoinDropChance;
-        dropItemGroup.MinimumMonsterLevel = 1;
+        dropItemGroup.MinimumMonsterLevel = UpdateSeason2LuckyCoinDropPlugIn.MinimumMonsterLevel;
         dropItemGroup.MaximumMonsterLevel = byte.MaxValue;
         this.GameConfiguration.DropItemGroups.Add(dropItemGroup);
         foreach (var map in this.GameConfiguration.Maps)
