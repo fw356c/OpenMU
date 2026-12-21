@@ -4199,6 +4199,24 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for RouletteMultiSpinRequest.
+    /// </summary>
+    [Test]
+    public void RouletteMultiSpinRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 5;
+        var actualLength = RouletteMultiSpinRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Count' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Count' exceeds packet boundary");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for JewelBankOpenRequest.
     /// </summary>
     [Test]
@@ -4258,5 +4276,23 @@ public class PacketStructureTests
         // Validate field 'AsPacks' boundary
         Assert.That(7 + 1, Is.LessThanOrEqualTo(expectedLength), 
             "Field 'AsPacks' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for VaultPageChangeRequest.
+    /// </summary>
+    [Test]
+    public void VaultPageChangeRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 5;
+        var actualLength = VaultPageChangeRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Page' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Page' exceeds packet boundary");
     }
 }

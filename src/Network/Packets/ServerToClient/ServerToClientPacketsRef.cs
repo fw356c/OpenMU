@@ -46992,6 +46992,149 @@ public readonly ref struct RouletteResultRef
 
 
 /// <summary>
+/// Is sent by the server when: The player spun the roulette several times at once (custom extension).
+/// Causes reaction on client side: The client runs the roulette and lists the won prizes, or shows why it couldn't be spun.
+/// </summary>
+public readonly ref struct RouletteMultiSpinResultRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RouletteMultiSpinResultRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public RouletteMultiSpinResultRef(Span<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RouletteMultiSpinResultRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private RouletteMultiSpinResultRef(Span<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xFB;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x02;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCodeRef Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets 0 won, 1 not enough of the currency, 2 the inventory is full, 3 the roulette is disabled.
+    /// </summary>
+    public byte Result
+    {
+        get => this._data[4];
+        set => this._data[4] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the amount of the currency the player has after the spins.
+    /// </summary>
+    public uint Balance
+    {
+        get => ReadUInt32LittleEndian(this._data[5..]);
+        set => WriteUInt32LittleEndian(this._data[5..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the prize count.
+    /// </summary>
+    public byte PrizeCount
+    {
+        get => this._data[9];
+        set => this._data[9] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="RouletteWonPrizeRef"/> of the specified index.
+    /// </summary>
+        public RouletteWonPrizeRef this[int index] => new (this._data[(10 + index * RouletteWonPrizeRef.Length)..]);
+
+    /// <summary>
+    /// Performs an implicit conversion from a Span of bytes to a <see cref="RouletteMultiSpinResult"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator RouletteMultiSpinResultRef(Span<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="RouletteMultiSpinResult"/> to a Span of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Span<byte>(RouletteMultiSpinResultRef packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="RouletteWonPrizeRef"/>.
+    /// </summary>
+    /// <param name="prizesCount">The count of <see cref="RouletteWonPrizeRef"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int prizesCount) => prizesCount * RouletteWonPrizeRef.Length + 10;
+
+
+/// <summary>
+/// A prize won by one of the spins..
+/// </summary>
+public readonly ref struct RouletteWonPrizeRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RouletteWonPrizeRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public RouletteWonPrizeRef(Span<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 1;
+
+    /// <summary>
+    /// Gets or sets the index of the won prize in the RouletteInformation.
+    /// </summary>
+    public byte PrizeIndex
+    {
+        get => this._data[0];
+        set => this._data[0] = value;
+    }
+}
+}
+
+
+/// <summary>
 /// Is sent by the server when: The jewel bank was opened, or jewels were deposited or withdrawn (custom extension).
 /// Causes reaction on client side: The client shows the jewel bank window with the balances of the account.
 /// </summary>

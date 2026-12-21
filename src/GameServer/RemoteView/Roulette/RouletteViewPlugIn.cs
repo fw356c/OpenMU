@@ -14,7 +14,7 @@ using MUnique.OpenMU.PlugIns;
 
 /// <summary>
 /// The implementation of the <see cref="IRouletteViewPlugIn"/> which sends the <see cref="RouletteInformation"/> and the
-/// <see cref="RouletteResult"/> to the open source client, which has a window for the roulette.
+/// <see cref="RouletteResult"/> and <see cref="RouletteMultiSpinResult"/> to the open source client, which has a window for the roulette.
 /// </summary>
 [PlugIn]
 [Display(Name = nameof(PlugInResources.RouletteViewPlugIn_Name), Description = nameof(PlugInResources.RouletteViewPlugIn_Description), ResourceType = typeof(PlugInResources))]
@@ -75,5 +75,36 @@ public class RouletteViewPlugIn : IRouletteViewPlugIn
     public async ValueTask ShowSpinResultAsync(RouletteSpinResult result, int prizeIndex, int balance)
     {
         await this._player.Connection.SendRouletteResultAsync((byte)result, (byte)Math.Clamp(prizeIndex, 0, byte.MaxValue), (uint)Math.Max(balance, 0)).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask ShowMultiSpinResultAsync(RouletteSpinResult result, IReadOnlyList<int> prizeIndexes, int balance)
+    {
+        if (this._player.Connection is not { } connection)
+        {
+            return;
+        }
+
+        var count = Math.Min(prizeIndexes.Count, byte.MaxValue);
+        int Write()
+        {
+            var size = RouletteMultiSpinResultRef.GetRequiredSize(count);
+            var packet = new RouletteMultiSpinResultRef(connection.Output.GetSpan(size)[..size])
+            {
+                Result = (byte)result,
+                Balance = (uint)Math.Max(balance, 0),
+                PrizeCount = (byte)count,
+            };
+
+            for (var i = 0; i < count; i++)
+            {
+                var entry = packet[i];
+                entry.PrizeIndex = (byte)Math.Clamp(prizeIndexes[i], 0, byte.MaxValue);
+            }
+
+            return size;
+        }
+
+        await connection.SendAsync(Write).ConfigureAwait(false);
     }
 }

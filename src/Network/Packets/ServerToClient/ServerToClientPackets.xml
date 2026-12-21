@@ -17674,6 +17674,56 @@
       </Fields>
     </Packet>
     <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>FB</Code>
+      <SubCode>02</SubCode>
+      <Name>RouletteMultiSpinResult</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player spun the roulette several times at once (custom extension).</SentWhen>
+      <CausedReaction>The client runs the roulette and lists the won prizes, or shows why it couldn't be spun.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Result</Name>
+          <Description>0 won, 1 not enough of the currency, 2 the inventory is full, 3 the roulette is disabled.</Description>
+        </Field>
+        <Field>
+          <Index>5</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Balance</Name>
+          <Description>The amount of the currency the player has after the spins.</Description>
+        </Field>
+        <Field>
+          <Index>9</Index>
+          <Type>Byte</Type>
+          <Name>PrizeCount</Name>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>Structure[]</Type>
+          <TypeName>RouletteWonPrize</TypeName>
+          <Name>Prizes</Name>
+          <ItemCountField>PrizeCount</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>RouletteWonPrize</Name>
+          <Description>A prize won by one of the spins.</Description>
+          <Length>1</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Byte</Type>
+              <Name>PrizeIndex</Name>
+              <Description>The index of the won prize in the RouletteInformation.</Description>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
       <HeaderType>C2HeaderWithSubCode</HeaderType>
       <Code>FA</Code>
       <SubCode>00</SubCode>

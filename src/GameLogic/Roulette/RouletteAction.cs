@@ -44,59 +44,91 @@ public class RouletteAction
     /// <returns>The won item; <c>null</c>, if the roulette couldn't be spun.</returns>
     public async ValueTask<Item?> SpinAsync(Player player)
     {
+        var won = await this.SpinAsync(player, 1, false).ConfigureAwait(false);
+        return won.Count > 0 ? won[0] : null;
+    }
+
+    /// <summary>
+    /// Spins the roulette several times at once, e.g. ten times. Without the currency or the inventory space for all
+    /// spins, it spins none.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="count">The number of spins, up to <see cref="RouletteConfiguration.MaximumSpinsAtOnce"/>.</param>
+    /// <returns>The first item of each won prize; empty, if the roulette couldn't be spun.</returns>
+    public ValueTask<IReadOnlyList<Item>> SpinManyAsync(Player player, int count) => this.SpinAsync(player, count, true);
+
+    private async ValueTask<IReadOnlyList<Item>> SpinAsync(Player player, int count, bool many)
+    {
+        async ValueTask<IReadOnlyList<Item>> FailAsync(RouletteSpinResult result, int balance, string? message)
+        {
+            if (message is not null)
+            {
+                await player.ShowLocalizedBlueMessageAsync(message).ConfigureAwait(false);
+            }
+
+            await ShowResultAsync(player, result, many, [], balance).ConfigureAwait(false);
+            return [];
+        }
+
         if (await GetConfigurationAsync(player).ConfigureAwait(false) is not { } configuration
             || player.Inventory is not { } inventory)
         {
-            await ShowResultAsync(player, RouletteSpinResult.Disabled, 0, 0).ConfigureAwait(false);
-            return null;
+            return await FailAsync(RouletteSpinResult.Disabled, 0, null).ConfigureAwait(false);
         }
 
-        var price = Math.Max(configuration.Price, 0);
+        if (count < 1 || count > Math.Max(configuration.MaximumSpinsAtOnce, (byte)1))
+        {
+            return await FailAsync(RouletteSpinResult.Disabled, GetBalance(player, configuration), null).ConfigureAwait(false);
+        }
+
+        var price = (long)Math.Max(configuration.Price, 0) * count;
         if (GetBalance(player, configuration) < price)
         {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteNoCoin)).ConfigureAwait(false);
-            await ShowResultAsync(player, RouletteSpinResult.NotEnoughCurrency, 0, GetBalance(player, configuration)).ConfigureAwait(false);
-            return null;
+            return await FailAsync(RouletteSpinResult.NotEnoughCurrency, GetBalance(player, configuration), nameof(PlayerMessage.RouletteNoCoin)).ConfigureAwait(false);
         }
 
-        var prizeIndex = DrawPrizeIndex(configuration.Prizes, Rand.NextInt(0, configuration.Prizes.Sum(p => Math.Max(p.Weight, 0))));
-        var prize = configuration.Prizes[prizeIndex];
-        if (player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == prize.ItemGroup && i.Number == prize.ItemNumber) is not { } definition)
+        var totalWeight = configuration.Prizes.Sum(p => Math.Max(p.Weight, 0));
+        var prizeIndexes = new List<int>(count);
+        var definitions = new List<ItemDefinition>(count);
+        for (var spin = 0; spin < count; spin++)
         {
-            player.Logger.LogWarning("The roulette prize {group}/{number} refers to an item which doesn't exist.", prize.ItemGroup, prize.ItemNumber);
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteDisabled)).ConfigureAwait(false);
-            await ShowResultAsync(player, RouletteSpinResult.Disabled, 0, GetBalance(player, configuration)).ConfigureAwait(false);
-            return null;
+            var prizeIndex = DrawPrizeIndex(configuration.Prizes, Rand.NextInt(0, totalWeight));
+            var prize = configuration.Prizes[prizeIndex];
+            if (player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == prize.ItemGroup && i.Number == prize.ItemNumber) is not { } definition)
+            {
+                player.Logger.LogWarning("The roulette prize {group}/{number} refers to an item which doesn't exist.", prize.ItemGroup, prize.ItemNumber);
+                return await FailAsync(RouletteSpinResult.Disabled, GetBalance(player, configuration), nameof(PlayerMessage.RouletteDisabled)).ConfigureAwait(false);
+            }
+
+            prizeIndexes.Add(prizeIndex);
+            definitions.Add(definition);
         }
 
-        var items = CreatePrizeItems(player, definition, prize);
-
-        // The prize is added before the price is taken, so that the player keeps the price when it fails.
+        // The prizes are added before the price is taken, so that the player keeps the price when one doesn't fit;
+        // then no prize stays in the inventory.
+        var itemsOfSpins = prizeIndexes.Select((prizeIndex, spin) => CreatePrizeItems(player, definitions[spin], configuration.Prizes[prizeIndex])).ToList();
         var added = new List<Item>();
-        foreach (var item in items)
+        foreach (var item in itemsOfSpins.SelectMany(items => items))
         {
             if (!await inventory.AddItemAsync(item).ConfigureAwait(false))
             {
                 foreach (var addedItem in added)
                 {
                     await inventory.RemoveItemAsync(addedItem).ConfigureAwait(false);
-                    await player.PersistenceContext.DeleteAsync(addedItem).ConfigureAwait(false);
                 }
 
-                foreach (var notAdded in items.Except(added))
+                foreach (var created in itemsOfSpins.SelectMany(items => items))
                 {
-                    await player.PersistenceContext.DeleteAsync(notAdded).ConfigureAwait(false);
+                    await player.PersistenceContext.DeleteAsync(created).ConfigureAwait(false);
                 }
 
-                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteInventoryFull)).ConfigureAwait(false);
-                await ShowResultAsync(player, RouletteSpinResult.InventoryFull, 0, GetBalance(player, configuration)).ConfigureAwait(false);
-                return null;
+                return await FailAsync(RouletteSpinResult.InventoryFull, GetBalance(player, configuration), nameof(PlayerMessage.RouletteInventoryFull)).ConfigureAwait(false);
             }
 
             added.Add(item);
         }
 
-        await PayAsync(player, configuration, price).ConfigureAwait(false);
+        await PayAsync(player, configuration, (int)price).ConfigureAwait(false);
         if (configuration.Currency is RouletteCurrency.WCoinC or RouletteCurrency.WCoinP or RouletteCurrency.GoblinPoints)
         {
             await player.ShowCoinBalancesAsync().ConfigureAwait(false);
@@ -107,23 +139,30 @@ public class RouletteAction
             await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(item)).ConfigureAwait(false);
         }
 
-        player.Logger.LogInformation("Player {player} won {prize} at the roulette.", player, prize);
-        if (player.ViewPlugIns.GetPlugIn<IRouletteViewPlugIn>() is null)
+        var hasWindow = player.ViewPlugIns.GetPlugIn<IRouletteViewPlugIn>() is not null;
+        for (var spin = 0; spin < count; spin++)
         {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteWon), definition.Name.GetTranslation(player.Culture), added[0].Level).ConfigureAwait(false);
-        }
-        else
-        {
-            // The window shows the prize when its roulette stops.
-            await ShowResultAsync(player, RouletteSpinResult.Won, prizeIndex, GetBalance(player, configuration)).ConfigureAwait(false);
+            var prize = configuration.Prizes[prizeIndexes[spin]];
+            var first = itemsOfSpins[spin][0];
+            player.Logger.LogInformation("Player {player} won {prize} at the roulette.", player, prize);
+            if (!hasWindow)
+            {
+                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.RouletteWon), definitions[spin].Name.GetTranslation(player.Culture), first.Level).ConfigureAwait(false);
+            }
+
+            if (prize.Rarity >= configuration.AnnouncedRarity)
+            {
+                AnnounceLater(player, configuration, definitions[spin].GetNameForLevel(first.Level));
+            }
         }
 
-        if (prize.Rarity >= configuration.AnnouncedRarity)
+        if (hasWindow)
         {
-            AnnounceLater(player, configuration, definition.GetNameForLevel(added[0].Level));
+            // The window shows the prizes when its roulette stops.
+            await ShowResultAsync(player, RouletteSpinResult.Won, many, prizeIndexes, GetBalance(player, configuration)).ConfigureAwait(false);
         }
 
-        return added[0];
+        return itemsOfSpins.Select(items => items[0]).ToList();
     }
 
     /// <summary>
@@ -214,9 +253,17 @@ public class RouletteAction
         return configuration;
     }
 
-    private static async ValueTask ShowResultAsync(Player player, RouletteSpinResult result, int prizeIndex, int balance)
+    private static async ValueTask ShowResultAsync(Player player, RouletteSpinResult result, bool many, IReadOnlyList<int> prizeIndexes, int balance)
     {
-        await player.InvokeViewPlugInAsync<IRouletteViewPlugIn>(p => p.ShowSpinResultAsync(result, prizeIndex, balance)).ConfigureAwait(false);
+        if (many)
+        {
+            await player.InvokeViewPlugInAsync<IRouletteViewPlugIn>(p => p.ShowMultiSpinResultAsync(result, prizeIndexes, balance)).ConfigureAwait(false);
+        }
+        else
+        {
+            var prizeIndex = prizeIndexes.Count > 0 ? prizeIndexes[0] : 0;
+            await player.InvokeViewPlugInAsync<IRouletteViewPlugIn>(p => p.ShowSpinResultAsync(result, prizeIndex, balance)).ConfigureAwait(false);
+        }
     }
 
     private static void AnnounceLater(Player player, RouletteConfiguration configuration, string itemName)

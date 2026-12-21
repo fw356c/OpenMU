@@ -8629,6 +8629,24 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Roulette: spin several times.
+        /// </summary>
+        public static string RouletteMultiSpinRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("RouletteMultiSpinRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spins the roulette several times at once, e.g. ten times..
+        /// </summary>
+        public static string RouletteMultiSpinRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("RouletteMultiSpinRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Roulette: spin.
         /// </summary>
         public static string RouletteSpinRequestHandlerPlugIn_Name {

@@ -18620,6 +18620,92 @@ public readonly ref struct RouletteSpinRequestRef
 
 
 /// <summary>
+/// Is sent by the client when: The player spins the roulette several times at once, e.g. ten times (custom extension).
+/// Causes reaction on server side: The server takes the price of all spins, draws a prize for each, puts them into the inventory and sends the results (RouletteMultiSpinResult); without the currency or the inventory space for all spins, it spins none.
+/// </summary>
+public readonly ref struct RouletteMultiSpinRequestRef
+{
+    private readonly Span<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RouletteMultiSpinRequestRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public RouletteMultiSpinRequestRef(Span<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RouletteMultiSpinRequestRef"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private RouletteMultiSpinRequestRef(Span<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xFB;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x02;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 5;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCodeRef Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the number of spins.
+    /// </summary>
+    public byte Count
+    {
+        get => this._data[4];
+        set => this._data[4] = value;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Span of bytes to a <see cref="RouletteMultiSpinRequest"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator RouletteMultiSpinRequestRef(Span<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="RouletteMultiSpinRequest"/> to a Span of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Span<byte>(RouletteMultiSpinRequestRef packet) => packet._data; 
+}
+
+
+/// <summary>
 /// Is sent by the client when: The player opens the window of the jewel bank (custom extension).
 /// Causes reaction on server side: The server sends the balances of the jewel bank of the account (JewelBankBalances).
 /// </summary>

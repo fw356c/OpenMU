@@ -21,6 +21,11 @@ public class RouletteConfiguration
     public int Price { get; set; } = 1;
 
     /// <summary>
+    /// Gets or sets the highest number of spins at once (the button "x10" of the client); each costs the <see cref="Price"/>.
+    /// </summary>
+    public byte MaximumSpinsAtOnce { get; set; } = 10;
+
+    /// <summary>
     /// Gets or sets the lowest rarity of a prize which is announced to all players when it is won.
     /// </summary>
     public RouletteRarity AnnouncedRarity { get; set; } = RouletteRarity.Epic;

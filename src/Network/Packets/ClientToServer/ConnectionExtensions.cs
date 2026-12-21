@@ -5971,6 +5971,34 @@ public static class ConnectionExtensions
     }
 
     /// <summary>
+    /// Sends a <see cref="RouletteMultiSpinRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="count">The number of spins.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player spins the roulette several times at once, e.g. ten times (custom extension).
+    /// Causes reaction on server side: The server takes the price of all spins, draws a prize for each, puts them into the inventory and sends the results (RouletteMultiSpinResult); without the currency or the inventory space for all spins, it spins none.
+    /// </remarks>
+    public static async ValueTask SendRouletteMultiSpinRequestAsync(this IConnection? connection, byte @count)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = RouletteMultiSpinRequestRef.Length;
+            var packet = new RouletteMultiSpinRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.Count = @count;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Sends a <see cref="JewelBankOpenRequest" /> to this connection.
     /// </summary>
     /// <param name="connection">The connection.</param>

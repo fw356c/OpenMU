@@ -10329,6 +10329,28 @@ public class PacketStructureTests
     }
 
     /// <summary>
+    /// Tests the packet size calculation for RouletteMultiSpinResult.
+    /// </summary>
+    [Test]
+    public void RouletteMultiSpinResult_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Result' starts at index 4 with size 1
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Result' has invalid negative index");
+        
+        // Field 'Balance' starts at index 5 with size 4
+        Assert.That(5, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Balance' has invalid negative index");
+        
+        // Field 'PrizeCount' starts at index 9 with size 1
+        Assert.That(9, Is.GreaterThanOrEqualTo(0), 
+            "Field 'PrizeCount' has invalid negative index");
+    }
+
+    /// <summary>
     /// Tests the packet size calculation for JewelBankBalances.
     /// </summary>
     [Test]
@@ -10340,5 +10362,31 @@ public class PacketStructureTests
         // Field 'JewelCount' starts at index 5 with size 1
         Assert.That(5, Is.GreaterThanOrEqualTo(0), 
             "Field 'JewelCount' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for VaultPageInformation.
+    /// </summary>
+    [Test]
+    public void VaultPageInformation_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 7;
+        var actualLength = VaultPageInformationRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Page' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Page' exceeds packet boundary");
+        
+        // Validate field 'PageCount' boundary
+        Assert.That(5 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'PageCount' exceeds packet boundary");
+        
+        // Validate field 'UsablePageCount' boundary
+        Assert.That(6 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'UsablePageCount' exceeds packet boundary");
     }
 }
