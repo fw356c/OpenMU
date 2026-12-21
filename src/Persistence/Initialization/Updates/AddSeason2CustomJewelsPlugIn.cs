@@ -98,16 +98,26 @@ public class AddSeason2CustomJewelsPlugIn : UpdatePlugInBase
     /// <param name="gameConfiguration">The game configuration.</param>
     internal static void AddRoulettePrizes(GameConfiguration gameConfiguration)
     {
+        AddRoulettePrizes(gameConfiguration, RouletteConfiguration.CreateCustomJewelPrizes());
+    }
+
+    /// <summary>
+    /// Adds the prizes to the stored configuration of the roulette, which has none of their items yet.
+    /// </summary>
+    /// <param name="gameConfiguration">The game configuration.</param>
+    /// <param name="prizes">The prizes.</param>
+    internal static void AddRoulettePrizes(GameConfiguration gameConfiguration, IEnumerable<RoulettePrize> prizes)
+    {
         var plugInConfiguration = gameConfiguration.PlugInConfigurations.FirstOrDefault(c => c.TypeId == typeof(RouletteFeaturePlugIn).GUID);
         // The configuration is stored with reference metadata ($id, $values), like every plugin configuration.
         if (plugInConfiguration?.GetConfiguration<RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance) is not { } configuration)
         {
-            // Without a stored configuration, the roulette uses its default prizes, which contain the jewels.
+            // Without a stored configuration, the roulette uses its default prizes, which contain these prizes.
             return;
         }
 
         var added = false;
-        foreach (var prize in RouletteConfiguration.CreateCustomJewelPrizes())
+        foreach (var prize in prizes)
         {
             if (configuration.Prizes.Any(p => p.ItemGroup == prize.ItemGroup && p.ItemNumber == prize.ItemNumber))
             {

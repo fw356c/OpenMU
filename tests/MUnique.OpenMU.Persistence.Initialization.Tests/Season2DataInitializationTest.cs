@@ -491,6 +491,32 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that every talisman of the wings is a prize of the roulette, also after the update ran on a stored
+    /// configuration without them, and that the update adds each one once.
+    /// </summary>
+    [Test]
+    public void WingTalismansArePrizesOfTheRoulette()
+    {
+        var talismans = new short[] { 83, 84, 85, 87, 88, 89, 90, 92, 200, 201, 202, 203 };
+        var plugInConfiguration = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID);
+        MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration Stored() => plugInConfiguration.GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance)!;
+        IEnumerable<short> TalismanPrizes() => Stored().Prizes.Where(p => p.ItemGroup == 13).Select(p => p.ItemNumber);
+        Assert.That(TalismanPrizes(), Is.EquivalentTo(talismans), "Initialized");
+        Assert.That(talismans, Is.SubsetOf(this._gameConfiguration.Items.Where(i => i.Group == 13).Select(i => i.Number)), "The prizes are items");
+
+        var configuration = Stored();
+        var otherPrizes = configuration.Prizes.Count(p => p.ItemGroup != 13);
+        configuration.Prizes = configuration.Prizes.Where(p => p.ItemGroup != 13).ToList();
+        plugInConfiguration.SetConfiguration(configuration, PlainConfigurationReferenceHandler.Instance);
+
+        AddSeason2CustomJewelsPlugIn.AddRoulettePrizes(this._gameConfiguration, MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration.CreateWingTalismanPrizes());
+        AddSeason2CustomJewelsPlugIn.AddRoulettePrizes(this._gameConfiguration, MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration.CreateWingTalismanPrizes());
+
+        Assert.That(TalismanPrizes(), Is.EquivalentTo(talismans), "Updated, each talisman once");
+        Assert.That(Stored().Prizes.Count(p => p.ItemGroup != 13), Is.EqualTo(otherPrizes));
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>

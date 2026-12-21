@@ -56,7 +56,7 @@ public class RouletteConfiguration
     public IList<RoulettePrize> Prizes { get; set; } = CreateDefaultPrizes();
 
     /// <summary>
-    /// Creates the default prizes, the jewels and the custom jewels.
+    /// Creates the default prizes, the jewels, the custom jewels and the talismans of the wings.
     /// </summary>
     /// <returns>The default prizes.</returns>
     public static IList<RoulettePrize> CreateDefaultPrizes() =>
@@ -71,6 +71,7 @@ public class RouletteConfiguration
         Create(14, 42, 4, RouletteRarity.Epic), // Jewel of Harmony
         Create(14, 44, 2, RouletteRarity.Legendary), // Higher refine stone
         .. CreateCustomJewelPrizes(),
+        .. CreateWingTalismanPrizes(),
     ];
 
     /// <summary>
@@ -88,6 +89,27 @@ public class RouletteConfiguration
         Create(14, 185, 2, RouletteRarity.Epic), // Jewel of Ancient
         Create(14, 186, 1, RouletteRarity.Legendary), // Jewel of Full
         Create(14, 187, 2, RouletteRarity.Epic), // Jewel of Wing
+    ];
+
+    /// <summary>
+    /// Creates the prizes of the talismans of the wings of the Season 2 server (item group 13): put into the mix of the
+    /// wings, a talisman makes the mix give its wing. The higher the level of the wing, the rarer its talisman.
+    /// </summary>
+    /// <returns>The prizes of the talismans of the wings.</returns>
+    public static IList<RoulettePrize> CreateWingTalismanPrizes() =>
+    [
+        Create(13, 83, 2, RouletteRarity.Rare), // Talisman of Wings of Satan
+        Create(13, 84, 2, RouletteRarity.Rare), // Talisman of Wings of Heaven
+        Create(13, 85, 2, RouletteRarity.Rare), // Talisman of Wings of Elf
+        Create(13, 88, 1, RouletteRarity.Epic), // Talisman of Wings of Dragon
+        Create(13, 89, 1, RouletteRarity.Epic), // Talisman of Wings of Soul
+        Create(13, 90, 1, RouletteRarity.Epic), // Talisman of Wings of Spirits
+        Create(13, 92, 1, RouletteRarity.Epic), // Talisman of Wings of Darkness
+        Create(13, 200, 1, RouletteRarity.Legendary), // Talisman of Wing of Storm
+        Create(13, 201, 1, RouletteRarity.Legendary), // Talisman of Wing of Eternal
+        Create(13, 202, 1, RouletteRarity.Legendary), // Talisman of Wing of Illusion
+        Create(13, 203, 1, RouletteRarity.Legendary), // Talisman of Wing of Ruin
+        Create(13, 87, 1, RouletteRarity.Legendary), // Talisman of Cape of Emperor
     ];
 
     private static RoulettePrize Create(byte group, short number, int weight, RouletteRarity rarity) => new()

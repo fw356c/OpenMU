@@ -880,6 +880,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Season 2 wing talisman prizes.
+        /// </summary>
+        public static string AddSeason2WingTalismanPrizesPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddSeason2WingTalismanPrizesPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the talismans of the wings to the prizes of the roulette: those of the first wings are rare, those of the second wings epic and those of the third wings and the cape of emperor legendary..
+        /// </summary>
+        public static string AddSeason2WingTalismanPrizesPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddSeason2WingTalismanPrizesPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {
