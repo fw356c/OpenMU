@@ -461,6 +461,21 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the potions of the shield (SD) are out of the game: no drops, no mixes, not for sale, and not usable.
+    /// </summary>
+    [Test]
+    public void ShieldPotionsAreOutOfTheGame()
+    {
+        static bool IsShieldPotion(ItemDefinition? item) => item is { Group: 14, Number: 35 or 36 or 37 or 38 or 39 or 40 or 133 };
+
+        Assert.That(this._gameConfiguration.Items.Where(IsShieldPotion).Select(i => i.DropsFromMonsters), Is.All.False);
+        Assert.That(this._gameConfiguration.Monsters.SelectMany(m => m.ItemCraftings).SelectMany(c => c.SimpleCraftingSettings?.ResultItems ?? []).Any(r => IsShieldPotion(r.ItemDefinition)), Is.False);
+        Assert.That(this._gameConfiguration.DropItemGroups.SelectMany(g => g.PossibleItems).Any(IsShieldPotion), Is.False);
+        Assert.That(this._gameConfiguration.CashShopConfiguration?.Packages.Where(p => p.Products.Any(product => IsShieldPotion(product.ItemDefinition))).Any(p => p.IsForSale) ?? false, Is.False);
+        Assert.That(this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions.SmallShieldPotionConsumeHandlerPlugIn).GUID).IsActive, Is.False);
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>

@@ -826,6 +826,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2: no shield potions.
+        /// </summary>
+        public static string UpdateSeason2NoShieldPotionsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2NoShieldPotionsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update takes the potions of the shield (SD) out of the game: no drops, no chaos machine mixes, no in-game shop, and the ones which players have do nothing..
+        /// </summary>
+        public static string UpdateSeason2NoShieldPotionsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2NoShieldPotionsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

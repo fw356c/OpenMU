@@ -260,6 +260,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The combat formulas of the MuAegis server, for characters with up to 32767 points in each stat.
         UpdateSeason2CombatFormulasPlugIn.ApplyFormulas(context, gameConfiguration);
 
+        // Season 2 has the potions of health, mana and the antidote, but no potions of the shield (SD).
+        await UpdateSeason2NoShieldPotionsPlugIn.RemoveShieldPotionsAsync(context, gameConfiguration).ConfigureAwait(false);
+
         // The warp list (the move window and /move) only lists the maps of season 2.
         foreach (var warp in gameConfiguration.WarpList.Where(w => w.Gate?.Map?.IsActive == false).ToList())
         {
