@@ -862,6 +862,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Season 2 wing talismans.
+        /// </summary>
+        public static string AddSeason2WingTalismansPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddSeason2WingTalismansPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update adds the talismans of the wings, which make the mixes of the wings of the first, second and third level make the wing of the talisman..
+        /// </summary>
+        public static string AddSeason2WingTalismansPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddSeason2WingTalismansPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

@@ -160,9 +160,10 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// <inheritdoc />
     protected override async ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte socketSlot, byte successRate)
     {
+        // A talisman of a wing in a mix of wings chooses its wing instead of a random one.
         var resultItems = this._settings.ResultItemSelect == ResultItemSelection.All
             ? this._settings.ResultItems
-            : this._settings.ResultItems.SelectRandom().GetAsEnumerable();
+            : (Craftings.WingTalismans.ChosenResult(requiredItems, this._settings.ResultItems) ?? this._settings.ResultItems.SelectRandom()).GetAsEnumerable();
 
         var resultList = new List<Item>();
         foreach (var craftingResultItem in resultItems)

@@ -260,6 +260,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The combat formulas of the MuAegis server, for characters with up to 32767 points in each stat.
         UpdateSeason2CombatFormulasPlugIn.ApplyFormulas(context, gameConfiguration);
 
+        // The talismans of the wings choose the wing of the mixes of the wings.
+        AddSeason2WingTalismansPlugIn.AddTalismans(context, gameConfiguration);
+
         // Season 2 has the potions of health, mana and the antidote, but no potions of the shield (SD).
         await UpdateSeason2NoShieldPotionsPlugIn.RemoveShieldPotionsAsync(context, gameConfiguration).ConfigureAwait(false);
 

@@ -476,6 +476,21 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that the talismans of the wings exist and the mixes of the wings of the first, second and third level take them.
+    /// </summary>
+    [Test]
+    public void MixesOfTheWingsTakeTheTalismans()
+    {
+        var craftings = this._gameConfiguration.Monsters.Where(m => m.NpcWindow == NpcWindow.ChaosMachine).SelectMany(m => m.ItemCraftings).ToList();
+        IEnumerable<short> TalismansOf(byte crafting) => craftings.Where(c => c.Number == crafting)
+            .SelectMany(c => c.SimpleCraftingSettings!.RequiredItems).SelectMany(r => r.PossibleItems).Where(i => i.Group == 13 && i.Number >= 83).Select(i => i.Number); // Without the feather of the second wings (13/14).
+
+        Assert.That(TalismansOf(11), Is.EquivalentTo(new short[] { 83, 84, 85 }));
+        Assert.That(TalismansOf(7), Is.EquivalentTo(new short[] { 88, 89, 90, 92 }));
+        Assert.That(TalismansOf(39), Is.EquivalentTo(new short[] { 200, 201, 202, 203, 87 }));
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>
