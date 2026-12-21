@@ -352,6 +352,8 @@
   <data name="AddSeason2WingTalismansPlugIn_Description" xml:space="preserve"><value>This update adds the talismans of the wings, which make the mixes of the wings of the first, second and third level make the wing of the talisman.</value></data>
   <data name="AddSeason2WingTalismanPrizesPlugIn_Name" xml:space="preserve"><value>Add Season 2 wing talisman prizes</value></data>
   <data name="AddSeason2WingTalismanPrizesPlugIn_Description" xml:space="preserve"><value>This update adds the talismans of the wings to the prizes of the roulette: those of the first wings are rare, those of the second wings epic and those of the third wings and the cape of emperor legendary.</value></data>
+  <data name="UpdateSeason2RouletteRaritiesPlugIn_Name" xml:space="preserve"><value>Update Season 2 roulette rarities</value></data>
+  <data name="UpdateSeason2RouletteRaritiesPlugIn_Description" xml:space="preserve"><value>This update gives the roulette a ladder of rarity: one jewel is common, its packs of 10, 20 and 30 uncommon, rare and epic, and the custom jewels and talismans of the wings legendary and rarer than every jewel prize.</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Name" xml:space="preserve"><value>Update Season 2 speed limits</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Description" xml:space="preserve"><value>This update raises the maximum of the attack speed and the magic speed from 200 to 3300, so that agility keeps making characters faster.</value></data>
   <data name="UpdateSeason2WarpLevelsPlugIn_Name" xml:space="preserve"><value>Update Season 2 warp levels</value></data>

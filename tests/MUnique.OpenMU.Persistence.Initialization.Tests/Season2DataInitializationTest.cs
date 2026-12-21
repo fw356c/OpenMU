@@ -517,6 +517,81 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests the ladder of rarity of the roulette: each jewel is more frequent alone than in its pack of 10, which is more
+    /// frequent than of 20 and of 30, and every custom jewel and talisman of the wings is legendary and rarer than every
+    /// jewel prize, all of them together below 1% of a spin.
+    /// </summary>
+    [Test]
+    public void RouletteHasALadderOfRarity()
+    {
+        static bool IsLegendary(MUnique.OpenMU.GameLogic.Roulette.RoulettePrize p) => p.ItemGroup == 13 || (p.ItemGroup == 14 && p.ItemNumber is >= 180 and <= 187);
+        var prizes = this.StoredRoulette().Prizes;
+        var jewelPrizes = prizes.Where(p => !IsLegendary(p)).ToList();
+        var legendary = prizes.Where(IsLegendary).ToList();
+
+        Assert.That(legendary, Has.Count.EqualTo(20));
+        Assert.That(legendary.Select(p => p.Rarity), Is.All.EqualTo(MUnique.OpenMU.GameLogic.Roulette.RouletteRarity.Legendary));
+        Assert.That(legendary.Max(p => p.Weight), Is.LessThan(jewelPrizes.Min(p => p.Weight)), "Rarer than every jewel prize");
+        Assert.That(legendary.Sum(p => p.Weight) / (double)prizes.Sum(p => p.Weight), Is.LessThan(0.01));
+
+        (byte Group, short Number, short Pack)[] jewels = [(12, 15, 141), (14, 13, 30), (14, 14, 31), (14, 16, 136), (14, 22, 137), (14, 31, 138), (14, 41, 139), (14, 42, 140), (14, 44, 143)];
+        Assert.That(jewelPrizes, Has.Count.EqualTo(jewels.Length * 4));
+        foreach (var jewel in jewels)
+        {
+            var steps = new[]
+            {
+                jewelPrizes.Single(p => p.ItemGroup == jewel.Group && p.ItemNumber == jewel.Number && p.ItemLevel == 0),
+                jewelPrizes.Single(p => p.ItemGroup == 12 && p.ItemNumber == jewel.Pack && p.ItemLevel == 0),
+                jewelPrizes.Single(p => p.ItemGroup == 12 && p.ItemNumber == jewel.Pack && p.ItemLevel == 1),
+                jewelPrizes.Single(p => p.ItemGroup == 12 && p.ItemNumber == jewel.Pack && p.ItemLevel == 2),
+            };
+            Assert.That(steps.Select(p => p.Weight), Is.Ordered.Descending.And.Unique, $"{jewel}");
+            Assert.That(steps.Select(p => (int)p.Rarity), Is.EqualTo(new[] { 0, 1, 2, 3 }), $"{jewel}");
+            Assert.That(this._gameConfiguration.Items.Single(i => i.Group == 12 && i.Number == jewel.Pack).MaximumItemLevel, Is.GreaterThanOrEqualTo(2), "The pack of 30");
+        }
+    }
+
+    /// <summary>
+    /// Tests that the update gives a stored configuration of the roulette of before the ladder of rarity the new weights
+    /// and the prizes of the packs, but keeps a weight which was changed in the admin panel.
+    /// </summary>
+    [Test]
+    public void UpdateGivesStoredRouletteTheLadderOfRarity()
+    {
+        var plugInConfiguration = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID);
+        var configuration = this.StoredRoulette();
+        var defaultCount = configuration.Prizes.Count;
+
+        // The prizes of before: no packs, the former default weights, and one weight changed by hand.
+        configuration.Prizes = configuration.Prizes.Where(p => p.ItemGroup != 12 || p.ItemNumber == 15).ToList();
+        foreach (var prize in configuration.Prizes)
+        {
+            prize.Weight = (prize.ItemGroup, prize.ItemNumber) switch
+            {
+                (12, 15) => 25,
+                (14, 186) => 1,
+                (13, 200) => 1,
+                (14, 13) => 7, // changed in the admin panel
+                _ => prize.Weight,
+            };
+        }
+
+        plugInConfiguration.SetConfiguration(configuration, PlainConfigurationReferenceHandler.Instance);
+
+        UpdateSeason2RouletteRaritiesPlugIn.UpdateRarities(this._gameConfiguration);
+        UpdateSeason2RouletteRaritiesPlugIn.UpdateRarities(this._gameConfiguration);
+
+        var updated = this.StoredRoulette().Prizes;
+        int WeightOf(byte group, short number, byte level = 0) => updated.Single(p => p.ItemGroup == group && p.ItemNumber == number && p.ItemLevel == level).Weight;
+        Assert.That(updated, Has.Count.EqualTo(defaultCount), "Each pack once");
+        Assert.That(WeightOf(12, 15), Is.EqualTo(2500), "Jewel of Chaos");
+        Assert.That(WeightOf(12, 30, 2), Is.EqualTo(120), "Pack of 30 Jewels of Bless");
+        Assert.That(WeightOf(14, 186), Is.EqualTo(2), "Jewel of Full");
+        Assert.That(WeightOf(13, 200), Is.EqualTo(2), "Talisman of Wing of Storm");
+        Assert.That(WeightOf(14, 13), Is.EqualTo(7), "Changed in the admin panel");
+    }
+
+    /// <summary>
     /// Tests that the attack speed and the magic speed go up to 3300, so that agility up to 32767 keeps making
     /// characters faster (a Dark Wizard's magic speed is agility / 10).
     /// </summary>
@@ -724,4 +799,8 @@ internal class Season2DataInitializationTest
     {
         return item.Requirements.Any(r => r.Attribute?.Designation == "Level" && r.MinimumValue >= 380);
     }
+
+    private MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration StoredRoulette() =>
+        this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID)
+            .GetConfiguration<MUnique.OpenMU.GameLogic.Roulette.RouletteConfiguration>(PlainConfigurationReferenceHandler.Instance)!;
 }

@@ -898,6 +898,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 roulette rarities.
+        /// </summary>
+        public static string UpdateSeason2RouletteRaritiesPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2RouletteRaritiesPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update gives the roulette a ladder of rarity: one jewel is common, its packs of 10, 20 and 30 uncommon, rare and epic, and the custom jewels and talismans of the wings legendary and rarer than every jewel prize..
+        /// </summary>
+        public static string UpdateSeason2RouletteRaritiesPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2RouletteRaritiesPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {
