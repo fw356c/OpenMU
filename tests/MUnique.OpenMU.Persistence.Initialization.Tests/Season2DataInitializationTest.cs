@@ -552,43 +552,37 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that the update gives a stored configuration of the roulette of before the ladder of rarity the new weights
-    /// and the prizes of the packs, but keeps a weight which was changed in the admin panel.
+    /// Tests that the update replaces the prizes of a stored roulette by the ladder of rarity, also a weight which was
+    /// changed in the admin panel, and keeps the price of the roulette.
     /// </summary>
     [Test]
-    public void UpdateGivesStoredRouletteTheLadderOfRarity()
+    public void UpdateReplacesTheStoredRoulettePrizes()
     {
         var plugInConfiguration = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.Roulette.RouletteFeaturePlugIn).GUID);
         var configuration = this.StoredRoulette();
         var defaultCount = configuration.Prizes.Count;
 
-        // The prizes of before: no packs, the former default weights, and one weight changed by hand.
+        // The prizes of before: no packs, other weights, and a price changed in the admin panel.
         configuration.Prizes = configuration.Prizes.Where(p => p.ItemGroup != 12 || p.ItemNumber == 15).ToList();
         foreach (var prize in configuration.Prizes)
         {
-            prize.Weight = (prize.ItemGroup, prize.ItemNumber) switch
-            {
-                (12, 15) => 25,
-                (14, 186) => 1,
-                (13, 200) => 1,
-                (14, 13) => 7, // changed in the admin panel
-                _ => prize.Weight,
-            };
+            prize.Weight = 7;
         }
 
+        configuration.Price = 3;
         plugInConfiguration.SetConfiguration(configuration, PlainConfigurationReferenceHandler.Instance);
 
         UpdateSeason2RouletteRaritiesPlugIn.UpdateRarities(this._gameConfiguration);
-        UpdateSeason2RouletteRaritiesPlugIn.UpdateRarities(this._gameConfiguration);
 
-        var updated = this.StoredRoulette().Prizes;
-        int WeightOf(byte group, short number, byte level = 0) => updated.Single(p => p.ItemGroup == group && p.ItemNumber == number && p.ItemLevel == level).Weight;
-        Assert.That(updated, Has.Count.EqualTo(defaultCount), "Each pack once");
+        var updated = this.StoredRoulette();
+        int WeightOf(byte group, short number, byte level = 0) => updated.Prizes.Single(p => p.ItemGroup == group && p.ItemNumber == number && p.ItemLevel == level).Weight;
+        Assert.That(updated.Prizes, Has.Count.EqualTo(defaultCount));
         Assert.That(WeightOf(12, 15), Is.EqualTo(2500), "Jewel of Chaos");
+        Assert.That(WeightOf(14, 13), Is.EqualTo(2000), "Jewel of Bless");
         Assert.That(WeightOf(12, 30, 2), Is.EqualTo(120), "Pack of 30 Jewels of Bless");
         Assert.That(WeightOf(14, 186), Is.EqualTo(2), "Jewel of Full");
         Assert.That(WeightOf(13, 200), Is.EqualTo(2), "Talisman of Wing of Storm");
-        Assert.That(WeightOf(14, 13), Is.EqualTo(7), "Changed in the admin panel");
+        Assert.That(updated.Price, Is.EqualTo(3), "The price stays");
     }
 
     /// <summary>

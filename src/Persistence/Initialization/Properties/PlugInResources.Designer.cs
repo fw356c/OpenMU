@@ -907,7 +907,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This update gives the roulette a ladder of rarity: one jewel is common, its packs of 10, 20 and 30 uncommon, rare and epic, and the custom jewels and talismans of the wings legendary and rarer than every jewel prize..
+        ///   Looks up a localized string similar to This update replaces the prizes of the roulette by a ladder of rarity: one jewel is common, its packs of 10, 20 and 30 uncommon, rare and epic, and the custom jewels and talismans of the wings legendary and rarer than every jewel prize..
         /// </summary>
         public static string UpdateSeason2RouletteRaritiesPlugIn_Description {
             get {
