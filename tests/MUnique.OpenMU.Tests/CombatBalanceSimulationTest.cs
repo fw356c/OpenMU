@@ -152,6 +152,27 @@ public sealed class CombatBalanceSimulationTest
         }
 
         table.AppendLine();
+        table.AppendLine("PvP of the blade knight with combos: the hit which ends a combo (it adds (strength + agility + energy) / 2 before the rates), and the average of a hit in a chain of combos, in which every third hit ends one.");
+        table.AppendLine();
+        table.AppendLine("| Blade knight \\ Defender | " + string.Join(" | ", players.Select(p => p.Name)) + " |");
+        table.AppendLine("|---|" + string.Join(string.Empty, players.Select(_ => "---|")));
+        var knight = players.Single(p => p.Name == "BK");
+        var comboCells = new List<string>();
+        var chainCells = new List<string>();
+        foreach (var defender in players)
+        {
+            var normal = await AverageDamageAsync(knight.Player, defender.Player, knight.Skill).ConfigureAwait(false);
+            var combo = await AverageDamageAsync(knight.Player, defender.Player, knight.Skill, true).ConfigureAwait(false);
+            var chain = ((2 * normal) + combo) / 3;
+            var pool = defender.Player.Attributes![Stats.MaximumHealth] + defender.Player.Attributes[Stats.MaximumShield];
+            comboCells.Add($"{combo:0}");
+            chainCells.Add($"{chain:0} ({Math.Ceiling(pool / chain):0})");
+        }
+
+        table.AppendLine("| Combo hit | " + string.Join(" | ", comboCells) + " |");
+        table.AppendLine("| Average in combos (hits to kill) | " + string.Join(" | ", chainCells) + " |");
+
+        table.AppendLine();
         table.AppendLine("PvM: the average damage of a hit against the monster, and how many hits kill it.");
         table.AppendLine();
         var monsters = new List<(string Name, Monster Monster)>();
@@ -193,12 +214,12 @@ public sealed class CombatBalanceSimulationTest
         }
     }
 
-    private static async ValueTask<double> AverageDamageAsync(Player attacker, IAttackable defender, SkillEntry skill)
+    private static async ValueTask<double> AverageDamageAsync(Player attacker, IAttackable defender, SkillEntry skill, bool isCombo = false)
     {
         double total = 0;
         for (var i = 0; i < Hits; i++)
         {
-            var hit = await attacker.CalculateDamageAsync(defender, skill, false).ConfigureAwait(false);
+            var hit = await attacker.CalculateDamageAsync(defender, skill, isCombo).ConfigureAwait(false);
             total += hit.HealthDamage + hit.ShieldDamage;
         }
 
