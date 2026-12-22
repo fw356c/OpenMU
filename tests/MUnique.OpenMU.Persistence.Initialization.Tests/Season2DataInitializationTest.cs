@@ -130,7 +130,7 @@ internal class Season2DataInitializationTest
         {
             Assert.That((pasi.X1, pasi.Y1, pasi.Direction), Is.EqualTo(((byte)118, (byte)113, Direction.SouthEast)));
             Assert.That((spiders.X1, spiders.Y1, spiders.X2, spiders.Y2, spiders.Quantity), Is.EqualTo(((byte)176, (byte)120, (byte)184, (byte)128, (short)10)));
-            Assert.That(lorencia.MonsterSpawns.Where(s => s.MonsterDefinition?.Number == 250).Select(s => s.SpawnTrigger), Is.All.EqualTo(SpawnTrigger.Wandering), "Wandering merchants stay wandering.");
+            Assert.That(lorencia.MonsterSpawns.Where(s => s.MonsterDefinition?.Number == 250).Select(s => s.SpawnTrigger), Is.All.EqualTo(SpawnTrigger.Automatic), "Harold sits in the bar, where the file puts him.");
             Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive).SelectMany(m => m.MonsterSpawns).Where(s => s.MonsterDefinition?.IsActive == false).Select(s => s.MonsterDefinition!.Designation), Is.Empty);
         });
     }
@@ -583,6 +583,25 @@ internal class Season2DataInitializationTest
         Assert.That(WeightOf(14, 186), Is.EqualTo(2), "Jewel of Full");
         Assert.That(WeightOf(13, 200), Is.EqualTo(2), "Talisman of Wing of Storm");
         Assert.That(updated.Price, Is.EqualTo(3), "The price stays");
+    }
+
+    /// <summary>
+    /// Tests that Harold, who sells the items of the magic gladiator, sits in the bar of Lorencia all the time, as the
+    /// MonsterSetBase file puts him, also after the update ran on a spawn which still wanders, and that the other
+    /// wandering merchants keep wandering.
+    /// </summary>
+    [Test]
+    public void HaroldStaysInTheBarOfLorencia()
+    {
+        var spawns = this._gameConfiguration.Maps.SelectMany(m => m.MonsterSpawns).ToList();
+        var harold = spawns.Where(s => s.MonsterDefinition?.Number == 250 && s.GameMap?.Number == 0).ToList();
+        Assert.That(harold.Any(s => s.X1 == 122 && s.Y1 == 126), "In the bar of Lorencia");
+        Assert.That(harold.Select(s => s.SpawnTrigger), Is.All.EqualTo(SpawnTrigger.Automatic));
+        Assert.That(spawns.Where(s => s.SpawnTrigger == SpawnTrigger.Wandering).Select(s => (int)s.MonsterDefinition!.Number), Does.Contain(248), "Martin wanders");
+
+        harold[0].SpawnTrigger = SpawnTrigger.Wandering;
+        UpdateSeason2FixedMerchantsPlugIn.FixMerchants(this._gameConfiguration);
+        Assert.That(harold[0].SpawnTrigger, Is.EqualTo(SpawnTrigger.Automatic), "Updated");
     }
 
     /// <summary>

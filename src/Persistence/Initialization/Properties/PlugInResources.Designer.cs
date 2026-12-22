@@ -916,6 +916,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2 fixed merchants.
+        /// </summary>
+        public static string UpdateSeason2FixedMerchantsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2FixedMerchantsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update lets Harold, the merchant of the magic gladiator's items, sit in the bar of Lorencia all the time, instead of appearing only now and then; the other wandering merchants keep wandering..
+        /// </summary>
+        public static string UpdateSeason2FixedMerchantsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2FixedMerchantsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 speed limits.
         /// </summary>
         public static string UpdateSeason2SpeedLimitsPlugIn_Name {

@@ -354,6 +354,8 @@
   <data name="AddSeason2WingTalismanPrizesPlugIn_Description" xml:space="preserve"><value>This update adds the talismans of the wings to the prizes of the roulette: those of the first wings are rare, those of the second wings epic and those of the third wings and the cape of emperor legendary.</value></data>
   <data name="UpdateSeason2RouletteRaritiesPlugIn_Name" xml:space="preserve"><value>Update Season 2 roulette rarities</value></data>
   <data name="UpdateSeason2RouletteRaritiesPlugIn_Description" xml:space="preserve"><value>This update replaces the prizes of the roulette by a ladder of rarity: one jewel is common, its packs of 10, 20 and 30 uncommon, rare and epic, and the custom jewels and talismans of the wings legendary and rarer than every jewel prize.</value></data>
+  <data name="UpdateSeason2FixedMerchantsPlugIn_Name" xml:space="preserve"><value>Update Season 2 fixed merchants</value></data>
+  <data name="UpdateSeason2FixedMerchantsPlugIn_Description" xml:space="preserve"><value>This update lets Harold, the merchant of the magic gladiator's items, sit in the bar of Lorencia all the time, instead of appearing only now and then; the other wandering merchants keep wandering.</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Name" xml:space="preserve"><value>Update Season 2 speed limits</value></data>
   <data name="UpdateSeason2SpeedLimitsPlugIn_Description" xml:space="preserve"><value>This update raises the maximum of the attack speed and the magic speed from 200 to 3300, so that agility keeps making characters faster.</value></data>
   <data name="UpdateSeason2WarpLevelsPlugIn_Name" xml:space="preserve"><value>Update Season 2 warp levels</value></data>

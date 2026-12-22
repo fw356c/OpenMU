@@ -8,6 +8,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.Persistence.Initialization.Updates;
 
 /// <summary>
 /// Imports the NPCs and monster spots of a map from a text file in the MonsterSetBase format,
@@ -141,7 +142,10 @@ internal static class MonsterSetBaseImporter
                 spawn.Y2 = Clamp(Math.Max(entry.Y1, entry.Y2) + entry.Range);
                 spawn.Quantity = entry.Quantity;
                 spawn.Direction = entry.Direction is >= 0 and <= 7 ? (Direction)(entry.Direction + 1) : Direction.Undefined;
-                spawn.SpawnTrigger = wanderingMonsters.Contains(monster) ? SpawnTrigger.Wandering : SpawnTrigger.Automatic;
+                // Harold stays where the file puts him (UpdateSeason2FixedMerchantsPlugIn); the other merchants wander.
+                spawn.SpawnTrigger = wanderingMonsters.Contains(monster) && monster.Number != UpdateSeason2FixedMerchantsPlugIn.HaroldNumber
+                    ? SpawnTrigger.Wandering
+                    : SpawnTrigger.Automatic;
                 map.MonsterSpawns.Add(spawn);
                 count++;
             }
