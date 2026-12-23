@@ -166,6 +166,14 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
     internal static bool IsStackedPotion(ItemDefinition definition) => definition.Group == 14 && StackedPotionNumbers.Contains(definition.Number);
 
     /// <summary>
+    /// Initializes the cash shop of Season 2 instead of the catalog of the Season 6 client, see <see cref="CashShopInitializer"/>.
+    /// </summary>
+    protected override void InitializeCashShop()
+    {
+        new CashShopInitializer(this.Context, this.GameConfiguration).Initialize();
+    }
+
+    /// <summary>
     /// Lets the potions stack up to <see cref="PotionMaximumStack"/> pieces.
     /// </summary>
     private void StackPotions()

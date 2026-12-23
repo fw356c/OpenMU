@@ -2818,4 +2818,16 @@
   <data name="ReloadDone" xml:space="preserve">
     <value>Recarregado: {0}</value>
   </data>
+  <data name="CashShopExportClientScript" xml:space="preserve">
+    <value>Exportar script do cliente</value>
+  </data>
+  <data name="CashShopExportClientScriptDescription" xml:space="preserve">
+    <value>Exporta o script do cash shop do cliente a partir deste catálogo, como um zip com a pasta da versão do script: os pacotes à venda com nomes, preços e opções de preço, nas categorias e com as descrições das configurações do plugin do cash shop (Plugins, Cash shop). Descompacte em Data\InGameShopScript do cliente e distribua com o cliente. Salve as alterações antes; mude a versão do script quando o cliente deve carregar o novo script em vez de um antigo com a mesma versão.</value>
+  </data>
+  <data name="CashShopScriptOtherCategory" xml:space="preserve">
+    <value>Outros</value>
+  </data>
+  <data name="CashShopScriptQuantityUnit" xml:space="preserve">
+    <value>un.</value>
+  </data>
 </root>

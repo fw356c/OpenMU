@@ -107,8 +107,16 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
 
         // After all items exist.
         new ItemRules(this.Context, this.GameConfiguration).Initialize();
-        new CashShopInitializer(this.Context, this.GameConfiguration).Initialize();
+        this.InitializeCashShop();
         new ItemPriceDefinitions(this.Context, this.GameConfiguration).Initialize();
+    }
+
+    /// <summary>
+    /// Initializes the cash shop catalog, after all items and their rules exist.
+    /// </summary>
+    protected virtual void InitializeCashShop()
+    {
+        new CashShopInitializer(this.Context, this.GameConfiguration).Initialize();
     }
 
     /// <summary>

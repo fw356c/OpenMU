@@ -118,11 +118,11 @@ Client behaviour the server depends on:
 | Packets | `src/Network/Packets/ServerToClient/ServerToClientPackets.xml` (`D2` packets) |
 | Data model | `src/DataModel/Configuration/CashShop*.cs`, `src/DataModel/Entities/CashShopStorageItem.cs`, `CashShopCoinGrant.cs`, balances on `Account.cs` |
 | Persistence | `src/Persistence/EntityFramework/Extensions/ModelBuilder/CashShopExtensions.cs`, queries on `IPlayerContext` (EF and in-memory), migration `AddCashShop` |
-| Initialization | `src/Persistence/Initialization/VersionSeasonSix/CashShopInitializer.cs`, `VersionSeasonSix/Items/CashShopItems.cs`, `Updates/AddCashShopUpdatePlugIn.cs` |
+| Initialization | `src/Persistence/Initialization/VersionSeasonSix/CashShopInitializer.cs`, `VersionSeasonSix/Items/CashShopItems.cs`, `Updates/AddCashShopUpdatePlugIn.cs`; Season 2: `VersionSeason2/CashShopInitializer.cs` (with `Properties/CashShopSeason2Texts.resx`, `.pt.resx`), `Updates/AddSeason2CashShopPlugIn.cs` |
 | Game logic | `src/GameLogic/PlayerActions/CashShop/CashShopActions.cs`; `src/GameLogic/CashShop/` (`CashShopFeaturePlugIn` with `CashShopSettings`, `CashShopVersionPlugIn`, `CashShopCoinExtensions`, `CashShopProductExtensions`, `CashShopProductDelivery` with `InventoryProductDelivery` and the delivery plugins); `src/GameLogic/PlugIns/ICashShop*PlugIn.cs`; `Player.IsCashShopOpen` |
 | Views | `src/GameLogic/Views/CashShop/` (`ICashShopViewPlugIn`, result enums), implemented by `src/GameServer/RemoteView/CashShop/CashShopViewPlugIn.cs` (`[MinimumClient(6, 0)]`) |
 | Handlers | `src/GameServer/MessageHandler/CashShop/` — a group handler and one sub handler per request |
-| Admin panel / API | `src/Web/AdminPanel/`: `Services/CashShopCoinService.cs`, `API/CashShopController.cs`, `Pages/CashShopCoins.razor`, `Pages/CashShopCatalog.razor`, `Services/CashShopCatalogCheck.cs` |
+| Admin panel / API | `src/Web/AdminPanel/`: `Services/CashShopCoinService.cs`, `API/CashShopController.cs`, `Pages/CashShopCoins.razor`, `Pages/CashShopCatalog.razor`, `Services/CashShopCatalogCheck.cs`, `Services/CashShopClientScriptWriter.cs` with `API/CashShopClientScriptController.cs` (client script export) |
 
 ### Data model
 
@@ -154,6 +154,13 @@ aren't sent and the shop can't be opened. Its custom configuration,
 account, and the maximum number of storage items per account (0 = unlimited).
 The catalog stays in the game configuration, because it refers to item
 definitions.
+
+The settings also hold what only the exported client script needs (see
+[Client script export](#client-script-export)): its language
+(`ScriptLanguage`), its categories (`ScriptCategories`: name and package
+sequences) and the package descriptions (`ScriptDescriptions`). They're
+settings, not part of the data model, because the server never uses them: no
+migration was needed for them.
 
 ### Plugin points
 
@@ -208,6 +215,7 @@ Built-in delivery plugins, active by default:
 | `InventoryExtensionDeliveryPlugIn` | Magic Backpack (14/162) | `Character.InventoryExtensions + 1` | the configured maximum (default and limit 4, like the client) is reached |
 | `SummonerCharacterCardDeliveryPlugIn` | Summoner Character Card (14/91) | unlocks the Summoner class | it's unlocked or not configured |
 | `RageFighterCharacterCardDeliveryPlugIn` | Rage Fighter Character Card (14/169) | unlocks the Rage Fighter class | it's unlocked or not configured |
+| `VipDeliveryPlugIn` | VIP Pass (14/126, the client's 30-Day Pass) | grants or extends `Stats.IsVip` on the account for *quantity* days, with `SetVipChatCommandPlugIn.GrantVip` (like `/setvip`) | never (refuses time-limited products) |
 
 The client learns the inventory extensions, and the server builds the inventory,
 when the character enters the world, so a new extension can be used after
@@ -266,6 +274,35 @@ Summoner card only makes sense when that plugin is deactivated.
 * **Catalog editor:** `/cash-shop-catalog` (administrators) edits the versions,
   packages and products, and shows why a package can't be sold
   (`CashShopCatalogCheck`). It saves through the configuration data source.
+* **Client script export:** *Export client script* on the catalog editor
+  downloads `admin/cash-shop/client-script` (administrators), a zip with the
+  folder of the script version and its three files, see
+  [Client script export](#client-script-export).
+
+### Client script export
+
+`CashShopClientScriptWriter` writes the client script from the catalog and the
+`CashShopSettings`, so that the owner edits the shop in the admin panel and ships
+the exported files with the client:
+
+* one sales zone (root category, sequences 1…) per coin with a package for sale,
+  named by the coin's caption; under it the `ScriptCategories` with packages of
+  that coin (sequences 101…), then *Other* for the packages in no category;
+* one `IBSPackage.txt` line per category of a package for sale, in the
+  category's order: the name (translation of `Package.Name` in the
+  `ScriptLanguage`), the description of `ScriptDescriptions` (line breaks become
+  `#`, shortened so the line fits the client's 1024-byte line buffer), sale and
+  gift flags, the product and price sequence lists (empty price list for
+  bundles), the item code of the first product, and the cash type (508, 509, 0);
+* one block per price option in `IBSProduct.txt`, once even if the package is in
+  several categories: a quantity line (property 7, unit 680) and, for a
+  time-limited product, a period line (property 2, seconds, unit 386). A bundle's
+  products are named by their item, the others by the package;
+* UTF-8 with a byte order mark, CRLF, fields separated by `@`, separators removed
+  from texts. The client reads UTF-8 by the mark.
+
+Packages which aren't for sale aren't exported. The script version must change
+when the catalog changes, because a client keeps the files of a version it has.
 
 ### Catalog initialization
 
@@ -325,6 +362,42 @@ The update also adds the items of the delivery plugins to an existing
 configuration, assigns them to its products which have no item, and puts those
 packages on sale.
 
+### Season 2
+
+A Season 2 database gets its own catalog instead of the one of the Season 6
+client: `VersionSeason2.GameConfigurationInitializer` overrides
+`InitializeCashShop` of the Season 6 initializer with
+`VersionSeason2.CashShopInitializer`, and the data initialization activates
+`CashShopFeaturePlugIn` (no longer one of the "features of later seasons") and
+`VipDeliveryPlugIn` and sets the script settings. Script `512.2026.001`, banner
+`583.2011.001` (shipped with the client), everything for WCoin (C), giftable:
+
+| Package | Product / price sequences | Item | Price | Quantity |
+|---|---|---|---|---|
+| 1 VIP (7 days) | 1 / 1 | VIP Pass 14/126 | 300 | 7 (days) |
+| 2 VIP (30 days) | 2 / 2 | VIP Pass 14/126 | 1000 | 30 (days) |
+| 3 Lucky Coin | 3 / 3, 4, 5 | Lucky Coin 14/100 | 10, 90, 400 | 1, 10, 50 |
+| 4 Seal of Ascension | 4 / 6 | 13/43 | 50 | 1 |
+| 5 Seal of Wealth | 5 / 7 | 13/44 | 80 | 1 |
+| 6 Seal of Healing | 6 / 8 | 13/62 | 60 | 1 |
+| 7 Seal of Divinity | 7 / 9 | 13/63 | 60 | 1 |
+| 8 Seal of Sustenance | 8 / 10 | 13/45 | 30 | 1 |
+| 9–13 Box of Kundun +1…+5 | 9–13 / 11–15 | 14/11, level 8–12 | 100, 200, 400, 600, 800 | 1 |
+
+Categories (Portuguese): VIP (1, 2), Roleta (3), Selos (4–8), Kundun (9–13).
+The seals are the buff items of `BuffItems` (consumed for a 30-minute effect),
+which the Season 2 data keeps active; they're sold without a period. The
+Master Seals and the second Seal of Wealth (13/116) are left out, because Season
+2 has no master level. The update `AddSeason2CashShopPlugIn` (mandatory) adds the
+VIP Pass, replaces a catalog of another script (the Season 6 one which Season 2
+databases got from the Season 6 initialization), keeps one of `512.2026.001`, and
+applies the settings. The client's copy of the script was exported with the
+admin panel's writer and is in MuMain's `src/bin/Data/InGameShopScript/512.2026.001`.
+
+The cash shop view plugin is `[MinimumClient(6, 0)]`; the Season 2 server's
+default client is the Season 6 client (and the open source client, season 106),
+which gets it. The 1.02c client has no cash shop.
+
 ## Rules
 
 * **Balances are only changed by the game server.** It holds the account of an
@@ -359,6 +432,8 @@ packages on sale.
 | Deliver products on use, select the delivery by the product's item | the storage is the queue, gifts work; the client identifies products by item, like the consume handlers |
 | A known but inactive delivery plugin blocks its products | they'd be useless items in the inventory |
 | A delivery is refused only on use, not on purchase | a gift recipient's account isn't loaded; the product stays in the storage |
+| Export the client script from the catalog, display data in the plugin settings | one place to edit the shop; the categories and descriptions aren't used by the server, so they need no data model change and migration |
+| The VIP pass's quantity is the number of days | a time-limited product means an item which expires in the inventory; the pass never reaches it |
 
 ### Time-limited items
 
@@ -437,13 +512,15 @@ Before the pull request(s):
 | Tests | Covers |
 |---|---|
 | `tests/MUnique.OpenMU.Tests/CashShopActionsTest.cs` | opening, points, storage, buy, use (incl. rollback on a full inventory), gift, coin grants |
-| `tests/MUnique.OpenMU.Tests/CashShopProductDeliveryTest.cs` | delivery selection, inactive plugins, the built-in delivery plugins |
+| `tests/MUnique.OpenMU.Tests/CashShopProductDeliveryTest.cs` | delivery selection, inactive plugins, the built-in delivery plugins (incl. the VIP pass) |
 | `tests/MUnique.OpenMU.Tests/GoblinPointsForPlayTimePlugInTest.cs` | Goblin Points for play time |
 | `tests/MUnique.OpenMU.Tests/CashShopRemoteViewTests.cs` | packet bytes, paging, storage indexes |
 | `tests/MUnique.OpenMU.Persistence.Initialization.Tests/CashShopUpdateTest.cs` | fresh database, update plugin incl. a catalog without the delivery items, idempotence |
 | `tests/MUnique.OpenMU.Web.Tests/Api/CashShopControllerTests.cs` | API status codes, references |
 | `tests/MUnique.OpenMU.Web.Tests/Pages/CashShopCoinsPageTests.cs` | coins page |
 | `tests/MUnique.OpenMU.Web.Tests/Pages/CashShopCatalogPageTests.cs` | catalog editor, `CashShopCatalogCheck` |
+| `tests/MUnique.OpenMU.Web.Tests/Pages/CashShopClientScriptWriterTests.cs` | client script export: zones, categories, lines, encoding, line length, the Season 2 catalog |
+| `tests/MUnique.OpenMU.Persistence.Initialization.Tests/Season2DataInitializationTest.cs` | Season 2 catalog and settings, the update replacing a Season 6 catalog |
 | `tests/MUnique.OpenMU.Network.Packets.Tests` | generated packet structure tests |
 
 The tests use the in-memory persistence. Verified with the game client on

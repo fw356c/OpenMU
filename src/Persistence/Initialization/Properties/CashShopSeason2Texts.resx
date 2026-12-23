@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="VipPass" xml:space="preserve">
+    <value>VIP Pass</value>
+  </data>
+  <data name="PackageVip7" xml:space="preserve">
+    <value>VIP (7 days)</value>
+  </data>
+  <data name="PackageVip30" xml:space="preserve">
+    <value>VIP (30 days)</value>
+  </data>
+  <data name="PackageLuckyCoin" xml:space="preserve">
+    <value>Lucky Coin</value>
+  </data>
+  <data name="PackageSealOfAscension" xml:space="preserve">
+    <value>Seal of Ascension</value>
+  </data>
+  <data name="PackageSealOfWealth" xml:space="preserve">
+    <value>Seal of Wealth</value>
+  </data>
+  <data name="PackageSealOfSustenance" xml:space="preserve">
+    <value>Seal of Sustenance</value>
+  </data>
+  <data name="PackageSealOfHealing" xml:space="preserve">
+    <value>Seal of Healing</value>
+  </data>
+  <data name="PackageSealOfDivinity" xml:space="preserve">
+    <value>Seal of Divinity</value>
+  </data>
+  <data name="PackageBoxOfKundun1" xml:space="preserve">
+    <value>Box of Kundun +1</value>
+  </data>
+  <data name="PackageBoxOfKundun2" xml:space="preserve">
+    <value>Box of Kundun +2</value>
+  </data>
+  <data name="PackageBoxOfKundun3" xml:space="preserve">
+    <value>Box of Kundun +3</value>
+  </data>
+  <data name="PackageBoxOfKundun4" xml:space="preserve">
+    <value>Box of Kundun +4</value>
+  </data>
+  <data name="PackageBoxOfKundun5" xml:space="preserve">
+    <value>Box of Kundun +5</value>
+  </data>
+  <data name="CategoryVip" xml:space="preserve">
+    <value>VIP</value>
+  </data>
+  <data name="CategoryRoulette" xml:space="preserve">
+    <value>Roulette</value>
+  </data>
+  <data name="CategorySeals" xml:space="preserve">
+    <value>Seals</value>
+  </data>
+  <data name="CategoryKundun" xml:space="preserve">
+    <value>Kundun</value>
+  </data>
+  <data name="DescriptionVip7" xml:space="preserve">
+    <value>VIP status of the account for 7 days:#+30% experience and +20% item drop,#more points per reset and more vault pages.#If the account is VIP already, the days add up.</value>
+  </data>
+  <data name="DescriptionVip30" xml:space="preserve">
+    <value>VIP status of the account for 30 days:#+30% experience and +20% item drop,#more points per reset and more vault pages.#If the account is VIP already, the days add up.</value>
+  </data>
+  <data name="DescriptionLuckyCoin" xml:space="preserve">
+    <value>The coin of the roulette (/roleta).#Spin it to win jewels and talismans.</value>
+  </data>
+  <data name="DescriptionSealOfAscension" xml:space="preserve">
+    <value>+50% experience for 30 minutes.</value>
+  </data>
+  <data name="DescriptionSealOfWealth" xml:space="preserve">
+    <value>+100% experience and +50% item drop for 30 minutes.</value>
+  </data>
+  <data name="DescriptionSealOfSustenance" xml:space="preserve">
+    <value>No experience is gained for 30 minutes.</value>
+  </data>
+  <data name="DescriptionSealOfHealing" xml:space="preserve">
+    <value>+50% experience and life recovery for 30 minutes.</value>
+  </data>
+  <data name="DescriptionSealOfDivinity" xml:space="preserve">
+    <value>+50% item drop and mana recovery for 30 minutes.</value>
+  </data>
+  <data name="DescriptionBoxOfKundun" xml:space="preserve">
+    <value>Drop it on the ground for a random item:#excellent items, jewels or zen.#The higher the box, the better the items.#Keep some space in the inventory.</value>
+  </data>
+</root>

@@ -2978,4 +2978,10 @@
   <data name="DamageRatesPlugIn_Description" xml:space="preserve">
     <value>The rates of the final damage of players against players and monsters, in general, per class and per class against each class, and of the reflected damage.</value>
   </data>
+  <data name="VipDeliveryPlugIn_Name" xml:space="preserve">
+    <value>Cash shop: VIP pass</value>
+  </data>
+  <data name="VipDeliveryPlugIn_Description" xml:space="preserve">
+    <value>Grants or extends the VIP status of the account when a player uses a VIP pass from the cash shop storage. The quantity of the product is the number of days.</value>
+  </data>
 </root>

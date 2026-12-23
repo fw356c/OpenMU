@@ -8681,5 +8681,41 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("ReloadDone", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export client script.
+        /// </summary>
+        public static string CashShopExportClientScript {
+            get {
+                return ResourceManager.GetString("CashShopExportClientScript", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exports the cash shop script of the game client from this catalog, as a zip with the folder of the script version: the packages for sale with their names, prices and price options, under the categories and with the descriptions of the cash shop plugin settings (Plugins, Cash shop). Unzip it into Data\InGameShopScript of the client and ship it with the client. Save your changes first; change the script version when the client should load the new script instead of an older one with the same version..
+        /// </summary>
+        public static string CashShopExportClientScriptDescription {
+            get {
+                return ResourceManager.GetString("CashShopExportClientScriptDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        public static string CashShopScriptOtherCategory {
+            get {
+                return ResourceManager.GetString("CashShopScriptOtherCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to pcs..
+        /// </summary>
+        public static string CashShopScriptQuantityUnit {
+            get {
+                return ResourceManager.GetString("CashShopScriptQuantityUnit", resourceCulture);
+            }
+        }
     }
 }

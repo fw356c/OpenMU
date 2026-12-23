@@ -3329,5 +3329,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized AddMossMerchantUpdatePlugIn_Name text.</summary>
         public static string AddMossMerchantUpdatePlugIn_Name => ResourceManager.GetString("AddMossMerchantUpdatePlugIn_Name", resourceCulture)!;
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Season 2 cash shop.
+        /// </summary>
+        public static string AddSeason2CashShopPlugIn_Name {
+            get {
+                return ResourceManager.GetString("AddSeason2CashShopPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update opens the cash shop with VIP passes, lucky coins for the roulette, seals and the boxes of Kundun for WCoin (C), matching the client script 512.2026.001. A catalog of another client script is replaced..
+        /// </summary>
+        public static string AddSeason2CashShopPlugIn_Description {
+            get {
+                return ResourceManager.GetString("AddSeason2CashShopPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

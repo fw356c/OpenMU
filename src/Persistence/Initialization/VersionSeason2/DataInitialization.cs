@@ -71,7 +71,6 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
     /// </summary>
     private static readonly Type[] FeaturesOfLaterSeasons =
     [
-        typeof(CashShopFeaturePlugIn),
         typeof(GensFeaturePlugIn),
         typeof(LuckyCoinFeaturePlugIn),
         typeof(DoppelgangerFeaturePlugIn),
@@ -259,6 +258,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
 
         // The combat formulas of the MuAegis server, for characters with up to 32767 points in each stat.
         UpdateSeason2CombatFormulasPlugIn.ApplyFormulas(context, gameConfiguration);
+
+        // The cash shop sells VIP passes, lucky coins, seals and the boxes of Kundun for WCoin (C).
+        CashShopInitializer.ApplySettings(context, gameConfiguration);
 
         // The talismans of the wings choose the wing of the mixes of the wings.
         AddSeason2WingTalismansPlugIn.AddTalismans(context, gameConfiguration);

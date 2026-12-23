@@ -10,6 +10,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.CashShop;
 using MUnique.OpenMU.GameLogic.PlayerActions.CashShop;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -27,6 +28,8 @@ public class CashShopProductDeliveryTest
     private const int MagicBackpackPrice = 20;
     private const int RageFighterCardPrice = 30;
     private const int OtherGroupItemPrice = 40;
+    private const int VipPassPrice = 50;
+    private const int VipDays = 7;
     private const byte RageFighterNumber = 24;
 
     private readonly CashShopActions _actions = new();
@@ -136,6 +139,30 @@ public class CashShopProductDeliveryTest
     }
 
     /// <summary>
+    /// Tests that a VIP pass grants the VIP status to the account for its quantity in days, and that a second pass
+    /// extends it, instead of putting an item into the inventory.
+    /// </summary>
+    [Test]
+    public async Task VipPassGrantsAndExtendsVipAsync()
+    {
+        var player = await this.CreatePlayerAsync().ConfigureAwait(false);
+        player.GameContext.PlugInManager.RegisterPlugIn<ICashShopProductDeliveryPlugIn, VipDeliveryPlugIn>();
+        Mock.Get(player.Account!).Setup(a => a.AttributeGrants).Returns(new List<AccountAttributeGrant>());
+        await AddStorageItemAsync(player, VipPassPrice).ConfigureAwait(false);
+        await AddStorageItemAsync(player, VipPassPrice).ConfigureAwait(false);
+        var before = DateTime.UtcNow;
+
+        await this._actions.UseStorageItemAsync(player, 0, VipPassPrice).ConfigureAwait(false);
+        await this._actions.UseStorageItemAsync(player, 0, VipPassPrice).ConfigureAwait(false);
+
+        var grant = player.Account!.AttributeGrants.Single(g => g.Attribute?.Id == Stats.IsVip.Id);
+        Assert.That(grant.ValidUntil, Is.EqualTo(before.AddDays(2 * VipDays)).Within(TimeSpan.FromMinutes(1)));
+        Assert.That(player.Inventory!.Items, Is.Empty);
+        Assert.That(await GetStorageItemsAsync(player).ConfigureAwait(false), Is.Empty);
+        GetView(player).Verify(v => v.ShowUseResultAsync(CashShopUseResult.Success), Times.Exactly(2));
+    }
+
+    /// <summary>
     /// Tests that a character card unlocks its character class, and that a second card can't be used then.
     /// </summary>
     [Test]
@@ -199,6 +226,9 @@ public class CashShopProductDeliveryTest
         configuration.Packages.Add(CreatePackage(MagicBackpackPrice, InventoryExtensionDeliveryPlugIn.MagicBackpack));
         configuration.Packages.Add(CreatePackage(RageFighterCardPrice, RageFighterCharacterCardDeliveryPlugIn.RageFighterCharacterCard));
         configuration.Packages.Add(CreatePackage(OtherGroupItemPrice, new ItemIdentifier(200, 14)));
+        var vipPass = CreatePackage(VipPassPrice, VipDeliveryPlugIn.VipPass);
+        vipPass.Products.Single().Quantity = VipDays;
+        configuration.Packages.Add(vipPass);
         return configuration;
     }
 

@@ -738,7 +738,8 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that the features of later seasons are inactive, and the MU helper is active.
+    /// Tests that the features of later seasons are inactive, and the MU helper and the cash shop (with the catalog of
+    /// Season 2) are active.
     /// </summary>
     [Test]
     public void FeaturesOfLaterSeasonsAreInactive()
@@ -746,7 +747,7 @@ internal class Season2DataInitializationTest
         bool IsActive(Type type) => this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == type.GUID).IsActive;
         Assert.Multiple(() =>
         {
-            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.CashShopFeaturePlugIn)), Is.False);
+            Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.CashShopFeaturePlugIn)), Is.True);
             Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.Gens.GensFeaturePlugIn)), Is.False);
             Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.MuHelper.MuHelperFeaturePlugIn)), Is.True);
             Assert.That(IsActive(typeof(MUnique.OpenMU.GameLogic.CashShop.VaultExtensionDeliveryPlugIn)), Is.False);
@@ -806,6 +807,64 @@ internal class Season2DataInitializationTest
             Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusExperienceRate], Is.EqualTo(0.3).Within(0.001));
             Assert.That(attributes[MUnique.OpenMU.GameLogic.Attributes.Stats.BonusItemDropRate], Is.EqualTo(0.2).Within(0.001));
         });
+    }
+
+    /// <summary>
+    /// Tests that the cash shop is open and sells the catalog of the Season 2 script for WCoin (C): the VIP passes for
+    /// 7 and 30 days, the lucky coins in packs of 1, 10 and 50, five seals and the boxes of Kundun +1 to +5, and that
+    /// the categories and descriptions of the exported client script are set.
+    /// </summary>
+    [Test]
+    public void CashShopSellsTheSeason2Catalog()
+    {
+        var configuration = this._gameConfiguration.CashShopConfiguration!;
+        var packages = configuration.Packages.OrderBy(p => p.PackageSequence).ToList();
+        CashShopProduct Product(int priceSequence) => packages.SelectMany(p => p.Products).Single(p => p.PriceSequence == priceSequence);
+        var cashShop = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.CashShop.CashShopFeaturePlugIn).GUID);
+        var settings = cashShop.GetConfiguration<MUnique.OpenMU.GameLogic.CashShop.CashShopSettings>(PlainConfigurationReferenceHandler.Instance)!;
+        Assert.Multiple(() =>
+        {
+            Assert.That((configuration.ScriptSaleZone, configuration.ScriptYear, configuration.ScriptYearId), Is.EqualTo(((short)512, (short)2026, (short)1)));
+            Assert.That(packages.Select(p => p.PackageSequence), Is.EqualTo(Enumerable.Range(1, 13)));
+            Assert.That(packages, Has.All.Matches<CashShopPackage>(p => p.IsForSale && p.CoinType == CashShopCoinType.WCoinC && !p.IsBundle));
+            Assert.That(packages.SelectMany(p => p.Products), Has.All.Matches<CashShopProduct>(p => MUnique.OpenMU.GameLogic.CashShop.CashShopProductExtensions.CanBeDelivered(p)));
+            Assert.That((Product(1).ItemDefinition!.Group, Product(1).ItemDefinition!.Number, Product(1).Quantity), Is.EqualTo(((byte)14, (short)126, 7)), "VIP for 7 days");
+            Assert.That(Product(2).Quantity, Is.EqualTo(30), "VIP for 30 days");
+            Assert.That(new[] { 3, 4, 5 }.Select(s => Product(s).Quantity), Is.EqualTo(new[] { 1, 10, 50 }), "Lucky coins");
+            Assert.That(Product(3).ItemDefinition!.Number, Is.EqualTo(100));
+            Assert.That(new[] { 6, 7, 8, 9, 10 }.Select(s => Product(s).ItemDefinition!.Number), Is.EqualTo(new short[] { 43, 44, 62, 63, 45 }), "Seals");
+            Assert.That(Enumerable.Range(11, 5).Select(s => (Product(s).ItemDefinition!.Number, Product(s).ItemLevel)), Is.EqualTo(Enumerable.Range(8, 5).Select(level => ((short)11, (byte)level))), "Boxes of Kundun");
+            Assert.That(cashShop.IsActive, Is.True);
+            Assert.That(this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.CashShop.VipDeliveryPlugIn).GUID).IsActive, Is.True);
+            Assert.That(settings.ScriptLanguage, Is.EqualTo("pt-BR"));
+            Assert.That(settings.ScriptCategories.Select(c => c.Name), Is.EqualTo(new[] { "VIP", "Roleta", "Selos", "Kundun" }));
+            Assert.That(settings.ScriptCategories.SelectMany(c => c.PackageSequences), Is.EqualTo(Enumerable.Range(1, 13)));
+            Assert.That(settings.ScriptDescriptions.Single(d => d.PackageSequence == 1).Text, Does.StartWith("VIP na conta por 7 dias"));
+        });
+    }
+
+    /// <summary>
+    /// Tests that the update replaces the catalog of the Season 6 client, which a Season 2 database got from its
+    /// initialization, by the catalog of Season 2, and that it keeps a catalog of the Season 2 script.
+    /// </summary>
+    [Test]
+    public async Task CashShopUpdateReplacesTheCatalogOfTheSeason6ClientAsync()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var season2Catalog = this._gameConfiguration.CashShopConfiguration;
+        this._gameConfiguration.CashShopConfiguration = null;
+        new VersionSeasonSix.CashShopInitializer(context, this._gameConfiguration).Initialize();
+        Assert.That(this._gameConfiguration.CashShopConfiguration!.ScriptYear, Is.EqualTo(2012));
+
+        await AddSeason2CashShopPlugIn.AddCashShopAsync(context, this._gameConfiguration).ConfigureAwait(false);
+
+        var updated = this._gameConfiguration.CashShopConfiguration!;
+        Assert.That(updated.ScriptYear, Is.EqualTo(2026));
+        Assert.That(updated.Packages, Has.Count.EqualTo(13));
+
+        await AddSeason2CashShopPlugIn.AddCashShopAsync(context, this._gameConfiguration).ConfigureAwait(false);
+        Assert.That(this._gameConfiguration.CashShopConfiguration, Is.SameAs(updated), "A catalog of the Season 2 script stays.");
+        Assert.That(season2Catalog, Is.Not.Null);
     }
 
     private static bool IsLevel380Item(ItemDefinition item)

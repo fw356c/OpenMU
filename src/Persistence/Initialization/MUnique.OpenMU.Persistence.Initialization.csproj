@@ -478,4 +478,15 @@
       <DependentUpon>CashShopPackageNames.resx</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\CashShopSeason2Texts.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CashShopSeason2Texts.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Properties\CashShopSeason2Texts.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CashShopSeason2Texts.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>

@@ -2,7 +2,7 @@
 title: Cash shop
 sidebar_label: Cash shop
 sidebar_position: 4
-description: The in-game cash shop of Season 6, in which players spend WCoin and Goblin Points.
+description: The in-game cash shop of the Season 6 client, in which players spend WCoin and Goblin Points, also on a Season 2 server.
 ---
 
 # Cash shop
@@ -28,6 +28,9 @@ holds its settings:
 | Is Gifting Enabled | yes | Players can send packages as gift. |
 | Can Gift To Own Account | yes | Players can send gifts to the characters of their own account. |
 | Maximum Storage Items | 0 | Maximum number of items in the storage of an account, including gifts; 0 means unlimited. A purchase or gift which doesn't fit is refused. |
+| Script Language | en | The language of the [exported client script](#exporting-the-client-script), e.g. `pt-BR`: the packages' names are exported in it, if they have a translation. |
+| Script Categories | – | The categories of the exported client script, each with its name and the numbers of its packages, in the order the client shows them. |
+| Script Descriptions | – | The description of each package in the exported client script; `#` starts a new line. |
 
 ## Opening the shop
 
@@ -72,7 +75,8 @@ same way, and give them a new version.
 
 A new Season 6 database contains the catalog of the script `512.2012.084`,
 which comes with the game client. Existing databases get it with the optional
-configuration update *Add cash shop*.
+configuration update *Add cash shop*. A Season 2 database has
+[its own catalog](#season-2).
 
 Some packages can't be sold, and the server refuses them even if they're marked
 for sale:
@@ -100,7 +104,49 @@ edits the catalog:
 
 Changes take effect when you save. The page doesn't change what the game client
 shows: a package you put on sale must exist in the client script, and a changed
-price is charged, but the client still shows the price of its script.
+price is charged, but the client still shows the price of its script — until you
+export the script and ship it with the client.
+
+### Exporting the client script
+
+**Export client script**, under the list of packages, downloads the cash shop
+script of the game client made from the saved catalog: a zip with the folder of
+the script version (for example `512.2026.001`) and its `IBSCategory.txt`,
+`IBSPackage.txt` and `IBSProduct.txt`. Unzip it into the client's
+`Data\InGameShopScript` folder and ship it with the client.
+
+* Every coin with a package for sale becomes a tab (sales zone) of the shop. Its
+  categories are the *Script Categories* of the cash shop plugin; packages which
+  are in no category are listed in one called *Other*.
+* The packages for sale are exported with their name (in the *Script Language*),
+  the description of *Script Descriptions*, the price options with their
+  quantity and duration, the coin and whether they can be gifted.
+* Change the script version (and save) before you export a changed catalog: a
+  client loads a script it already has under that version.
+
+So the shop is edited in one place: change the packages here and the categories
+and descriptions on the Plugins page, save, export, and ship the files with the
+client.
+
+### Season 2
+
+A Season 2 database sells, for **WCoin (C)**, its own catalog of the client
+script `512.2026.001`, which the open source client of the server ships:
+
+| Category | Package | Price options |
+|---|---|---|
+| VIP | VIP (7 days), VIP (30 days) | 300 and 1000 |
+| Roleta | Lucky Coin | 1 for 10, 10 for 90, 50 for 400 |
+| Selos | Seal of Ascension, Seal of Wealth, Seal of Healing, Seal of Divinity, Seal of Sustenance | 50, 80, 60, 60 and 30 |
+| Kundun | Box of Kundun +1 to +5 | 100, 200, 400, 600 and 800 |
+
+The VIP packages are a [VIP pass](#special-items), the Lucky Coin is the coin of
+the roulette (`/roleta`), and a seal is put into the inventory and lasts
+30 minutes from its use (see [buff items](#buff-items)). The prices are for testing and can be changed in the catalog;
+the names, categories and descriptions of the exported script are in Portuguese.
+Existing Season 2 databases get the catalog, and the activated cash shop, with
+the configuration update *Add Season 2 cash shop*; a catalog of another client
+script, like the one of the Season 6 client, is replaced by it.
 
 ## Buying
 
@@ -260,6 +306,7 @@ on the **Plugins** page:
 | Cash shop: Magic Backpack | Magic Backpack | adds an inventory extension to the character, up to *Maximum Extensions* (at most 4) |
 | Cash shop: Summoner Character Card | Summoner Character Card | lets the account create Summoners |
 | Cash shop: Rage Fighter Character Card | Rage Fighter Character Card | lets the account create Rage Fighters |
+| Cash shop: VIP pass | VIP Pass (the client's 30-Day Pass) | grants the VIP status to the account for as many days as the product's quantity, or extends it (like `/setvip`) |
 
 An item can't be used when its effect is already applied, for example when the
 vault is already extended; it stays in the storage then. A new inventory

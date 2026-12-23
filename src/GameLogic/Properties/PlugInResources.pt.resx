@@ -96,4 +96,10 @@
   <data name="DamageRatesPlugIn_Description" xml:space="preserve">
     <value>As taxas do dano final dos jogadores contra jogadores e monstros, no geral, por classe e por classe contra cada classe, e do dano refletido.</value>
   </data>
+  <data name="VipDeliveryPlugIn_Name" xml:space="preserve">
+    <value>Cash shop: passe VIP</value>
+  </data>
+  <data name="VipDeliveryPlugIn_Description" xml:space="preserve">
+    <value>Concede ou prolonga o VIP da conta quando o jogador usa um passe VIP do armazém do cash shop. A quantidade do produto é o número de dias.</value>
+  </data>
 </root>

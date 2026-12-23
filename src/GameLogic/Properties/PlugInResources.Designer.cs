@@ -10724,5 +10724,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("DamageRatesPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cash shop: VIP pass.
+        /// </summary>
+        public static string VipDeliveryPlugIn_Name {
+            get {
+                return ResourceManager.GetString("VipDeliveryPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grants or extends the VIP status of the account when a player uses a VIP pass from the cash shop storage. The quantity of the product is the number of days..
+        /// </summary>
+        public static string VipDeliveryPlugIn_Description {
+            get {
+                return ResourceManager.GetString("VipDeliveryPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PackageVip7" xml:space="preserve">
+    <value>VIP (7 dias)</value>
+  </data>
+  <data name="PackageVip30" xml:space="preserve">
+    <value>VIP (30 dias)</value>
+  </data>
+  <data name="CategoryRoulette" xml:space="preserve">
+    <value>Roleta</value>
+  </data>
+  <data name="CategorySeals" xml:space="preserve">
+    <value>Selos</value>
+  </data>
+  <data name="DescriptionVip7" xml:space="preserve">
+    <value>VIP na conta por 7 dias:#+30% de experiência e +20% de drop,#mais pontos por reset e mais páginas no baú.#Se a conta já é VIP, os dias se somam.</value>
+  </data>
+  <data name="DescriptionVip30" xml:space="preserve">
+    <value>VIP na conta por 30 dias:#+30% de experiência e +20% de drop,#mais pontos por reset e mais páginas no baú.#Se a conta já é VIP, os dias se somam.</value>
+  </data>
+  <data name="DescriptionLuckyCoin" xml:space="preserve">
+    <value>A moeda da roleta (/roleta).#Gire para ganhar joias e talismãs.</value>
+  </data>
+  <data name="DescriptionSealOfAscension" xml:space="preserve">
+    <value>+50% de experiência por 30 minutos.</value>
+  </data>
+  <data name="DescriptionSealOfWealth" xml:space="preserve">
+    <value>+100% de experiência e +50% de drop por 30 minutos.</value>
+  </data>
+  <data name="DescriptionSealOfSustenance" xml:space="preserve">
+    <value>Não ganha experiência por 30 minutos.</value>
+  </data>
+  <data name="DescriptionSealOfHealing" xml:space="preserve">
+    <value>+50% de experiência e recuperação de vida por 30 minutos.</value>
+  </data>
+  <data name="DescriptionSealOfDivinity" xml:space="preserve">
+    <value>+50% de drop e recuperação de mana por 30 minutos.</value>
+  </data>
+  <data name="DescriptionBoxOfKundun" xml:space="preserve">
+    <value>Solte no chão para ganhar um item aleatório:#itens excelentes, joias ou zen.#Quanto maior a caixa, melhores os itens.#Deixe espaço livre no inventário.</value>
+  </data>
+</root>
