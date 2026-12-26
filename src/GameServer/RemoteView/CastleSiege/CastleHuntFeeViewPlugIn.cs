@@ -52,6 +52,7 @@ public class CastleHuntFeeViewPlugIn : ICastleHuntFeeViewPlugIn
         {
             var size = CastleHuntFeeInformationRef.GetRequiredSize(allowedItems.Count);
             var span = connection.Output.GetSpan(size)[..size];
+            span.Clear(); // the pipe's memory is reused, and booleans only set their bit
             span.Clear();
             var packet = new CastleHuntFeeInformationRef(span)
             {
@@ -124,6 +125,7 @@ public class CastleHuntFeeViewPlugIn : ICastleHuntFeeViewPlugIn
             var maximumEntryLength = CastleChestContentsRef.CastleChestItemRef.GetRequiredSize(itemSerializer.NeededSpace);
             var maximumSize = CastleChestContentsRef.GetRequiredSize(validItems.Count, maximumEntryLength);
             var span = connection.Output.GetSpan(maximumSize)[..maximumSize];
+            span.Clear(); // the pipe's memory is reused, and booleans only set their bit
             var packet = new CastleChestContentsRef(span)
             {
                 IsOwnerGuildMaster = isOwnerGuildMaster,
