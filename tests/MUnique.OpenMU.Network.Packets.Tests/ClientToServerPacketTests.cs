@@ -4295,4 +4295,124 @@ public class PacketStructureTests
         Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
             "Field 'Page' exceeds packet boundary");
     }
+
+    /// <summary>
+    /// Tests the packet size calculation for CastleHuntFeeInfoRequest.
+    /// </summary>
+    [Test]
+    public void CastleHuntFeeInfoRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 4;
+        var actualLength = CastleHuntFeeInfoRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for CastleHuntFeeSetRequest.
+    /// </summary>
+    [Test]
+    public void CastleHuntFeeSetRequest_PacketSizeValidation()
+    {
+        // Basic packet validation
+        // Validate header type and field boundaries
+        
+        // Field 'Zen' starts at index 4 with size 4
+        Assert.That(4, Is.GreaterThanOrEqualTo(0), 
+            "Field 'Zen' has invalid negative index");
+        
+        // Field 'WCoinC' starts at index 8 with size 4
+        Assert.That(8, Is.GreaterThanOrEqualTo(0), 
+            "Field 'WCoinC' has invalid negative index");
+        
+        // Field 'WCoinP' starts at index 12 with size 4
+        Assert.That(12, Is.GreaterThanOrEqualTo(0), 
+            "Field 'WCoinP' has invalid negative index");
+        
+        // Field 'GoblinPoints' starts at index 16 with size 4
+        Assert.That(16, Is.GreaterThanOrEqualTo(0), 
+            "Field 'GoblinPoints' has invalid negative index");
+        
+        // Field 'OpenToOthers' starts at index 20 with size 1
+        Assert.That(20, Is.GreaterThanOrEqualTo(0), 
+            "Field 'OpenToOthers' has invalid negative index");
+        
+        // Field 'ItemCount' starts at index 21 with size 1
+        Assert.That(21, Is.GreaterThanOrEqualTo(0), 
+            "Field 'ItemCount' has invalid negative index");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for CastleHuntZoneEnterRequest.
+    /// </summary>
+    [Test]
+    public void CastleHuntZoneEnterRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 8;
+        var actualLength = CastleHuntZoneEnterRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'FeeVersion' boundary
+        Assert.That(4 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'FeeVersion' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for CastleChestOpenRequest.
+    /// </summary>
+    [Test]
+    public void CastleChestOpenRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 4;
+        var actualLength = CastleChestOpenRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for CastleChestTakeItemRequest.
+    /// </summary>
+    [Test]
+    public void CastleChestTakeItemRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 6;
+        var actualLength = CastleChestTakeItemRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'Slot' boundary
+        Assert.That(4 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Slot' exceeds packet boundary");
+    }
+
+    /// <summary>
+    /// Tests the packet size calculation for CastleChestTakeCoinsRequest.
+    /// </summary>
+    [Test]
+    public void CastleChestTakeCoinsRequest_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 9;
+        var actualLength = CastleChestTakeCoinsRequestRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'CoinType' boundary
+        Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CoinType' exceeds packet boundary");
+        
+        // Validate field 'Amount' boundary
+        Assert.That(5 + 4, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'Amount' exceeds packet boundary");
+    }
 }

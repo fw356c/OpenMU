@@ -50239,6 +50239,731 @@ public readonly struct VaultPageInformation
     /// <returns>The packet as byte span.</returns>
     public static implicit operator Memory<byte>(VaultPageInformation packet) => packet._data; 
 }
+
+
+/// <summary>
+/// Is sent by the server when: The client requested the entry fee of the Land of Trials, or its guild master changed it (custom extension).
+/// Causes reaction on client side: The window of the guard shows the fee; for the guild master of the castle owner, the fields to change it within the limits.
+/// </summary>
+public readonly struct CastleHuntFeeInformation
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntFeeInformation"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleHuntFeeInformation(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntFeeInformation"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CastleHuntFeeInformation(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF4;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x01;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the is owner guild master.
+    /// </summary>
+    public bool IsOwnerGuildMaster
+    {
+        get => this._data.Span[5..].GetBoolean();
+        set => this._data.Span[5..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets if true, the player belongs to the guild or alliance of the castle owner and enters for free.
+    /// </summary>
+    public bool IsExempt
+    {
+        get => this._data.Span[6..].GetBoolean();
+        set => this._data.Span[6..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the open to others.
+    /// </summary>
+    public bool OpenToOthers
+    {
+        get => this._data.Span[7..].GetBoolean();
+        set => this._data.Span[7..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the fee version.
+    /// </summary>
+    public uint FeeVersion
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[8..]);
+        set => WriteUInt32LittleEndian(this._data.Span[8..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets a bit per coin type which can be asked for: bit 0 zen, bit 1 WCoin (C), bit 2 WCoin (P), bit 3 goblin points.
+    /// </summary>
+    public byte EnabledCoinMask
+    {
+        get => this._data.Span[12];
+        set => this._data.Span[12] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the zen.
+    /// </summary>
+    public uint Zen
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[13..]);
+        set => WriteUInt32LittleEndian(this._data.Span[13..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the w coin c.
+    /// </summary>
+    public uint WCoinC
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[17..]);
+        set => WriteUInt32LittleEndian(this._data.Span[17..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the w coin p.
+    /// </summary>
+    public uint WCoinP
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[21..]);
+        set => WriteUInt32LittleEndian(this._data.Span[21..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the goblin points.
+    /// </summary>
+    public uint GoblinPoints
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[25..]);
+        set => WriteUInt32LittleEndian(this._data.Span[25..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum zen.
+    /// </summary>
+    public uint MaximumZen
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[29..]);
+        set => WriteUInt32LittleEndian(this._data.Span[29..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum w coin c.
+    /// </summary>
+    public uint MaximumWCoinC
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[33..]);
+        set => WriteUInt32LittleEndian(this._data.Span[33..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum w coin p.
+    /// </summary>
+    public uint MaximumWCoinP
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[37..]);
+        set => WriteUInt32LittleEndian(this._data.Span[37..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum goblin points.
+    /// </summary>
+    public uint MaximumGoblinPoints
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[41..]);
+        set => WriteUInt32LittleEndian(this._data.Span[41..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the number of valid entries of FeeItems, up to 4.
+    /// </summary>
+    public byte FeeItemCount
+    {
+        get => this._data.Span[45];
+        set => this._data.Span[45] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets always 4 entries of 5 bytes: group (byte), number (short, little endian), level (byte) and quantity (byte). Entries above FeeItemCount are zero.
+    /// </summary>
+    public Span<byte> FeeItems
+    {
+        get => this._data.Slice(46, 20).Span;
+    }
+
+    /// <summary>
+    /// Gets or sets the allowed item count.
+    /// </summary>
+    public byte AllowedItemCount
+    {
+        get => this._data.Span[66];
+        set => this._data.Span[66] = value;
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CastleHuntFeeAllowedItem"/> of the specified index.
+    /// </summary>
+        public CastleHuntFeeAllowedItem this[int index] => new (this._data.Slice(67 + index * CastleHuntFeeAllowedItem.Length));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CastleHuntFeeInformation"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CastleHuntFeeInformation(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CastleHuntFeeInformation"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CastleHuntFeeInformation packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="CastleHuntFeeAllowedItem"/>.
+    /// </summary>
+    /// <param name="allowedItemsCount">The count of <see cref="CastleHuntFeeAllowedItem"/> from which the size will be calculated.</param>
+        
+    public static int GetRequiredSize(int allowedItemsCount) => allowedItemsCount * CastleHuntFeeAllowedItem.Length + 67;
+
+
+/// <summary>
+/// An item which the castle owner may ask for, with the highest quantity..
+/// </summary>
+public readonly struct CastleHuntFeeAllowedItem
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntFeeAllowedItem"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleHuntFeeAllowedItem(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 5;
+
+    /// <summary>
+    /// Gets or sets the item group.
+    /// </summary>
+    public byte ItemGroup
+    {
+        get => this._data.Span[0];
+        set => this._data.Span[0] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the item number.
+    /// </summary>
+    public ushort ItemNumber
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[1..]);
+        set => WriteUInt16LittleEndian(this._data.Span[1..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the item level.
+    /// </summary>
+    public byte ItemLevel
+    {
+        get => this._data.Span[3];
+        set => this._data.Span[3] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the maximum quantity.
+    /// </summary>
+    public byte MaximumQuantity
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+}
+}
+
+
+/// <summary>
+/// Is sent by the server when: The guild master of the castle owner tried to set the entry fee of the Land of Trials (custom extension).
+/// Causes reaction on client side: The window of the guard shows the result.
+/// </summary>
+public readonly struct CastleHuntFeeSetResult
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntFeeSetResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleHuntFeeSetResult(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntFeeSetResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CastleHuntFeeSetResult(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF4;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x02;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 5;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets 0 ok, 1 not the guild master of the castle owner, 2 invalid or over a limit, 3 item not allowed, 4 feature disabled.
+    /// </summary>
+    public byte Result
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CastleHuntFeeSetResult"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CastleHuntFeeSetResult(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CastleHuntFeeSetResult"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CastleHuntFeeSetResult packet) => packet._data; 
+}
+
+
+/// <summary>
+/// Is sent by the server when: The player tried to enter the Land of Trials (custom extension).
+/// Causes reaction on client side: The window of the guard shows why the player could not enter; on success, the player is warped.
+/// </summary>
+public readonly struct CastleHuntZoneEnterResult
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntZoneEnterResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleHuntZoneEnterResult(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleHuntZoneEnterResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CastleHuntZoneEnterResult(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF4;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x03;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 5;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets 0 ok, 1 closed to others, 2 not enough zen, 3 not enough coins, 4 missing items, 5 the fee changed, 6 other.
+    /// </summary>
+    public byte Result
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CastleHuntZoneEnterResult"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CastleHuntZoneEnterResult(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CastleHuntZoneEnterResult"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CastleHuntZoneEnterResult packet) => packet._data; 
+}
+
+
+/// <summary>
+/// Is sent by the server when: The castle chest was opened or its content changed (custom extension).
+/// Causes reaction on client side: The client shows the items and coins of the castle chest.
+/// </summary>
+public readonly struct CastleChestContents
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleChestContents"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleChestContents(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleChestContents"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CastleChestContents(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (ushort)data.Length;
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC2;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF4;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x10;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C2HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets if true, the player may take items and coins.
+    /// </summary>
+    public bool IsOwnerGuildMaster
+    {
+        get => this._data.Span[5..].GetBoolean();
+        set => this._data.Span[5..].SetBoolean(value);
+    }
+
+    /// <summary>
+    /// Gets or sets the w coin c.
+    /// </summary>
+    public uint WCoinC
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[6..]);
+        set => WriteUInt32LittleEndian(this._data.Span[6..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the w coin p.
+    /// </summary>
+    public uint WCoinP
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[10..]);
+        set => WriteUInt32LittleEndian(this._data.Span[10..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the goblin points.
+    /// </summary>
+    public uint GoblinPoints
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[14..]);
+        set => WriteUInt32LittleEndian(this._data.Span[14..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the item count.
+    /// </summary>
+    public ushort ItemCount
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[18..]);
+        set => WriteUInt16LittleEndian(this._data.Span[18..], value);
+    }
+
+    /// <summary>
+    /// Gets the <see cref="CastleChestItem"/> of the specified index.
+    /// </summary>
+        public CastleChestItem this[int index, int castleChestItemLength] => new (this._data.Slice(20 + index * castleChestItemLength));
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CastleChestContents"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CastleChestContents(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CastleChestContents"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CastleChestContents packet) => packet._data; 
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified count of <see cref="CastleChestItem"/> and it's size.
+    /// </summary>
+    /// <param name="itemsCount">The count of <see cref="CastleChestItem"/> from which the size will be calculated.</param>
+    /// <param name="structLength">The length of <see cref="CastleChestItem"/> from which the size will be calculated.</param>
+          
+    public static int GetRequiredSize(int itemsCount, int structLength) => itemsCount * structLength + 20;
+
+
+/// <summary>
+/// An item of the castle chest. Its size depends on the length of the item data..
+/// </summary>
+public readonly struct CastleChestItem
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleChestItem"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleChestItem(Memory<byte> data)
+    {
+        this._data = data;
+    }
+
+    /// <summary>
+    /// Gets or sets the slot.
+    /// </summary>
+    public ushort Slot
+    {
+        get => ReadUInt16LittleEndian(this._data.Span);
+        set => WriteUInt16LittleEndian(this._data.Span, value);
+    }
+
+    /// <summary>
+    /// Gets or sets the item length.
+    /// </summary>
+    public byte ItemLength
+    {
+        get => this._data.Span[2];
+        set => this._data.Span[2] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets the item data.
+    /// </summary>
+    public Span<byte> ItemData
+    {
+        get => this._data.Slice(3).Span;
+    }
+
+    /// <summary>
+    /// Calculates the size of the packet for the specified length of <see cref="ItemData"/>.
+    /// </summary>
+    /// <param name="itemDataLength">The length in bytes of <see cref="ItemData"/> on which the required size depends.</param>
+        
+    public static int GetRequiredSize(int itemDataLength) => itemDataLength + 3;
+}
+}
+
+
+/// <summary>
+/// Is sent by the server when: The guild master of the castle owner tried to take an item or coins out of the castle chest (custom extension).
+/// Causes reaction on client side: The client shows the result.
+/// </summary>
+public readonly struct CastleChestResult
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleChestResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public CastleChestResult(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CastleChestResult"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private CastleChestResult(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+            header.SubCode = SubCode;
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xF4;
+
+    /// <summary>
+    /// Gets the operation sub-code of this data packet.
+    /// The <see cref="Code" /> is used as a grouping key.
+    /// </summary>
+    public static byte SubCode => 0x11;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 5;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1HeaderWithSubCode Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets 0 ok, 1 not the guild master of the castle owner, 2 inventory full, 3 empty or invalid, 4 failed.
+    /// </summary>
+    public byte Result
+    {
+        get => this._data.Span[4];
+        set => this._data.Span[4] = value;
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="CastleChestResult"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator CastleChestResult(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="CastleChestResult"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(CastleChestResult packet) => packet._data; 
+}
     /// <summary>
     /// Describes the gens type.
     /// </summary>

@@ -6111,4 +6111,140 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleHuntFeeInfoRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The window of the guard of the Land of Trials was opened (custom extension).
+    /// Causes reaction on server side: The server sends the entry fee of the Land of Trials and its limits (CastleHuntFeeInformation).
+    /// </remarks>
+    public static async ValueTask SendCastleHuntFeeInfoRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleHuntFeeInfoRequestRef.Length;
+            var packet = new CastleHuntFeeInfoRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleHuntZoneEnterRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="feeVersion">The version of the fee which the client showed.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player wants to enter the Land of Trials in the window of its guard (custom extension).
+    /// Causes reaction on server side: The server charges the entry fee, if it's still the shown version, and warps the player into the Land of Trials. It answers with CastleHuntZoneEnterResult.
+    /// </remarks>
+    public static async ValueTask SendCastleHuntZoneEnterRequestAsync(this IConnection? connection, uint @feeVersion)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleHuntZoneEnterRequestRef.Length;
+            var packet = new CastleHuntZoneEnterRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.FeeVersion = @feeVersion;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleChestOpenRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player opens the castle chest in the dialog of the senior NPC of the castle (custom extension).
+    /// Causes reaction on server side: The server sends the content of the castle chest (CastleChestContents).
+    /// </remarks>
+    public static async ValueTask SendCastleChestOpenRequestAsync(this IConnection? connection)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleChestOpenRequestRef.Length;
+            var packet = new CastleChestOpenRequestRef(connection.Output.GetSpan(length)[..length]);
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleChestTakeItemRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="slot">The slot.</param>
+    /// <remarks>
+    /// Is sent by the client when: The guild master of the castle owner takes an item out of the castle chest (custom extension).
+    /// Causes reaction on server side: The server moves the item into the inventory and answers with CastleChestResult and the new CastleChestContents.
+    /// </remarks>
+    public static async ValueTask SendCastleChestTakeItemRequestAsync(this IConnection? connection, ushort @slot)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleChestTakeItemRequestRef.Length;
+            var packet = new CastleChestTakeItemRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.Slot = @slot;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleChestTakeCoinsRequest" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="coinType">1 WCoin (C), 2 WCoin (P), 3 goblin points.</param>
+    /// <param name="amount">The amount.</param>
+    /// <remarks>
+    /// Is sent by the client when: The guild master of the castle owner takes coins out of the coin vault of the castle (custom extension).
+    /// Causes reaction on server side: The server credits the coins to the account and answers with CastleChestResult and the new CastleChestContents.
+    /// </remarks>
+    public static async ValueTask SendCastleChestTakeCoinsRequestAsync(this IConnection? connection, byte @coinType, uint @amount)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleChestTakeCoinsRequestRef.Length;
+            var packet = new CastleChestTakeCoinsRequestRef(connection.Output.GetSpan(length)[..length]);
+            packet.CoinType = @coinType;
+            packet.Amount = @amount;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

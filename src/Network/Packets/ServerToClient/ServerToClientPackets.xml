@@ -17821,6 +17821,259 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F4</Code>
+      <SubCode>01</SubCode>
+      <Name>CastleHuntFeeInformation</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The client requested the entry fee of the Land of Trials, or its guild master changed it (custom extension).</SentWhen>
+      <CausedReaction>The window of the guard shows the fee; for the guild master of the castle owner, the fields to change it within the limits.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Boolean</Type>
+          <Name>IsOwnerGuildMaster</Name>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>Boolean</Type>
+          <Name>IsExempt</Name>
+          <Description>If true, the player belongs to the guild or alliance of the castle owner and enters for free.</Description>
+        </Field>
+        <Field>
+          <Index>7</Index>
+          <Type>Boolean</Type>
+          <Name>OpenToOthers</Name>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>FeeVersion</Name>
+        </Field>
+        <Field>
+          <Index>12</Index>
+          <Type>Byte</Type>
+          <Name>EnabledCoinMask</Name>
+          <Description>A bit per coin type which can be asked for: bit 0 zen, bit 1 WCoin (C), bit 2 WCoin (P), bit 3 goblin points.</Description>
+        </Field>
+        <Field>
+          <Index>13</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Zen</Name>
+        </Field>
+        <Field>
+          <Index>17</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>WCoinC</Name>
+        </Field>
+        <Field>
+          <Index>21</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>WCoinP</Name>
+        </Field>
+        <Field>
+          <Index>25</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>GoblinPoints</Name>
+        </Field>
+        <Field>
+          <Index>29</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaximumZen</Name>
+        </Field>
+        <Field>
+          <Index>33</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaximumWCoinC</Name>
+        </Field>
+        <Field>
+          <Index>37</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaximumWCoinP</Name>
+        </Field>
+        <Field>
+          <Index>41</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaximumGoblinPoints</Name>
+        </Field>
+        <Field>
+          <Index>45</Index>
+          <Type>Byte</Type>
+          <Name>FeeItemCount</Name>
+          <Description>The number of valid entries of FeeItems, up to 4.</Description>
+        </Field>
+        <Field>
+          <Index>46</Index>
+          <Type>Binary</Type>
+          <Name>FeeItems</Name>
+          <Description>Always 4 entries of 5 bytes: group (byte), number (short, little endian), level (byte) and quantity (byte). Entries above FeeItemCount are zero.</Description>
+          <Length>20</Length>
+        </Field>
+        <Field>
+          <Index>66</Index>
+          <Type>Byte</Type>
+          <Name>AllowedItemCount</Name>
+        </Field>
+        <Field>
+          <Index>67</Index>
+          <Type>Structure[]</Type>
+          <TypeName>CastleHuntFeeAllowedItem</TypeName>
+          <Name>AllowedItems</Name>
+          <ItemCountField>AllowedItemCount</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>CastleHuntFeeAllowedItem</Name>
+          <Description>An item which the castle owner may ask for, with the highest quantity.</Description>
+          <Length>5</Length>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>Byte</Type>
+              <Name>ItemGroup</Name>
+            </Field>
+            <Field>
+              <Index>1</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>ItemNumber</Name>
+            </Field>
+            <Field>
+              <Index>3</Index>
+              <Type>Byte</Type>
+              <Name>ItemLevel</Name>
+            </Field>
+            <Field>
+              <Index>4</Index>
+              <Type>Byte</Type>
+              <Name>MaximumQuantity</Name>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F4</Code>
+      <SubCode>02</SubCode>
+      <Name>CastleHuntFeeSetResult</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The guild master of the castle owner tried to set the entry fee of the Land of Trials (custom extension).</SentWhen>
+      <CausedReaction>The window of the guard shows the result.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Result</Name>
+          <Description>0 ok, 1 not the guild master of the castle owner, 2 invalid or over a limit, 3 item not allowed, 4 feature disabled.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F4</Code>
+      <SubCode>03</SubCode>
+      <Name>CastleHuntZoneEnterResult</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player tried to enter the Land of Trials (custom extension).</SentWhen>
+      <CausedReaction>The window of the guard shows why the player could not enter; on success, the player is warped.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Result</Name>
+          <Description>0 ok, 1 closed to others, 2 not enough zen, 3 not enough coins, 4 missing items, 5 the fee changed, 6 other.</Description>
+        </Field>
+      </Fields>
+    </Packet>
+    <Packet>
+      <HeaderType>C2HeaderWithSubCode</HeaderType>
+      <Code>F4</Code>
+      <SubCode>10</SubCode>
+      <Name>CastleChestContents</Name>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The castle chest was opened or its content changed (custom extension).</SentWhen>
+      <CausedReaction>The client shows the items and coins of the castle chest.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>5</Index>
+          <Type>Boolean</Type>
+          <Name>IsOwnerGuildMaster</Name>
+          <Description>If true, the player may take items and coins.</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>WCoinC</Name>
+        </Field>
+        <Field>
+          <Index>10</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>WCoinP</Name>
+        </Field>
+        <Field>
+          <Index>14</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>GoblinPoints</Name>
+        </Field>
+        <Field>
+          <Index>18</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>ItemCount</Name>
+        </Field>
+        <Field>
+          <Index>20</Index>
+          <Type>Structure[]</Type>
+          <TypeName>CastleChestItem</TypeName>
+          <Name>Items</Name>
+          <ItemCountField>ItemCount</ItemCountField>
+        </Field>
+      </Fields>
+      <Structures>
+        <Structure>
+          <Name>CastleChestItem</Name>
+          <Description>An item of the castle chest. Its size depends on the length of the item data.</Description>
+          <Fields>
+            <Field>
+              <Index>0</Index>
+              <Type>ShortLittleEndian</Type>
+              <Name>Slot</Name>
+            </Field>
+            <Field>
+              <Index>2</Index>
+              <Type>Byte</Type>
+              <Name>ItemLength</Name>
+            </Field>
+            <Field>
+              <Index>3</Index>
+              <Type>Binary</Type>
+              <Name>ItemData</Name>
+            </Field>
+          </Fields>
+        </Structure>
+      </Structures>
+    </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F4</Code>
+      <SubCode>11</SubCode>
+      <Name>CastleChestResult</Name>
+      <Length>5</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The guild master of the castle owner tried to take an item or coins out of the castle chest (custom extension).</SentWhen>
+      <CausedReaction>The client shows the result.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>Byte</Type>
+          <Name>Result</Name>
+          <Description>0 ok, 1 not the guild master of the castle owner, 2 inventory full, 3 empty or invalid, 4 failed.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>

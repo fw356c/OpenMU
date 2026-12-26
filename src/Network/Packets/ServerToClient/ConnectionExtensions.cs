@@ -10801,4 +10801,88 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleHuntFeeSetResult" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="result">0 ok, 1 not the guild master of the castle owner, 2 invalid or over a limit, 3 item not allowed, 4 feature disabled.</param>
+    /// <remarks>
+    /// Is sent by the server when: The guild master of the castle owner tried to set the entry fee of the Land of Trials (custom extension).
+    /// Causes reaction on client side: The window of the guard shows the result.
+    /// </remarks>
+    public static async ValueTask SendCastleHuntFeeSetResultAsync(this IConnection? connection, byte @result)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleHuntFeeSetResultRef.Length;
+            var packet = new CastleHuntFeeSetResultRef(connection.Output.GetSpan(length)[..length]);
+            packet.Result = @result;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleHuntZoneEnterResult" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="result">0 ok, 1 closed to others, 2 not enough zen, 3 not enough coins, 4 missing items, 5 the fee changed, 6 other.</param>
+    /// <remarks>
+    /// Is sent by the server when: The player tried to enter the Land of Trials (custom extension).
+    /// Causes reaction on client side: The window of the guard shows why the player could not enter; on success, the player is warped.
+    /// </remarks>
+    public static async ValueTask SendCastleHuntZoneEnterResultAsync(this IConnection? connection, byte @result)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleHuntZoneEnterResultRef.Length;
+            var packet = new CastleHuntZoneEnterResultRef(connection.Output.GetSpan(length)[..length]);
+            packet.Result = @result;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CastleChestResult" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="result">0 ok, 1 not the guild master of the castle owner, 2 inventory full, 3 empty or invalid, 4 failed.</param>
+    /// <remarks>
+    /// Is sent by the server when: The guild master of the castle owner tried to take an item or coins out of the castle chest (custom extension).
+    /// Causes reaction on client side: The client shows the result.
+    /// </remarks>
+    public static async ValueTask SendCastleChestResultAsync(this IConnection? connection, byte @result)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CastleChestResultRef.Length;
+            var packet = new CastleChestResultRef(connection.Output.GetSpan(length)[..length]);
+            packet.Result = @result;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}
