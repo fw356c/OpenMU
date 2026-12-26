@@ -179,6 +179,30 @@ public sealed class CastleSiegeOperations(CastleSiegeManagementService siege, Ad
             },
             cancellationToken);
 
+    /// <summary>ClearChest through the existing Castle Siege administration rules.</summary>
+    /// <param name="serverId">The serverId parameter.</param>
+    /// <param name="reason">The reason parameter.</param>
+    /// <param name="cancellationToken">The cancellationToken parameter.</param>
+    /// <returns>The operation status.</returns>
+    [AdminOperation(AdminRole.Operator, ReadOnly = false)]
+    public ValueTask<JsonObject> ClearChestAsync(int serverId, string reason, CancellationToken cancellationToken)
+        => executor.ExecuteAsync(
+            AdminRoles.Operator,
+            "castle_siege_clear_chest",
+            new { serverId, reason },
+            async _ =>
+            {
+                AccountWriteOperations.ValidateReason(reason);
+                var result = await siege.ClearChestAsync(serverId).ConfigureAwait(false);
+                if (!result.IsSuccess)
+                {
+                    throw new AdminOperationException("Castle Siege refused the action: " + result.Error);
+                }
+
+                return AdminReadResult.From(new { succeeded = true });
+            },
+            cancellationToken);
+
     /// <summary>RemoveRegistration through the existing Castle Siege administration rules.</summary>
     /// <param name="serverId">The serverId parameter.</param>
     /// <param name="guildId">The guildId parameter.</param>

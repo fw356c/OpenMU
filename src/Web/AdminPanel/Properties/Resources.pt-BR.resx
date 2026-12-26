@@ -2851,4 +2851,19 @@
   <data name="WebsitePermissionAvatar" xml:space="preserve">
     <value>Enviar e remover avatares dos personagens da conta logada</value>
   </data>
+  <data name="CastleSiegeClearChest" xml:space="preserve">
+    <value>Limpar baú do castelo</value>
+  </data>
+  <data name="CastleSiegeConfirmClearChestTitle" xml:space="preserve">
+    <value>Limpar o baú do castelo?</value>
+  </data>
+  <data name="CastleSiegeConfirmClearChest" xml:space="preserve">
+    <value>Apagar permanentemente todos os itens e moedas do baú do castelo (as taxas de entrada da Terra das Provações)?</value>
+  </data>
+  <data name="CastleSiegeChestCleared" xml:space="preserve">
+    <value>O baú do castelo foi limpo.</value>
+  </data>
+  <data name="CastleSiegeErrorChestClearDuringBattle" xml:space="preserve">
+    <value>O baú do castelo não pode ser limpo enquanto a batalha de cerco estiver em andamento.</value>
+  </data>
 </root>

@@ -2893,4 +2893,19 @@
   <data name="WebsitePermissionAvatar" xml:space="preserve">
     <value>Upload and remove avatars of the characters of the logged-in account</value>
   </data>
+  <data name="CastleSiegeClearChest" xml:space="preserve">
+    <value>Clear castle chest</value>
+  </data>
+  <data name="CastleSiegeConfirmClearChestTitle" xml:space="preserve">
+    <value>Clear the castle chest?</value>
+  </data>
+  <data name="CastleSiegeConfirmClearChest" xml:space="preserve">
+    <value>Permanently delete all items and coins of the castle chest (the entry fees of the Land of Trials)?</value>
+  </data>
+  <data name="CastleSiegeChestCleared" xml:space="preserve">
+    <value>The castle chest has been cleared.</value>
+  </data>
+  <data name="CastleSiegeErrorChestClearDuringBattle" xml:space="preserve">
+    <value>The castle chest cannot be cleared while the siege battle is running.</value>
+  </data>
 </root>

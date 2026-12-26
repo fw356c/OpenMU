@@ -8780,5 +8780,50 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("CashShopScriptQuantityUnit", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear castle chest.
+        /// </summary>
+        public static string CastleSiegeClearChest {
+            get {
+                return ResourceManager.GetString("CastleSiegeClearChest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the castle chest?.
+        /// </summary>
+        public static string CastleSiegeConfirmClearChestTitle {
+            get {
+                return ResourceManager.GetString("CastleSiegeConfirmClearChestTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Permanently delete all items and coins of the castle chest (the entry fees of the Land of Trials)?.
+        /// </summary>
+        public static string CastleSiegeConfirmClearChest {
+            get {
+                return ResourceManager.GetString("CastleSiegeConfirmClearChest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The castle chest has been cleared..
+        /// </summary>
+        public static string CastleSiegeChestCleared {
+            get {
+                return ResourceManager.GetString("CastleSiegeChestCleared", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The castle chest cannot be cleared while the siege battle is running..
+        /// </summary>
+        public static string CastleSiegeErrorChestClearDuringBattle {
+            get {
+                return ResourceManager.GetString("CastleSiegeErrorChestClearDuringBattle", resourceCulture);
+            }
+        }
     }
 }

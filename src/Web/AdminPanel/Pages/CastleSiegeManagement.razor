@@ -136,6 +136,7 @@ else
                         <div class="d-flex gap-2">
                             <button type="button" class="btn btn-primary" @onclick="this.SaveTaxesAsync" disabled="@this._isWorking"><span class="oi oi-cloud-upload" aria-hidden="true"></span> @Resources.CastleSiegeSaveTaxes</button>
                             <button type="button" class="btn btn-outline-danger" @onclick="this.ClearTributeAsync" disabled="@this._isWorking">@Resources.CastleSiegeClearTribute</button>
+                            <button type="button" class="btn btn-outline-danger" @onclick="this.ClearChestAsync" disabled="@this._isWorking">@Resources.CastleSiegeClearChest</button>
                         </div>
                     </div>
                 </div>

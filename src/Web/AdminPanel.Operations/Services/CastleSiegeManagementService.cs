@@ -136,6 +136,19 @@ public sealed class CastleSiegeManagementService
     }
 
     /// <summary>
+    /// Clears the castle chest and its coin vault.
+    /// </summary>
+    /// <param name="gameServerId">The game-server identifier.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    public ValueTask<CastleSiegeAdministrationResult> ClearChestAsync(int gameServerId)
+    {
+        var (administration, context, error) = this.Resolve(gameServerId);
+        return administration is null || context is null
+            ? ValueTask.FromResult(CastleSiegeAdministrationResult.Failed(error))
+            : administration.ClearChestAsync(context);
+    }
+
+    /// <summary>
     /// Removes one Castle Siege guild registration.
     /// </summary>
     /// <param name="gameServerId">The game-server identifier.</param>

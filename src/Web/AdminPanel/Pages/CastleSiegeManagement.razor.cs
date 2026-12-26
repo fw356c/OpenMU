@@ -93,6 +93,7 @@ public partial class CastleSiegeManagement : ComponentBase
             CastleSiegeAdministrationError.GameServerUnavailable => Resources.CastleSiegeErrorGameServerUnavailable,
             CastleSiegeAdministrationError.AllInOneDeploymentRequired => Resources.CastleSiegeErrorAllInOneDeploymentRequired,
             CastleSiegeAdministrationError.PlugInInactive => Resources.CastleSiegeErrorPlugInInactive,
+            CastleSiegeAdministrationError.ChestClearDuringBattle => Resources.CastleSiegeErrorChestClearDuringBattle,
             _ => Resources.CastleSiegeErrorUnexpected,
         };
     }
@@ -215,6 +216,21 @@ public partial class CastleSiegeManagement : ComponentBase
             Resources.CastleSiegeTributeCleared).ConfigureAwait(true);
     }
 
+    private async Task ClearChestAsync()
+    {
+        if (!await this.ModalService.ShowQuestionAsync(
+                Resources.CastleSiegeConfirmClearChestTitle,
+                Resources.CastleSiegeConfirmClearChest)
+            .ConfigureAwait(true))
+        {
+            return;
+        }
+
+        await this.RunOperationAsync(
+            () => this.ManagementService.ClearChestAsync(this._selectedGameServerId!.Value),
+            Resources.CastleSiegeChestCleared).ConfigureAwait(true);
+    }
+
     private async Task RemoveRegistrationAsync(Guid guildId, string guildName)
     {
         if (!await this.ModalService.ShowQuestionAsync(
@@ -253,6 +269,7 @@ public partial class CastleSiegeManagement : ComponentBase
                 nameof(this.ResetCycleAsync) => "castle_siege_reset_cycle",
                 nameof(this.SaveTaxesAsync) => "castle_siege_set_taxes",
                 nameof(this.ClearTributeAsync) => "castle_siege_clear_tribute",
+                nameof(this.ClearChestAsync) => "castle_siege_clear_chest",
                 nameof(this.RemoveRegistrationAsync) => "castle_siege_remove_registration",
                 _ => throw new InvalidOperationException("Unknown Castle Siege panel action."),
             };

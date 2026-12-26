@@ -306,6 +306,33 @@
     }
   },
   {
+    "Name": "castle_siege_clear_chest",
+    "InputSchema": {
+      "type": "object",
+      "properties": {
+        "serverId": {
+          "description": "Game server identifier.",
+          "type": "integer"
+        },
+        "reason": {
+          "description": "Mandatory audit reason.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "serverId",
+        "reason"
+      ]
+    },
+    "Annotations": {
+      "title": null,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": false
+    }
+  },
+  {
     "Name": "castle_siege_clear_tribute",
     "InputSchema": {
       "type": "object",

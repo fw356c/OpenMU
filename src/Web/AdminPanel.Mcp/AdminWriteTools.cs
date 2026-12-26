@@ -299,6 +299,23 @@ public sealed class AdminWriteTools
         [Description("Mandatory audit reason.")] string reason)
         => AdminToolExecution.ExecuteAsync(() => operations.ClearTributeAsync(serverId, reason, cancellationToken));
 
+    /// <summary>Clear the castle chest and its coin vault (the coins and items of the Land of Trials entry fee), subject to the existing battle-state checks.</summary>
+    /// <param name="operations">The shared admin operations.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <param name="serverId">Game server identifier.</param>
+    /// <param name="reason">Mandatory audit reason.</param>
+    /// <returns>The safe operation result.</returns>
+    [McpServerTool(Name = "castle_siege_clear_chest", ReadOnly = false, Destructive = true, Idempotent = true, OpenWorld = false, UseStructuredContent = true)]
+    [Description("Clear the castle chest and its coin vault (the coins and items of the Land of Trials entry fee), subject to the existing battle-state checks.")]
+    [Authorize(Roles = "Operator")]
+    [ExposesOperation(typeof(CastleSiegeOperations), nameof(CastleSiegeOperations.ClearChestAsync))]
+    public static ValueTask<JsonObject> CastleSiegeClearChestAsync(
+        [FromServices] CastleSiegeOperations operations,
+        CancellationToken cancellationToken,
+        [Description("Game server identifier.")] int serverId,
+        [Description("Mandatory audit reason.")] string reason)
+        => AdminToolExecution.ExecuteAsync(() => operations.ClearChestAsync(serverId, reason, cancellationToken));
+
     /// <summary>Remove a Castle Siege guild registration during the allowed registration period.</summary>
     /// <param name="operations">The shared admin operations.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
