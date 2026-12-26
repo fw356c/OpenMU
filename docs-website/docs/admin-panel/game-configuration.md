@@ -444,6 +444,14 @@ What an inactive entry means in the game:
 | Item | Monsters and item boxes don't drop it, and merchants don't offer it. Existing items stay usable. |
 | Mini game | It can't be entered, and its periodic start doesn't open it. |
 
+A gate into an inactive map is refused with an answer to the client, so its
+player stays where they are instead of waiting on a black screen. A Season 2
+database goes further: its portals and warps into the inactive maps of later
+seasons, like the portals of Atlans and Devias to Elbeland, of Devias to
+Raklion and of Aida to Karutan, are removed. Existing Season 2 databases get
+this with the mandatory configuration update *Update Season 2: no portals into
+later maps*; the maps themselves stay.
+
 Entries are active by default, also after updating an existing installation;
 the configuration update *Set the game versions of the content* adds the versions
 to an existing installation. The settings are also available as *Is Active* and

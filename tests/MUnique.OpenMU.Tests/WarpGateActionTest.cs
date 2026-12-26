@@ -105,6 +105,22 @@ public class WarpGateActionTest
         AssertNotWarped(player);
     }
 
+    /// <summary>
+    /// Tests that a gate into an inactive map is refused with an answer to the client, so that the client doesn't
+    /// wait on a black screen for a map change which never comes.
+    /// </summary>
+    [Test]
+    public async Task GateIntoAnInactiveMapIsRefusedAsync()
+    {
+        var (player, gate) = await CreatePlayerAndGateAsync().ConfigureAwait(false);
+        player.Position = new Point(GateX1 + 1, GateY);
+        gate.TargetGate!.Map = new GameMapDefinition { Number = 51, IsActive = false };
+
+        await new WarpGateAction().EnterGateAsync(player, gate).ConfigureAwait(false);
+
+        AssertNotWarped(player);
+    }
+
     private static async ValueTask<(Player Player, EnterGate Gate)> CreatePlayerAndGateAsync()
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);

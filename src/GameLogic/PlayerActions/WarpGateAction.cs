@@ -69,6 +69,14 @@ public class WarpGateAction
             return false;
         }
 
+        // The client waits for an answer to the request, so a gate into an inactive map is refused here, before the
+        // common guard of the warp would silently ignore it and leave the client on a black screen.
+        if (!enterGate.TargetGate.Map.IsActive)
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.MapIsNotActive)).ConfigureAwait(false);
+            return false;
+        }
+
         var requirement = player.SelectedCharacter?.GetEffectiveMoveLevelRequirement(enterGate.LevelRequirement);
         if (requirement > player.Attributes![Stats.Level])
         {

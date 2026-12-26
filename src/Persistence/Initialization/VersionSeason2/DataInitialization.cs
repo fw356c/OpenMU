@@ -268,12 +268,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // Season 2 has the potions of health, mana and the antidote, but no potions of the shield (SD).
         await UpdateSeason2NoShieldPotionsPlugIn.RemoveShieldPotionsAsync(context, gameConfiguration).ConfigureAwait(false);
 
-        // The warp list (the move window and /move) only lists the maps of season 2.
-        foreach (var warp in gameConfiguration.WarpList.Where(w => w.Gate?.Map?.IsActive == false).ToList())
-        {
-            gameConfiguration.WarpList.Remove(warp);
-            await context.DeleteAsync(warp).ConfigureAwait(false);
-        }
+        // The warp list (the move window and /move) only lists the maps of season 2, and no portal of a map of season 2
+        // leads into a map of a later season, e.g. the one of Atlans to Elbeland.
+        await UpdateSeason2NoWaysIntoLaterMapsPlugIn.RemoveWaysIntoInactiveMapsAsync(context, gameConfiguration).ConfigureAwait(false);
 
         // Crywolf, the Valley of Loren and the Barracks are in the move window, too; the first two with the
         // values of the former server, the Barracks for high level characters.

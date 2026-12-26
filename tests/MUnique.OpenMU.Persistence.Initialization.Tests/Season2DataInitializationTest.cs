@@ -631,6 +631,69 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that no portal (enter gate) of an active map leads into an inactive map of a later season, e.g. the portal
+    /// of Atlans to Elbeland, and that the portals between the maps of Season 2 stay.
+    /// </summary>
+    [Test]
+    public void NoPortalLeadsIntoAnInactiveMap()
+    {
+        var activeMaps = this._gameConfiguration.Maps.Where(m => m.IsActive).ToList();
+        var gatesIntoInactiveMaps = activeMaps
+            .SelectMany(m => m.EnterGates.Where(g => g.TargetGate?.Map?.IsActive != true).Select(g => $"{g.Number} of map {m.Number}"));
+        var atlans = activeMaps.Single(m => m.Number == 7);
+        Assert.Multiple(() =>
+        {
+            Assert.That(gatesIntoInactiveMaps, Is.Empty);
+            Assert.That(atlans.EnterGates.Select(g => (int)g.Number), Does.Not.Contain(263), "Atlans to Elbeland");
+            Assert.That(atlans.EnterGates.Select(g => (int)g.Number), Does.Contain(53), "Atlans to Tarkan stays");
+            Assert.That(activeMaps.Single(m => m.Number == 0).EnterGates, Is.Not.Empty, "Lorencia keeps its portals");
+        });
+    }
+
+    /// <summary>
+    /// Tests that the update removes the portal of Atlans to Elbeland (gate 263) and a warp to Elbeland from an existing
+    /// database, keeps the other portals and warps, and that it changes nothing when it's applied a second time.
+    /// </summary>
+    [Test]
+    public async Task UpdateRemovesThePortalOfAtlansToElbelandAsync()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var atlans = this._gameConfiguration.Maps.Single(m => m.Number == 7);
+        var elbeland = this._gameConfiguration.Maps.Single(m => m.Number == 51);
+        var portal = context.CreateNew<EnterGate>();
+        portal.Number = 263;
+        portal.X1 = 13;
+        portal.Y1 = 19;
+        portal.X2 = 14;
+        portal.Y2 = 20;
+        portal.LevelRequirement = 10;
+        portal.TargetGate = elbeland.ExitGates.First();
+        atlans.EnterGates.Add(portal);
+        var warp = context.CreateNew<WarpInfo>();
+        warp.Index = 31;
+        warp.Name = "Elbeland";
+        warp.Gate = elbeland.ExitGates.First();
+        this._gameConfiguration.WarpList.Add(warp);
+        var gateCount = atlans.EnterGates.Count;
+        var warpCount = this._gameConfiguration.WarpList.Count;
+
+        await UpdateSeason2NoWaysIntoLaterMapsPlugIn.RemoveWaysIntoInactiveMapsAsync(context, this._gameConfiguration).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(atlans.EnterGates.Select(g => (int)g.Number), Does.Not.Contain(263));
+            Assert.That(atlans.EnterGates, Has.Count.EqualTo(gateCount - 1), "The other portals of Atlans stay");
+            Assert.That(this._gameConfiguration.WarpList, Does.Not.Contain(warp));
+            Assert.That(this._gameConfiguration.WarpList, Has.Count.EqualTo(warpCount - 1), "The other warps stay");
+            Assert.That(this._gameConfiguration.Maps, Does.Contain(elbeland), "The map stays");
+        });
+
+        await UpdateSeason2NoWaysIntoLaterMapsPlugIn.RemoveWaysIntoInactiveMapsAsync(context, this._gameConfiguration).ConfigureAwait(false);
+        Assert.That(atlans.EnterGates, Has.Count.EqualTo(gateCount - 1), "A second time changes nothing");
+        Assert.That(this._gameConfiguration.WarpList, Has.Count.EqualTo(warpCount - 1), "A second time changes nothing");
+    }
+
+    /// <summary>
     /// Tests that the lucky coin, the coin of the roulette, is active and drops from the monsters of the maps.
     /// </summary>
     [Test]

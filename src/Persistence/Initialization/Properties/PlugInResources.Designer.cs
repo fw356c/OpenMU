@@ -844,6 +844,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2: no portals into later maps.
+        /// </summary>
+        public static string UpdateSeason2NoWaysIntoLaterMapsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2NoWaysIntoLaterMapsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update removes the portals and the warps which lead into inactive maps of later seasons, e.g. the portal of Atlans to Elbeland, which showed a black screen. The maps stay..
+        /// </summary>
+        public static string UpdateSeason2NoWaysIntoLaterMapsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2NoWaysIntoLaterMapsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 lucky coin drop.
         /// </summary>
         public static string UpdateSeason2LuckyCoinDropPlugIn_Name {
