@@ -90,6 +90,12 @@ maximum number of characters can't get another one.
 Everything else, e.g. the level, the stats or more items, can be edited on the
 edit page of the character afterwards.
 
+### Avatar
+
+The edit page of a character shows its **avatar**, the picture which the player
+uploaded on the website, and **Remove avatar** removes it, e.g. when the picture
+isn't acceptable. See [Character avatars](../server-features/avatars.md).
+
 ### Editing skills and the master skill tree
 
 The **Learned Skills** of a character are split into two parts:

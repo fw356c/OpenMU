@@ -382,6 +382,7 @@ can't use the rest of the API or [MCP](mcp.md).
 | Character profiles | `GET /api/website/characters/{name}` |
 | Event schedule | `GET /api/website/events` |
 | Grant cash shop coins | `POST /api/website/accounts/{account}/cash-shop/grants` |
+| Avatars | `PUT`/`DELETE /api/website/accounts/{account}/characters/{name}/avatar`, see [Character avatars](../server-features/avatars.md) |
 
 A function which isn't selected for the key answers with `403`.
 The names of classes, items, maps and events are the english names of the
