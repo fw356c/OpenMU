@@ -121,6 +121,10 @@ the script version (for example `512.2026.001`) and its `IBSCategory.txt`,
 * The packages for sale are exported with their name (in the *Script Language*),
   the description of *Script Descriptions*, the price options with their
   quantity and duration, the coin and whether they can be gifted.
+* The item of a package or product is written as its item code, followed by
+  `+level` when the product creates the item with a level (`7179+8` is Box of
+  Kundun +1, a Box of Luck +8). The open source client shows the picture of the
+  item at that level; clients which read only the number still get the item.
 * Change the script version (and save) before you export a changed catalog: a
   client loads a script it already has under that version.
 

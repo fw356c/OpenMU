@@ -124,6 +124,23 @@ public class CashShopClientScriptWriterTests
     }
 
     /// <summary>
+    /// Tests that the item field of package and product carries the level of the item after a '+', so that the client
+    /// draws the item at its level, while a reader of the number alone still gets the item code.
+    /// </summary>
+    [Test]
+    public void ItemLevelFollowsTheItemCode()
+    {
+        var box = new BasicModel.ItemDefinition { Group = 14, Number = 11, Name = "Box of Luck" };
+        var package = CreatePackage(7, "Box of Kundun +1", CashShopCoinType.WCoinC, (9, 11, 100, box, 1, TimeSpan.Zero));
+        package.Products.Single().ItemLevel = 8;
+        this._configuration.Packages.Add(package);
+
+        var packageLine = this.ReadLines(CashShopClientScriptWriter.PackageFileName).Single(l => l.Split('@')[2] == "7");
+        Assert.That(packageLine.Split('@')[20], Is.EqualTo("7179+8"));
+        Assert.That(this.ReadLines(CashShopClientScriptWriter.ProductFileName), Does.Contain("9@Box of Kundun +1@Quantity@1@un.@100@11@142@145@1@144@673@518@7179+8@7@138@680"));
+    }
+
+    /// <summary>
     /// Tests that the files are UTF-8 with a byte order mark, which the client recognizes, and that the archive has
     /// them in the folder of the script version.
     /// </summary>
@@ -181,8 +198,11 @@ public class CashShopClientScriptWriterTests
         Assert.That(packages[0][6], Does.StartWith("VIP na conta por 7 dias:#"));
         Assert.That(packages[2][23], Is.EqualTo("3|4|5|"), "Lucky coins: 1, 10 and 50");
         Assert.That(packages[12][3], Is.EqualTo("Box of Kundun +5"));
-        Assert.That(packages[12][20], Is.EqualTo("7179"));
-        Assert.That(Lines(CashShopClientScriptWriter.ProductFileName), Has.Length.EqualTo(15));
+        Assert.That(packages.Skip(8).Select(p => p[20]), Is.EqualTo(new[] { "7179+8", "7179+9", "7179+10", "7179+11", "7179+12" }), "Box of Kundun +1 to +5 is Box of Luck +8 to +12");
+        Assert.That(packages[0][20], Is.EqualTo((14 * 512 + 126).ToString(CultureInfo.InvariantCulture)), "no level, no suffix");
+        var products = Lines(CashShopClientScriptWriter.ProductFileName);
+        Assert.That(products, Has.Length.EqualTo(15));
+        Assert.That(products[^1], Does.StartWith("13@Box of Kundun +5@").And.Contains("@7179+12@"));
     }
 
     /// <summary>

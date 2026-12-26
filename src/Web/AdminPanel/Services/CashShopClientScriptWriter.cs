@@ -25,6 +25,10 @@ using MUnique.OpenMU.Web.AdminPanel.Properties;
 /// The names are the translations of the package names in <see cref="CashShopSettings.ScriptLanguage"/>, the
 /// descriptions the <see cref="CashShopSettings.ScriptDescriptions"/>. The files are UTF-8 with a byte order mark,
 /// which the client recognizes, with one record per line and the fields separated by '@'.
+/// The item field of packages and products (InGamePackageID) is the item code of the client, followed by
+/// <c>+level</c> if the item has a level, e.g. <c>7179+8</c> for Box of Kundun +1. The original script has only the
+/// code; clients which read the field as a number stop at the '+' and still get it, while the open source client
+/// draws the picture of the item at its level.
 /// </remarks>
 public static class CashShopClientScriptWriter
 {
@@ -219,7 +223,7 @@ public static class CashShopClientScriptWriter
         object[] tail =
         [
             string.Empty, package.IsForSale ? ForSale : NotForSale, package.IsGiftable ? Giftable : NotGiftable, StartDate, EndDate,
-            NoCapsule, 1, coinName, coinName, NotDeleted, NormalCategory, 0, productSequences, ItemCode(products[0]),
+            NoCapsule, 1, coinName, coinName, NotDeleted, NormalCategory, 0, productSequences, ScriptItem(products[0]),
             cashSequence, package.IsBundle ? 1 : products.Count, priceSequences, mileageFlag, cashType, CashTypeFlag,
         ];
 
@@ -235,7 +239,7 @@ public static class CashShopClientScriptWriter
             ? Sanitize(item.Name.GetTranslation(culture) ?? string.Empty, false)
             : GetName(package, culture);
         var unit = Resources.ResourceManager.GetString(nameof(Resources.CashShopScriptQuantityUnit), culture) ?? Resources.CashShopScriptQuantityUnit;
-        var itemCode = ItemCode(product);
+        var itemCode = ScriptItem(product);
         yield return Line(product.ProductSequence, name, "Quantity", product.Quantity, unit, product.Price, product.PriceSequence, PropertyType, MustProperty, 1, ProductNotDeleted, StorageGroup, ShareFlag, itemCode, QuantityProperty, ConsumableProduct, CountUnit);
         if (product.Duration > TimeSpan.Zero)
         {
@@ -250,11 +254,20 @@ public static class CashShopClientScriptWriter
     }
 
     /// <summary>
-    /// Gets the item code of the client, group * 512 + number.
+    /// Gets the item field of the script: the item code of the client, group * 512 + number, followed by
+    /// <c>+level</c> if the product creates the item with a level.
     /// </summary>
-    private static int ItemCode(CashShopProduct product)
+    private static string ScriptItem(CashShopProduct product)
     {
-        return product.ItemDefinition is { } item ? (item.Group * 512) + item.Number : 0;
+        if (product.ItemDefinition is not { } item)
+        {
+            return "0";
+        }
+
+        var code = (item.Group * 512) + item.Number;
+        return product.ItemLevel > 0
+            ? string.Create(CultureInfo.InvariantCulture, $"{code}+{product.ItemLevel}")
+            : code.ToString(CultureInfo.InvariantCulture);
     }
 
     /// <summary>
