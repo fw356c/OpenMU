@@ -1,0 +1,57 @@
+/* Avatars of the characters (plugin OpenMU Season 2): round picture with the initial of the name behind it. */
+.s2-avatar {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	overflow: hidden;
+	border-radius: 50%;
+	border: 1px solid #6b5a3a;
+	background: radial-gradient(circle at 35% 30%, #4a3c24, #1b150c);
+	color: #e8c574;
+	font-weight: 700;
+	line-height: 1;
+	vertical-align: middle;
+}
+.s2-avatar::before { content: attr(data-initial); }
+.s2-avatar img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.s2-avatar--inline { margin-right: .4em; }
+.s2-avatar--large { margin-right: .5em; border-width: 2px; }
+
+.s2-avatar-panel { margin-top: 2rem; }
+.s2-avatar-panel__message { padding: .5rem .75rem; border-left: 3px solid; }
+.s2-avatar-panel__message.is-ok { border-color: #6fbf4a; }
+.s2-avatar-panel__message.is-error { border-color: #d9534f; }
+.s2-avatar-panel__characters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin: 1rem 0;
+	padding: 0;
+	list-style: none;
+}
+.s2-avatar-panel__characters li { display: flex; flex-direction: column; align-items: center; gap: .3rem; font-size: .85em; }
+.s2-avatar-form label { display: block; margin-bottom: .25rem; }
+.s2-avatar-crop { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 1rem 0; }
+.s2-avatar-crop__canvas {
+	width: 256px;
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	cursor: grab;
+	touch-action: none;
+	background: #000;
+	border: 1px solid #6b5a3a;
+}
+.s2-avatar-crop__canvas:active { cursor: grabbing; }
+.s2-avatar-crop__zoom input { width: 256px; max-width: 100%; }
+.s2-avatar-crop__hint, .s2-avatar-panel__note { font-size: .85em; opacity: .8; }
+.s2-avatar-form__error { color: #ff8a80; }
+.s2-avatar-form__remove { opacity: .85; }

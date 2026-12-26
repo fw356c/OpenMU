@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: OpenMU Season 2
- * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração e atalhos). Usa a conexão do plugin OpenMU WP Connect.
- * Version: 0.1.0
+ * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração e atalhos) e avatares dos personagens. Usa a conexão do plugin OpenMU WP Connect.
+ * Version: 0.2.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Requires Plugins: openmu-wp-connect
@@ -14,8 +14,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OPENMU_SEASON2_VERSION', '0.1.0' );
+define( 'OPENMU_SEASON2_VERSION', '0.2.0' );
 define( 'OPENMU_SEASON2_OPTION', 'openmu_season2' );
+
+require_once __DIR__ . '/avatars.php';
 
 /**
  * The settings with their defaults: the rates shown in the Server box, the opening of the server and the links
@@ -193,7 +195,7 @@ function openmu_season2_render_castle_siege(): string {
 	$html  = '<div class="s2-castle">' . openmu_season2_guild_mark( $owner['logo'] ?? null, 72 ) . '</div>';
 	$html .= '<table class="s2-table s2-table--pairs"><tbody>'
 		. '<tr><td>Dono do castelo</td><td>' . esc_html( (string) ( $owner['name'] ?? '' ) ) . '</td></tr>'
-		. '<tr><td>Guild master</td><td>' . esc_html( (string) ( $owner['master'] ?? '-' ) ) . '</td></tr>'
+		. '<tr><td>Guild master</td><td>' . ( isset( $owner['master'] ) ? openmu_season2_avatar( (string) $owner['master'], 22, 's2-avatar--inline' ) : '' ) . esc_html( (string) ( $owner['master'] ?? '-' ) ) . '</td></tr>'
 		. '</tbody></table>';
 	return openmu_season2_box( 'Castle Siege', $html, 's2-box--castle' );
 }
@@ -213,7 +215,7 @@ function openmu_season2_render_staff(): string {
 	$html = '<table class="s2-table s2-table--pairs"><tbody>';
 	foreach ( $staff as $member ) {
 		$online = ! empty( $member['isOnline'] );
-		$html  .= '<tr><td>' . esc_html( (string) ( $member['name'] ?? '' ) ) . '</td><td class="' . ( $online ? 's2-on' : 's2-off' ) . '">' . ( $online ? 'Online' : 'Offline' ) . '</td></tr>';
+		$html  .= '<tr><td>' . openmu_season2_avatar( (string) ( $member['name'] ?? '' ), 22, 's2-avatar--inline' ) . esc_html( (string) ( $member['name'] ?? '' ) ) . '</td><td class="' . ( $online ? 's2-on' : 's2-off' ) . '">' . ( $online ? 'Online' : 'Offline' ) . '</td></tr>';
 	}
 	$html .= '</tbody></table>';
 	return openmu_season2_box( 'Staff', $html, 's2-box--staff' );

@@ -149,8 +149,8 @@ FLUSH PRIVILEGES;
 EOF
 
 log "4/7 nginx e HTTPS ($DOMAIN)"
-sudo mkdir -p "$WEB_ROOT" /var/cache/nginx/openmu-site /var/cache/wp-cli
-sudo chown www-data: "$WEB_ROOT" /var/cache/nginx/openmu-site /var/cache/wp-cli
+sudo mkdir -p "$WEB_ROOT" /var/cache/nginx/openmu-site /var/cache/nginx/openmu-avatars /var/cache/wp-cli
+sudo chown www-data: "$WEB_ROOT" /var/cache/nginx/openmu-site /var/cache/nginx/openmu-avatars /var/cache/wp-cli
 cert_dir="/etc/letsencrypt/live/$DOMAIN"
 # IPv6 too where the kernel has it.
 ipv6=0
@@ -173,6 +173,7 @@ write_nginx() {
     sudo tee /etc/nginx/sites-available/openmu-site >/dev/null <<EOF
 # Written by install-site.sh; it's written again on each run.
 fastcgi_cache_path /var/cache/nginx/openmu-site levels=1:2 keys_zone=openmu_site:10m max_size=100m inactive=10m use_temp_path=off;
+proxy_cache_path /var/cache/nginx/openmu-avatars levels=1:2 keys_zone=openmu_avatars:2m max_size=50m inactive=1h use_temp_path=off;
 
 server {
     $listen
@@ -189,6 +190,26 @@ server {
     if (\$http_cookie ~* "wordpress_logged_in|wp-postpass|comment_author|openmu_wp_connect_session") { set \$skip_cache 1; }
 
     location / { try_files \$uri \$uri/ /index.php?\$args; }
+    # The avatars of the characters (the plugin OpenMU Season 2 shows them): only this read of the game server's admin
+    # panel, which stays private; nginx keeps them 5 minutes and answers If-None-Match itself.
+    location ~ "^/api/avatar/[^/]{1,32}\$" {
+        limit_except GET { deny all; }
+        proxy_pass $PANEL_URL;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Cookie "";
+        proxy_set_header Authorization "";
+        proxy_hide_header Set-Cookie;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 10s;
+        proxy_cache openmu_avatars;
+        proxy_cache_valid 200 5m;
+        proxy_cache_valid 404 1m;
+        proxy_cache_revalidate on;
+        proxy_cache_lock on;
+        proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+        access_log off;
+    }
     location = /xmlrpc.php { deny all; }
     location ~ /\.(?!well-known) { deny all; }
     location ~* \.(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf)\$ { expires 7d; access_log off; try_files \$uri =404; }

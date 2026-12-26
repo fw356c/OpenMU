@@ -89,7 +89,8 @@ Admin Panel > **API keys** > **Create API key**:
 1. Application: `Site`; Role: **Web Manager**; Submit.
 2. Na janela "Website functions", marque tudo **menos "Grant cash shop coins"**; Submit. "Server overview" é a
    função dos quadros de guilds, Castle Siege, staff e totais: numa chave criada antes dela, edite a chave em
-   API keys > Change e marque essa função.
+   API keys > Change e marque essa função. O mesmo vale para "Upload and remove avatars of the characters of the
+   logged-in account" (avatares dos personagens, veja abaixo).
 3. A chave aparece uma vez só: copie. Não mande a chave em chat nem em print.
 
 ## 6. Instalar o site (na VM do site)
@@ -104,6 +105,14 @@ WordPress (`/wp-admin`). As senhas ficam em `/opt/openmu-site/site.env`.
 
 Se o HTTPS falhar (DNS ainda não atualizado, porta 80 fechada), o site fica em HTTP: corrija e rode o script de
 novo, que ele pega o certificado e passa o site para HTTPS.
+
+## Avatares dos personagens
+
+Na página da conta, o jogador escolhe um personagem e uma imagem (PNG, JPG ou WebP até 2 MB), ajusta no círculo e
+envia; o avatar aparece na hora no ranking, no perfil do personagem, na staff e no jogo. A equipe remove um avatar
+no Admin Panel, no editor do personagem (botão "Remover avatar"). Para ligar: `install-vps.sh` na VM do jogo (abre a
+porta 8081, só para ler os avatares; libere TCP 8081 na Security List), a função de avatares marcada na chave do site
+(passo 5) e `install-site.sh` na VM do site. Detalhes: `docs-website/docs/server-features/avatars.md`.
 
 ## Manutenção
 
