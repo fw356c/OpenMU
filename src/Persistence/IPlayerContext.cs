@@ -141,6 +141,14 @@ public interface IPlayerContext : IContext
     ValueTask<Guid?> GetAccountIdByCharacterNameAsync(string characterName, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Finds a character by its name, without loading it or its account.
+    /// </summary>
+    /// <param name="characterName">The character name; the case doesn't matter, but an exact match is preferred.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The identifier and the stored name of the character; Otherwise, null, if it doesn't exist.</returns>
+    ValueTask<(Guid Id, string Name)?> FindCharacterByNameAsync(string characterName, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Gets pending Castle Siege rewards for a character.
     /// </summary>
     /// <param name="characterId">The persistent character identifier.</param>

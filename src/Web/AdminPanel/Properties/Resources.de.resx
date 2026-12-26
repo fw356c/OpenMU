@@ -2737,4 +2737,25 @@
   <data name="ReloadDone" xml:space="preserve">
     <value>Neu geladen: {0}</value>
   </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Avatar</value>
+  </data>
+  <data name="AvatarNone" xml:space="preserve">
+    <value>Der Charakter hat keinen Avatar.</value>
+  </data>
+  <data name="AvatarHint" xml:space="preserve">
+    <value>Spieler laden den Avatar eines Charakters auf der Website hoch; er wird sofort veröffentlicht. Entferne ihn, wenn das Bild nicht akzeptabel ist.</value>
+  </data>
+  <data name="AvatarRemove" xml:space="preserve">
+    <value>Avatar entfernen</value>
+  </data>
+  <data name="AvatarRemoveConfirmation" xml:space="preserve">
+    <value>Den Avatar von {0} entfernen?</value>
+  </data>
+  <data name="AvatarRemoved" xml:space="preserve">
+    <value>Der Avatar wurde entfernt.</value>
+  </data>
+  <data name="WebsitePermissionAvatar" xml:space="preserve">
+    <value>Avatare der Charaktere des angemeldeten Kontos hochladen und entfernen</value>
+  </data>
 </root>

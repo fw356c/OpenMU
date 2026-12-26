@@ -1,6 +1,7 @@
 @inherits EditBase
 
 @using MUnique.OpenMU.DataModel.Entities
+@using MUnique.OpenMU.Persistence
 @using MUnique.OpenMU.Web.AdminPanel.Components.Layout
 @using MUnique.OpenMU.Web.Shared.Components.ItemEdit
 
@@ -11,6 +12,11 @@
     }
     else if (this.AutoFormType is not null)
     {
+        @if (this.Model is Character character)
+        {
+            <CharacterAvatar CharacterId="@character.GetId()" CharacterName="@character.Name" />
+        }
+
         <DynamicComponent Type="@this.AutoFormType" Parameters="@this.AutoFormParameters" />
     }
 </EditShell>

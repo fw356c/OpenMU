@@ -5,9 +5,11 @@
 namespace MUnique.OpenMU.Web.AdminPanel.Operations;
 
 using System.IO;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using MUnique.OpenMU.Persistence.AdminAuth;
+using MUnique.OpenMU.Web.AdminPanel.Operations.Avatars;
 using MUnique.OpenMU.Web.AdminPanel.Operations.ItemExchange;
 using MUnique.OpenMU.Web.AdminPanel.Operations.Website;
 using MUnique.OpenMU.Web.AdminPanel.Services;
@@ -52,6 +54,9 @@ public static class AdminOperationsExtensions
         services.AddScoped<WebsiteOperations>();
         services.AddSingleton<WebsiteRankingCache>();
         services.AddSingleton<WebsiteLoginThrottle>();
+        services.AddScoped<AvatarOperations>();
+        services.AddSingleton<AvatarUploadThrottle>();
+        services.TryAddSingleton(provider => new AvatarStore(provider.GetService<IConfiguration>()?[AvatarStore.PathConfigurationKey] ?? "avatars"));
         services.AddScoped<CastleSiegeOperations>();
         services.AddScoped<LogOperations>();
         services.AddScoped<AuditReadOperations>();

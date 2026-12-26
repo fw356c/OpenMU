@@ -2872,4 +2872,25 @@
   <data name="CashShopScriptQuantityUnit" xml:space="preserve">
     <value>pcs.</value>
   </data>
+  <data name="Avatar" xml:space="preserve">
+    <value>Avatar</value>
+  </data>
+  <data name="AvatarNone" xml:space="preserve">
+    <value>The character has no avatar.</value>
+  </data>
+  <data name="AvatarHint" xml:space="preserve">
+    <value>Players upload the avatar of a character on the website; it is published right away. Remove it if the picture is not acceptable.</value>
+  </data>
+  <data name="AvatarRemove" xml:space="preserve">
+    <value>Remove avatar</value>
+  </data>
+  <data name="AvatarRemoveConfirmation" xml:space="preserve">
+    <value>Remove the avatar of {0}?</value>
+  </data>
+  <data name="AvatarRemoved" xml:space="preserve">
+    <value>The avatar has been removed.</value>
+  </data>
+  <data name="WebsitePermissionAvatar" xml:space="preserve">
+    <value>Upload and remove avatars of the characters of the logged-in account</value>
+  </data>
 </root>

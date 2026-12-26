@@ -278,6 +278,7 @@ public class ApiKeyManagementService
             (WebsitePermissions.ChangePassword, p => p.ChangePassword, p => p.ChangePassword = true),
             (WebsitePermissions.Overview, p => p.Overview, p => p.Overview = true),
             (WebsitePermissions.CashShopGrant, p => p.CashShopGrant, p => p.CashShopGrant = true),
+            (WebsitePermissions.Avatar, p => p.Avatar, p => p.Avatar = true),
         ];
 
         [Display(ResourceType = typeof(Resources), Name = nameof(Resources.WebsitePermissionStatus))]
@@ -309,6 +310,9 @@ public class ApiKeyManagementService
 
         [Display(ResourceType = typeof(Resources), Name = nameof(Resources.WebsitePermissionCashShopGrant))]
         public bool CashShopGrant { get; set; }
+
+        [Display(ResourceType = typeof(Resources), Name = nameof(Resources.WebsitePermissionAvatar))]
+        public bool Avatar { get; set; }
 
         /// <summary>
         /// Creates the check boxes for the functions of an allowlist.

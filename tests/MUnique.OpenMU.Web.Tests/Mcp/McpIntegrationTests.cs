@@ -69,6 +69,7 @@ public sealed class McpIntegrationTests : System.IDisposable
             ["AdminPanel:Mcp:Enabled"] = "true",
             ["AdminPanel:Mcp:ReadOnly"] = this.EnableWrites ? "false" : "true",
             ["AdminPanel:Auth:DataProtectionKeyPath"] = Path.Combine(Path.GetTempPath(), "openmu-mcp-test-keys"),
+            ["AdminPanel:Avatars:Path"] = Path.Combine(Path.GetTempPath(), "openmu-avatar-tests", Guid.NewGuid().ToString("N")),
         });
         this._keys = new InMemoryApiKeyRepository();
         await this._keys.AddAsync(new ApiKey { Id = Guid.NewGuid(), Name = "test-viewer", KeyHash = ApiKeyGenerator.Hash(ViewerKey), Roles = AdminRoles.Viewer }).ConfigureAwait(false);

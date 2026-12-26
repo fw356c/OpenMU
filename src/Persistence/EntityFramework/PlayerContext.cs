@@ -265,6 +265,25 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    public async ValueTask<(Guid Id, string Name)?> FindCharacterByNameAsync(string characterName, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            // The term is lowered here, invariantly; ToLower() in the query is translated to lower() of the database.
+            var term = characterName.ToLowerInvariant();
+            var matches = await this.Context.Set<Character>()
+                .Where(character => character.Name.ToLower() == term)
+                .Select(character => new { character.Id, character.Name })
+                .Take(10)
+                .ToListAsync(cancellationToken)
+                .ConfigureAwait(false);
+            var match = matches.FirstOrDefault(m => m.Name == characterName) ?? matches.FirstOrDefault();
+            return match is null ? null : (match.Id, match.Name);
+        }
+    }
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyList<DataModel.Entities.CastleSiegePendingReward>> GetPendingCastleSiegeRewardsAsync(
         Guid characterId,
         CancellationToken cancellationToken = default)

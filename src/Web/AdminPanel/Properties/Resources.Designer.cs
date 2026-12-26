@@ -679,6 +679,60 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Avatar.
+        /// </summary>
+        public static string Avatar {
+            get {
+                return ResourceManager.GetString("Avatar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Players upload the avatar of a character on the website; it is published right away. Remove it if the picture is not acceptable..
+        /// </summary>
+        public static string AvatarHint {
+            get {
+                return ResourceManager.GetString("AvatarHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The character has no avatar..
+        /// </summary>
+        public static string AvatarNone {
+            get {
+                return ResourceManager.GetString("AvatarNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove avatar.
+        /// </summary>
+        public static string AvatarRemove {
+            get {
+                return ResourceManager.GetString("AvatarRemove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove the avatar of {0}?.
+        /// </summary>
+        public static string AvatarRemoveConfirmation {
+            get {
+                return ResourceManager.GetString("AvatarRemoveConfirmation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The avatar has been removed..
+        /// </summary>
+        public static string AvatarRemoved {
+            get {
+                return ResourceManager.GetString("AvatarRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Back.
         /// </summary>
         public static string Back {
@@ -8499,6 +8553,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string WarpList {
             get {
                 return ResourceManager.GetString("WarpList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upload and remove avatars of the characters of the logged-in account.
+        /// </summary>
+        public static string WebsitePermissionAvatar {
+            get {
+                return ResourceManager.GetString("WebsitePermissionAvatar", resourceCulture);
             }
         }
         

@@ -46,6 +46,9 @@ public static class WebsitePermissions
     /// <summary>Gets the function which grants cash shop coins to an account, e.g. after a payment on the website.</summary>
     public static string CashShopGrant => "website_cash_shop_grant";
 
+    /// <summary>Gets the function which uploads and removes the avatars of the characters of the account which is logged in on the website.</summary>
+    public static string Avatar => "website_avatar";
+
     /// <summary>
     /// Gets all functions of the website API.
     /// </summary>
@@ -61,5 +64,6 @@ public static class WebsitePermissions
         ChangePassword,
         Overview,
         CashShopGrant,
+        Avatar,
     ];
 }

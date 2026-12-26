@@ -144,6 +144,17 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    public async ValueTask<(Guid Id, string Name)?> FindCharacterByNameAsync(string characterName, CancellationToken cancellationToken = default)
+    {
+        var characters = await this.Provider.GetRepository<Character>()
+            .GetAllAsync(cancellationToken)
+            .ConfigureAwait(false);
+        var matches = characters.Where(character => string.Equals(character.Name, characterName, StringComparison.OrdinalIgnoreCase)).ToList();
+        var match = matches.FirstOrDefault(character => character.Name == characterName) ?? matches.FirstOrDefault();
+        return match is null ? null : (match.Id, match.Name);
+    }
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyList<DataModel.Entities.CastleSiegePendingReward>> GetPendingCastleSiegeRewardsAsync(
         Guid characterId,
         CancellationToken cancellationToken = default)

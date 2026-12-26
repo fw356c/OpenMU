@@ -1,0 +1,23 @@
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+
+<section class="mb-3" aria-labelledby="character-avatar-title">
+    <h5 id="character-avatar-title">@Resources.Avatar</h5>
+    @if (this._isLoading)
+    {
+        <p>@Resources.Loading</p>
+    }
+    else if (this._avatar is { } avatar)
+    {
+        <div class="d-flex align-items-center gap-3">
+            <img src="@($"data:image/png;base64,{Convert.ToBase64String(avatar.Png)}")" width="128" height="128" class="rounded border" alt="@Resources.Avatar" />
+            <div>
+                <p class="text-muted small mb-2">@Resources.AvatarHint</p>
+                <button type="button" class="btn btn-sm btn-danger" disabled="@this._isRemoving" @onclick="this.OnRemoveAsync">@Resources.AvatarRemove</button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">@Resources.AvatarNone</p>
+    }
+</section>
