@@ -6,7 +6,8 @@
 #   docker compose logs -f openmu
 #
 # The admin panel is only reachable on this machine: http://localhost:8080 (and, with PANEL_SITE_BIND, from the
-# website's VM in the private network of the cloud, for the website API).
+# website's VM in the private network of the cloud, for the website API). Only the avatars of the characters are
+# public, through the "avatar-proxy" on port 8081: http://<public IP>:8081/api/avatar/<character name>.
 services:
   openmu:
     image: ${OPENMU_IMAGE:-ghcr.io/fw356c/openmu:season2}
@@ -38,9 +39,23 @@ services:
       DOTNET_GCConserveMemory: ${DOTNET_GC_CONSERVE_MEMORY:-0}
     volumes:
       - adminpanel-keys:/app/data-protection-keys
+      # The avatars of the characters, which players upload on the website (one PNG per character).
+      - avatars:/app/avatars
     depends_on:
       database:
         condition: service_healthy
+
+  # The only public part of the admin panel: GET /api/avatar/<character name> for the game client (avatar-proxy.conf).
+  avatar-proxy:
+    image: nginx:stable-alpine
+    container_name: openmu-season2-avatar-proxy
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./avatar-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - openmu
 
   database:
     image: postgres:18
@@ -60,10 +75,13 @@ services:
       timeout: 5s
       retries: 20
 
-  # Writes a dump of the database into ./backups once a day and keeps the dumps of the last BACKUP_KEEP_DAYS days.
+  # Writes a dump of the database and an archive of the avatars into ./backups once a day and keeps the files of the
+  # last BACKUP_KEEP_DAYS days.
   # Restore (with the server stopped):
   #   docker compose stop openmu
   #   docker compose exec -T database pg_restore -U postgres -d openmu --clean < backups/<file>.dump
+  #   docker run --rm -v server_avatars:/avatars -v "$PWD/backups":/restore alpine tar -xzf /restore/<avatars file> -C /avatars
+  # ("server_avatars": the volume "avatars" of the project "server", the folder of this file in install-vps.sh)
   #   docker compose start openmu
   backup:
     image: postgres:18
@@ -77,6 +95,7 @@ services:
       TZ: ${TZ:-America/Sao_Paulo}
     volumes:
       - ./backups:/backups
+      - avatars:/avatars:ro
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
@@ -86,6 +105,10 @@ services:
             pg_dump -Fc -d openmu -f "$$file" && echo "Backup written: $$file"
             find /backups -name 'openmu-*.dump' -mtime +$$KEEP_DAYS -delete
           fi
+          if [ -n "$$(ls -A /avatars 2>/dev/null)" ]; then
+            tar -czf /backups/avatars-$$(date +%Y%m%d-%H%M).tar.gz -C /avatars . && echo "Avatars archived."
+            find /backups -name 'avatars-*.tar.gz' -mtime +$$KEEP_DAYS -delete
+          fi
           sleep 86400
         done
     depends_on:
@@ -94,4 +117,5 @@ services:
 
 volumes:
   adminpanel-keys:
+  avatars:
   dbdata:

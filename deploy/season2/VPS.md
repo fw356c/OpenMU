@@ -38,6 +38,7 @@ Rules**. Uma regra para cada linha, todas com Source CIDR `0.0.0.0/0` e protocol
 | 44405-44407 | connect servers (o cliente MuMain usa a 44407) |
 | 45901-45909 | game servers |
 | 45980 | chat |
+| 8081 | avatares dos personagens (só `GET /api/avatar/<nome>`; o cliente usa `AvatarBaseUrl=http://<IP>:8081`) |
 
 **Não** abra a 8080 (Admin Panel) nem a 5432 ou a 5433 (banco). O Admin Panel é acessado por túnel
 SSH, veja o passo 5.
