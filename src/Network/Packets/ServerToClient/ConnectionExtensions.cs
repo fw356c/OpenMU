@@ -10885,4 +10885,36 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="CraftingBonusInformation" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="castleBonus">The bonus in percentage points of the alliance which owns the castle. A signed 16-bit integer (two's complement).</param>
+    /// <param name="crywolfBonus">The bonus in percentage points of the crywolf fortress; negative while its penalty applies. A signed 16-bit integer (two's complement).</param>
+    /// <param name="totalBonus">The bonus in percentage points which the server adds to the success rate of the craftings, usually the sum of the others. A signed 16-bit integer (two's complement). Like on the server, a success rate of 0 or 100 percent is kept, and any other result stays between 1 and 100 percent.</param>
+    /// <remarks>
+    /// Is sent by the server when: The player opened a crafting dialog, e.g. the chaos machine, or the crafting bonus of the castle owner or of the crywolf fortress changed for the player (custom extension).
+    /// Causes reaction on client side: The crafting dialog shows the bonuses separately next to the success rate which the client calculated, and the resulting success rate.
+    /// </remarks>
+    public static async ValueTask SendCraftingBonusInformationAsync(this IConnection? connection, ushort @castleBonus, ushort @crywolfBonus, ushort @totalBonus)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = CraftingBonusInformationRef.Length;
+            var packet = new CraftingBonusInformationRef(connection.Output.GetSpan(length)[..length]);
+            packet.CastleBonus = @castleBonus;
+            packet.CrywolfBonus = @crywolfBonus;
+            packet.TotalBonus = @totalBonus;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

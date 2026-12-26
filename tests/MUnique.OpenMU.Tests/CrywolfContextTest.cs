@@ -246,11 +246,13 @@ public class CrywolfContextTest
         {
             d.IsPenaltyActive = true;
             d.ExperiencePenaltyPercentage = 80;
+            d.ChaosRatePenalty = 10;
         }).ConfigureAwait(false);
 
         Assert.That(context.ArePenaltiesApplied, Is.True);
         Assert.That(context.ExperienceMultiplier, Is.EqualTo(0.8f));
         Assert.That(context.ChaosRateBenefit, Is.Zero);
+        Assert.That(context.CraftingBonus, Is.EqualTo(-10), "the penalty reduces the success rate of all mixes");
         Assert.That(context.MonsterHealthMultiplier, Is.EqualTo(1f));
     }
 

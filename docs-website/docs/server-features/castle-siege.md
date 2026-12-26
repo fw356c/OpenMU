@@ -156,3 +156,23 @@ plugin configuration is created at the start, too. Running
 `deploy/season2/install-vps.sh` again is enough; no update plugin has to be
 installed. The players need the client version with the new guard window and
 the castle chest.
+
+## Crafting bonus in the chaos machine window
+
+The success rate which a crafting window shows is calculated by the game
+client, but the server adds the crafting bonus of the player to it: the bonus
+of the castle owner (*Crafting Bonus Percentage* of the plugin "Castle siege
+owner benefits") and the bonus of the Crywolf fortress (*Chaos Rate Benefit*
+while it is in peace, when *Chaos Rate Benefit For All Mixes* is on). While the
+fortress is occupied and *Is Penalty Active* is on, *Chaos Rate Penalty* of the
+Crywolf plugin is subtracted instead; it is 0 by default, like in the original
+game. A success rate of 0 or 100 percent is kept, any other result stays
+between 1 and 100 percent.
+
+So that the open source client shows the same success rate as the server
+uses, the server sends both bonuses and their total when a crafting window is
+opened and whenever one of them changes. The window then shows them
+separately, for example `Chance de sucesso: 60%  +5% CS  -10% Crywolf  = 55%`.
+Changes of the plugin configuration apply without a restart: at the next check
+of the castle owner benefits or the next tick of the Crywolf plugin, and at the
+latest when the window is opened again.

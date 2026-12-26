@@ -10,6 +10,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.PlugIns;
 
@@ -18,11 +19,12 @@ using MUnique.OpenMU.PlugIns;
 /// success rate for all members of the guilds of the alliance (or of the guild, if it has no alliance), as long
 /// as it owns the castle. The membership is checked periodically, so changes of the owner or of the guild of a
 /// player apply after <see cref="CastleSiegeOwnerBenefitConfiguration.CheckIntervalSeconds"/> at the latest.
+/// It's a feature plugin, so that the crafting dialog can show its crafting bonus separately.
 /// </summary>
 [PlugIn]
 [Display(Name = nameof(PlugInResources.CastleSiegeOwnerBenefitPlugIn_Name), Description = nameof(PlugInResources.CastleSiegeOwnerBenefitPlugIn_Description), ResourceType = typeof(PlugInResources))]
 [Guid("C4F1A9E2-7B3D-4E86-9A5C-2D8B6F0E1A47")]
-public sealed class CastleSiegeOwnerBenefitPlugIn : IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ISupportCustomConfiguration<CastleSiegeOwnerBenefitConfiguration>, ISupportDefaultCustomConfiguration
+public sealed class CastleSiegeOwnerBenefitPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, IPlayerStateChangedPlugIn, ISupportCustomConfiguration<CastleSiegeOwnerBenefitConfiguration>, ISupportDefaultCustomConfiguration
 {
     private readonly CastleSiegeTaxProvider _taxProvider = new();
 
@@ -81,6 +83,16 @@ public sealed class CastleSiegeOwnerBenefitPlugIn : IPeriodicTaskPlugIn, IPlayer
         }
     }
 
+    /// <summary>
+    /// Gets the crafting bonus in percentage points which this plugin currently gives to the player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The crafting bonus in percentage points.</returns>
+    public int GetCraftingBonus(Player player)
+    {
+        return this._elements.TryGetValue(player, out var elements) ? elements.CraftingBonus : 0;
+    }
+
     /// <inheritdoc />
     public void ForceStart()
     {
@@ -115,7 +127,12 @@ public sealed class CastleSiegeOwnerBenefitPlugIn : IPeriodicTaskPlugIn, IPlayer
     {
         var hasBenefits = configuration is not { ExperienceBonusPercentage: 0, ItemDropBonusPercentage: 0, CraftingBonusPercentage: 0 }
                           && await this._taxProvider.IsExemptAsync(player, CastleSiegeContextResolver.GetContext(player)).ConfigureAwait(false);
+        var previousCraftingBonus = this.GetCraftingBonus(player);
         this.ApplyBenefits(player, configuration, hasBenefits);
+        if (this.GetCraftingBonus(player) != previousCraftingBonus)
+        {
+            await player.ShowCraftingBonusAsync().ConfigureAwait(false);
+        }
     }
 
     /// <summary>
@@ -180,6 +197,8 @@ public sealed class CastleSiegeOwnerBenefitPlugIn : IPeriodicTaskPlugIn, IPlayer
         private readonly SimpleElement _itemDropRateBonus = new(0, AggregateType.AddRaw);
 
         private readonly SimpleElement _craftingBonus = new(0, AggregateType.AddRaw);
+
+        public int CraftingBonus => (int)this._craftingBonus.Value;
 
         public void AttachTo(IAttributeSystem attributes)
         {

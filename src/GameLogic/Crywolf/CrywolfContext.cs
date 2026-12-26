@@ -167,9 +167,12 @@ public sealed class CrywolfContext : IEventStateProvider, IDisposable
     public byte EventTicketChaosRateBenefit => this._definition.ChaosRateBenefitForAllMixes ? (byte)0 : this.ChaosRateBenefit;
 
     /// <summary>
-    /// Gets the crafting bonus in percentage points of the players, if the <see cref="ChaosRateBenefit"/> applies to all mixes.
+    /// Gets the crafting bonus in percentage points of the players: the <see cref="ChaosRateBenefit"/>, if it applies to all mixes,
+    /// or the negative <see cref="CrywolfEventDefinition.ChaosRatePenalty"/> while the penalties apply.
     /// </summary>
-    public byte CraftingBonus => this._definition.ChaosRateBenefitForAllMixes ? this.ChaosRateBenefit : (byte)0;
+    public int CraftingBonus => this.ArePenaltiesApplied
+        ? -this._definition.ChaosRatePenalty
+        : this._definition.ChaosRateBenefitForAllMixes ? this.ChaosRateBenefit : 0;
 
     /// <inheritdoc />
     public bool IsEventRunning => this.State is >= CrywolfState.Notify2 and <= CrywolfState.End;

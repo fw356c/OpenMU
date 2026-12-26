@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions;
 
 using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
@@ -163,6 +164,9 @@ public class TalkNpcAction
         if (npcStats.ItemCraftings.Any())
         {
             player.BackupInventory = new BackupItemStorage(player.Inventory!.ItemStorage);
+
+            // The client calculates the success rate by itself, so it gets the bonuses which the server adds to it.
+            await player.ShowCraftingBonusAsync().ConfigureAwait(false);
         }
     }
 

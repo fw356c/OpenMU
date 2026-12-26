@@ -9023,5 +9023,23 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("CastleHuntFeeViewPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crafting bonus view.
+        /// </summary>
+        public static string CraftingBonusViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CraftingBonusViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the crafting bonuses of the castle owner and of the Crywolf fortress to the open source client, which shows them next to the success rate of the chaos machine..
+        /// </summary>
+        public static string CraftingBonusViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CraftingBonusViewPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }
