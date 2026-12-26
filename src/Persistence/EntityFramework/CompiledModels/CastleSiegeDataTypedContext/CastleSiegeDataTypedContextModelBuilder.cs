@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForCastleSie
     public partial class CastleSiegeDataTypedContextModel
     {
         private CastleSiegeDataTypedContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("9af8857a-464e-495e-b4b2-670cf2c02939"), entityTypeCount: 3)
+            : base(skipDetectChanges: false, modelId: new Guid("bd99bb04-3ab3-4e46-8ccd-c0af382752dd"), entityTypeCount: 11)
         {
         }
 
@@ -20,14 +20,41 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForCastleSie
         {
             var castleSiegeData = CastleSiegeDataEntityType.Create(this);
             var castleSiegeGuild = CastleSiegeGuildEntityType.Create(this);
+            var castleSiegeHuntFeeItem = CastleSiegeHuntFeeItemEntityType.Create(this);
             var castleSiegeNpcState = CastleSiegeNpcStateEntityType.Create(this);
+            var increasableItemOption = IncreasableItemOptionEntityType.Create(this);
+            var item = ItemEntityType.Create(this);
+            var itemDefinition = ItemDefinitionEntityType.Create(this);
+            var itemItemOfItemSet = ItemItemOfItemSetEntityType.Create(this);
+            var itemOfItemSet = ItemOfItemSetEntityType.Create(this);
+            var itemOptionLink = ItemOptionLinkEntityType.Create(this);
+            var itemStorage = ItemStorageEntityType.Create(this);
 
+            CastleSiegeDataEntityType.CreateForeignKey1(castleSiegeData, itemStorage);
             CastleSiegeGuildEntityType.CreateForeignKey1(castleSiegeGuild, castleSiegeData);
+            CastleSiegeHuntFeeItemEntityType.CreateForeignKey1(castleSiegeHuntFeeItem, castleSiegeData);
             CastleSiegeNpcStateEntityType.CreateForeignKey1(castleSiegeNpcState, castleSiegeData);
+            ItemEntityType.CreateForeignKey1(item, itemDefinition);
+            ItemEntityType.CreateForeignKey2(item, itemStorage);
+            ItemEntityType.CreateForeignKey3(item, itemDefinition);
+            ItemItemOfItemSetEntityType.CreateForeignKey1(itemItemOfItemSet, item);
+            ItemItemOfItemSetEntityType.CreateForeignKey2(itemItemOfItemSet, itemOfItemSet);
+            ItemOfItemSetEntityType.CreateForeignKey1(itemOfItemSet, increasableItemOption);
+            ItemOfItemSetEntityType.CreateForeignKey2(itemOfItemSet, itemDefinition);
+            ItemOptionLinkEntityType.CreateForeignKey1(itemOptionLink, item);
+            ItemOptionLinkEntityType.CreateForeignKey2(itemOptionLink, increasableItemOption);
 
             CastleSiegeDataEntityType.CreateAnnotations(castleSiegeData);
             CastleSiegeGuildEntityType.CreateAnnotations(castleSiegeGuild);
+            CastleSiegeHuntFeeItemEntityType.CreateAnnotations(castleSiegeHuntFeeItem);
             CastleSiegeNpcStateEntityType.CreateAnnotations(castleSiegeNpcState);
+            IncreasableItemOptionEntityType.CreateAnnotations(increasableItemOption);
+            ItemEntityType.CreateAnnotations(item);
+            ItemDefinitionEntityType.CreateAnnotations(itemDefinition);
+            ItemItemOfItemSetEntityType.CreateAnnotations(itemItemOfItemSet);
+            ItemOfItemSetEntityType.CreateAnnotations(itemOfItemSet);
+            ItemOptionLinkEntityType.CreateAnnotations(itemOptionLink);
+            ItemStorageEntityType.CreateAnnotations(itemStorage);
 
             AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
             AddAnnotation("ProductVersion", "10.0.2");

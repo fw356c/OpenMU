@@ -69,6 +69,60 @@ public class CastleSiegeData
     public DateTime? LordsMixCountDate { get; set; }
 
     /// <summary>
+    /// Gets or sets the WCoin (C) which the castle owner asks for as part of the Land of Trials entry fee.
+    /// </summary>
+    public int HuntFeeWCoinC { get; set; }
+
+    /// <summary>
+    /// Gets or sets the WCoin (P) which the castle owner asks for as part of the Land of Trials entry fee.
+    /// </summary>
+    public int HuntFeeWCoinP { get; set; }
+
+    /// <summary>
+    /// Gets or sets the goblin points which the castle owner asks for as part of the Land of Trials entry fee.
+    /// </summary>
+    public int HuntFeeGoblinPoints { get; set; }
+
+    /// <summary>
+    /// Gets or sets the version of the Land of Trials entry fee, which increases with every change of it.
+    /// </summary>
+    /// <remarks>
+    /// A player enters with the version of the fee which his client showed, so that he never pays a fee
+    /// which changed in the meantime.
+    /// </remarks>
+    public int HuntFeeVersion { get; set; }
+
+    /// <summary>
+    /// Gets or sets the WCoin (C) which were collected by the Land of Trials entry fee (the coin vault of the castle).
+    /// </summary>
+    public long ChestWCoinC { get; set; }
+
+    /// <summary>
+    /// Gets or sets the WCoin (P) which were collected by the Land of Trials entry fee (the coin vault of the castle).
+    /// </summary>
+    public long ChestWCoinP { get; set; }
+
+    /// <summary>
+    /// Gets or sets the goblin points which were collected by the Land of Trials entry fee (the coin vault of the castle).
+    /// </summary>
+    public long ChestGoblinPoints { get; set; }
+
+    /// <summary>
+    /// Gets or sets the items which the castle owner asks for as part of the Land of Trials entry fee.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<CastleSiegeHuntFeeItem> HuntFeeItems { get; protected set; } = null!;
+
+    /// <summary>
+    /// Gets or sets the chest of the castle, which keeps the items collected by the Land of Trials entry fee.
+    /// </summary>
+    /// <remarks>
+    /// The chest and the coin vault belong to the castle, not to a guild: a new owner gets them.
+    /// </remarks>
+    [MemberOfAggregate]
+    public virtual ItemStorage? Chest { get; set; }
+
+    /// <summary>
     /// Gets or sets the persisted states of all castle NPCs.
     /// </summary>
     [MemberOfAggregate]

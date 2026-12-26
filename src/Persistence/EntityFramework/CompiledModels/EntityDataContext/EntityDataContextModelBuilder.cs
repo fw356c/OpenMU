@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
     public partial class EntityDataContextModel
     {
         private EntityDataContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("1725779f-e51d-4498-a796-be7d90e33645"), entityTypeCount: 137)
+            : base(skipDetectChanges: false, modelId: new Guid("d88b4e58-3871-4d11-ad8a-f2b9be8acb5e"), entityTypeCount: 138)
         {
         }
 
@@ -39,6 +39,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             var castleSiegeData = CastleSiegeDataEntityType.Create(this);
             var castleSiegeGuild = CastleSiegeGuildEntityType.Create(this);
             var castleSiegeGuildRegistration = CastleSiegeGuildRegistrationEntityType.Create(this);
+            var castleSiegeHuntFeeItem = CastleSiegeHuntFeeItemEntityType.Create(this);
             var castleSiegeNpcDefinition = CastleSiegeNpcDefinitionEntityType.Create(this);
             var castleSiegeNpcState = CastleSiegeNpcStateEntityType.Create(this);
             var castleSiegePendingReward = CastleSiegePendingRewardEntityType.Create(this);
@@ -196,10 +197,12 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             CastleSiegeConfigurationEntityType.CreateForeignKey4(castleSiegeConfiguration, gameMapDefinition);
             CastleSiegeConfigurationEntityType.CreateForeignKey5(castleSiegeConfiguration, itemDefinition);
             CastleSiegeConfigurationEntityType.CreateForeignKey6(castleSiegeConfiguration, itemDefinition);
-            CastleSiegeDataEntityType.CreateForeignKey1(castleSiegeData, guild);
+            CastleSiegeDataEntityType.CreateForeignKey1(castleSiegeData, itemStorage);
+            CastleSiegeDataEntityType.CreateForeignKey2(castleSiegeData, guild);
             CastleSiegeGuildEntityType.CreateForeignKey1(castleSiegeGuild, castleSiegeData);
             CastleSiegeGuildEntityType.CreateForeignKey2(castleSiegeGuild, guild);
             CastleSiegeGuildRegistrationEntityType.CreateForeignKey1(castleSiegeGuildRegistration, guild);
+            CastleSiegeHuntFeeItemEntityType.CreateForeignKey1(castleSiegeHuntFeeItem, castleSiegeData);
             CastleSiegeNpcDefinitionEntityType.CreateForeignKey1(castleSiegeNpcDefinition, castleSiegeConfiguration);
             CastleSiegeNpcDefinitionEntityType.CreateForeignKey2(castleSiegeNpcDefinition, monsterDefinition);
             CastleSiegeNpcStateEntityType.CreateForeignKey1(castleSiegeNpcState, castleSiegeData);
@@ -450,6 +453,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             CastleSiegeDataEntityType.CreateAnnotations(castleSiegeData);
             CastleSiegeGuildEntityType.CreateAnnotations(castleSiegeGuild);
             CastleSiegeGuildRegistrationEntityType.CreateAnnotations(castleSiegeGuildRegistration);
+            CastleSiegeHuntFeeItemEntityType.CreateAnnotations(castleSiegeHuntFeeItem);
             CastleSiegeNpcDefinitionEntityType.CreateAnnotations(castleSiegeNpcDefinition);
             CastleSiegeNpcStateEntityType.CreateAnnotations(castleSiegeNpcState);
             CastleSiegePendingRewardEntityType.CreateAnnotations(castleSiegePendingReward);

@@ -69,6 +69,7 @@ internal sealed class BasicModelConverter
             CastleSiegeData value => this.Convert(value),
             CastleSiegeGuild value => this.Convert(value),
             CastleSiegeGuildRegistration value => this.Convert(value),
+            CastleSiegeHuntFeeItem value => this.Convert(value),
             CastleSiegeNpcDefinition value => this.Convert(value),
             CastleSiegeNpcState value => this.Convert(value),
             CastleSiegePendingReward value => this.Convert(value),
@@ -685,6 +686,22 @@ internal sealed class BasicModelConverter
         target.TributeMoney = source.TributeMoney;
         target.LordsMixCount = source.LordsMixCount;
         target.LordsMixCountDate = source.LordsMixCountDate;
+        target.HuntFeeWCoinC = source.HuntFeeWCoinC;
+        target.HuntFeeWCoinP = source.HuntFeeWCoinP;
+        target.HuntFeeGoblinPoints = source.HuntFeeGoblinPoints;
+        target.HuntFeeVersion = source.HuntFeeVersion;
+        target.ChestWCoinC = source.ChestWCoinC;
+        target.ChestWCoinP = source.ChestWCoinP;
+        target.ChestGoblinPoints = source.ChestGoblinPoints;
+        if (source.HuntFeeItems is { } huntFeeItemsItems)
+        {
+            foreach (var item in huntFeeItemsItems)
+            {
+                target.HuntFeeItems.Add((MUnique.OpenMU.DataModel.Entities.CastleSiegeHuntFeeItem)this.ConvertObject(item)!);
+            }
+        }
+
+        target.Chest = (MUnique.OpenMU.DataModel.Entities.ItemStorage)this.ConvertObject(source.Chest)!;
         if (source.NpcStates is { } npcStatesItems)
         {
             foreach (var item in npcStatesItems)
@@ -736,6 +753,23 @@ internal sealed class BasicModelConverter
         target.GuildName = source.GuildName;
         target.Marks = source.Marks;
         target.RegistrationOrder = source.RegistrationOrder;
+        return target;
+    }
+
+    private BasicModel.CastleSiegeHuntFeeItem Convert(CastleSiegeHuntFeeItem source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.CastleSiegeHuntFeeItem)converted;
+        }
+
+        var target = new BasicModel.CastleSiegeHuntFeeItem();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.ItemGroup = source.ItemGroup;
+        target.ItemNumber = source.ItemNumber;
+        target.ItemLevel = source.ItemLevel;
+        target.Quantity = source.Quantity;
         return target;
     }
 

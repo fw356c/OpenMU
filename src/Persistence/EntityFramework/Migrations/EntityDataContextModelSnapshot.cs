@@ -792,6 +792,30 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<long>("ChestGoblinPoints")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid?>("ChestId")
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("ChestWCoinC")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ChestWCoinP")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("HuntFeeGoblinPoints")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HuntFeeVersion")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HuntFeeWCoinC")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("HuntFeeWCoinP")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("IsHuntZoneEnabled")
                         .HasColumnType("boolean");
 
@@ -820,6 +844,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ChestId")
+                        .IsUnique();
 
                     b.HasIndex("OwnerGuildId");
 
@@ -888,6 +915,34 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .IsUnique();
 
                     b.ToTable("CastleSiegeGuildRegistration", "data");
+                });
+
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeHuntFeeItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("CastleSiegeDataId")
+                        .HasColumnType("uuid");
+
+                    b.Property<byte>("ItemGroup")
+                        .HasColumnType("smallint");
+
+                    b.Property<byte>("ItemLevel")
+                        .HasColumnType("smallint");
+
+                    b.Property<short>("ItemNumber")
+                        .HasColumnType("smallint");
+
+                    b.Property<byte>("Quantity")
+                        .HasColumnType("smallint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CastleSiegeDataId");
+
+                    b.ToTable("CastleSiegeHuntFeeItem", "data");
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeNpcDefinition", b =>
@@ -5236,10 +5291,17 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData", b =>
                 {
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.ItemStorage", "RawChest")
+                        .WithOne()
+                        .HasForeignKey("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData", "ChestId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.Guild", null)
                         .WithMany()
                         .HasForeignKey("OwnerGuildId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("RawChest");
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeGuild", b =>
@@ -5263,6 +5325,14 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasForeignKey("GuildId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeHuntFeeItem", b =>
+                {
+                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData", null)
+                        .WithMany("RawHuntFeeItems")
+                        .HasForeignKey("CastleSiegeDataId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeNpcDefinition", b =>
@@ -7030,6 +7100,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData", b =>
                 {
                     b.Navigation("RawGuilds");
+
+                    b.Navigation("RawHuntFeeItems");
 
                     b.Navigation("RawNpcStates");
                 });

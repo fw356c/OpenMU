@@ -21,8 +21,8 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
                 "MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData",
                 typeof(MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData),
                 baseEntityType,
-                propertyCount: 10,
-                navigationCount: 2,
+                propertyCount: 18,
+                navigationCount: 3,
                 keyCount: 1);
 
             var id = runtimeEntityType.AddProperty(
@@ -35,6 +35,70 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForTradeCont
                 valueGeneratorFactory: new MUnique.OpenMU.Persistence.EntityFramework.GuidV7ValueGeneratorFactory().Create,
                 sentinel: new Guid("00000000-0000-0000-0000-000000000000"));
             id.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var chestGoblinPoints = runtimeEntityType.AddProperty(
+                "ChestGoblinPoints",
+                typeof(long),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("ChestGoblinPoints", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<ChestGoblinPoints>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0L);
+            chestGoblinPoints.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var chestId = runtimeEntityType.AddProperty(
+                "ChestId",
+                typeof(Guid?),
+                propertyInfo: typeof(MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData).GetProperty("ChestId", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.Persistence.EntityFramework.Model.CastleSiegeData).GetField("<ChestId>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                nullable: true);
+            chestId.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var chestWCoinC = runtimeEntityType.AddProperty(
+                "ChestWCoinC",
+                typeof(long),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("ChestWCoinC", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<ChestWCoinC>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0L);
+            chestWCoinC.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var chestWCoinP = runtimeEntityType.AddProperty(
+                "ChestWCoinP",
+                typeof(long),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("ChestWCoinP", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<ChestWCoinP>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0L);
+            chestWCoinP.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var huntFeeGoblinPoints = runtimeEntityType.AddProperty(
+                "HuntFeeGoblinPoints",
+                typeof(int),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("HuntFeeGoblinPoints", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<HuntFeeGoblinPoints>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0);
+            huntFeeGoblinPoints.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var huntFeeVersion = runtimeEntityType.AddProperty(
+                "HuntFeeVersion",
+                typeof(int),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("HuntFeeVersion", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<HuntFeeVersion>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0);
+            huntFeeVersion.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var huntFeeWCoinC = runtimeEntityType.AddProperty(
+                "HuntFeeWCoinC",
+                typeof(int),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("HuntFeeWCoinC", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<HuntFeeWCoinC>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0);
+            huntFeeWCoinC.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
+
+            var huntFeeWCoinP = runtimeEntityType.AddProperty(
+                "HuntFeeWCoinP",
+                typeof(int),
+                propertyInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetProperty("HuntFeeWCoinP", BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                fieldInfo: typeof(MUnique.OpenMU.DataModel.Entities.CastleSiegeData).GetField("<HuntFeeWCoinP>k__BackingField", BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly),
+                sentinel: 0);
+            huntFeeWCoinP.AddAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.None);
 
             var isHuntZoneEnabled = runtimeEntityType.AddProperty(
                 "IsHuntZoneEnabled",

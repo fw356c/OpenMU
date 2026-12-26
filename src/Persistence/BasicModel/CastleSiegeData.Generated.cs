@@ -23,6 +23,27 @@ public partial class CastleSiegeData : MUnique.OpenMU.DataModel.Entities.CastleS
     
     
     /// <summary>
+    /// Gets the raw collection of <see cref="HuntFeeItems" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("huntFeeItems")]
+    public ICollection<CastleSiegeHuntFeeItem> RawHuntFeeItems { get; } = new List<CastleSiegeHuntFeeItem>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.CastleSiegeHuntFeeItem> HuntFeeItems
+    {
+        get => base.HuntFeeItems ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.CastleSiegeHuntFeeItem, CastleSiegeHuntFeeItem>(this.RawHuntFeeItems);
+        protected set
+        {
+            this.HuntFeeItems.Clear();
+            foreach (var item in value)
+            {
+                this.HuntFeeItems.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw collection of <see cref="NpcStates" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("npcStates")]
@@ -62,6 +83,24 @@ public partial class CastleSiegeData : MUnique.OpenMU.DataModel.Entities.CastleS
                 this.Guilds.Add(item);
             }
         }
+    }
+
+    /// <summary>
+    /// Gets the raw object of <see cref="Chest" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("chest")]
+    public ItemStorage RawChest
+    {
+        get => base.Chest as ItemStorage;
+        set => base.Chest = value;
+    }
+
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override MUnique.OpenMU.DataModel.Entities.ItemStorage Chest
+    {
+        get => base.Chest;
+        set => base.Chest = value;
     }
 
 

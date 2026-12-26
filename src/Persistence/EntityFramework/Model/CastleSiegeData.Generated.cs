@@ -25,6 +25,15 @@ internal partial class CastleSiegeData : MUnique.OpenMU.DataModel.Entities.Castl
     
     
     /// <summary>
+    /// Gets the raw collection of <see cref="HuntFeeItems" />.
+    /// </summary>
+    public ICollection<CastleSiegeHuntFeeItem> RawHuntFeeItems { get; } = new EntityFramework.List<CastleSiegeHuntFeeItem>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.CastleSiegeHuntFeeItem> HuntFeeItems => base.HuntFeeItems ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.CastleSiegeHuntFeeItem, CastleSiegeHuntFeeItem>(this.RawHuntFeeItems);
+
+    /// <summary>
     /// Gets the raw collection of <see cref="NpcStates" />.
     /// </summary>
     public ICollection<CastleSiegeNpcState> RawNpcStates { get; } = new EntityFramework.List<CastleSiegeNpcState>();
@@ -41,6 +50,32 @@ internal partial class CastleSiegeData : MUnique.OpenMU.DataModel.Entities.Castl
     /// <inheritdoc/>
     [NotMapped]
     public override ICollection<MUnique.OpenMU.DataModel.Entities.CastleSiegeGuild> Guilds => base.Guilds ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.CastleSiegeGuild, CastleSiegeGuild>(this.RawGuilds);
+
+    /// <summary>
+    /// Gets or sets the identifier of <see cref="Chest"/>.
+    /// </summary>
+    public Guid? ChestId { get; set; }
+
+    /// <summary>
+    /// Gets the raw object of <see cref="Chest" />.
+    /// </summary>
+    [ForeignKey(nameof(ChestId))]
+    public ItemStorage RawChest
+    {
+        get => base.Chest as ItemStorage;
+        set => base.Chest = value;
+    }
+
+    /// <inheritdoc/>
+    [NotMapped]
+    public override MUnique.OpenMU.DataModel.Entities.ItemStorage Chest
+    {
+        get => base.Chest;set
+        {
+            base.Chest = value;
+            this.ChestId = this.RawChest?.Id;
+        }
+    }
 
 
     /// <inheritdoc/>

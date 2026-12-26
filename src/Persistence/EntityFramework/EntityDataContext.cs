@@ -41,11 +41,6 @@ public class EntityDataContext : ExtendedTypeContext
     internal GameConfiguration? CurrentGameConfiguration { get; set; }
 
     /// <summary>
-    /// Gets the persistent Castle Siege state.
-    /// </summary>
-    internal DbSet<CastleSiegeData> CastleSiegeData => this.Set<CastleSiegeData>();
-
-    /// <summary>
     /// Gets the persistent state of the crywolf event.
     /// </summary>
     internal DbSet<CrywolfData> CrywolfData => this.Set<CrywolfData>();
