@@ -1540,4 +1540,19 @@ Inventory Extensions: {18}</value>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Changed plugin and event configurations: {0}.</value>
   </data>
+  <data name="CastleHuntFeeClosed" xml:space="preserve">
+    <value>The Land of Trials is closed to visitors.</value>
+  </data>
+  <data name="CastleHuntFeeNotEnoughCoins" xml:space="preserve">
+    <value>Not enough WCoin or Goblin Points to pay the entry fee of the Land of Trials.</value>
+  </data>
+  <data name="CastleHuntFeeMissingItems" xml:space="preserve">
+    <value>You don't have the items of the entry fee of the Land of Trials.</value>
+  </data>
+  <data name="CastleHuntFeeChanged" xml:space="preserve">
+    <value>The entry fee of the Land of Trials was changed. Check it and try again.</value>
+  </data>
+  <data name="CastleChestFull" xml:space="preserve">
+    <value>The castle chest is full, so the entry fee can't be collected. Try again later.</value>
+  </data>
 </root>

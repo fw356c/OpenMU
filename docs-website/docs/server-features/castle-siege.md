@@ -92,3 +92,67 @@ The required items, the price and the possible results are those of crafting 18
 of the Senior and can be changed like those of other craftings; each result item
 can have its own excellent option chance. Existing Season 6 databases get the
 Lord's Mix with the optional update "Lord's Mix".
+
+## Land of Trials entry fee with coins and items
+
+The guild master of the castle owner guild sets the entry fee of the Land of
+Trials in the window of its guard (open source client): any combination of
+zen, WCoin (C), WCoin (P), Goblin Points and up to four kinds of items, and
+whether players outside of the owner's guild and alliance may enter at all.
+The owner's guild and alliance always enter for free.
+
+- **Zen** goes to the tribute of the castle as before, which the guild master
+  withdraws at the Senior.
+- **Coins** are taken from the account balances which the cash shop uses and go
+  to the *coin vault* of the castle.
+- **Items** are taken from the inventory and go to the *castle chest*. For a
+  stackable item, each item of a stack counts; a partly used stack stays in the
+  inventory with the rest. The items keep their options.
+
+The fee is charged all or nothing: everything is checked first, and a player
+who lacks a part of it pays nothing. When the castle chest has no room for the
+items of a fee, nobody can enter with that fee until the guild master takes
+items out; the player gets a message and pays nothing. Every change of the fee
+increases its version: when a player enters with a fee which changed since his
+window showed it, he's refused and his window shows the new fee. Clients
+without the window (the original clients) still enter through the old guard
+window and pay the complete fee, and the Senior's window still sets the zen
+only.
+
+### Castle chest
+
+The guild master of the castle owner opens the castle chest in the dialog of the
+Senior. He takes items into his inventory (as far as it has room) and coins into
+his account. The chest and the coin vault belong to the castle, not to the guild:
+when the castle gets a new owner, the new guild master gets them, while the fee
+itself is reset like the taxes. An administrator can empty both with
+*Clear castle chest* on the castle siege page of the admin panel (MCP tool
+`castle_siege_clear_chest`). Every charge and withdrawal is written to the log
+of the game server ("Castle hunt zone fee: ..." and "Castle chest: ...").
+
+### Configuration
+
+The plugin *Castle hunt zone fee* (feature plugin, active by default) is
+configured on the plugin page of the admin panel:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| Is WCoin C / WCoin P / Goblin Points Allowed | on | which coins the owner may ask for |
+| Maximum Zen | 10,000,000 | highest zen fee (the Senior's window keeps its own limit of 300,000) |
+| Maximum WCoin C / WCoin P | 100 | highest coin fee |
+| Maximum Goblin Points | 1,000 | highest goblin points fee |
+| Chest Capacity | 120 | items which the castle chest holds (at most 256) |
+| Allowed Items | Jewels of Bless, Soul, Chaos, Life and Creation, up to 10 each | items the owner may ask for, by group, number and level, with the highest quantity |
+
+When a coin or item is no longer allowed, it isn't charged anymore, and a fee
+above a lowered limit is charged with the limit. Deactivating the plugin brings
+back the zen only fee; the chest can still be opened and emptied.
+
+### Updating a server
+
+The data of the fee and the chest is added by the database migration
+`AddCastleHuntFeeAndChest`, which the server applies when it starts, and the
+plugin configuration is created at the start, too. Running
+`deploy/season2/install-vps.sh` again is enough; no update plugin has to be
+installed. The players need the client version with the new guard window and
+the castle chest.

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -101,5 +101,11 @@
   </data>
   <data name="VipDeliveryPlugIn_Description" xml:space="preserve">
     <value>Concede ou prolonga o VIP da conta quando o jogador usa um passe VIP do armazém do cash shop. A quantidade do produto é o número de dias.</value>
+  </data>
+  <data name="CastleHuntFeeFeaturePlugIn_Name" xml:space="preserve">
+    <value>Taxa da área de caça do castelo</value>
+  </data>
+  <data name="CastleHuntFeeFeaturePlugIn_Description" xml:space="preserve">
+    <value>O mestre da guild dona do castelo define a taxa de entrada da Terra das Provações como qualquer combinação de zen, WCoin (C), WCoin (P), Goblin Points e itens, dentro dos limites configurados. As moedas vão para o cofre de moedas e os itens para o baú do castelo, que ele abre no NPC Senior. Sem este plugin, a taxa é só zen.</value>
   </data>
 </root>

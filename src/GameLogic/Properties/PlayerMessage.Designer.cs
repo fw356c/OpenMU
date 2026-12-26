@@ -4248,5 +4248,50 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("ReloadedPlugIns", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Land of Trials is closed to visitors..
+        /// </summary>
+        public static string CastleHuntFeeClosed {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeClosed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not enough WCoin or Goblin Points to pay the entry fee of the Land of Trials..
+        /// </summary>
+        public static string CastleHuntFeeNotEnoughCoins {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeNotEnoughCoins", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You don't have the items of the entry fee of the Land of Trials..
+        /// </summary>
+        public static string CastleHuntFeeMissingItems {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeMissingItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The entry fee of the Land of Trials was changed. Check it and try again..
+        /// </summary>
+        public static string CastleHuntFeeChanged {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The castle chest is full, so the entry fee can't be collected. Try again later..
+        /// </summary>
+        public static string CastleChestFull {
+            get {
+                return ResourceManager.GetString("CastleChestFull", resourceCulture);
+            }
+        }
     }
 }

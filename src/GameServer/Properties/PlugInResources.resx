@@ -3053,4 +3053,52 @@
   <data name="ShowVaultPagesPlugIn_Description" xml:space="preserve">
     <value>Sends the opened page of the vault and the number of pages to the client.</value>
   </data>
+  <data name="CastleHuntFeeGroupHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle hunt fee group handler</value>
+  </data>
+  <data name="CastleHuntFeeGroupHandlerPlugIn_Description" xml:space="preserve">
+    <value>The group handler of the packets of the entry fee of the Land of Trials and the castle chest (custom extension F4).</value>
+  </data>
+  <data name="CastleHuntFeeInfoRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle hunt fee info request handler</value>
+  </data>
+  <data name="CastleHuntFeeInfoRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request of the entry fee of the Land of Trials.</value>
+  </data>
+  <data name="CastleHuntFeeSetRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle hunt fee set request handler</value>
+  </data>
+  <data name="CastleHuntFeeSetRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request of the guild master of the castle owner to set the entry fee of the Land of Trials.</value>
+  </data>
+  <data name="CastleHuntZoneEnterRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle hunt zone enter request handler</value>
+  </data>
+  <data name="CastleHuntZoneEnterRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to enter the Land of Trials with the shown version of the entry fee.</value>
+  </data>
+  <data name="CastleChestOpenRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle chest open request handler</value>
+  </data>
+  <data name="CastleChestOpenRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to open the castle chest at the senior NPC.</value>
+  </data>
+  <data name="CastleChestTakeItemRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle chest take item request handler</value>
+  </data>
+  <data name="CastleChestTakeItemRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to take an item out of the castle chest.</value>
+  </data>
+  <data name="CastleChestTakeCoinsRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Castle chest take coins request handler</value>
+  </data>
+  <data name="CastleChestTakeCoinsRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the request to take coins out of the coin vault of the castle.</value>
+  </data>
+  <data name="CastleHuntFeeViewPlugIn_Name" xml:space="preserve">
+    <value>Castle hunt fee view</value>
+  </data>
+  <data name="CastleHuntFeeViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the entry fee of the Land of Trials and the castle chest to the open source client.</value>
+  </data>
 </root>

@@ -8,8 +8,10 @@ using System.Threading;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.CastleSiege.HuntFee;
 using MUnique.OpenMU.GameLogic.CastleSiege.NPC;
 using MUnique.OpenMU.GameLogic.Views.CastleSiege;
+using MUnique.OpenMU.Persistence;
 
 /// <summary>
 /// Holds the runtime state of Castle Siege for one game context.
@@ -231,6 +233,14 @@ public class CastleSiegeContext : IEventStateProvider
     /// </summary>
     internal int LastForceRequestVersion { get; set; }
 
+    /// <summary>
+    /// Gets or sets the items of the entry fee of the Land of Trials.
+    /// </summary>
+    /// <remarks>
+    /// It's the runtime copy of <see cref="CastleSiegeData.HuntFeeItems"/>, which is saved by <see cref="SaveOwnerAsync"/>.
+    /// </remarks>
+    internal IReadOnlyList<CastleHuntFeeItem> HuntFeeItems { get; set; } = [];
+
     /// <inheritdoc />
     public bool IsSpawnWaveActive(byte waveNumber) => false;
 
@@ -333,6 +343,9 @@ public class CastleSiegeContext : IEventStateProvider
     {
         this.SiegeData = await this.LoadDataAsync().ConfigureAwait(false)
             ?? throw new InvalidOperationException("The persistent Castle Siege state does not exist.");
+        this.HuntFeeItems = this.SiegeData.HuntFeeItems
+            .Select(item => new CastleHuntFeeItem(item.ItemGroup, item.ItemNumber, item.ItemLevel, item.Quantity))
+            .ToList();
         this.NpcController.InitializePersistentStructures();
         await this.LoadRegistrationsAsync().ConfigureAwait(false);
         await this.LoadFinalGuildListAsync().ConfigureAwait(false);
@@ -353,6 +366,7 @@ public class CastleSiegeContext : IEventStateProvider
             ?? throw new InvalidOperationException("The persistent Castle Siege state no longer exists.");
 
         CopyScalarState(this.SiegeData, persistentData);
+        await this.CopyHuntFeeItemsAsync(context, persistentData).ConfigureAwait(false);
         await context.SaveChangesAsync().ConfigureAwait(false);
         this.IsEconomyPersistencePending = false;
     }
@@ -459,6 +473,59 @@ public class CastleSiegeContext : IEventStateProvider
         await context.SaveChangesAsync().ConfigureAwait(false);
         this.RegisteredGuilds.Clear();
     }
+
+    /// <summary>
+    /// Runs an operation on the persistent Castle Siege state in a new persistence context, e.g. to change the castle
+    /// chest, which is only kept in the database and not in <see cref="SiegeData"/>.
+    /// </summary>
+    /// <typeparam name="T">The type of the result.</typeparam>
+    /// <param name="operation">The operation, which saves the context itself.</param>
+    /// <returns>The result of the operation.</returns>
+    internal async ValueTask<T> RunWithPersistentDataAsync<T>(Func<IContext, CastleSiegeData, ValueTask<T>> operation)
+    {
+        using var context = this._gameContext.PersistenceContextProvider.CreateNewTypedContext(typeof(CastleSiegeData), false, this._gameContext.Configuration);
+        var persistentData = await context.GetByIdAsync<CastleSiegeData>(this.SiegeData.Id).ConfigureAwait(false)
+            ?? throw new InvalidOperationException("The persistent Castle Siege state no longer exists.");
+        return await operation(context, persistentData).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Copies the items of the Land of Trials entry fee (<see cref="HuntFeeItems"/>) to the persistent state, if they differ.
+    /// </summary>
+    /// <param name="context">The persistence context of the persistent state.</param>
+    /// <param name="persistentData">The persistent state.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    internal async ValueTask CopyHuntFeeItemsAsync(IContext context, CastleSiegeData persistentData)
+    {
+        var persistentItems = persistentData.HuntFeeItems
+            .Select(item => new CastleHuntFeeItem(item.ItemGroup, item.ItemNumber, item.ItemLevel, item.Quantity));
+        if (persistentItems.SequenceEqual(this.HuntFeeItems))
+        {
+            return;
+        }
+
+        foreach (var oldItem in persistentData.HuntFeeItems.ToList())
+        {
+            await context.DeleteAsync(oldItem).ConfigureAwait(false);
+        }
+
+        persistentData.HuntFeeItems.Clear();
+        foreach (var item in this.HuntFeeItems)
+        {
+            var persistentItem = context.CreateNew<CastleSiegeHuntFeeItem>();
+            persistentItem.ItemGroup = item.ItemGroup;
+            persistentItem.ItemNumber = item.ItemNumber;
+            persistentItem.ItemLevel = item.ItemLevel;
+            persistentItem.Quantity = item.Quantity;
+            persistentData.HuntFeeItems.Add(persistentItem);
+        }
+    }
+
+    /// <summary>
+    /// Copies the owner and economy state of <see cref="SiegeData"/> to its persistent copy.
+    /// </summary>
+    /// <param name="persistentData">The persistent copy.</param>
+    internal void CopyScalarStateTo(CastleSiegeData persistentData) => CopyScalarState(this.SiegeData, persistentData);
 
     /// <summary>
     /// Loads the Lord's Mix count and its date from the database into <see cref="SiegeData"/>, because the game server
@@ -944,6 +1011,13 @@ public class CastleSiegeContext : IEventStateProvider
         target.TaxHunt = source.TaxHunt;
         target.IsHuntZoneEnabled = source.IsHuntZoneEnabled;
         target.TributeMoney = source.TributeMoney;
+        target.HuntFeeWCoinC = source.HuntFeeWCoinC;
+        target.HuntFeeWCoinP = source.HuntFeeWCoinP;
+        target.HuntFeeGoblinPoints = source.HuntFeeGoblinPoints;
+        target.HuntFeeVersion = source.HuntFeeVersion;
+        target.ChestWCoinC = source.ChestWCoinC;
+        target.ChestWCoinP = source.ChestWCoinP;
+        target.ChestGoblinPoints = source.ChestGoblinPoints;
     }
 
     private static void CopyNpcState(CastleSiegeNpcState source, CastleSiegeNpcState target)

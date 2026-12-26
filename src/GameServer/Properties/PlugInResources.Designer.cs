@@ -8879,5 +8879,149 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("ShowVaultPagesPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle hunt fee group handler.
+        /// </summary>
+        public static string CastleHuntFeeGroupHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeGroupHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The group handler of the packets of the entry fee of the Land of Trials and the castle chest (custom extension F4)..
+        /// </summary>
+        public static string CastleHuntFeeGroupHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeGroupHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle hunt fee info request handler.
+        /// </summary>
+        public static string CastleHuntFeeInfoRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeInfoRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request of the entry fee of the Land of Trials..
+        /// </summary>
+        public static string CastleHuntFeeInfoRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeInfoRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle hunt fee set request handler.
+        /// </summary>
+        public static string CastleHuntFeeSetRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeSetRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request of the guild master of the castle owner to set the entry fee of the Land of Trials..
+        /// </summary>
+        public static string CastleHuntFeeSetRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeSetRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle hunt zone enter request handler.
+        /// </summary>
+        public static string CastleHuntZoneEnterRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleHuntZoneEnterRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request to enter the Land of Trials with the shown version of the entry fee..
+        /// </summary>
+        public static string CastleHuntZoneEnterRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleHuntZoneEnterRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle chest open request handler.
+        /// </summary>
+        public static string CastleChestOpenRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleChestOpenRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request to open the castle chest at the senior NPC..
+        /// </summary>
+        public static string CastleChestOpenRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleChestOpenRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle chest take item request handler.
+        /// </summary>
+        public static string CastleChestTakeItemRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleChestTakeItemRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request to take an item out of the castle chest..
+        /// </summary>
+        public static string CastleChestTakeItemRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleChestTakeItemRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle chest take coins request handler.
+        /// </summary>
+        public static string CastleChestTakeCoinsRequestHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleChestTakeCoinsRequestHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handles the request to take coins out of the coin vault of the castle..
+        /// </summary>
+        public static string CastleChestTakeCoinsRequestHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleChestTakeCoinsRequestHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle hunt fee view.
+        /// </summary>
+        public static string CastleHuntFeeViewPlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeViewPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sends the entry fee of the Land of Trials and the castle chest to the open source client..
+        /// </summary>
+        public static string CastleHuntFeeViewPlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeViewPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

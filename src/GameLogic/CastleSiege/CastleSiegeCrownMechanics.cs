@@ -211,6 +211,14 @@ public static class CastleSiegeCrownMechanics
         context.SiegeData.TaxHunt = 0;
         context.SiegeData.TributeMoney = 0;
         context.SiegeData.IsHuntZoneEnabled = false;
+
+        // The coins and items of the entry fee are reset like its zen, but the castle chest and its coin vault
+        // belong to the castle: the new owner gets them.
+        context.SiegeData.HuntFeeWCoinC = 0;
+        context.SiegeData.HuntFeeWCoinP = 0;
+        context.SiegeData.HuntFeeGoblinPoints = 0;
+        context.HuntFeeItems = [];
+        HuntFee.CastleHuntFeeService.IncrementFeeVersion(context.SiegeData);
         return true;
     }
 

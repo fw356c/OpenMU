@@ -275,7 +275,12 @@ public sealed class CastleSiegeAdministration
 
             context.SiegeData.TaxChaos = chaosTax;
             context.SiegeData.TaxStore = storeTax;
-            context.SiegeData.TaxHunt = huntTax;
+            if (context.SiegeData.TaxHunt != huntTax)
+            {
+                context.SiegeData.TaxHunt = huntTax;
+                HuntFee.CastleHuntFeeService.IncrementFeeVersion(context.SiegeData);
+            }
+
             await context.SaveOwnerAsync().ConfigureAwait(false);
         }
         finally
@@ -315,6 +320,74 @@ public sealed class CastleSiegeAdministration
 
             context.SiegeData.TributeMoney = 0;
             await context.SaveOwnerAsync().ConfigureAwait(false);
+            return CastleSiegeAdministrationResult.Succeeded;
+        }
+        finally
+        {
+            context.ExecutionLock.Release();
+        }
+    }
+
+    /// <summary>
+    /// Clears the castle chest and its coin vault, which keep the coins and items of the Land of Trials entry fee.
+    /// </summary>
+    /// <param name="gameContext">The game context which hosts the Castle Siege event.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    public async ValueTask<CastleSiegeAdministrationResult> ClearChestAsync(IGameContext gameContext)
+    {
+        var context = this._plugIn.GetContext(gameContext);
+        if (context is null)
+        {
+            return CastleSiegeAdministrationResult.Failed(CastleSiegeAdministrationError.NotInitialized);
+        }
+
+        await context.ExecutionLock.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (!context.IsInitialized)
+            {
+                return CastleSiegeAdministrationResult.Failed(CastleSiegeAdministrationError.NotInitialized);
+            }
+
+            if (context.CurrentState == CastleSiegeState.Start)
+            {
+                return CastleSiegeAdministrationResult.Failed(CastleSiegeAdministrationError.ChestClearDuringBattle);
+            }
+
+            var data = context.SiegeData;
+            var (wcoinC, wcoinP, goblinPoints) = (data.ChestWCoinC, data.ChestWCoinP, data.ChestGoblinPoints);
+            data.ChestWCoinC = 0;
+            data.ChestWCoinP = 0;
+            data.ChestGoblinPoints = 0;
+            try
+            {
+                var removedItems = await context.RunWithPersistentDataAsync(
+                    async (persistenceContext, persistentData) =>
+                    {
+                        var items = persistentData.Chest?.Items.ToList() ?? [];
+                        foreach (var item in items)
+                        {
+                            persistentData.Chest!.Items.Remove(item);
+                            await persistenceContext.DeleteAsync(item).ConfigureAwait(false);
+                        }
+
+                        context.CopyScalarStateTo(persistentData);
+                        await persistenceContext.SaveChangesAsync().ConfigureAwait(false);
+                        return items;
+                    }).ConfigureAwait(false);
+                gameContext.LoggerFactory.CreateLogger<CastleSiegeAdministration>().LogInformation(
+                    "Castle chest cleared by an administrator: {wcoinC} WCoin (C), {wcoinP} WCoin (P), {goblinPoints} goblin points, items: {items}",
+                    wcoinC,
+                    wcoinP,
+                    goblinPoints,
+                    string.Join(", ", removedItems));
+            }
+            catch
+            {
+                (data.ChestWCoinC, data.ChestWCoinP, data.ChestGoblinPoints) = (wcoinC, wcoinP, goblinPoints);
+                throw;
+            }
+
             return CastleSiegeAdministrationResult.Succeeded;
         }
         finally

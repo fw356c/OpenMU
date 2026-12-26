@@ -54,6 +54,7 @@ public sealed class CastleSiegeTaxRateChangeAction
                                 break;
                             case CastleSiegeTaxType.HuntZone:
                                 context.SiegeData.TaxHunt = (int)taxRate;
+                                HuntFee.CastleHuntFeeService.IncrementFeeVersion(context.SiegeData);
                                 break;
                             default:
                                 throw new InvalidOperationException($"Unexpected validated tax type {taxType}.");

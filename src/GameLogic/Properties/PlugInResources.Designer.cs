@@ -10742,5 +10742,23 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("VipDeliveryPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle hunt zone fee.
+        /// </summary>
+        public static string CastleHuntFeeFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The guild master of the castle owner sets the entry fee of the Land of Trials as any combination of zen, WCoin (C), WCoin (P), goblin points and items within the configured limits. The coins go to the coin vault and the items to the chest of the castle, which he opens at the senior NPC. Without this plugin, the fee is zen only..
+        /// </summary>
+        public static string CastleHuntFeeFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("CastleHuntFeeFeaturePlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

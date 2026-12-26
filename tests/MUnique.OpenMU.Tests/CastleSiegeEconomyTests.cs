@@ -470,7 +470,7 @@ public class CastleSiegeEconomyTests
         Assert.That(player.CurrentMap, Is.SameAs(sourceMap));
     }
 
-    private static async ValueTask<TestFixture> CreateFixtureAsync()
+    internal static async ValueTask<TestFixture> CreateFixtureAsync()
     {
         var persistenceContextProvider = new InMemoryPersistenceContextProvider();
         BasicModel.GameConfiguration gameConfiguration;
@@ -592,7 +592,7 @@ public class CastleSiegeEconomyTests
             null!);
     }
 
-    private sealed record TestFixture(
+    internal sealed record TestFixture(
         InMemoryPersistenceContextProvider PersistenceContextProvider,
         GameServerContext GameServerContext,
         Mock<IGuildServer> GuildServer,

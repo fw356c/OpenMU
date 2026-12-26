@@ -88,4 +88,9 @@ public enum CastleSiegeAdministrationError
     /// The Castle Siege plug-in is inactive.
     /// </summary>
     PlugInInactive,
+
+    /// <summary>
+    /// The castle chest cannot be cleared during the battle.
+    /// </summary>
+    ChestClearDuringBattle,
 }

@@ -120,6 +120,13 @@ complexity and effort). Complexity 0 means we wont implement it.
 |   - *Character focus request* | 0xF315            |      |          |                                               |
 |   - *Save key configuration* | 0xF330            |      |          |                                               |
 |   - *Master skill level increase request* | 0xF352            |      |          |                                               
+| *CastleHuntFeeGroup* (custom extension) | 0xF4 | 100% | 6 | Land of Trials entry fee and castle chest of the open source client |
+|   - *Hunt fee info request* | 0xF401            |      |          |                                               |
+|   - *Hunt fee set request* | 0xF402            |      |          |                                               |
+|   - *Hunt zone enter request* | 0xF403            |      |          |                                               |
+|   - *Castle chest open request* | 0xF410            |      |          |                                               |
+|   - *Castle chest take item request* | 0xF411            |      |          |                                               |
+|   - *Castle chest take coins request* | 0xF412            |      |          |                                               |
 | *GensGroup*                 | 0xF8              | 100%     | 8          |                                               |
 |   - *Join gens request* | 0xF801            |      |          |                                               |
 |   - *Leave gens request* | 0xF803            |      |          |                                               |

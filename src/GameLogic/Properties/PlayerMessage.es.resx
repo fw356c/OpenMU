@@ -1540,4 +1540,19 @@ Extensiones de inventario: {18}</value>
   <data name="ItemRegistrationNotAvailable" xml:space="preserve">
     <value>El registro en este NPC aún no está disponible.</value>
   </data>
+  <data name="CastleHuntFeeClosed" xml:space="preserve">
+    <value>La Tierra de las Pruebas está cerrada a los visitantes.</value>
+  </data>
+  <data name="CastleHuntFeeNotEnoughCoins" xml:space="preserve">
+    <value>No tienes suficientes WCoin o Goblin Points para pagar la entrada a la Tierra de las Pruebas.</value>
+  </data>
+  <data name="CastleHuntFeeMissingItems" xml:space="preserve">
+    <value>No tienes los objetos de la entrada a la Tierra de las Pruebas.</value>
+  </data>
+  <data name="CastleHuntFeeChanged" xml:space="preserve">
+    <value>La entrada a la Tierra de las Pruebas cambió. Revísala e inténtalo de nuevo.</value>
+  </data>
+  <data name="CastleChestFull" xml:space="preserve">
+    <value>El cofre del castillo está lleno, así que no se puede cobrar la entrada. Inténtalo más tarde.</value>
+  </data>
 </root>

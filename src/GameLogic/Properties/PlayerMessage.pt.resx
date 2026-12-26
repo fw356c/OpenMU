@@ -1540,4 +1540,19 @@ Extensões de inventário: {18}</value>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Configurações de plugins e eventos alteradas: {0}.</value>
   </data>
+  <data name="CastleHuntFeeClosed" xml:space="preserve">
+    <value>A Terra das Provações está fechada para visitantes.</value>
+  </data>
+  <data name="CastleHuntFeeNotEnoughCoins" xml:space="preserve">
+    <value>WCoin ou Goblin Points insuficientes para pagar a taxa de entrada da Terra das Provações.</value>
+  </data>
+  <data name="CastleHuntFeeMissingItems" xml:space="preserve">
+    <value>Você não tem os itens da taxa de entrada da Terra das Provações.</value>
+  </data>
+  <data name="CastleHuntFeeChanged" xml:space="preserve">
+    <value>A taxa de entrada da Terra das Provações foi alterada. Confira e tente novamente.</value>
+  </data>
+  <data name="CastleChestFull" xml:space="preserve">
+    <value>O baú do castelo está cheio, então a taxa de entrada não pode ser cobrada. Tente novamente mais tarde.</value>
+  </data>
 </root>
