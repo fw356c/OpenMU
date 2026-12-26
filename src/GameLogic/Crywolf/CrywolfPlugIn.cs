@@ -12,6 +12,7 @@ using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
@@ -25,7 +26,8 @@ using MUnique.OpenMU.PlugIns;
 /// <list type="bullet">
 ///   <item>While the fortress is in peace after it has been defended, the maximum health of the monsters is reduced,
 ///     and the chaos machine mixes of the event tickets get an additional success rate.</item>
-///   <item>While the fortress is occupied, the jewels drop less often, and the experience of killed monsters is reduced.</item>
+///   <item>While the fortress is occupied, the jewels drop less often, the experience of killed monsters is reduced,
+///     and the success rate of all mixes can be reduced (<see cref="CrywolfEventDefinition.ChaosRatePenalty"/>).</item>
 /// </list>
 /// </remarks>
 [PlugIn]
@@ -87,6 +89,19 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
     {
         var plugIn = gameContext.FeaturePlugIns.GetPlugIn<CrywolfPlugIn>();
         return plugIn is not null && plugIn._contexts.TryGetValue(gameContext, out var context) ? context : null;
+    }
+
+    /// <summary>
+    /// Gets the crafting bonus in percentage points which this plugin currently gives to the player.
+    /// It's negative while the <see cref="CrywolfEventDefinition.ChaosRatePenalty"/> applies.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The crafting bonus in percentage points.</returns>
+    public int GetCraftingBonus(Player player)
+    {
+        return player.Attributes is { } attributes && this._attachedAttributeSystems.TryGetValue(attributes, out _)
+            ? (int)this._craftingBonus.Value
+            : 0;
     }
 
     /// <inheritdoc />
@@ -383,6 +398,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
             if (Math.Abs(this._craftingBonus.Value - craftingBonus) > float.Epsilon)
             {
                 this._craftingBonus.Value = craftingBonus;
+                await this.ShowCraftingBonusAsync().ConfigureAwait(false);
             }
 
             var healthMultiplier = context.MonsterHealthMultiplier;
@@ -399,6 +415,23 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         finally
         {
             Volatile.Write(ref this._isUpdatingMultipliers, 0);
+        }
+    }
+
+    /// <summary>
+    /// Shows the changed crafting bonus to the players which got it.
+    /// </summary>
+    private async ValueTask ShowCraftingBonusAsync()
+    {
+        foreach (var gameContext in this._contexts.Keys)
+        {
+            foreach (var player in await gameContext.GetPlayersAsync().ConfigureAwait(false))
+            {
+                if (player.Attributes is { } attributes && this._attachedAttributeSystems.TryGetValue(attributes, out _))
+                {
+                    await player.ShowCraftingBonusAsync().ConfigureAwait(false);
+                }
+            }
         }
     }
 

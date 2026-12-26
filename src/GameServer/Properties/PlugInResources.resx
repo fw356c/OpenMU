@@ -3101,4 +3101,10 @@
   <data name="CastleHuntFeeViewPlugIn_Description" xml:space="preserve">
     <value>Sends the entry fee of the Land of Trials and the castle chest to the open source client.</value>
   </data>
+  <data name="CraftingBonusViewPlugIn_Name" xml:space="preserve">
+    <value>Crafting bonus view</value>
+  </data>
+  <data name="CraftingBonusViewPlugIn_Description" xml:space="preserve">
+    <value>Sends the crafting bonuses of the castle owner and of the Crywolf fortress to the open source client, which shows them next to the success rate of the chaos machine.</value>
+  </data>
 </root>

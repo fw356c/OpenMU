@@ -377,6 +377,7 @@
   * [C1 F4 03 - CastleHuntZoneEnterResult (by server)](C1-F4-03-CastleHuntZoneEnterResult_by-server.md)
   * [C2 F4 10 - CastleChestContents (by server)](C2-F4-10-CastleChestContents_by-server.md)
   * [C1 F4 11 - CastleChestResult (by server)](C1-F4-11-CastleChestResult_by-server.md)
+  * [C1 F4 20 - CraftingBonusInformation (by server)](C1-F4-20-CraftingBonusInformation_by-server.md)
   * [C2 F5 01 - AvailableChatCommand (by server)](C2-F5-01-AvailableChatCommand_by-server.md)
   * [C1 F5 03 - DiscordIntegrationInfo (by server)](C1-F5-03-DiscordIntegrationInfo_by-server.md)
   * [C1 F5 05 - DiscordLinkCode (by server)](C1-F5-05-DiscordLinkCode_by-server.md)

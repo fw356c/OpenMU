@@ -342,9 +342,16 @@ public class CrywolfEventDefinition
 
     /// <summary>
     /// Gets or sets a value indicating whether the penalties apply on all game servers, while the fortress is
-    /// occupied: <see cref="JewelDropPenaltyPercentage"/> and <see cref="ExperiencePenaltyPercentage"/>.
+    /// occupied: <see cref="JewelDropPenaltyPercentage"/>, <see cref="ExperiencePenaltyPercentage"/> and <see cref="ChaosRatePenalty"/>.
     /// </summary>
     public bool IsPenaltyActive { get; set; }
+
+    /// <summary>
+    /// Gets or sets the percentage points which are subtracted from the success rate of all mixes, while the penalties apply.
+    /// The original game has no such penalty, so it's 0 by default. Like any crafting bonus, it doesn't change mixes which
+    /// always succeed or always fail, and it doesn't reduce a success rate below 1 percent.
+    /// </summary>
+    public byte ChaosRatePenalty { get; set; }
 
     /// <summary>
     /// Gets or sets the chance in percent, with which a jewel which is dropped by a monster still drops, while the penalties apply.

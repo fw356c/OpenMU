@@ -18074,6 +18074,36 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1HeaderWithSubCode</HeaderType>
+      <Code>F4</Code>
+      <SubCode>20</SubCode>
+      <Name>CraftingBonusInformation</Name>
+      <Length>10</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>The player opened a crafting dialog, e.g. the chaos machine, or the crafting bonus of the castle owner or of the crywolf fortress changed for the player (custom extension).</SentWhen>
+      <CausedReaction>The crafting dialog shows the bonuses separately next to the success rate which the client calculated, and the resulting success rate.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>CastleBonus</Name>
+          <Description>The bonus in percentage points of the alliance which owns the castle. A signed 16-bit integer (two's complement).</Description>
+        </Field>
+        <Field>
+          <Index>6</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>CrywolfBonus</Name>
+          <Description>The bonus in percentage points of the crywolf fortress; negative while its penalty applies. A signed 16-bit integer (two's complement).</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>TotalBonus</Name>
+          <Description>The bonus in percentage points which the server adds to the success rate of the craftings, usually the sum of the others. A signed 16-bit integer (two's complement). Like on the server, a success rate of 0 or 100 percent is kept, and any other result stays between 1 and 100 percent.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>

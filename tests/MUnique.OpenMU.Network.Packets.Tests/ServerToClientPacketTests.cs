@@ -10547,4 +10547,30 @@ public class PacketStructureTests
         Assert.That(4 + 1, Is.LessThanOrEqualTo(expectedLength), 
             "Field 'Result' exceeds packet boundary");
     }
+
+    /// <summary>
+    /// Tests the packet size calculation for CraftingBonusInformation.
+    /// </summary>
+    [Test]
+    public void CraftingBonusInformation_PacketSizeValidation()
+    {
+        // Fixed-length packet validation
+        const int expectedLength = 10;
+        var actualLength = CraftingBonusInformationRef.Length;
+        
+        Assert.That(actualLength, Is.EqualTo(expectedLength), 
+            "Packet length mismatch: declared length does not match calculated size");
+        
+        // Validate field 'CastleBonus' boundary
+        Assert.That(4 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CastleBonus' exceeds packet boundary");
+        
+        // Validate field 'CrywolfBonus' boundary
+        Assert.That(6 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'CrywolfBonus' exceeds packet boundary");
+        
+        // Validate field 'TotalBonus' boundary
+        Assert.That(8 + 2, Is.LessThanOrEqualTo(expectedLength), 
+            "Field 'TotalBonus' exceeds packet boundary");
+    }
 }
