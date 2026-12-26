@@ -8,6 +8,8 @@
 # The admin panel is only reachable on this machine: http://localhost:8080 (and, with PANEL_SITE_BIND, from the
 # website's VM in the private network of the cloud, for the website API). Only the avatars of the characters are
 # public, through the "avatar-proxy" on port 8081: http://<public IP>:8081/api/avatar/<character name>.
+# The "update-server" on port 8082 serves the update channels of the MuMain clients (PC launcher and Android app),
+# which fetch-client-updates.py puts in ./updates.
 services:
   openmu:
     image: ${OPENMU_IMAGE:-ghcr.io/fw356c/openmu:season2}
@@ -56,6 +58,19 @@ services:
       - ./avatar-proxy.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - openmu
+
+  # The update channels of the MuMain clients: GET /pc/... (launcher) and /android/... (app), static files only
+  # (update-server.conf). install-vps.sh fills ./updates with fetch-client-updates.py, from the GitHub Releases of
+  # fw356c/MuMain, every 15 minutes; the clients verify the signatures themselves.
+  update-server:
+    image: nginx:stable-alpine
+    container_name: openmu-season2-update-server
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./update-server.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./updates:/srv/updates:ro
 
   database:
     image: postgres:18

@@ -39,6 +39,7 @@ Rules**. Uma regra para cada linha, todas com Source CIDR `0.0.0.0/0` e protocol
 | 45901-45909 | game servers |
 | 45980 | chat |
 | 8081 | avatares dos personagens (só `GET /api/avatar/<nome>`; o cliente usa `AvatarBaseUrl=http://<IP>:8081`) |
+| 8082 | atualizações dos clientes (launcher do PC e app Android; veja "Atualizações dos clientes") |
 
 **Não** abra a 8080 (Admin Panel) nem a 5432 ou a 5433 (banco). O Admin Panel é acessado por túnel
 SSH, veja o passo 5.
@@ -108,6 +109,38 @@ Todos os comandos abaixo rodam na VM, na pasta `/opt/openmu-season2/server`.
 | Atualizar para o código mais novo do `season2` | `bash ~/install-vps.sh` (mantém o banco e as senhas) |
 | Backups | ficam em `backups/`, um por dia, os últimos 7 |
 | Restaurar um backup | veja o comentário no `docker-compose.yml` |
+
+## Atualizações dos clientes (porta 8082)
+
+O launcher do PC (`MuLauncher.exe`) e o app Android baixam as atualizações do cliente desta VM, no
+container `update-server` (nginx, só `GET`/`HEAD`, arquivos estáticos):
+
+- `http://<IP-da-VM>:8082/pc/manifest.json` (+ `.sig`) e `/pc/files/...`: o launcher compara o
+  manifesto com a pasta do jogo e baixa só os arquivos que mudaram.
+- `http://<IP-da-VM>:8082/android/android.json` (+ `.sig`) e o APK.
+
+De onde vêm: cada build dos workflows "Season 2 Windows build" e "Season 2 Android build" do
+`fw356c/MuMain` (rodados no `season2-custom`) vira uma GitHub Release (`season2-pc-<n>` e
+`season2-android-<n>`). O `install-vps.sh` instala o `fetch-client-updates.py`, que busca a release
+mais nova de cada canal pela API pública do GitHub (sem token) na hora e depois a cada 15 minutos
+(`/etc/cron.d/openmu-client-updates`). Ele extrai numa pasta nova em `updates/releases/` e só então
+troca o link `updates/pc` ou `updates/android`, então ninguém baixa um canal pela metade. Guarda as 2
+últimas versões de cada canal; arquivos iguais entre elas são hard links, então ocupam o espaço uma
+vez só. A VM não confere assinaturas: o launcher e o app recusam qualquer manifesto não assinado com
+a chave de atualização (`src/updater/README.md` do MuMain).
+
+Novos jogadores baixam o cliente completo (`MuMain-season2-pc-full.zip`) na página de Releases do
+GitHub, não desta VM.
+
+| Para | Comando (em `/opt/openmu-season2/server`) |
+|---|---|
+| Publicar agora uma build nova, sem esperar o cron | `python3 fetch-client-updates.py updates` |
+| Ver o que o cron buscou | `cat client-updates.log` |
+| Ver o que está no ar | `ls -l updates` e `curl -s localhost:8082/pc/manifest.json \| head` |
+| Voltar para a versão anterior | `ln -sfn releases/pc-<n> updates/pc` (o próximo cron volta para a mais nova; apague a release no GitHub para impedir) |
+| Desligar | `CLIENT_UPDATES=0 bash ~/install-vps.sh` |
+
+Lembre de liberar a porta **8082** na Security List (passo 2).
 
 ## Site do servidor
 

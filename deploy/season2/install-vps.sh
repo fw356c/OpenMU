@@ -12,13 +12,17 @@
 #   3. writes /opt/openmu-season2/server/.env once, with random passwords and the public address of this machine;
 #   4. opens the ports of the game in the firewall of the machine (the cloud's firewall is opened in its console);
 #   5. starts the server, its database and the daily backup, and waits until the connect server answers.
+# Besides, it serves the update channels of the MuMain clients on port 8082 (update-server): it fetches the newest
+# builds from the GitHub Releases of CLIENT_REPO now and every 15 minutes (cron, fetch-client-updates.py).
 #
 # Running it again updates the server: it gets the newest commits, builds again and restarts; .env and the
 # database stay. Settings (as variables in front of the command): PUBLIC_IP (else asked from api.ipify.org),
 # REPO_URL, BRANCH, INSTALL_DIR, IMAGE_SOURCE=pull|build (pull by default), PUBLISHED_IMAGE,
 # SEED_DATABASE=1|0 (restore the published initial data into an empty database; by default below 2.5 GB), and
 # SKIP_BUILD=1 to keep the image built before (e.g. to change only .env), and SITE_IP=<private IP of the website's
-# VM> to open the admin panel to that VM only (website API; see deploy/site/install-site.sh).
+# VM> to open the admin panel to that VM only (website API; see deploy/site/install-site.sh), CLIENT_REPO (the
+# GitHub repository whose releases the update server serves, fw356c/MuMain by default) and CLIENT_UPDATES=0 to
+# serve no client updates.
 
 set -euo pipefail
 
@@ -27,9 +31,12 @@ BRANCH="${BRANCH:-season2}"
 INSTALL_DIR="${INSTALL_DIR:-/opt/openmu-season2}"
 IMAGE="openmu-season2:local"
 PUBLISHED_IMAGE="${PUBLISHED_IMAGE:-ghcr.io/fw356c/openmu:season2}"
+CLIENT_REPO="${CLIENT_REPO:-fw356c/MuMain}"
+CLIENT_UPDATES="${CLIENT_UPDATES:-1}"
 # The ports the clients connect to: connect servers (season 6, season 2, MuMain), game servers, chat server, and
-# the avatars of the characters (avatar-proxy: only GET /api/avatar/<name> of the admin panel).
-GAME_PORTS=(44405 44406 44407 45901 45902 45903 45904 45905 45906 45907 45908 45909 45980 8081)
+# the avatars of the characters (avatar-proxy: only GET /api/avatar/<name> of the admin panel) and the update
+# channels of the clients (update-server).
+GAME_PORTS=(44405 44406 44407 45901 45902 45903 45904 45905 45906 45907 45908 45909 45980 8081 8082)
 
 log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
@@ -54,6 +61,9 @@ apt_update() {
 packages=()
 command -v git >/dev/null || packages+=(git)
 command -v curl >/dev/null || packages+=(curl)
+# The client updates: fetch-client-updates.py and its schedule.
+command -v python3 >/dev/null || packages+=(python3)
+[[ -x /usr/sbin/cron ]] || packages+=(cron)
 [[ -e /etc/ssl/certs/ca-certificates.crt ]] || packages+=(ca-certificates)
 # A Docker which is installed already (e.g. Docker's own docker-ce) stays; else Ubuntu's.
 if ! command -v docker >/dev/null; then
@@ -114,7 +124,11 @@ log "3/5 Configuração (.env)"
 server_dir="$INSTALL_DIR/server"
 mkdir -p "$server_dir/backups"
 cp "$INSTALL_DIR/src/deploy/season2/docker-compose.yml" "$server_dir/docker-compose.yml"
-cp "$INSTALL_DIR/src/deploy/season2/avatar-proxy.conf" "$server_dir/avatar-proxy.conf"
+for file in avatar-proxy.conf update-server.conf fetch-client-updates.py; do
+    cp "$INSTALL_DIR/src/deploy/season2/$file" "$server_dir/$file"
+done
+# Made here, not by Docker (which would make it root's): the folder the update server serves.
+mkdir -p "$server_dir/updates"
 env_file="$server_dir/.env"
 if [[ ! -f "$env_file" ]]; then
     public_ip="${PUBLIC_IP:-$(curl -fsS --max-time 10 https://api.ipify.org || true)}"
@@ -142,6 +156,21 @@ else
     # Kept as it is: the database's password is in it. Only the image follows this run.
     sed -i "s|^OPENMU_IMAGE=.*|OPENMU_IMAGE=$IMAGE|" "$env_file"
     echo "Mantido $env_file."
+fi
+
+# The update channels of the MuMain clients (port 8082): the newest PC and Android builds of the GitHub Releases
+# of CLIENT_REPO, fetched now and every 15 minutes. A failure here doesn't stop the game server.
+if [[ "$CLIENT_UPDATES" == 1 ]]; then
+    echo "Atualizações dos clientes (releases de $CLIENT_REPO):"
+    python3 "$server_dir/fetch-client-updates.py" "$server_dir/updates" --repo "$CLIENT_REPO" \
+        || echo "    Aviso: não consegui buscar as atualizações dos clientes agora; o cron tenta de novo a cada 15 minutos."
+    printf '%s\n' "# Written by install-vps.sh: the update channels of the MuMain clients (deploy/season2/fetch-client-updates.py)." \
+        "*/15 * * * * $USER python3 $server_dir/fetch-client-updates.py $server_dir/updates --repo $CLIENT_REPO --quiet >>$server_dir/client-updates.log 2>&1" \
+        | sudo tee /etc/cron.d/openmu-client-updates >/dev/null
+    sudo chmod 644 /etc/cron.d/openmu-client-updates
+else
+    sudo rm -f /etc/cron.d/openmu-client-updates
+    echo "CLIENT_UPDATES=0: sem atualizações dos clientes (a porta 8082 responde 404)."
 fi
 
 log "4/5 Firewall da máquina"
@@ -241,12 +270,15 @@ $(printf '\033[1;32m')Servidor no ar (commit $commit).$(printf '\033[0m')
 
   Cliente (config.ini, seção [CONNECTION SETTINGS]):  ServerIP=$public_ip   ServerPort=44407
                                                        AvatarBaseUrl=http://$public_ip:8081
+  Atualizações dos clientes (launcher do PC e app Android): http://$public_ip:8082/pc/ e /android/
+      (o GitHub Actions do $CLIENT_REPO publica; esta VM busca a cada 15 minutos, log em $server_dir/client-updates.log)
 
   Admin Panel (só por túnel SSH, do seu PC):
       ssh -L 8080:localhost:8080 ubuntu@$public_ip
       e abra http://localhost:8080   usuário: $admin_user   senha: $admin_pw
 
-  Na nuvem, libere as portas TCP 44405-44407, 45901-45909, 45980 e 8081 (avatares) (na Oracle: Security List da subnet).
+  Na nuvem, libere as portas TCP 44405-44407, 45901-45909, 45980, 8081 (avatares) e 8082 (atualizações dos clientes)
+  (na Oracle: Security List da subnet).
 EOF
 if [[ -n "${site_ip:-}" ]]; then
     cat <<EOF
@@ -259,5 +291,6 @@ cat <<EOF
       sudo docker compose logs -f openmu      # log do servidor
       sudo docker compose restart openmu      # reiniciar
       bash ~/install-vps.sh                   # atualizar para o código mais novo
+      python3 fetch-client-updates.py updates # buscar agora a build mais nova dos clientes
   Backups diários do banco: $server_dir/backups
 EOF
