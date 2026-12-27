@@ -313,6 +313,10 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // devil square, as configured on the same server. They replace the drops of this initialization for the same items.
         await DropImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
+        // Season 2 has no events of the master level: neither the merchants, the rewards nor the drops of the
+        // monsters give their tickets or the items of these tickets.
+        await UpdateSeason2MasterEventsPlugIn.RemoveMasterEventsAsync(context, gameConfiguration).ConfigureAwait(false);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 

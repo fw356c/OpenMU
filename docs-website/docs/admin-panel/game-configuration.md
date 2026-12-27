@@ -346,6 +346,21 @@ be limited to a range of ranked players and to a range of rank percentages
 four reward tiers: up to six players by rank, with more players by rank
 percentage, so that every ranked player gets a reward.
 
+A player enters the level of Blood Castle or Devil Square whose level range
+matches the character's level (the special classes, Magic Gladiator and Dark
+Lord, have their own ranges), with the ticket of that level. When a client asks
+for a level which isn't available or doesn't match, e.g. an older open source
+client which asks for Blood Castle 8 for every character of the third class,
+the server takes the available level of the character's level instead; Chaos
+Castle always does. In Season 2 the events of the master level (Blood Castle 8,
+Devil Square 7, Chaos Castle 7) are inactive, so a character of the third class
+enters the normal levels like one of the second class: e.g. at level 103 Blood
+Castle 2 with the Invisibility Cloak +2. The mandatory update *Update Season 2:
+no events of the master level* deactivates them in an existing database and
+removes their tickets (Invisibility Cloak +8, Devil's Invitation +7) from the
+merchants and the rewards, and their ingredients (Scroll of Archangel and Blood
+Bone +8, Devil's Eye and Devil's Key +7) from the drops of the monsters.
+
 ## Warp list
 
 Route `edit-config-grid/…WarpInfo/`

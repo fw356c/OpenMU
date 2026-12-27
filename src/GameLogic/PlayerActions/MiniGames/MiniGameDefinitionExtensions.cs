@@ -30,6 +30,36 @@ public static class MiniGameDefinitionExtensions
     }
 
     /// <summary>
+    /// Gets the level of the mini game which the player enters on a request for the specified level: the requested
+    /// level, if it's available and the player is in its level range; otherwise the available level whose range
+    /// matches the player's level, if there is one.
+    /// </summary>
+    /// <remarks>
+    /// An older client requests the event of the master level (e.g. Blood Castle 8) for every character of the third
+    /// class, whatever its level. Where that event isn't available, such a character enters the event of its level,
+    /// with the ticket of that level, as a character of the second class.
+    /// </remarks>
+    /// <param name="player">The player.</param>
+    /// <param name="miniGameType">Type of the mini game.</param>
+    /// <param name="requestedLevel">The requested level.</param>
+    /// <returns>The level of the mini game which the player enters.</returns>
+    public static int GetLevelMatchedGameLevel(this Player player, MiniGameType miniGameType, int requestedLevel)
+    {
+        var requested = player.GameContext.Configuration.MiniGameDefinitions
+            .FirstOrDefault(def => def.Type == miniGameType && def.GameLevel == requestedLevel && def.IsAvailable());
+        if (requested is not null && requested.IsInLevelRange(player))
+        {
+            return requestedLevel;
+        }
+
+        return player.GameContext.Configuration.MiniGameDefinitions
+                   .Where(def => def.Type == miniGameType && def.IsAvailable())
+                   .OrderByDescending(def => def.GameLevel)
+                   .FirstOrDefault(def => def.IsInLevelRange(player))?.GameLevel
+               ?? requestedLevel;
+    }
+
+    /// <summary>
     /// Determines whether the mini game is available in the game, which requires that
     /// it's active, and that it has an entrance map which is active, too.
     /// </summary>

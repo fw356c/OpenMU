@@ -43,57 +43,157 @@ internal class Season2DataInitializationTest
     [Test]
     public void ContentOfLaterVersionsIsInactive()
     {
-        // The events of the third class are the exception, see UpdateSeason2MasterEventsPlugIn.
-        var masterEventMaps = this._gameConfiguration.MiniGameDefinitions.Where(UpdateSeason2MasterEventsPlugIn.IsMasterEvent).Select(m => m.Entrance?.Map).ToHashSet();
         Assert.Multiple(() =>
         {
-            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && !masterEventMaps.Contains(m)).Select(m => m.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.CharacterClasses.Where(c => c.IsActive && c.IntroducedIn > GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
-            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number is not ((>= 549 and <= 556) or (>= 426 and <= 440))).Select(m => m.Designation.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number is not (>= 549 and <= 556)).Select(m => m.Designation.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2 && !IsLevel380Item(i)).Select(i => i.Name.ToString()), Is.Empty);
-            Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && !UpdateSeason2MasterEventsPlugIn.IsMasterEvent(m)).Select(m => m.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
         });
     }
 
     /// <summary>
-    /// Tests that the events of the characters of the third class are active, with their maps and monsters, because
-    /// the client requests them for these characters and the merchants sell their tickets.
+    /// Tests that the events of the master level are inactive: they are no content of Season 2, and a character of
+    /// the third class enters the normal events by its level.
     /// </summary>
     /// <param name="type">The type of the event.</param>
     /// <param name="level">The level of the event.</param>
     [TestCase(MiniGameType.BloodCastle, 8)]
     [TestCase(MiniGameType.DevilSquare, 7)]
     [TestCase(MiniGameType.ChaosCastle, 7)]
-    public void EventsOfThirdClassAreActive(MiniGameType type, int level)
+    public void EventsOfMasterLevelAreInactive(MiniGameType type, int level)
     {
         var definition = this._gameConfiguration.MiniGameDefinitions.Single(m => m.Type == type && m.GameLevel == level);
+        Assert.That(definition.IsActive, Is.False);
+    }
+
+    /// <summary>
+    /// Tests that the normal events are active for every level up to the maximum level, so that a character of the
+    /// third class finds the bracket of its level, e.g. Blood Castle 2 for the level 103.
+    /// </summary>
+    /// <param name="type">The type of the event.</param>
+    /// <param name="levels">The number of normal levels of the event.</param>
+    [TestCase(MiniGameType.BloodCastle, 7)]
+    [TestCase(MiniGameType.DevilSquare, 6)]
+    [TestCase(MiniGameType.ChaosCastle, 6)]
+    public void NormalEventsAreActive(MiniGameType type, int levels)
+    {
+        var definitions = this._gameConfiguration.MiniGameDefinitions.Where(m => m.Type == type && m.IsActive).ToList();
         Assert.Multiple(() =>
         {
-            Assert.That(definition.IsActive, Is.True);
-            Assert.That(definition.RequiresMasterClass, Is.True);
-            Assert.That(definition.Entrance?.Map?.IsActive, Is.True);
-            Assert.That(definition.Entrance!.Map!.MonsterSpawns.Select(s => s.MonsterDefinition), Is.Not.Empty.And.All.Matches<MonsterDefinition?>(m => m?.IsActive == true));
-            Assert.That(definition.TicketItem?.IsActive ?? true, Is.True);
+            Assert.That(definitions.Select(d => d.GameLevel), Is.EquivalentTo(Enumerable.Range(1, levels)));
+            Assert.That(definitions.Select(d => d.RequiresMasterClass), Is.All.False);
+            Assert.That(definitions.Max(d => d.MaximumCharacterLevel), Is.EqualTo(400));
+            Assert.That(definitions.Max(d => d.MaximumSpecialCharacterLevel), Is.EqualTo(400));
+        });
+        if (type == MiniGameType.BloodCastle)
+        {
+            var bloodCastle2 = definitions.Single(d => d.GameLevel == 2);
+            Assert.That((bloodCastle2.MinimumCharacterLevel, bloodCastle2.MaximumCharacterLevel, bloodCastle2.TicketItemLevel), Is.EqualTo((81, 130, 2)));
+        }
+    }
+
+    /// <summary>
+    /// Tests that neither the merchants nor the event rewards give the tickets of the events of the master level
+    /// (Invisibility Cloak +8, Devil's Invitation +7).
+    /// </summary>
+    [Test]
+    public void TicketsOfMasterLevelAreNotSoldNorRewarded()
+    {
+        var masterTickets = UpdateSeason2MasterEventsPlugIn.GetMasterTickets(this._gameConfiguration);
+        var storeItems = this._gameConfiguration.Monsters.Where(m => m.MerchantStore is not null).SelectMany(m => m.MerchantStore!.Items).ToList();
+        var rewardGroups = this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive).SelectMany(m => m.Rewards).Select(r => r.ItemReward).OfType<DropItemGroup>().ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(masterTickets.Select(t => (t.Item.Group, t.Item.Number, t.Level)), Is.EquivalentTo(new (byte, short, byte)[] { (13, 18, 8), (14, 19, 7) }));
+            Assert.That(storeItems.Where(i => masterTickets.Contains((i.Definition!, i.Level))).Select(i => i.ToString()), Is.Empty);
+            Assert.That(storeItems.Any(i => i.Definition is { Group: 13, Number: 18 } && i.Level == 7), Is.True, "The Invisibility Cloak +7 is sold.");
+            Assert.That(storeItems.Any(i => i.Definition is { Group: 14, Number: 19 } && i.Level == 6), Is.True, "The Devil's Invitation +6 is sold.");
+            Assert.That(rewardGroups.Where(g => g.PossibleItems.Any(i => masterTickets.Contains((i, g.ItemLevel ?? 0)))).Select(g => g.Description.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.DropItemGroups.Where(IsMasterTicketIngredientDrop).Select(g => g.Description.ToString()), Is.Empty);
+            Assert.That(
+                this._gameConfiguration.DropItemGroups.Where(g => g.ItemLevel == 7 && g.PossibleItems.Any(i => i is { Group: 13, Number: 16 })).Select(g => g.MaximumMonsterLevel),
+                Is.Not.Empty.And.All.Matches<byte?>(max => max is null or >= 150),
+                "The Scroll of Archangel +7 drops from the monsters which dropped the +8.");
         });
     }
 
     /// <summary>
-    /// Tests that the update activates the events of the characters of the third class in an existing database.
+    /// Tests that the update removes the events of the master level from a database which version 1 of the update
+    /// activated, with the tickets which the merchants sold and the event rewards gave, and that it changes nothing
+    /// when it's applied a second time.
     /// </summary>
     [Test]
-    public void UpdateActivatesEventsOfThirdClass()
+    public async Task UpdateRemovesEventsOfMasterLevelAsync()
     {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
         var definitions = this._gameConfiguration.MiniGameDefinitions.Where(UpdateSeason2MasterEventsPlugIn.IsMasterEvent).ToList();
-        try
+        var maps = definitions.Select(d => d.Entrance?.Map).OfType<GameMapDefinition>().Where(m => m.IntroducedIn > GameVersion.Season2).ToList();
+        var monsters = definitions
+            .SelectMany(d => (d.Entrance?.Map?.MonsterSpawns.Select(s => s.MonsterDefinition) ?? []).Concat(d.ChangeEvents.Select(e => e.TargetDefinition)))
+            .OfType<MonsterDefinition>()
+            .Where(m => m.IntroducedIn > GameVersion.Season2 && m.Number is not (>= 549 and <= 556))
+            .ToList();
+
+        // The state of version 1: the events, maps and monsters are active, the merchant sells their tickets and the
+        // rewards of devil square give them.
+        definitions.ForEach(d => d.IsActive = true);
+        maps.ForEach(m => m.IsActive = true);
+        monsters.ForEach(m => m.IsActive = true);
+        var cloak = this._gameConfiguration.Items.Single(i => i is { Group: 13, Number: 18 });
+        var invitation = this._gameConfiguration.Items.Single(i => i is { Group: 14, Number: 19 });
+        var store = this._gameConfiguration.Monsters.Single(m => m.Number == 244).MerchantStore!;
+        foreach (var (definition, level) in new[] { (cloak, (byte)8), (invitation, (byte)7) })
         {
-            definitions.ForEach(d => d.IsActive = false);
-            UpdateSeason2MasterEventsPlugIn.ActivateMasterEvents(this._gameConfiguration);
-            Assert.That(definitions.Select(d => d.IsActive).ToList(), Has.Count.EqualTo(3).And.All.True);
+            var item = context.CreateNew<Item>();
+            item.Definition = definition;
+            item.Level = level;
+            item.Durability = 1;
+            store.Items.Add(item);
         }
-        finally
+
+        var rewardGroup = this._gameConfiguration.MiniGameDefinitions
+            .Where(d => d is { Type: MiniGameType.DevilSquare, GameLevel: 6 })
+            .SelectMany(d => d.Rewards)
+            .Select(r => r.ItemReward)
+            .OfType<DropItemGroup>()
+            .First(g => g.PossibleItems.Count == 1 && g.PossibleItems.Single() == invitation);
+        rewardGroup.ItemLevel = 7;
+        var storeCount = store.Items.Count;
+        var scroll = this._gameConfiguration.Items.Single(i => i is { Group: 13, Number: 16 });
+        var scroll7 = this._gameConfiguration.DropItemGroups.First(g => g.ItemLevel == 7 && g.PossibleItems.Contains(scroll));
+        scroll7.MaximumMonsterLevel = 101;
+        var scroll8 = context.CreateNew<DropItemGroup>();
+        scroll8.ItemLevel = 8;
+        scroll8.Chance = 0.005;
+        scroll8.MinimumMonsterLevel = 102;
+        scroll8.MaximumMonsterLevel = 150;
+        scroll8.PossibleItems.Add(scroll);
+        this._gameConfiguration.DropItemGroups.Add(scroll8);
+        var lorencia = this._gameConfiguration.Maps.Single(m => m.Number == 0);
+        lorencia.DropItemGroups.Add(scroll8);
+
+        await UpdateSeason2MasterEventsPlugIn.RemoveMasterEventsAsync(context, this._gameConfiguration).ConfigureAwait(false);
+        await UpdateSeason2MasterEventsPlugIn.RemoveMasterEventsAsync(context, this._gameConfiguration).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
         {
-            definitions.ForEach(d => d.IsActive = true);
-        }
+            Assert.That(definitions.Select(d => d.IsActive), Is.All.False);
+            Assert.That(maps, Is.Not.Empty);
+            Assert.That(maps.Select(m => m.IsActive), Is.All.False);
+            Assert.That(monsters, Is.Not.Empty);
+            Assert.That(monsters.Where(m => m.IsActive).Select(m => m.Designation.ToString()), Is.Empty);
+            Assert.That(store.Items, Has.Count.EqualTo(storeCount - 2));
+            Assert.That(store.Items.Any(i => (i.Definition == cloak && i.Level == 8) || (i.Definition == invitation && i.Level == 7)), Is.False);
+            Assert.That(rewardGroup.ItemLevel, Is.EqualTo(6));
+            Assert.That(this._gameConfiguration.DropItemGroups, Does.Not.Contain(scroll8));
+            Assert.That(lorencia.DropItemGroups, Does.Not.Contain(scroll8));
+            Assert.That(scroll7.MaximumMonsterLevel, Is.EqualTo(150));
+            Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(d => d.Type == MiniGameType.BloodCastle && d.IsActive).Select(d => d.GameLevel), Is.EquivalentTo(Enumerable.Range(1, 7)));
+        });
+
+        this.ContentOfLaterVersionsIsInactive();
     }
 
     /// <summary>
@@ -1227,6 +1327,9 @@ internal class Season2DataInitializationTest
 
         return result;
     }
+
+    private static bool IsMasterTicketIngredientDrop(DropItemGroup group)
+        => group.PossibleItems.Any(item => UpdateSeason2MasterEventsPlugIn.MasterTicketIngredients.Contains((item.Group, item.Number, group.ItemLevel ?? 0)));
 
     private static bool IsLevel380Item(ItemDefinition item)
     {
