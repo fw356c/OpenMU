@@ -143,6 +143,10 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         this.GameConfiguration.PreventExperienceOverflow = true;
         this.ActivateLevel380Items();
         this.ActivateStrongerMonstersOfAidaAndKanturu();
+
+        // The characters of the third class enter Blood Castle 8, Devil Square 7 and Chaos Castle 7, whose tickets
+        // the merchants sell.
+        UpdateSeason2MasterEventsPlugIn.ActivateMasterEvents(this.GameConfiguration);
         this.DeactivateCrossShield();
 
         // The lucky coin is the coin of the roulette (chat command /roleta).

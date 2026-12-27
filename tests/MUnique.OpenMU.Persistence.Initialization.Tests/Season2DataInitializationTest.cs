@@ -43,14 +43,57 @@ internal class Season2DataInitializationTest
     [Test]
     public void ContentOfLaterVersionsIsInactive()
     {
+        // The events of the third class are the exception, see UpdateSeason2MasterEventsPlugIn.
+        var masterEventMaps = this._gameConfiguration.MiniGameDefinitions.Where(UpdateSeason2MasterEventsPlugIn.IsMasterEvent).Select(m => m.Entrance?.Map).ToHashSet();
         Assert.Multiple(() =>
         {
-            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && !masterEventMaps.Contains(m)).Select(m => m.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.CharacterClasses.Where(c => c.IsActive && c.IntroducedIn > GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
-            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number is not (>= 549 and <= 556)).Select(m => m.Designation.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number is not ((>= 549 and <= 556) or (>= 426 and <= 440))).Select(m => m.Designation.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2 && !IsLevel380Item(i)).Select(i => i.Name.ToString()), Is.Empty);
-            Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
+            Assert.That(this._gameConfiguration.MiniGameDefinitions.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && !UpdateSeason2MasterEventsPlugIn.IsMasterEvent(m)).Select(m => m.Name.ToString()), Is.Empty);
         });
+    }
+
+    /// <summary>
+    /// Tests that the events of the characters of the third class are active, with their maps and monsters, because
+    /// the client requests them for these characters and the merchants sell their tickets.
+    /// </summary>
+    /// <param name="type">The type of the event.</param>
+    /// <param name="level">The level of the event.</param>
+    [TestCase(MiniGameType.BloodCastle, 8)]
+    [TestCase(MiniGameType.DevilSquare, 7)]
+    [TestCase(MiniGameType.ChaosCastle, 7)]
+    public void EventsOfThirdClassAreActive(MiniGameType type, int level)
+    {
+        var definition = this._gameConfiguration.MiniGameDefinitions.Single(m => m.Type == type && m.GameLevel == level);
+        Assert.Multiple(() =>
+        {
+            Assert.That(definition.IsActive, Is.True);
+            Assert.That(definition.RequiresMasterClass, Is.True);
+            Assert.That(definition.Entrance?.Map?.IsActive, Is.True);
+            Assert.That(definition.Entrance!.Map!.MonsterSpawns.Select(s => s.MonsterDefinition), Is.Not.Empty.And.All.Matches<MonsterDefinition?>(m => m?.IsActive == true));
+            Assert.That(definition.TicketItem?.IsActive ?? true, Is.True);
+        });
+    }
+
+    /// <summary>
+    /// Tests that the update activates the events of the characters of the third class in an existing database.
+    /// </summary>
+    [Test]
+    public void UpdateActivatesEventsOfThirdClass()
+    {
+        var definitions = this._gameConfiguration.MiniGameDefinitions.Where(UpdateSeason2MasterEventsPlugIn.IsMasterEvent).ToList();
+        try
+        {
+            definitions.ForEach(d => d.IsActive = false);
+            UpdateSeason2MasterEventsPlugIn.ActivateMasterEvents(this._gameConfiguration);
+            Assert.That(definitions.Select(d => d.IsActive).ToList(), Has.Count.EqualTo(3).And.All.True);
+        }
+        finally
+        {
+            definitions.ForEach(d => d.IsActive = true);
+        }
     }
 
     /// <summary>
