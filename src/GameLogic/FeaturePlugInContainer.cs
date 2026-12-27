@@ -70,7 +70,11 @@ public class FeaturePlugInContainer : PlugInContainerBase<IFeaturePlugIn>, ICust
         var knownPlugIn = this.FindKnownPlugin(plugInType);
         if (knownPlugIn is null)
         {
-            this.AddPlugIn((IFeaturePlugIn)Activator.CreateInstance(plugInType)!, true);
+            // A plugin which was inactive when this container was created. It has to be the instance of the
+            // plugin manager, because it may implement other plugin interfaces, too, and share its state with them.
+            var plugIn = this.Manager.GetPlugInInstance<IFeaturePlugIn>(plugInType)
+                         ?? (IFeaturePlugIn)Activator.CreateInstance(plugInType)!;
+            this.AddPlugIn(plugIn, true);
         }
     }
 }

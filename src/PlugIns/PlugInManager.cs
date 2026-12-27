@@ -186,6 +186,26 @@ public class PlugInManager
     }
 
     /// <summary>
+    /// Gets the instance of a plugin class which is registered at the plugin point <typeparamref name="TPlugIn"/>,
+    /// whether it's active or not.
+    /// </summary>
+    /// <remarks>
+    /// A plugin class which implements several plugin interfaces has one instance for all of them. Containers
+    /// which hold the plugins of a plugin point by themselves, like the feature plugins of a game context,
+    /// use it to get the same instance, so that the state of the plugin is shared.
+    /// </remarks>
+    /// <typeparam name="TPlugIn">The type of the plugin point.</typeparam>
+    /// <param name="plugInType">The type of the plugin class.</param>
+    /// <returns>The instance of the plugin class, if it's registered at the plugin point; Otherwise, <c>null</c>.</returns>
+    public TPlugIn? GetPlugInInstance<TPlugIn>(Type plugInType)
+        where TPlugIn : class
+    {
+        return this._plugInPoints.TryGetValue(typeof(TPlugIn), out var point) && point is PlugInContainerBase<TPlugIn> container
+            ? container.FindKnownPlugin(plugInType)
+            : null;
+    }
+
+    /// <summary>
     /// Gets the active plugins of the specified type.
     /// </summary>
     /// <typeparam name="TPlugIn">The type of the plugin.</typeparam>

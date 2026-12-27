@@ -163,7 +163,7 @@ public class PlugInContainerBase<TPlugIn> : IPlugInContainer<TPlugIn>, IDisposab
     /// </summary>
     /// <param name="plugInType">Type of the plug in.</param>
     /// <returns>The known plugin, if found. Otherwise, null.</returns>
-    protected TPlugIn? FindKnownPlugin(Type plugInType)
+    protected internal TPlugIn? FindKnownPlugin(Type plugInType)
     {
         using var l = this.Lock.ReaderLock();
         return this._knownPlugIns.FirstOrDefault(p => p.GetType() == plugInType);

@@ -60,7 +60,9 @@ public static class PlugInConfigurationChangeApplier
         }
         else if (!currentlyActive && plugInConfiguration.IsActive)
         {
+            // The custom configuration may have been changed together with the activation.
             plugInManager.ActivatePlugIn(id);
+            plugInManager.ConfigurePlugIn(id, plugInConfiguration);
         }
         else
         {
