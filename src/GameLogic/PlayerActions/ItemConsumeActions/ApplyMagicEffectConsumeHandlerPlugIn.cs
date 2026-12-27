@@ -5,7 +5,6 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
-using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
 /// <see cref="IItemConsumeHandlerPlugIn"/> for <see cref="Item"/>s which have a defined <see cref="ItemDefinition.ConsumeEffect"/>.
@@ -41,22 +40,8 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
     /// </returns>
     protected async ValueTask<bool> ConsumeItemCoreAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage, MagicEffectDefinition effectDefinition)
     {
-        if (!effectDefinition.PowerUpDefinitions.Any()
-            || effectDefinition.Duration?.ConstantValue.Value is not { } durationInSeconds)
-        {
-            return false;
-        }
-
-        if (player.MagicEffectList.TryGetActiveEffectOfSubType(effectDefinition.SubType) is { } existingEffect)
-        {
-            await existingEffect.DisposeAsync().ConfigureAwait(false);
-        }
-
-        var boosts = effectDefinition.PowerUpDefinitions
-            .Where(def => def.Boost is not null && def.TargetAttribute is not null)
-            .Select(def => new MagicEffect.ElementWithTarget(player.Attributes!.CreateElement(def), def.TargetAttribute!))
-            .ToArray();
-        if (boosts.Length == 0)
+        if (effectDefinition.GetItemBuffDuration() is not { } duration
+            || !player.CanApplyItemBuff(effectDefinition, duration))
         {
             return false;
         }
@@ -66,8 +51,6 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
             return false;
         }
 
-        var effect = new MagicEffect(TimeSpan.FromSeconds(durationInSeconds), effectDefinition, boosts!);
-        await player.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);
-        return true;
+        return await player.ApplyItemBuffAsync(effectDefinition, duration).ConfigureAwait(false);
     }
 }

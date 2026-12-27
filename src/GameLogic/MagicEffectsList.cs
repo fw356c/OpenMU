@@ -301,7 +301,8 @@ public class MagicEffectsList : AsyncDisposable
     }
 
     /// <summary>
-    /// Clears the effects after death of the player.
+    /// Clears the effects after death of the player. A player also forgets the kept buffs of consumed items which
+    /// stop by death, see <see cref="ItemBuffExtensions"/>.
     /// </summary>
     public async ValueTask ClearEffectsAfterDeathAsync()
     {
@@ -309,6 +310,11 @@ public class MagicEffectsList : AsyncDisposable
         foreach (var effect in effectsToRemove)
         {
             await effect.DisposeAsync().ConfigureAwait(false);
+        }
+
+        if (this._owner is Player player)
+        {
+            await player.ForgetItemBuffsStoppedByDeathAsync().ConfigureAwait(false);
         }
     }
 

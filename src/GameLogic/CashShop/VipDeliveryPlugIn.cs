@@ -16,7 +16,8 @@ using MUnique.OpenMU.PlugIns;
 /// or extending it, like the chat command /setvip does.
 /// </summary>
 /// <remarks>
-/// The quantity of the product is the number of VIP days, e.g. 7 or 30. The pass never reaches the inventory.
+/// The VIP days are the duration of the product in whole days, e.g. 7 or 30, times its quantity; a product without
+/// duration grants its quantity in days, like the catalogs before the durations. The pass never reaches the inventory.
 /// The item is the 30-Day Pass of the client (14/126), whose picture the shop shows.
 /// </remarks>
 [PlugIn]
@@ -32,8 +33,23 @@ public class VipDeliveryPlugIn : ICashShopProductDeliveryPlugIn
     /// <inheritdoc />
     public ItemIdentifier Key => VipPass;
 
+    /// <summary>
+    /// Gets the VIP days which the product grants.
+    /// </summary>
+    /// <param name="product">The product.</param>
+    /// <returns>The days; 0, if the product can't be delivered, e.g. because its duration isn't a whole number of days.</returns>
+    public static int GetDays(CashShopProduct product)
+    {
+        if (product.Quantity <= 0 || product.Duration < TimeSpan.Zero || product.Duration.Ticks % TimeSpan.TicksPerDay != 0)
+        {
+            return 0;
+        }
+
+        return product.Duration == TimeSpan.Zero ? product.Quantity : (int)product.Duration.TotalDays * product.Quantity;
+    }
+
     /// <inheritdoc />
-    public bool CanDeliver(CashShopProduct product) => product.Duration == TimeSpan.Zero && product.Quantity > 0;
+    public bool CanDeliver(CashShopProduct product) => GetDays(product) > 0;
 
     /// <inheritdoc />
     public ValueTask<CashShopUseResult> DeliverAsync(Player player, CashShopProduct product)
@@ -43,7 +59,7 @@ public class VipDeliveryPlugIn : ICashShopProductDeliveryPlugIn
             return ValueTask.FromResult(CashShopUseResult.CannotUse);
         }
 
-        SetVipChatCommandPlugIn.GrantVip(player, product.Quantity);
+        SetVipChatCommandPlugIn.GrantVip(player, GetDays(product));
         return ValueTask.FromResult(CashShopUseResult.Success);
     }
 

@@ -149,6 +149,27 @@ public partial class Character : MUnique.OpenMU.DataModel.Entities.Character, II
     }
 
     /// <summary>
+    /// Gets the raw collection of <see cref="MagicEffects" />.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonPropertyName("magicEffects")]
+    public ICollection<CharacterMagicEffect> RawMagicEffects { get; } = new List<CharacterMagicEffect>();
+    
+    /// <inheritdoc/>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.CharacterMagicEffect> MagicEffects
+    {
+        get => base.MagicEffects ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.CharacterMagicEffect, CharacterMagicEffect>(this.RawMagicEffects);
+        protected set
+        {
+            this.MagicEffects.Clear();
+            foreach (var item in value)
+            {
+                this.MagicEffects.Add(item);
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets the raw object of <see cref="CharacterClass" />.
     /// </summary>
     [System.Text.Json.Serialization.JsonPropertyName("characterClass")]

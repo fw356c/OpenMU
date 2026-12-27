@@ -78,6 +78,7 @@ internal sealed class BasicModelConverter
             CastleSiegeZoneDefinition value => this.Convert(value),
             Character value => this.Convert(value),
             CharacterClass value => this.Convert(value),
+            CharacterMagicEffect value => this.Convert(value),
             CharacterQuestState value => this.Convert(value),
             ChatServerDefinition value => this.Convert(value),
             CombinationBonusRequirement value => this.Convert(value),
@@ -953,6 +954,14 @@ internal sealed class BasicModelConverter
             }
         }
 
+        if (source.MagicEffects is { } magicEffectsItems)
+        {
+            foreach (var item in magicEffectsItems)
+            {
+                target.MagicEffects.Add((MUnique.OpenMU.DataModel.Entities.CharacterMagicEffect)this.ConvertObject(item)!);
+            }
+        }
+
         return target;
     }
 
@@ -1003,6 +1012,21 @@ internal sealed class BasicModelConverter
 
         target.HomeMap = (MUnique.OpenMU.DataModel.Configuration.GameMapDefinition)this.ConvertObject(source.HomeMap)!;
         target.ComboDefinition = (MUnique.OpenMU.DataModel.Configuration.SkillComboDefinition)this.ConvertObject(source.ComboDefinition)!;
+        return target;
+    }
+
+    private BasicModel.CharacterMagicEffect Convert(CharacterMagicEffect source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.CharacterMagicEffect)converted;
+        }
+
+        var target = new BasicModel.CharacterMagicEffect();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.Definition = (MUnique.OpenMU.DataModel.Configuration.MagicEffectDefinition)this.ConvertObject(source.Definition)!;
+        target.ValidUntil = source.ValidUntil;
         return target;
     }
 

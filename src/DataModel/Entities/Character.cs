@@ -269,6 +269,12 @@ public class Character
     [MemberOfAggregate]
     public virtual ICollection<WaitingItem> WaitingItems { get; protected set; } = null!;
 
+    /// <summary>
+    /// Gets or sets the magic effects of consumed items which outlast the session, e.g. the buff of a seal.
+    /// </summary>
+    [MemberOfAggregate]
+    public virtual ICollection<CharacterMagicEffect> MagicEffects { get; protected set; } = null!;
+
     /// <inheritdoc />
     public override string ToString()
     {

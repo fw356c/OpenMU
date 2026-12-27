@@ -17,6 +17,8 @@ public static class CashShopProductExtensions
     /// <remarks>
     /// A product can't be delivered without an item definition. A time-limited product is delivered as items
     /// which expire (see <see cref="Item.ExpiresAt"/>), if its item can be one, see <see cref="CanBeTimeLimited"/>.
+    /// A buff item, e.g. a seal, is delivered as its buff instead, also with a duration, see
+    /// <see cref="BuffProductDelivery"/>; <see cref="CashShopProductDelivery.IsDeliverable"/> knows that.
     /// On a game server, <see cref="CashShopProductDelivery.CanDeliver"/> decides, because an
     /// <see cref="PlugIns.ICashShopProductDeliveryPlugIn"/> may deliver the product instead. Without
     /// the plugins, e.g. when initializing the catalog, this is the best approximation.
@@ -35,7 +37,7 @@ public static class CashShopProductExtensions
     /// <remarks>
     /// Only items which are worn are time-limited, like the pets and rings of the cash shop: their effect lasts
     /// while they are equipped and valid. A consumable item, like a seal, has an effect with its own duration
-    /// after it's used, which a time-limited product of the cash shop would have to extend; that isn't supported.
+    /// after it's used; a time-limited product of it is delivered as its buff, see <see cref="BuffProductDelivery"/>.
     /// An item which a player can't drop or sell once it expired must not become time-limited either, because it
     /// would stay in the inventory forever.
     /// </remarks>

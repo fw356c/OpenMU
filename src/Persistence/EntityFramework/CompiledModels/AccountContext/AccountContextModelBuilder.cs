@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
     public partial class AccountContextModel
     {
         private AccountContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("473e327b-22f1-44d0-b5b6-6fa081792c0c"), entityTypeCount: 54)
+            : base(skipDetectChanges: false, modelId: new Guid("c36a18ca-fd98-49a3-b379-256f454041d9"), entityTypeCount: 55)
         {
         }
 
@@ -35,6 +35,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
             var castleSiegePendingReward = CastleSiegePendingRewardEntityType.Create(this);
             var character = CharacterEntityType.Create(this);
             var characterDropItemGroup = CharacterDropItemGroupEntityType.Create(this);
+            var characterMagicEffect = CharacterMagicEffectEntityType.Create(this);
             var characterQuestState = CharacterQuestStateEntityType.Create(this);
             var constValueAttribute = ConstValueAttributeEntityType.Create(this);
             var crywolfData = CrywolfDataEntityType.Create(this);
@@ -90,6 +91,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
             CharacterEntityType.CreateForeignKey1(character, account);
             CharacterEntityType.CreateForeignKey2(character, itemStorage);
             CharacterDropItemGroupEntityType.CreateForeignKey1(characterDropItemGroup, character);
+            CharacterMagicEffectEntityType.CreateForeignKey1(characterMagicEffect, character);
             CharacterQuestStateEntityType.CreateForeignKey1(characterQuestState, character);
             GensAbuseEntityType.CreateForeignKey1(gensAbuse, character);
             GensAbuseEntityType.CreateForeignKey2(gensAbuse, character);
@@ -130,6 +132,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
             CastleSiegePendingRewardEntityType.CreateAnnotations(castleSiegePendingReward);
             CharacterEntityType.CreateAnnotations(character);
             CharacterDropItemGroupEntityType.CreateAnnotations(characterDropItemGroup);
+            CharacterMagicEffectEntityType.CreateAnnotations(characterMagicEffect);
             CharacterQuestStateEntityType.CreateAnnotations(characterQuestState);
             ConstValueAttributeEntityType.CreateAnnotations(constValueAttribute);
             CrywolfDataEntityType.CreateAnnotations(crywolfData);

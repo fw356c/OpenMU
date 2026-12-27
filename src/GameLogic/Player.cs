@@ -2313,6 +2313,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             GMEffect)).ConfigureAwait(false);
         }
 
+        await this.RestoreItemBuffsAsync().ConfigureAwait(false);
+
         // Restore previously opened Store.
         var openStoreAction = new PlayerActions.PlayerStore.OpenStoreAction();
         await openStoreAction.RestoreAfterEnterWorldAsync(this, this.IsPlayerStoreOpeningAfterEnterSupported).ConfigureAwait(false);

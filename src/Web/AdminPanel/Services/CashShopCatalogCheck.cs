@@ -15,7 +15,9 @@ public static class CashShopCatalogCheck
 {
     /// <summary>
     /// Determines whether a player can buy the package: it's for sale, and its products can be
-    /// delivered — all of them for a bundle, at least one price option otherwise.
+    /// delivered — all of them for a bundle, at least one price option otherwise. A time-limited product can be
+    /// delivered if its item can expire, if it's a buff item, e.g. a seal, or if a delivery strategy handles its item,
+    /// e.g. the VIP pass, see <see cref="CashShopProductDelivery.IsDeliverable"/>.
     /// </summary>
     /// <param name="package">The package.</param>
     /// <returns><c>true</c>, if the package can be bought; otherwise, <c>false</c>.</returns>
@@ -28,8 +30,8 @@ public static class CashShopCatalogCheck
 
         // The game server refuses negative prices, which would add coins.
         return package.IsBundle
-            ? package.Price >= 0 && package.Products.All(product => product.CanBeDelivered())
-            : package.Products.Any(product => product.CanBeDelivered() && product.Price >= 0);
+            ? package.Price >= 0 && package.Products.All(CashShopProductDelivery.IsDeliverable)
+            : package.Products.Any(product => CashShopProductDelivery.IsDeliverable(product) && product.Price >= 0);
     }
 
     /// <summary>
@@ -77,7 +79,7 @@ public static class CashShopCatalogCheck
             {
                 issues.Add(string.Format(Resources.CashShopIssueMissingItem, product.PriceSequence));
             }
-            else if (product.Duration > TimeSpan.Zero && !product.ItemDefinition.CanBeTimeLimited())
+            else if (product.Duration > TimeSpan.Zero && !CashShopProductDelivery.IsDeliverable(product))
             {
                 issues.Add(string.Format(Resources.CashShopIssueTimeLimited, product.PriceSequence));
             }

@@ -75,6 +75,15 @@ internal partial class Character : MUnique.OpenMU.DataModel.Entities.Character, 
     public override ICollection<MUnique.OpenMU.DataModel.Entities.WaitingItem> WaitingItems => base.WaitingItems ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.WaitingItem, WaitingItem>(this.RawWaitingItems);
 
     /// <summary>
+    /// Gets the raw collection of <see cref="MagicEffects" />.
+    /// </summary>
+    public ICollection<CharacterMagicEffect> RawMagicEffects { get; } = new EntityFramework.List<CharacterMagicEffect>();
+    
+    /// <inheritdoc/>
+    [NotMapped]
+    public override ICollection<MUnique.OpenMU.DataModel.Entities.CharacterMagicEffect> MagicEffects => base.MagicEffects ??= new CollectionAdapter<MUnique.OpenMU.DataModel.Entities.CharacterMagicEffect, CharacterMagicEffect>(this.RawMagicEffects);
+
+    /// <summary>
     /// Gets or sets the identifier of <see cref="CharacterClass"/>.
     /// </summary>
     public Guid? CharacterClassId { get; set; }

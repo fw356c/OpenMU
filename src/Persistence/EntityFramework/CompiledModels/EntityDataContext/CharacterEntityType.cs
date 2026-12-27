@@ -24,7 +24,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
                 typeof(MUnique.OpenMU.Persistence.EntityFramework.Model.Character),
                 baseEntityType,
                 propertyCount: 26,
-                navigationCount: 9,
+                navigationCount: 10,
                 foreignKeyCount: 4,
                 unnamedIndexCount: 5,
                 keyCount: 1);

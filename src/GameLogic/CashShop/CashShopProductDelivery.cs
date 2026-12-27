@@ -13,6 +13,17 @@ using MUnique.OpenMU.PlugIns;
 public static class CashShopProductDelivery
 {
     /// <summary>
+    /// The delivery strategies of the game logic, see <see cref="IsDeliverable"/>.
+    /// </summary>
+    private static readonly Lazy<IReadOnlyList<ICashShopProductDeliveryPlugIn>> KnownStrategies = new(() =>
+        typeof(ICashShopProductDeliveryPlugIn).Assembly.GetTypes()
+            .Where(type => typeof(ICashShopProductDeliveryPlugIn).IsAssignableFrom(type) && type is { IsAbstract: false, IsInterface: false }
+                           && type.GetCustomAttributes(typeof(PlugInAttribute), false).Length > 0
+                           && type.GetConstructor(Type.EmptyTypes) is not null)
+            .Select(type => (ICashShopProductDeliveryPlugIn)Activator.CreateInstance(type)!)
+            .ToList());
+
+    /// <summary>
     /// Determines whether the product can be delivered, which is a requirement to sell it.
     /// </summary>
     /// <param name="gameContext">The game context.</param>
@@ -25,7 +36,8 @@ public static class CashShopProductDelivery
 
     /// <summary>
     /// Gets the delivery of the product: the active <see cref="ICashShopProductDeliveryPlugIn"/> of its
-    /// item, or the delivery into the inventory if there is none.
+    /// item, or, if there is none, the buff of a buff item (<see cref="BuffProductDelivery"/>) or the delivery into
+    /// the inventory.
     /// </summary>
     /// <param name="gameContext">The game context.</param>
     /// <param name="product">The product.</param>
@@ -55,10 +67,38 @@ public static class CashShopProductDelivery
                 return null;
             }
 
-            delivery = new InventoryProductDelivery();
+            delivery = definition.IsBuffItem() ? new BuffProductDelivery() : new InventoryProductDelivery();
         }
 
         return delivery.CanDeliver(product) ? delivery : null;
+    }
+
+    /// <summary>
+    /// Determines whether the product can be delivered by one of the deliveries, where no game server is at hand,
+    /// e.g. in the catalog check of the admin panel: by a delivery strategy of the game logic for its item, e.g. the
+    /// one of the VIP pass, whether it's active or not, as the buff of a buff item, or into the inventory.
+    /// </summary>
+    /// <param name="product">The product.</param>
+    /// <returns><c>true</c>, if the product can be delivered; otherwise, <c>false</c>.</returns>
+    public static bool IsDeliverable(CashShopProduct product)
+    {
+        if (product.ItemDefinition is not { } definition)
+        {
+            return false;
+        }
+
+        var itemKey = new ItemIdentifier(definition.Number, definition.Group);
+        var groupKey = new ItemIdentifier(null, definition.Group);
+        var strategies = KnownStrategies.Value;
+        var strategy = strategies.FirstOrDefault(s => s.Key == itemKey) ?? strategies.FirstOrDefault(s => s.Key == groupKey);
+        if (strategy is not null)
+        {
+            return strategy.CanDeliver(product);
+        }
+
+        return definition.IsBuffItem()
+            ? new BuffProductDelivery().CanDeliver(product)
+            : product.CanBeDelivered();
     }
 
     /// <summary>

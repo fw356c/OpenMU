@@ -15,6 +15,11 @@ using MUnique.OpenMU.PlugIns;
 /// </summary>
 public class MagicEffect : AsyncDisposable
 {
+    /// <summary>
+    /// The longest time a timer can wait at once; a longer effect, e.g. a seal of 30 days, waits several times.
+    /// </summary>
+    private static readonly TimeSpan MaximumTimerDueTime = TimeSpan.FromMilliseconds(int.MaxValue);
+
     private readonly Timer _finishTimer;
     private readonly Lock _timerSync = new();
     private long _finishAtTimestamp;
@@ -47,7 +52,7 @@ public class MagicEffect : AsyncDisposable
         this.Definition = definition;
         this.Duration = duration;
         this._finishAtTimestamp = GetTimestampAfter(duration);
-        this._finishTimer = new Timer(this.OnTimerTimeout, null, (int)this.Duration.TotalMilliseconds, Timeout.Infinite);
+        this._finishTimer = new Timer(this.OnTimerTimeout, null, GetTimerDueTime(duration), Timeout.Infinite);
     }
 
     /// <summary>
@@ -155,6 +160,11 @@ public class MagicEffect : AsyncDisposable
         await base.DisposeAsyncCore().ConfigureAwait(false);
     }
 
+    private static int GetTimerDueTime(TimeSpan duration)
+    {
+        return (int)Math.Clamp(duration.TotalMilliseconds, 0, MaximumTimerDueTime.TotalMilliseconds);
+    }
+
     private static long GetTimestampAfter(TimeSpan duration)
     {
         return Stopwatch.GetTimestamp() + (long)(duration.TotalSeconds * Stopwatch.Frequency);
@@ -165,6 +175,11 @@ public class MagicEffect : AsyncDisposable
     {
         try
         {
+            if (this.TryWaitForRemainingTime())
+            {
+                return;
+            }
+
             await this.DisposeAsync().ConfigureAwait(false);
         }
         catch (Exception ex)
@@ -193,10 +208,29 @@ public class MagicEffect : AsyncDisposable
         }
     }
 
+    /// <summary>
+    /// Lets the timer wait again, if the effect lasts longer than the timer could wait at once.
+    /// </summary>
+    /// <returns><c>true</c>, if the timer waits again; <c>false</c>, if the effect is over.</returns>
+    private bool TryWaitForRemainingTime()
+    {
+        lock (this._timerSync)
+        {
+            var timeLeft = this.TimeLeft;
+            if (timeLeft <= TimeSpan.Zero || this.IsDisposed || this.IsDisposing)
+            {
+                return false;
+            }
+
+            this._finishTimer.Change(GetTimerDueTime(timeLeft), Timeout.Infinite);
+            return true;
+        }
+    }
+
     private void ChangeTimer(TimeSpan duration)
     {
         Interlocked.Exchange(ref this._finishAtTimestamp, GetTimestampAfter(duration));
-        this._finishTimer.Change((int)duration.TotalMilliseconds, Timeout.Infinite);
+        this._finishTimer.Change(GetTimerDueTime(duration), Timeout.Infinite);
     }
 
     /// <summary>

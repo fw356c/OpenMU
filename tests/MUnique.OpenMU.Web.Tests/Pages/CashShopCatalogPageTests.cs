@@ -250,6 +250,37 @@ public class CashShopCatalogPageTests
         Assert.That(CashShopCatalogCheck.GetIssues(configuration, stuck), Is.EqualTo(new[] { string.Format(Resources.CashShopIssueTimeLimited, 4) }));
     }
 
+    /// <summary>
+    /// A time-limited product of a buff item, e.g. a seal of 7 days, can be sold, because its buff lasts for the
+    /// duration; so can the VIP pass for some days, which its delivery strategy grants.
+    /// </summary>
+    [Test]
+    public void TimeLimitedBuffItemAndVipPassCanBeSold()
+    {
+        var configuration = new BasicModel.CashShopConfiguration();
+        var effect = new BasicModel.MagicEffectDefinition { Duration = new BasicModel.PowerUpDefinitionValue() };
+        effect.Duration.ConstantValue.Value = 1800;
+        var powerUp = new BasicModel.PowerUpDefinition { TargetAttribute = new BasicModel.AttributeDefinition(), Boost = new BasicModel.PowerUpDefinitionValue() };
+        powerUp.Boost.ConstantValue.Value = 1.5f;
+        effect.PowerUpDefinitions.Add(powerUp);
+        var seal = new ItemDefinition { Group = 13, Number = 43, ConsumeEffect = effect };
+        var vipPass = new ItemDefinition { Group = 14, Number = 126 };
+        var sealPackage = CreatePackage(1, "Seal", isForSale: true, seal, TimeSpan.FromDays(7));
+        var vipPackage = CreatePackage(3, "VIP", isForSale: true, vipPass, TimeSpan.FromDays(90));
+        vipPackage.Products.Single().Quantity = 1;
+        sealPackage.Products.Single().Quantity = 1;
+        configuration.Packages.Add(sealPackage);
+        configuration.Packages.Add(vipPackage);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(CashShopCatalogCheck.IsSellable(sealPackage), Is.True);
+            Assert.That(CashShopCatalogCheck.GetIssues(configuration, sealPackage), Is.Empty);
+            Assert.That(CashShopCatalogCheck.IsSellable(vipPackage), Is.True);
+            Assert.That(CashShopCatalogCheck.GetIssues(configuration, vipPackage), Is.Empty);
+        });
+    }
+
     private static CashShopPackage CreatePackage(int sequence, string name, bool isForSale, ItemDefinition? item, TimeSpan duration)
     {
         // The ids are set like the persistence context does, because the page lists the packages by them.
