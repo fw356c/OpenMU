@@ -118,13 +118,16 @@ container `update-server` (nginx, só `GET`/`HEAD`, arquivos estáticos):
 - `http://<IP-da-VM>:8082/pc/manifest.json` (+ `.sig`) e `/pc/files/...`: o launcher compara o
   manifesto com a pasta do jogo e baixa só os arquivos que mudaram.
 - `http://<IP-da-VM>:8082/android/android.json` (+ `.sig`) e o APK.
+- `http://<IP-da-VM>:8082/android-data/manifest.json` (+ `.sig`) e `/android-data/files/...`: os dados do
+  jogo no Android (telas, textos, mapas, itens). O app baixa só os arquivos que mudaram, sem instalar um APK
+  novo; o APK só é obrigatório quando o código nativo do jogo mudou.
 
 De onde vêm: cada build dos workflows "Season 2 Windows build" e "Season 2 Android build" do
 `fw356c/MuMain` (rodados no `season2-custom`) vira uma GitHub Release (`season2-pc-<n>` e
 `season2-android-<n>`). O `install-vps.sh` instala o `fetch-client-updates.py`, que busca a release
 mais nova de cada canal pela API pública do GitHub (sem token) na hora e depois a cada 15 minutos
 (`/etc/cron.d/openmu-client-updates`). Ele extrai numa pasta nova em `updates/releases/` e só então
-troca o link `updates/pc` ou `updates/android`, então ninguém baixa um canal pela metade. Guarda as 2
+troca o link `updates/pc`, `updates/android` ou `updates/android-data`, então ninguém baixa um canal pela metade. Guarda as 2
 últimas versões de cada canal; arquivos iguais entre elas são hard links, então ocupam o espaço uma
 vez só. A VM não confere assinaturas: o launcher e o app recusam qualquer manifesto não assinado com
 a chave de atualização (`src/updater/README.md` do MuMain).

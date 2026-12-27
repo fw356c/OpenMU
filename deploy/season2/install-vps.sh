@@ -270,7 +270,7 @@ $(printf '\033[1;32m')Servidor no ar (commit $commit).$(printf '\033[0m')
 
   Cliente (config.ini, seção [CONNECTION SETTINGS]):  ServerIP=$public_ip   ServerPort=44407
                                                        AvatarBaseUrl=http://$public_ip:8081
-  Atualizações dos clientes (launcher do PC e app Android): http://$public_ip:8082/pc/ e /android/
+  Atualizações dos clientes (launcher do PC e app Android): http://$public_ip:8082/pc/, /android/ e /android-data/
       (o GitHub Actions do $CLIENT_REPO publica; esta VM busca a cada 15 minutos, log em $server_dir/client-updates.log)
 
   Admin Panel (só por túnel SSH, do seu PC):

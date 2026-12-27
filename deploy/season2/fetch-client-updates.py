@@ -2,11 +2,13 @@
 """Fetches the newest client builds of fw356c/MuMain for the update server (update-server.conf, port 8082).
 
 The Windows and Android workflows of MuMain publish each build as a GitHub Release (tags season2-pc-<run> and
-season2-android-<run>). This script picks the newest release of each channel through the public GitHub API (no
-token), downloads its update assets into <root>/releases/<channel>-<run>/ and then points <root>/<channel> at it
-with a symlink swap, so the update server never serves a half-written channel. Files that didn't change since the
-version served before are hard links to it, so two versions cost little more than one. It verifies nothing: the
-launcher and the app check every signature and SHA-256 themselves.
+season2-android-<run>). Three channels come from them: pc (pc-update.zip), android (the APK and android.json) and
+android-data (android-data.zip: the Android data files, which the app downloads without installing a new APK). This
+script picks the newest release of each channel through the public GitHub API (no token), downloads its update assets
+into <root>/releases/<channel>-<run>/ and then points <root>/<channel> at it with a symlink swap, so the update server
+never serves a half-written channel. Files that didn't change since the version served before are hard links to it, so
+two versions cost little more than one. It verifies nothing: the launcher and the app check every signature and SHA-256
+themselves.
 
     python3 fetch-client-updates.py <root> [--repo fw356c/MuMain] [--keep 2] [--quiet]
 
@@ -33,12 +35,18 @@ RETRY_DELAY_SECONDS = 10
 RELEASES_FOLDER = "releases"
 STAGING_PREFIX = ".staging-"
 
-# channel: (tag prefix, the release's assets the channel needs)
+# channel: (tag prefix, the release's assets the channel needs). The APK channel before the data channel: data that
+# needs a newer APK (its minEngine) is served only after that APK is.
 CHANNELS = {
     "pc": ("season2-pc-", ["pc-update.zip"]),
     "android": ("season2-android-", ["android.json", "android.json.sig"]),
+    "android-data": ("season2-android-", ["android-data.zip"]),
 }
-PC_ARCHIVE = "pc-update.zip"
+# The channels served from one archive of a signed manifest.json and its files/ (the PC launcher's format).
+ARCHIVES = {
+    "pc": "pc-update.zip",
+    "android-data": "android-data.zip",
+}
 
 
 class FetchError(Exception):
@@ -73,7 +81,7 @@ def main():
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Fetches the newest MuMain client builds for the update server.")
-    parser.add_argument("root", help="the folder the update server serves (it gets pc/ and android/)")
+    parser.add_argument("root", help="the folder the update server serves (it gets pc/, android/ and android-data/)")
     parser.add_argument("--repo", default="fw356c/MuMain", help="the GitHub repository of the client")
     parser.add_argument("--keep", type=int, default=2, help="versions kept per channel, the served one included")
     parser.add_argument("--quiet", action="store_true", help="print only changes and errors (for cron)")
@@ -98,8 +106,8 @@ def update_channel(root, channel, releases, keep):
     staging = tempfile.mkdtemp(prefix=STAGING_PREFIX, dir=os.path.join(root, RELEASES_FOLDER))
     try:
         os.chmod(staging, 0o755)  # mkdtemp makes it private; nginx reads it as another user
-        if channel == "pc":
-            stage_pc(release, staging)
+        if channel in ARCHIVES:
+            stage_archive(release, staging, ARCHIVES[channel])
             link_unchanged_files(os.path.join(root, channel), staging)
         else:
             stage_android(release, staging)
@@ -126,14 +134,14 @@ def newest_release(releases, prefix, required_assets):
     return max(candidates, key=lambda candidate: candidate[0], default=None)
 
 
-def stage_pc(release, staging):
-    archive = os.path.join(staging, PC_ARCHIVE)
-    download(asset_url(release, PC_ARCHIVE), archive)
+def stage_archive(release, staging, archive_name):
+    archive = os.path.join(staging, archive_name)
+    download(asset_url(release, archive_name), archive)
     try:
         with zipfile.ZipFile(archive) as content:
             content.extractall(staging)  # extractall drops absolute paths and ".." components
     except zipfile.BadZipFile as error:
-        raise FetchError(f"{PC_ARCHIVE} corrompido: {error}") from error
+        raise FetchError(f"{archive_name} corrompido: {error}") from error
     finally:
         os.remove(archive)
 

@@ -59,7 +59,7 @@ services:
     depends_on:
       - openmu
 
-  # The update channels of the MuMain clients: GET /pc/... (launcher) and /android/... (app), static files only
+  # The update channels of the MuMain clients: GET /pc/... (launcher), /android/... and /android-data/... (app), static files only
   # (update-server.conf). install-vps.sh fills ./updates with fetch-client-updates.py, from the GitHub Releases of
   # fw356c/MuMain, every 15 minutes; the clients verify the signatures themselves.
   update-server:
