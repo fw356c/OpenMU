@@ -55,6 +55,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Wing Option Count (Capes).
+        /// </summary>
+        public static string CapeOptionCount {
+            get {
+                return ResourceManager.GetString("CapeOptionCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The number of excellent wing options of a Cape of Lord or Cape of Fighter from the chaos machine, once its excellent option chance hits. Raise the weights of 2 to 4 to allow more options; the Cape of Fighter has only 3..
+        /// </summary>
+        public static string CapeOptionCountDescription {
+            get {
+                return ResourceManager.GetString("CapeOptionCountDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Excellent Option Count (Lord&apos;s Mix).
         /// </summary>
         public static string LordsMixExcellentOptionCount {
@@ -69,6 +87,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         public static string LordsMixExcellentOptionCountDescription {
             get {
                 return ResourceManager.GetString("LordsMixExcellentOptionCountDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wing Option Count (2nd Level Wings).
+        /// </summary>
+        public static string SecondWingsOptionCount {
+            get {
+                return ResourceManager.GetString("SecondWingsOptionCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The number of excellent wing options of a wing of the 2nd level from the chaos machine, once its excellent option chance hits. Raise the weights of 2 and 3 to allow more options..
+        /// </summary>
+        public static string SecondWingsOptionCountDescription {
+            get {
+                return ResourceManager.GetString("SecondWingsOptionCountDescription", resourceCulture);
             }
         }
         
@@ -105,6 +141,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         public static string SocketCountTwoHandedDescription {
             get {
                 return ResourceManager.GetString("SocketCountTwoHandedDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wing Option Count (3rd Level Wings).
+        /// </summary>
+        public static string ThirdWingsOptionCount {
+            get {
+                return ResourceManager.GetString("ThirdWingsOptionCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The number of excellent wing options of a wing or cape of the 3rd level from the chaos machine, once its excellent option chance hits. Raise the weights of 2 to 4 to allow more options..
+        /// </summary>
+        public static string ThirdWingsOptionCountDescription {
+            get {
+                return ResourceManager.GetString("ThirdWingsOptionCountDescription", resourceCulture);
             }
         }
     }

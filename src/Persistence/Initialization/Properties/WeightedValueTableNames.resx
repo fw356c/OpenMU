@@ -30,4 +30,22 @@
   <data name="LordsMixExcellentOptionCountDescription" xml:space="preserve">
     <value>The number of excellent options of an excellent result item of the Lord's Mix: two, three or four, equally likely.</value>
   </data>
+  <data name="SecondWingsOptionCount" xml:space="preserve">
+    <value>Wing Option Count (2nd Level Wings)</value>
+  </data>
+  <data name="SecondWingsOptionCountDescription" xml:space="preserve">
+    <value>The number of excellent wing options of a wing of the 2nd level from the chaos machine, once its excellent option chance hits. Raise the weights of 2 and 3 to allow more options.</value>
+  </data>
+  <data name="CapeOptionCount" xml:space="preserve">
+    <value>Wing Option Count (Capes)</value>
+  </data>
+  <data name="CapeOptionCountDescription" xml:space="preserve">
+    <value>The number of excellent wing options of a Cape of Lord or Cape of Fighter from the chaos machine, once its excellent option chance hits. Raise the weights of 2 to 4 to allow more options; the Cape of Fighter has only 3.</value>
+  </data>
+  <data name="ThirdWingsOptionCount" xml:space="preserve">
+    <value>Wing Option Count (3rd Level Wings)</value>
+  </data>
+  <data name="ThirdWingsOptionCountDescription" xml:space="preserve">
+    <value>The number of excellent wing options of a wing or cape of the 3rd level from the chaos machine, once its excellent option chance hits. Raise the weights of 2 to 4 to allow more options.</value>
+  </data>
 </root>

@@ -86,6 +86,7 @@ public class ChaosMixes : InitializerBase
         david.ItemCraftings.Add(new LuckyItems(this.Context, this.GameConfiguration).CreateTicketExchangeCrafting());
 
         LordsMix.AddIfMissing(this.Context, this.GameConfiguration);
+        WingOptionCounts.AddIfMissing(this.Context, this.GameConfiguration);
     }
 
     private ItemCrafting ItemLevelUpgradeCrafting(byte craftingNumber, byte targetLevel)

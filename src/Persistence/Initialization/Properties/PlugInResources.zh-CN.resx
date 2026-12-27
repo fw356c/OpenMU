@@ -579,4 +579,10 @@
   <data name="SkillBehaviourAsDataUpdatePlugIn_Description" xml:space="preserve">
     <value>此更新将火舞旋风的爆炸以及暗黑之侧的目标与命中从服务器代码移入技能数据，并删除此前负责此功能的火舞旋风插件配置。</value>
   </data>
+  <data name="AddWingOptionCountsPlugInBase_Name" xml:space="preserve">
+    <value>玛雅合成的翅膀属性数量</value>
+  </data>
+  <data name="AddWingOptionCountsPlugInBase_Description" xml:space="preserve">
+    <value>添加决定玛雅合成的二代和三代翅膀及披风获得多少卓越翅膀属性的表，最多可获得全部属性。几率保持不变：最多一个属性。三代翅膀原先固定的几率成为合成的设置（5%）。已有表的合成不会更改。</value>
+  </data>
 </root>

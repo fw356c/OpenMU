@@ -10,6 +10,7 @@ using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.Views.NPC;
 using MUnique.OpenMU.Persistence;
@@ -158,6 +159,71 @@ public class CraftingResultTablesTest
         Assert.That(item.SocketCount, Is.EqualTo(4));
     }
 
+    /// <summary>
+    /// Tests that the wing craftings give the number of wing options of the table, up to all options of the wing.
+    /// </summary>
+    /// <param name="wingNumber">The number of the wing.</param>
+    /// <param name="isThirdWing">If set to <c>true</c>, it's a wing of the third level.</param>
+    /// <param name="optionCount">The number of options of the table.</param>
+    [TestCase(4, false, 1)]
+    [TestCase(4, false, 3)]
+    [TestCase(37, true, 1)]
+    [TestCase(37, true, 2)]
+    [TestCase(37, true, 4)]
+    public async ValueTask WingOptionCountIsSelectedFromTheTableAsync(short wingNumber, bool isThirdWing, int optionCount)
+    {
+        var settings = this.CreateSettings(this._gameConfiguration.Items.Single(i => i.Group == 12 && i.Number == wingNumber));
+        settings.ResultItemExcellentOptionChance = 100;
+        settings.ResultItemExcellentOptionCountTable = this.CreateTable(optionCount);
+        SimpleItemCraftingHandler handler = isThirdWing ? new ThirdWingsCrafting(settings) : new SecondWingsCrafting(settings);
+
+        var item = await this.MixAsync(settings, handler).ConfigureAwait(false);
+
+        var wingOptions = item.ItemOptions.Where(o => o.ItemOption?.OptionType == ItemOptionTypes.Wing).Select(o => o.ItemOption!.Number).ToList();
+        Assert.That(wingOptions, Has.Count.EqualTo(optionCount));
+        Assert.That(wingOptions, Is.Unique);
+    }
+
+    /// <summary>
+    /// Tests that a wing of the third level gets no wing options with a chance of 0.
+    /// </summary>
+    [Test]
+    public async ValueTask ThirdWingWithoutChanceGetsNoWingOptionAsync()
+    {
+        var settings = this.CreateSettings(this._gameConfiguration.Items.Single(i => i.Group == 12 && i.Number == 37));
+        settings.ResultItemExcellentOptionCountTable = this.CreateTable(4);
+
+        var item = await this.MixAsync(settings, new ThirdWingsCrafting(settings)).ConfigureAwait(false);
+
+        Assert.That(item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Wing), Is.False);
+    }
+
+    /// <summary>
+    /// Tests that the additional option of a crafted wing is selected from all of its options, without an error which
+    /// would lose the materials of a successful mix.
+    /// </summary>
+    /// <param name="wingNumber">The number of the wing.</param>
+    /// <param name="isThirdWing">If set to <c>true</c>, it's a wing of the third level.</param>
+    [TestCase(4, false)]
+    [TestCase(37, true)]
+    public async ValueTask AdditionalOptionOfWingsIsSelectedFromAllOptionsAsync(short wingNumber, bool isThirdWing)
+    {
+        var wing = this._gameConfiguration.Items.Single(i => i.Group == 12 && i.Number == wingNumber);
+        var settings = this.CreateSettings(wing);
+        SimpleItemCraftingHandler handler = isThirdWing ? new ThirdWingsCrafting(settings) : new SecondWingsCrafting(settings);
+        var expectedOptions = wing.PossibleItemOptions.SelectMany(o => o.PossibleOptions).Where(o => o.OptionType == ItemOptionTypes.Option).ToHashSet();
+        Assert.That(expectedOptions, Has.Count.EqualTo(isThirdWing ? 3 : 2));
+
+        var foundOptions = new HashSet<IncreasableItemOption>();
+        for (int i = 0; i < 5000 && foundOptions.Count < expectedOptions.Count; i++)
+        {
+            var item = await this.MixAsync(settings, handler).ConfigureAwait(false);
+            foundOptions.UnionWith(item.ItemOptions.Select(o => o.ItemOption!).Where(o => o.OptionType == ItemOptionTypes.Option));
+        }
+
+        Assert.That(foundOptions, Is.EquivalentTo(expectedOptions));
+    }
+
     private ItemDefinition GetSocketItemWithExcellentOptions()
     {
         var socketItem = this.GetSocketItem();
@@ -205,7 +271,7 @@ public class CraftingResultTablesTest
         return settings;
     }
 
-    private async ValueTask<Item> MixAsync(SimpleCraftingSettings settings)
+    private async ValueTask<Item> MixAsync(SimpleCraftingSettings settings, SimpleItemCraftingHandler? handler = null)
     {
         var player = await PlayerTestHelper.CreatePlayerAsync(this._gameContext).ConfigureAwait(false);
         var jewel = player.PersistenceContext.CreateNew<Item>();
@@ -213,7 +279,7 @@ public class CraftingResultTablesTest
         jewel.Durability = 1;
         await player.TemporaryStorage!.AddItemAsync(jewel).ConfigureAwait(false);
 
-        var (result, item) = await new SimpleItemCraftingHandler(settings).DoMixAsync(player, 0).ConfigureAwait(false);
+        var (result, item) = await (handler ?? new SimpleItemCraftingHandler(settings)).DoMixAsync(player, 0).ConfigureAwait(false);
 
         Assert.That(result, Is.EqualTo(CraftingResult.Success));
         return item!;

@@ -790,6 +790,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adds tables which decide how many excellent wing options the wings and capes of the 2nd and 3rd level get from the chaos machine, up to all of them. The chances stay as they are: one option at most. The chance of the 3rd level wings, which was fixed before, becomes a setting of the crafting (5 %). Craftings which already have a table are not changed..
+        /// </summary>
+        public static string AddWingOptionCountsPlugInBase_Description {
+            get {
+                return ResourceManager.GetString("AddWingOptionCountsPlugInBase_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wing option counts of the chaos machine.
+        /// </summary>
+        public static string AddWingOptionCountsPlugInBase_Name {
+            get {
+                return ResourceManager.GetString("AddWingOptionCountsPlugInBase_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 wing mixes.
         /// </summary>
         public static string UpdateSeason2WingMixesPlugIn_Name {

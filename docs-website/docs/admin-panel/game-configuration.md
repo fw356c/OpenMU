@@ -218,6 +218,16 @@ its results as excellent items and others as normal items. The Lord's Mix of the
 castle siege uses the excellent option count table and the chance per result
 item, see [Castle Siege](../server-features/castle-siege.md#lords-mix).
 
+The wing craftings of the chaos machine (2nd level wings, capes and 3rd level
+wings) have such a table for their excellent wing options, too. By default only
+the value 1 has a weight, so a wing gets one option at most. To let wings get up
+to all of their options, raise the weights of the values 2, 3 and 4 in the
+"Wing Option Count" tables, e.g. 1 = 70, 2 = 20, 3 = 8, 4 = 2. The chance to get
+any option at all stays the *result item excellent option chance* of the
+crafting (20 % for the 2nd level and the capes, 5 % for the 3rd level). Which of
+the options are selected depends on the weight of each item option; without
+weights, all are equally likely.
+
 ### Item prices
 
 The price of an item is used by the NPC merchants (buying, selling, repairing)

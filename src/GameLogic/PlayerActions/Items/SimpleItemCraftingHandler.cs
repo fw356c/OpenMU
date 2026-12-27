@@ -326,14 +326,14 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
         var optionCount = countTable.SelectRandomValue(Rand.GetRandomizer(), 1, optionDefinition.PossibleOptions.Count) ?? 1;
         for (int j = 0; j < optionCount; j++)
         {
-            var remainingOptions = optionDefinition.PossibleOptions.Except(resultItem.ItemOptions.Select(io => io.ItemOption)).ToList();
+            var remainingOptions = optionDefinition.PossibleOptions.Where(option => resultItem.ItemOptions.All(io => !Equals(io.ItemOption, option))).ToList();
             if (remainingOptions.Count == 0)
             {
                 break;
             }
 
             var link = player.PersistenceContext.CreateNew<ItemOptionLink>();
-            link.ItemOption = remainingOptions.SelectRandom();
+            link.ItemOption = remainingOptions.SelectWeightedRandom(remainingOptions.Select(option => (int)option.Weight));
             resultItem.ItemOptions.Add(link);
         }
 

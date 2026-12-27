@@ -1098,4 +1098,10 @@
   <data name="SkillBehaviourAsDataUpdatePlugIn_Description" xml:space="preserve">
     <value>Dieses Update verschiebt die Explosion von Fire Scream sowie die Ziele und Treffer von Dark Side aus dem Servercode in die Fertigkeitsdaten und entfernt die Konfiguration des Fire-Scream-Plug-ins, das dies bisher erledigt hat.</value>
   </data>
+  <data name="AddWingOptionCountsPlugInBase_Name" xml:space="preserve">
+    <value>Anzahl der Flügeloptionen der Chaosmaschine</value>
+  </data>
+  <data name="AddWingOptionCountsPlugInBase_Description" xml:space="preserve">
+    <value>Fügt Tabellen hinzu, die bestimmen, wie viele exzellente Flügeloptionen die Flügel und Umhänge der 2. und 3. Stufe aus der Chaosmaschine bekommen, bis zu allen. Die Chancen bleiben gleich: höchstens eine Option. Die bisher feste Chance der Flügel der 3. Stufe wird eine Einstellung der Kombination (5 %). Kombinationen, die bereits eine Tabelle haben, werden nicht geändert.</value>
+  </data>
 </root>

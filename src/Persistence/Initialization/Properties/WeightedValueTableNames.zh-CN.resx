@@ -30,4 +30,22 @@
   <data name="LordsMixExcellentOptionCountDescription" xml:space="preserve">
     <value>领主合成的卓越结果物品的卓越属性数量：两个、三个或四个，概率相同。</value>
   </data>
+  <data name="SecondWingsOptionCount" xml:space="preserve">
+    <value>翅膀属性数量（二代翅膀）</value>
+  </data>
+  <data name="SecondWingsOptionCountDescription" xml:space="preserve">
+    <value>玛雅合成的二代翅膀在触发卓越属性几率后获得的卓越翅膀属性数量。提高2和3的权重可获得更多属性。</value>
+  </data>
+  <data name="CapeOptionCount" xml:space="preserve">
+    <value>翅膀属性数量（披风）</value>
+  </data>
+  <data name="CapeOptionCountDescription" xml:space="preserve">
+    <value>玛雅合成的王者披风或武者披风在触发卓越属性几率后获得的卓越翅膀属性数量。提高2到4的权重可获得更多属性；武者披风只有3种。</value>
+  </data>
+  <data name="ThirdWingsOptionCount" xml:space="preserve">
+    <value>翅膀属性数量（三代翅膀）</value>
+  </data>
+  <data name="ThirdWingsOptionCountDescription" xml:space="preserve">
+    <value>玛雅合成的三代翅膀或披风在触发卓越属性几率后获得的卓越翅膀属性数量。提高2到4的权重可获得更多属性。</value>
+  </data>
 </root>

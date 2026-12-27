@@ -30,4 +30,22 @@
   <data name="LordsMixExcellentOptionCountDescription" xml:space="preserve">
     <value>Die Anzahl exzellenter Optionen eines exzellenten Ergebnisgegenstands des Lord's Mix: zwei, drei oder vier, gleich wahrscheinlich.</value>
   </data>
+  <data name="SecondWingsOptionCount" xml:space="preserve">
+    <value>Anzahl der Flügeloptionen (Flügel der 2. Stufe)</value>
+  </data>
+  <data name="SecondWingsOptionCountDescription" xml:space="preserve">
+    <value>Die Anzahl exzellenter Flügeloptionen eines Flügels der 2. Stufe aus der Chaosmaschine, wenn die Chance auf exzellente Optionen eintritt. Höhere Gewichte für 2 und 3 erlauben mehr Optionen.</value>
+  </data>
+  <data name="CapeOptionCount" xml:space="preserve">
+    <value>Anzahl der Flügeloptionen (Umhänge)</value>
+  </data>
+  <data name="CapeOptionCountDescription" xml:space="preserve">
+    <value>Die Anzahl exzellenter Flügeloptionen eines Cape of Lord oder Cape of Fighter aus der Chaosmaschine, wenn die Chance auf exzellente Optionen eintritt. Höhere Gewichte für 2 bis 4 erlauben mehr Optionen; das Cape of Fighter hat nur 3.</value>
+  </data>
+  <data name="ThirdWingsOptionCount" xml:space="preserve">
+    <value>Anzahl der Flügeloptionen (Flügel der 3. Stufe)</value>
+  </data>
+  <data name="ThirdWingsOptionCountDescription" xml:space="preserve">
+    <value>Die Anzahl exzellenter Flügeloptionen eines Flügels oder Umhangs der 3. Stufe aus der Chaosmaschine, wenn die Chance auf exzellente Optionen eintritt. Höhere Gewichte für 2 bis 4 erlauben mehr Optionen.</value>
+  </data>
 </root>

@@ -602,4 +602,10 @@
   <data name="UpdateSeason2CashShopDurationsPlugIn_Description" xml:space="preserve">
     <value>This update offers the VIP pass of the cash shop for 3, 7, 30 and 90 days and the seals for 1, 7 and 30 days, which the player chooses in the buy dialog. It overwrites the prices of the VIP passes and the seals; the seals of 30 minutes in the cash shop storages become seals of 1 day.</value>
   </data>
+  <data name="AddWingOptionCountsPlugInBase_Name" xml:space="preserve">
+    <value>Wing option counts of the chaos machine</value>
+  </data>
+  <data name="AddWingOptionCountsPlugInBase_Description" xml:space="preserve">
+    <value>Adds tables which decide how many excellent wing options the wings and capes of the 2nd and 3rd level get from the chaos machine, up to all of them. The chances stay as they are: one option at most. The chance of the 3rd level wings, which was fixed before, becomes a setting of the crafting (5 %). Craftings which already have a table are not changed.</value>
+  </data>
 </root>

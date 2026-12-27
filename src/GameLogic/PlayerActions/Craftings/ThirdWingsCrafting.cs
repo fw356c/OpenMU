@@ -14,6 +14,21 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 public class ThirdWingsCrafting : SimpleItemCraftingHandler
 {
     /// <summary>
+    /// The number of the option which recovers health.
+    /// </summary>
+    private const int HealthRecoverOptionNumber = 0b00;
+
+    /// <summary>
+    /// The number of the option with the main additional damage of the class.
+    /// </summary>
+    private const int MainOptionNumber = 0b11;
+
+    /// <summary>
+    /// The number of the option with additional defense, or the second additional damage of the class.
+    /// </summary>
+    private const int SecondaryOptionNumber = 0b10;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="ThirdWingsCrafting"/> class.
     /// </summary>
     /// <param name="settings">The settings.</param>
@@ -25,8 +40,11 @@ public class ThirdWingsCrafting : SimpleItemCraftingHandler
     /// <inheritdoc/>
     protected override void AddRandomItemOption(Item resultItem, Player player, byte successRate)
     {
-        if (resultItem.Definition!.PossibleItemOptions.Where(o => o.PossibleOptions.Any(p => p.OptionType == ItemOptionTypes.Option))
-                is { } options && options.Any())
+        var options = resultItem.Definition!.PossibleItemOptions
+            .SelectMany(o => o.PossibleOptions)
+            .Where(p => p.OptionType == ItemOptionTypes.Option)
+            .ToList();
+        if (options.Count > 0)
         {
             (int chance1, int level) = Rand.NextInt(0, 4) switch
             {
@@ -40,42 +58,13 @@ public class ThirdWingsCrafting : SimpleItemCraftingHandler
             {
                 var link = player.PersistenceContext.CreateNew<ItemOptionLink>();
                 link.Level = level;
-                (int chance2, int type) = Rand.NextRandomBool()
-                    ? (40, 1)
-                    : (30, 2);
+                (int chance2, int number) = Rand.NextRandomBool()
+                    ? (40, MainOptionNumber)
+                    : (30, SecondaryOptionNumber);
 
-                if (Rand.NextRandomBool(chance2))
-                {
-                    link.ItemOption = options.ElementAt(type).PossibleOptions.First();  // Additional dmg (phys, wiz, curse) or defense
-                }
-                else
-                {
-                    link.ItemOption = options.ElementAt(0).PossibleOptions.First(); // HP recovery %
-                }
+                var selectedNumber = Rand.NextRandomBool(chance2) ? number : HealthRecoverOptionNumber;
+                link.ItemOption = options.FirstOrDefault(p => p.Number == selectedNumber) ?? options[0];
 
-                resultItem.ItemOptions.Add(link);
-            }
-        }
-    }
-
-    /// <inheritdoc/>
-    protected override void AddRandomExcellentOptions(Item resultItem, Player player)
-    {
-        if (resultItem.Definition!.PossibleItemOptions.FirstOrDefault(o => o.PossibleOptions.Any(p => p.OptionType == ItemOptionTypes.Wing))
-                is { } wingOption)
-        {
-            (int chance, int type) = Rand.NextInt(0, 4) switch
-            {
-                0 => (4, 0),   // Ignore def
-                1 => (2, 1),   // 5% full reflect
-                2 => (7, 2),   // 5% HP restore
-                _ => (7, 3),   // 5% mana restore
-            };  // From 400 created wings about 4+2+7+7=20 (5%) will have wing "exc" option
-
-            if (Rand.NextRandomBool(chance))
-            {
-                var link = player.PersistenceContext.CreateNew<ItemOptionLink>();
-                link.ItemOption = wingOption.PossibleOptions.ElementAt(type);
                 resultItem.ItemOptions.Add(link);
             }
         }
