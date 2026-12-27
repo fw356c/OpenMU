@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameServer.RemoteView;
-using MUnique.OpenMU.GameServer.RemoteView.Inventory;
 using MUnique.OpenMU.Network.Packets;
 using MUnique.OpenMU.Network.Packets.ClientToServer;
 using MUnique.OpenMU.PlugIns;
@@ -44,6 +43,6 @@ internal class ItemMoveHandlerPlugIn : IPacketHandlerPlugIn
         var toStorage = (ItemStorageKind)packet.Span[5 + itemSize];
         byte toSlot = packet.Span[6 + itemSize];
 
-        await this._moveAction.MoveItemAsync(player, message.FromSlot, message.FromStorage.Convert(), toSlot, toStorage.Convert()).ConfigureAwait(false);
+        await this._moveAction.MoveRequestedItemAsync(player, message.FromSlot, message.FromStorage, toSlot, toStorage).ConfigureAwait(false);
     }
 }

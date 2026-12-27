@@ -52,7 +52,24 @@ public static class EnumExtensions
     /// <returns>The converted value.</returns>
     public static Storages Convert(this ItemStorageKind storage)
     {
-        return storage switch
+        return storage.TryConvert(out var converted)
+            ? converted
+            : throw new NotImplementedException($"Unhandled case {storage}.");
+    }
+
+    /// <summary>
+    /// Converts the storage kind of a packet into the storage of the game logic, if there is one.
+    /// </summary>
+    /// <remarks>
+    /// A request sent by a client is not trusted to name a known storage: the handlers answer an unknown one
+    /// with a failed move, so the client doesn't wait for an answer forever.
+    /// </remarks>
+    /// <param name="storage">The storage kind of the packet.</param>
+    /// <param name="converted">The storage of the game logic.</param>
+    /// <returns><c>true</c>, if the storage kind is known; otherwise, <c>false</c>.</returns>
+    public static bool TryConvert(this ItemStorageKind storage, out Storages converted)
+    {
+        Storages? result = storage switch
         {
             ItemStorageKind.Inventory => Storages.Inventory,
             ItemStorageKind.ChaosMachine => Storages.ChaosMachine,
@@ -71,8 +88,10 @@ public static class EnumExtensions
             ItemStorageKind.SeedUnmountCrafting => Storages.SeedUnmountCrafting,
             ItemStorageKind.LuckyItemTrade => Storages.LuckyItemTrade,
             ItemStorageKind.LuckyItemRefinery => Storages.LuckyItemRefinery,
-            _ => throw new NotImplementedException($"Unhandled case {storage}."),
+            _ => null,
         };
+        converted = result ?? default;
+        return result.HasValue;
     }
 
     /// <summary>
