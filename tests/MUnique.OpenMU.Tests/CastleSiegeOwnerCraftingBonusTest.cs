@@ -18,6 +18,8 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.NPC;
 using MUnique.OpenMU.GameServer;
+using MUnique.OpenMU.GameServer.RemoteView.NPC;
+using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.PlugIns;
@@ -50,6 +52,46 @@ public class CastleSiegeOwnerCraftingBonusTest
 
         Assert.That(owner.Attributes![Stats.CraftingBonusPercentage], Is.EqualTo(40));
         view.Verify(v => v.ShowCraftingBonusAsync(new CraftingBonusInformation(40, 0, 40)), Times.Once);
+    }
+
+    /// <summary>
+    /// Tests the packet which the open source client gets, when the guild master of the castle owner opens the chaos
+    /// machine, with the view plugins which the plugin manager selects for the client.
+    /// </summary>
+    [Test]
+    public async ValueTask OpenSourceClientGetsTheCraftingBonusPacketAsync()
+    {
+        var (gameContext, _) = await CreateServerAsync(new CastleSiegeOwnerBenefitConfiguration { CraftingBonusPercentage = 40 }, isActive: true).ConfigureAwait(false);
+        var (owner, output) = PlayerTestHelper.CreateRemotePlayer(gameContext, new ClientVersion(106, 3, ClientLanguage.English));
+        await PlayerTestHelper.EnterWorldAsync(owner, PlayerTestHelper.CreateCharacter(gameContext)).ConfigureAwait(false);
+        owner.GuildStatus = new GuildMemberStatus(OwnerGuildId, GuildPosition.GuildMaster);
+        await owner.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        await gameContext.AddPlayerAsync(owner).ConfigureAwait(false);
+
+        await RunPeriodicTasksAsync(gameContext).ConfigureAwait(false);
+        output.SetLength(0);
+        await new TalkNpcAction().TalkToNpcAsync(owner, CreateChaosMachine()).ConfigureAwait(false);
+
+        Assert.That(owner.ViewPlugIns.GetPlugIn<ICraftingBonusViewPlugIn>(), Is.InstanceOf<CraftingBonusViewPlugIn>());
+        var packet = new byte[] { 0xC1, 10, 0xF4, 0x20, 40, 0, 0, 0, 40, 0 };
+        Assert.That(output.ToArray().AsSpan().IndexOf(packet), Is.GreaterThanOrEqualTo(0), Convert.ToHexString(output.ToArray()));
+    }
+
+    /// <summary>
+    /// Tests that the guild master of the castle owner doesn't pay the tax of the chaos machine, although its client shows
+    /// the tax rate of the castle, which is the same for all players.
+    /// </summary>
+    [Test]
+    public async ValueTask GuildMasterOfTheOwnerPaysNoChaosMachineTaxAsync()
+    {
+        var (gameContext, owner) = await CreateServerAsync(new CastleSiegeOwnerBenefitConfiguration { CraftingBonusPercentage = 40 }, isActive: true).ConfigureAwait(false);
+        await RunPeriodicTasksAsync(gameContext).ConfigureAwait(false);
+        CastleSiegeContextResolver.GetContext(owner)!.SiegeData.TaxChaos = 3;
+        owner.Money = 9_000_000;
+        await new TalkNpcAction().TalkToNpcAsync(owner, CreateChaosMachine()).ConfigureAwait(false);
+
+        Assert.That(await new CastleSiegeTaxProvider().TryPayChaosCostAsync(owner, 8_000_000).ConfigureAwait(false), Is.True);
+        Assert.That(owner.Money, Is.EqualTo(1_000_000));
     }
 
     /// <summary>
