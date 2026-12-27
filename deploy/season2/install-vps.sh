@@ -245,6 +245,12 @@ if [[ "$seed_database" == 1 ]]; then
     fi
 fi
 "${docker_cmd[@]}" compose up -d --remove-orphans
+# The nginx containers read their .conf only when they start, and "compose up" leaves a running container alone
+# when only a mounted .conf changed: reload them so a new route (e.g. /android-data/) is served at once.
+for proxy in avatar-proxy update-server; do
+    "${docker_cmd[@]}" compose exec -T "$proxy" nginx -s reload >/dev/null 2>&1 \
+        || "${docker_cmd[@]}" compose restart "$proxy" >/dev/null 2>&1 || true
+done
 echo "Esperando o connect server (a primeira subida cria os dados do Season 2: de 1 a 15 minutos, conforme a máquina)..."
 # Docker takes the port before the server listens, so an open port says nothing: the connect server greets
 # every new connection with a packet (C1 ...), which only the running server sends.
