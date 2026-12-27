@@ -293,6 +293,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The NPCs and monster spots of the maps, as configured on a former server of the owner.
         await MonsterSetBaseImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 
+        // The pens of the Arena are leveling spots, which the players can walk into and out of, while their monsters stay inside.
+        UpdateSeason2ArenaPensPlugIn.OpenPensAndConfineSpots(gameConfiguration);
+
         // The items which the NPCs sell, as configured on the same server.
         await ShopImporter.ImportEmbeddedFilesAsync(context, gameConfiguration).ConfigureAwait(false);
 

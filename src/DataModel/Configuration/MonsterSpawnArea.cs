@@ -128,6 +128,17 @@ public partial class MonsterSpawnArea : IMapArea
     /// </summary>
     public int? MaximumHealthOverride { get; set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the monsters of this spawn area stay within it.
+    /// </summary>
+    /// <remarks>
+    /// A confined monster neither wanders nor chases a target out of the area: its walks end at the border of the
+    /// area, and the path finding doesn't route outside of it. It still attacks targets outside which are in its
+    /// attack range. This is meant for spots in enclosures, e.g. the pens of the Arena, which the players can enter
+    /// and leave, while the monsters stay inside. Players are not affected.
+    /// </remarks>
+    public bool IsConfinedToArea { get; set; }
+
     /// <inheritdoc/>
     public override string ToString()
     {

@@ -2070,6 +2070,12 @@
   <data name="MonsterSpawnArea_MaximumHealthOverride_Caption" xml:space="preserve">
     <value>Überschreibung des maximalen Lebens</value>
   </data>
+  <data name="MonsterSpawnArea_IsConfinedToArea_Caption" xml:space="preserve">
+    <value>Auf Bereich beschränkt</value>
+  </data>
+  <data name="MonsterSpawnArea_IsConfinedToArea_Description" xml:space="preserve">
+    <value>Die Monster dieses Spawn-Bereichs laufen weder umher noch verfolgen sie ein Ziel aus ihm heraus. Spieler können den Bereich weiterhin betreten und verlassen.</value>
+  </data>
   <data name="NpcObjectKind_TypeCaption" xml:space="preserve">
     <value>NPC-Objektart</value>
   </data>

@@ -4163,6 +4163,9 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<Guid?>("GameMapId")
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("IsConfinedToArea")
+                        .HasColumnType("boolean");
+
                     b.Property<int?>("MaximumHealthOverride")
                         .HasColumnType("integer");
 

@@ -4327,6 +4327,12 @@
   <data name="MonsterSpawnArea_MaximumHealthOverride_Description" xml:space="preserve">
     <value></value>
   </data>
+  <data name="MonsterSpawnArea_IsConfinedToArea_Caption" xml:space="preserve">
+    <value>限制在区域内</value>
+  </data>
+  <data name="MonsterSpawnArea_IsConfinedToArea_Description" xml:space="preserve">
+    <value>此刷怪区域的怪物不会游荡或追击目标离开该区域。玩家仍可进出该区域。</value>
+  </data>
   <data name="NpcObjectKind_TypeCaption" xml:space="preserve">
     <value>NPC 对象类型</value>
   </data>

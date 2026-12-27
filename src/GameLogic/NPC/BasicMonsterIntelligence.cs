@@ -264,6 +264,12 @@ public class BasicMonsterIntelligence : INpcIntelligence, IDisposable
             {
                 return;
             }
+
+            if (this.Monster.IsConfinedAwayFrom(this.CurrentTarget.Position))
+            {
+                // A confined monster waits at the border of its area for the target, instead of wandering away.
+                return;
+            }
         }
 
         // Nothing else to do, wander randomly.

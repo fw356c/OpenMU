@@ -584,4 +584,10 @@
   <data name="AddSeason2CashShopPlugIn_Description" xml:space="preserve">
     <value>This update opens the cash shop with VIP passes, lucky coins for the roulette, seals and the boxes of Kundun for WCoin (C), matching the client script 512.2026.001. A catalog of another client script is replaced.</value>
   </data>
+  <data name="UpdateSeason2ArenaPensPlugIn_Name" xml:space="preserve">
+    <value>Update Season 2: enterable pens in the Arena</value>
+  </data>
+  <data name="UpdateSeason2ArenaPensPlugIn_Description" xml:space="preserve">
+    <value>This update opens the gaps in the fences of the pens of the Arena, so that the players can walk into the pens and out of them, and keeps the monsters of the pens inside: their spawn areas cover the whole pen and are confined to it. It overwrites the spawn areas of these spots.</value>
+  </data>
 </root>

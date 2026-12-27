@@ -862,6 +862,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2: enterable pens in the Arena.
+        /// </summary>
+        public static string UpdateSeason2ArenaPensPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2ArenaPensPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update opens the gaps in the fences of the pens of the Arena, so that the players can walk into the pens and out of them, and keeps the monsters of the pens inside.
+        /// </summary>
+        public static string UpdateSeason2ArenaPensPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2ArenaPensPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 lucky coin drop.
         /// </summary>
         public static string UpdateSeason2LuckyCoinDropPlugIn_Name {

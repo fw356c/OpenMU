@@ -74,6 +74,14 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     public bool CanWalkOnSafezone => this._intelligence.CanWalkOnSafezone;
 
     /// <summary>
+    /// Gets the area which this monster doesn't leave, or <c>null</c> if it can walk anywhere.
+    /// </summary>
+    /// <seealso cref="MonsterSpawnArea.IsConfinedToArea"/>
+    public GridArea? ConfinementArea => this.SpawnArea is { IsConfinedToArea: true } area
+        ? GridArea.FromCorners(area.X1, area.Y1, area.X2, area.Y2)
+        : null;
+
+    /// <summary>
     /// Gets the target by which this instance was summoned by.
     /// </summary>
     public Player? SummonedBy => (this._intelligence as SummonedMonsterIntelligence)?.Owner;
@@ -141,6 +149,18 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
             return false;
         }
 
+        // A confined monster walks at most to the border of its area. If something put it outside, e.g. a push, it
+        // walks back without the restriction of the path, which would find no way from the outside.
+        var confinementArea = this.ConfinementArea;
+        if (confinementArea is { } area)
+        {
+            target = area.Clamp(target);
+            if (!area.Contains(this.Position))
+            {
+                confinementArea = null;
+            }
+        }
+
         IList<PathResultNode>? calculatedPath;
         this._isCalculatingPath = true;
         PathFinder? pathFinder = null;
@@ -148,7 +168,7 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
         {
             pathFinder = await this._pathFinderPool.GetAsync().ConfigureAwait(false);
             pathFinder.ResetPathFinder();
-            calculatedPath = pathFinder.FindPath(this.Position, target, this.CurrentMap.Terrain.AIgrid, this.CanWalkOnSafezone);
+            calculatedPath = pathFinder.FindPath(this.Position, target, this.CurrentMap.Terrain.AIgrid, this.CanWalkOnSafezone, confinementArea);
             if (calculatedPath is null)
             {
                 return false;
@@ -256,20 +276,34 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
             return;
         }
 
-        var moveByX = Rand.NextInt(-this.Definition.MoveRange, this.Definition.MoveRange + 1);
-        var moveByY = Rand.NextInt(-this.Definition.MoveRange, this.Definition.MoveRange + 1);
+        var range = this.Definition.MoveRange;
+        var minX = Math.Max(0, this.Position.X - range);
+        var maxX = Math.Min(byte.MaxValue, this.Position.X + range);
+        var minY = Math.Max(0, this.Position.Y - range);
+        var maxY = Math.Min(byte.MaxValue, this.Position.Y + range);
+        if (this.ConfinementArea is { } area && area.Contains(this.Position))
+        {
+            // The target is chosen within the area, so that a confined monster doesn't keep walking to its border.
+            minX = Math.Max(minX, area.X1);
+            maxX = Math.Min(maxX, area.X2);
+            minY = Math.Max(minY, area.Y1);
+            maxY = Math.Min(maxY, area.Y2);
+        }
 
-        var newX = this.Position.X + moveByX;
-        var newY = this.Position.Y + moveByY;
-        byte randx = (byte)Math.Min(0xFF, Math.Max(0, newX));
-        byte randy = (byte)Math.Min(0xFF, Math.Max(0, newY));
-
-        var target = new Point(randx, randy);
+        var target = new Point((byte)Rand.NextInt(minX, maxX + 1), (byte)Rand.NextInt(minY, maxY + 1));
         if (this._intelligence.CanWalkOn(target))
         {
             await this.WalkToAsync(target).ConfigureAwait(false);
         }
     }
+
+    /// <summary>
+    /// Determines whether this monster is confined to an area which doesn't contain the specified point,
+    /// so that it can't walk there.
+    /// </summary>
+    /// <param name="point">The point.</param>
+    /// <returns><c>true</c>, if the monster is confined to an area which doesn't contain the point.</returns>
+    internal bool IsConfinedAwayFrom(Point point) => this.ConfinementArea is { } area && !area.Contains(point);
 
     /// <inheritdoc/>
     protected override void OnFirstObserverAdded()

@@ -46,6 +46,9 @@ public sealed record SpawnExport
     /// <summary>Gets or sets the maximum health override.</summary>
     public int? MaximumHealthOverride { get; set; }
 
+    /// <summary>Gets or sets a value indicating whether the monsters stay within the area.</summary>
+    public bool IsConfinedToArea { get; set; }
+
     /// <summary>
     /// Gets or sets the <see cref="MonsterDefinition.Number"/> of the referenced monster definition.
     /// </summary>

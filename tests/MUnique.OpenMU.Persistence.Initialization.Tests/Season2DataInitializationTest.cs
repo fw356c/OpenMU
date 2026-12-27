@@ -930,6 +930,117 @@ internal class Season2DataInitializationTest
         Assert.That(season2Catalog, Is.Not.Null);
     }
 
+    /// <summary>
+    /// Tests that the pens of the Arena are leveling spots: each of them can be walked into from the walkway, through
+    /// the gap in its fence, and isn't a safezone, and the spawn areas of their monsters cover the pen and are
+    /// confined to it.
+    /// </summary>
+    [Test]
+    public void ArenaPensAreEnterableAndConfined()
+    {
+        var arena = this._gameConfiguration.Maps.Single(m => m.Number == 6);
+        var walkable = GetWalkableTiles(arena.TerrainData!, new(57, 83));
+        Assert.Multiple(() =>
+        {
+            foreach (var tile in UpdateSeason2ArenaPensPlugIn.EntryTiles)
+            {
+                Assert.That(GetTerrainAttributes(arena.TerrainData!, tile), Is.Zero, $"The entry {tile} is walkable and no safezone.");
+            }
+
+            foreach (var spot in UpdateSeason2ArenaPensPlugIn.Spots)
+            {
+                Assert.That(walkable, Does.Contain((spot.CenterX, spot.CenterY)), $"The pen of monster {spot.MonsterNumber} can be entered.");
+                Assert.That(GetTerrainAttributes(arena.TerrainData!, (spot.CenterX, spot.CenterY)) & (byte)TerrainAttributeType.Safezone, Is.Zero);
+
+                // The monsters of later seasons, e.g. the Hero Mutant, aren't imported.
+                var isActive = this._gameConfiguration.Monsters.Any(m => m.Number == spot.MonsterNumber && m.IsActive);
+                var spawns = arena.MonsterSpawns.Where(spot.Matches).ToList();
+                Assert.That(spawns, Has.Count.EqualTo(isActive ? 1 : 0), $"The spawn of monster {spot.MonsterNumber}");
+                Assert.That(spawns.Select(spawn => spawn.IsConfinedToArea), Is.All.True, $"The spawn of monster {spot.MonsterNumber} is confined.");
+                Assert.That(spawns.Select(spawn => (spawn.X1, spawn.Y1, spawn.X2, spawn.Y2)), Is.All.EqualTo((spot.X1, spot.Y1, spot.X2, spot.Y2)));
+            }
+
+            Assert.That(arena.MonsterSpawns.Count(s => s.IsConfinedToArea), Is.EqualTo(UpdateSeason2ArenaPensPlugIn.Spots.Count(spot => arena.MonsterSpawns.Any(spot.Matches))), "The other spots are not confined.");
+            Assert.That(arena.MonsterSpawns.Count(s => s.IsConfinedToArea), Is.GreaterThanOrEqualTo(10));
+        });
+    }
+
+    /// <summary>
+    /// Tests that the update opens the entries of the pens of the Arena and confines their spots in an existing
+    /// database, and that it changes nothing when it's applied a second time.
+    /// </summary>
+    [Test]
+    public void UpdateOpensAndConfinesTheArenaPens()
+    {
+        var arena = this._gameConfiguration.Maps.Single(m => m.Number == 6);
+        var oldTerrain = arena.TerrainData!.ToArray();
+        foreach (var tile in UpdateSeason2ArenaPensPlugIn.EntryTiles)
+        {
+            oldTerrain[3 + (tile.Y * 256) + tile.X] = (byte)TerrainAttributeType.Blocked;
+        }
+
+        arena.TerrainData = oldTerrain;
+        var spawnsOfSpots = UpdateSeason2ArenaPensPlugIn.Spots.SelectMany(spot => arena.MonsterSpawns.Where(spot.Matches).Select(spawn => (spot, spawn))).ToList();
+        foreach (var (spot, spawn) in spawnsOfSpots)
+        {
+            (spawn.X1, spawn.Y1, spawn.X2, spawn.Y2) = ((byte)(spot.CenterX - 3), (byte)(spot.CenterY - 3), (byte)(spot.CenterX + 3), (byte)(spot.CenterY + 3));
+            spawn.IsConfinedToArea = false;
+        }
+
+        Assert.That(GetWalkableTiles(oldTerrain, new(57, 83)), Does.Not.Contain(((byte)47, (byte)88)), "The pen of the Hero Mutants is closed before the update.");
+
+        UpdateSeason2ArenaPensPlugIn.OpenPensAndConfineSpots(this._gameConfiguration);
+
+        var fixedTerrain = arena.TerrainData;
+        Assert.Multiple(() =>
+        {
+            Assert.That(fixedTerrain, Is.Not.SameAs(oldTerrain));
+            Assert.That(UpdateSeason2ArenaPensPlugIn.EntryTiles.Select(tile => GetTerrainAttributes(fixedTerrain!, tile)), Is.All.Zero);
+            Assert.That(Enumerable.Range(0, oldTerrain.Length).Count(i => oldTerrain[i] != fixedTerrain![i]), Is.EqualTo(UpdateSeason2ArenaPensPlugIn.EntryTiles.Count), "Other tiles stay.");
+            Assert.That(spawnsOfSpots, Is.Not.Empty);
+            foreach (var (spot, spawn) in spawnsOfSpots)
+            {
+                Assert.That(spawn.IsConfinedToArea, Is.True);
+                Assert.That((spawn.X1, spawn.Y1, spawn.X2, spawn.Y2), Is.EqualTo((spot.X1, spot.Y1, spot.X2, spot.Y2)));
+            }
+        });
+
+        UpdateSeason2ArenaPensPlugIn.OpenPensAndConfineSpots(this._gameConfiguration);
+        Assert.That(arena.TerrainData, Is.SameAs(fixedTerrain), "A second time changes nothing");
+        Assert.That(arena.MonsterSpawns.Count(s => s.IsConfinedToArea), Is.EqualTo(spawnsOfSpots.Count), "A second time changes nothing");
+    }
+
+    private static byte GetTerrainAttributes(byte[] terrainData, (byte X, byte Y) tile) => terrainData[3 + (tile.Y * 256) + tile.X];
+
+    /// <summary>
+    /// Gets the tiles which can be walked to from the start tile, with the safezones.
+    /// </summary>
+    private static HashSet<(byte X, byte Y)> GetWalkableTiles(byte[] terrainData, (byte X, byte Y) start)
+    {
+        var result = new HashSet<(byte X, byte Y)> { start };
+        var queue = new Queue<(byte X, byte Y)>(result);
+        while (queue.TryDequeue(out var tile))
+        {
+            foreach (var (dx, dy) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                var x = tile.X + dx;
+                var y = tile.Y + dy;
+                if (x is < 0 or > 255 || y is < 0 or > 255)
+                {
+                    continue;
+                }
+
+                var next = ((byte)x, (byte)y);
+                if ((GetTerrainAttributes(terrainData, next) & ~(byte)TerrainAttributeType.Safezone) == 0 && result.Add(next))
+                {
+                    queue.Enqueue(next);
+                }
+            }
+        }
+
+        return result;
+    }
+
     private static bool IsLevel380Item(ItemDefinition item)
     {
         return item.Requirements.Any(r => r.Attribute?.Designation == "Level" && r.MinimumValue >= 380);

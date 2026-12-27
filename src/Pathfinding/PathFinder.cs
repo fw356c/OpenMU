@@ -87,11 +87,31 @@ public class PathFinder : IPathFinder
     /// <inheritdoc/>
     public IList<PathResultNode>? FindPath(Point start, Point end, byte[,] terrain, bool includeSafezone, CancellationToken cancellationToken = default)
     {
+        return this.FindPath(start, end, terrain, includeSafezone, null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Finds the path between two points, which doesn't leave the specified area.
+    /// </summary>
+    /// <param name="start">The start point.</param>
+    /// <param name="end">The end point.</param>
+    /// <param name="terrain">The two-dimensional grid of the terrain, see <see cref="IPathFinder.FindPath"/>.</param>
+    /// <param name="includeSafezone">If set to <c>true</c>, safezone nodes should be included in the search.</param>
+    /// <param name="area">The area which the path must not leave, or <c>null</c> for no restriction.</param>
+    /// <param name="cancellationToken">The optional cancellation token to cancel the operation.</param>
+    /// <returns>
+    /// The path between start and end, including <paramref name="end"/>, but excluding <paramref name="start"/>;
+    /// <c>null</c>, if there is none, e.g. because the start or the end is outside of the <paramref name="area"/>.
+    /// </returns>
+    public IList<PathResultNode>? FindPath(Point start, Point end, byte[,] terrain, bool includeSafezone, GridArea? area, CancellationToken cancellationToken = default)
+    {
         CurrentSearches.Add(1);
         try
         {
             var stopwatch = Stopwatch.StartNew();
-            var result = this.FindPathInner(start, end, terrain, includeSafezone, cancellationToken);
+            var result = area is { } bounds && (!bounds.Contains(start) || !bounds.Contains(end))
+                ? null
+                : this.FindPathInner(start, end, terrain, includeSafezone, area, cancellationToken);
             var elapsedMs = stopwatch.Elapsed.TotalMilliseconds;
             if (result is null)
             {
@@ -120,7 +140,7 @@ public class PathFinder : IPathFinder
         this._openList.Clear();
     }
 
-    private IList<PathResultNode>? FindPathInner(Point start, Point end, byte[,] terrain, bool includeSafezone, CancellationToken cancellationToken)
+    private IList<PathResultNode>? FindPathInner(Point start, Point end, byte[,] terrain, bool includeSafezone, GridArea? area, CancellationToken cancellationToken)
     {
         if (this.MaximumDistanceExceeded(start, end))
         {
@@ -167,7 +187,7 @@ public class PathFinder : IPathFinder
                 return null;
             }
 
-            this.ExpandNodes(node, start, end);
+            this.ExpandNodes(node, start, end, area);
             node.Status = NodeStatus.Closed;
             closeNodeCounter++;
         }
@@ -180,12 +200,18 @@ public class PathFinder : IPathFinder
         return null;
     }
 
-    private void ExpandNodes(Node node, Point start, Point end)
+    private void ExpandNodes(Node node, Point start, Point end, GridArea? area)
     {
         foreach (var newNode in this._network.GetPossibleNextNodes(node))
         {
             if (this.MaximumDistanceExceeded(start, end, newNode))
             {
+                continue;
+            }
+
+            if (area is { } bounds && !bounds.Contains(newNode.Position))
+            {
+                // Such a node is never opened, so the cost which the network calculated for it doesn't matter.
                 continue;
             }
 

@@ -61,7 +61,7 @@ internal sealed partial class GameConfigurationLoader
         "select \"Id\", \"X1\", \"X2\", \"Y1\", \"Y2\" from config.\"Rectangle\"",
         "select \"Id\", \"GameMapDefinitionId\", \"LevelRequirement\", \"Number\", \"TargetGateId\", \"X1\", \"X2\", \"Y1\", \"Y2\" from config.\"EnterGate\"",
         "select \"Id\", \"Direction\", \"IsSpawnGate\", \"MapId\", \"X1\", \"X2\", \"Y1\", \"Y2\" from config.\"ExitGate\"",
-        "select \"Id\", \"Direction\", \"GameMapId\", \"MaximumHealthOverride\", \"MonsterDefinitionId\", \"Quantity\", \"SpawnTrigger\", \"WaveNumber\", \"X1\", \"X2\", \"Y1\", \"Y2\" from config.\"MonsterSpawnArea\"",
+        "select \"Id\", \"Direction\", \"GameMapId\", \"IsConfinedToArea\", \"MaximumHealthOverride\", \"MonsterDefinitionId\", \"Quantity\", \"SpawnTrigger\", \"WaveNumber\", \"X1\", \"X2\", \"Y1\", \"Y2\" from config.\"MonsterSpawnArea\"",
         "select \"Id\", \"Description\", \"GameMapDefinitionId\", \"Number\", \"TerrainData\" from config.\"GameMapTerrainVariant\"",
         "select \"Id\", \"GameConfigurationId\", \"Name\" from config.\"MasterSkillRoot\"",
         "select \"Id\", \"AllowParty\", \"ArePlayerKillersAllowedToEnter\", \"Description\", \"EnterDuration\", \"EntranceFee\", \"EntranceId\", \"ExitDuration\", \"FreeTicketItemId\", \"GameConfigurationId\", \"GameDuration\", \"GameLevel\", \"IntroducedIn\", \"IsActive\", \"MapCreationPolicy\", \"MaximumCharacterLevel\", \"MaximumPlayerCount\", \"MaximumSpecialCharacterLevel\", \"MinimumCharacterLevel\", \"MinimumPlayerCount\", \"MinimumSpecialCharacterLevel\", \"Name\", \"RequiresMasterClass\", \"SaveRankingStatistics\", \"TicketItemId\", \"TicketItemLevel\", \"Type\" from config.\"MiniGameDefinition\"",
@@ -1242,17 +1242,18 @@ internal sealed partial class GameConfigurationLoader
             entity.Id = reader.GetGuid(0);
             entity.Direction = (global::MUnique.OpenMU.DataModel.Configuration.Direction)reader.GetInt32(1);
             if (!reader.IsDBNull(2)) { entity.GameMapId = reader.GetGuid(2); }
-            if (!reader.IsDBNull(3)) { entity.MaximumHealthOverride = reader.GetInt32(3); }
-            if (!reader.IsDBNull(4)) { entity.MonsterDefinitionId = reader.GetGuid(4); }
-            entity.Quantity = reader.GetInt16(5);
-            entity.SpawnTrigger = (global::MUnique.OpenMU.DataModel.Configuration.SpawnTrigger)reader.GetInt32(6);
-            entity.WaveNumber = (global::System.Byte)reader.GetInt16(7);
-            entity.X1 = (global::System.Byte)reader.GetInt16(8);
-            entity.X2 = (global::System.Byte)reader.GetInt16(9);
-            entity.Y1 = (global::System.Byte)reader.GetInt16(10);
-            entity.Y2 = (global::System.Byte)reader.GetInt16(11);
+            entity.IsConfinedToArea = reader.GetBoolean(3);
+            if (!reader.IsDBNull(4)) { entity.MaximumHealthOverride = reader.GetInt32(4); }
+            if (!reader.IsDBNull(5)) { entity.MonsterDefinitionId = reader.GetGuid(5); }
+            entity.Quantity = reader.GetInt16(6);
+            entity.SpawnTrigger = (global::MUnique.OpenMU.DataModel.Configuration.SpawnTrigger)reader.GetInt32(7);
+            entity.WaveNumber = (global::System.Byte)reader.GetInt16(8);
+            entity.X1 = (global::System.Byte)reader.GetInt16(9);
+            entity.X2 = (global::System.Byte)reader.GetInt16(10);
+            entity.Y1 = (global::System.Byte)reader.GetInt16(11);
+            entity.Y2 = (global::System.Byte)reader.GetInt16(12);
             this._MonsterSpawnArea[entity.Id] = entity;
-            this._MonsterSpawnAreaRows.Add((entity, reader.IsDBNull(2) ? null : reader.GetGuid(2), reader.IsDBNull(4) ? null : reader.GetGuid(4)));
+            this._MonsterSpawnAreaRows.Add((entity, reader.IsDBNull(2) ? null : reader.GetGuid(2), reader.IsDBNull(5) ? null : reader.GetGuid(5)));
         }
     }
 

@@ -40,6 +40,12 @@ With an object focused you can also:
 * **Duplicate** it, which is the quickest way to add a second, similar spawn area
 * **Remove** it
 
+A spawn area which is **Confined to Area** keeps its monsters inside its rectangle:
+they neither wander nor chase a player out of it, and stop at its border, where
+they still attack the players within their attack range. Players walk in and out
+freely. This makes spots in enclosures, like the fenced pens of the Arena on a
+Season 2 server, whose spawn areas cover the pens and are confined by default.
+
 **Undo** reverts your last action; it works for the whole editing session, until
 you save.
 

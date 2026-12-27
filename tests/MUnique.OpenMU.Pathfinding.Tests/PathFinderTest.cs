@@ -148,4 +148,55 @@ public class PathFinderTest
         var result = this._pathFinder.FindPath(start, end, this._grid, false);
         Assert.That(result, Is.Null);
     }
+
+    /// <summary>
+    /// Tests that a path which is restricted to an area doesn't leave it, but takes a longer way inside of it,
+    /// although the shortest path would lead outside.
+    /// </summary>
+    [Test]
+    public void TestPathStaysInArea()
+    {
+        // A wall with a gap at 120/101, outside of the area, and one at 120/120, inside of it.
+        for (int y = 100; y < 200; y++)
+        {
+            this._grid[120, y] = y is 101 or 120 ? (byte)10 : (byte)0;
+        }
+
+        var area = new GridArea(110, 105, 130, 125);
+        var start = new Point(118, 106);
+        var end = new Point(122, 106);
+        var finder = new PathFinder(new FullGridNetwork(true));
+
+        var unrestricted = finder.FindPath(start, end, this._grid, false);
+        var result = finder.FindPath(start, end, this._grid, false, area);
+
+        Assert.That(unrestricted, Is.Not.Null);
+        Assert.That(unrestricted!.Any(node => !area.Contains(new Point(node.X, node.Y))), Is.True, "The shortest path leaves the area.");
+        Assert.That(result, Is.Not.Null);
+        Assert.That(result!.Select(node => new Point(node.X, node.Y)), Is.All.Matches<Point>(area.Contains));
+        Assert.That(result!.Last().X, Is.EqualTo(end.X));
+        Assert.That(result!.Last().Y, Is.EqualTo(end.Y));
+    }
+
+    /// <summary>
+    /// Tests that no path is found, if the only way to the end leads out of the area, or if the end is outside of it.
+    /// </summary>
+    [Test]
+    public void TestNoPathOutOfArea()
+    {
+        // A wall with a gap at 120/101, outside of the area.
+        for (int y = 100; y < 200; y++)
+        {
+            this._grid[120, y] = y == 101 ? (byte)10 : (byte)0;
+        }
+
+        var area = new GridArea(110, 105, 130, 125);
+        var start = new Point(118, 106);
+        var end = new Point(122, 106);
+        var finder = new PathFinder(new FullGridNetwork(true));
+
+        Assert.That(finder.FindPath(start, end, this._grid, false), Is.Not.Null, "The way through the gap");
+        Assert.That(finder.FindPath(start, end, this._grid, false, area), Is.Null);
+        Assert.That(finder.FindPath(start, new Point(118, 104), this._grid, false, area), Is.Null);
+    }
 }

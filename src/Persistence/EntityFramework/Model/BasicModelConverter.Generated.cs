@@ -3012,6 +3012,7 @@ internal sealed class BasicModelConverter
         target.SpawnTrigger = source.SpawnTrigger;
         target.WaveNumber = source.WaveNumber;
         target.MaximumHealthOverride = source.MaximumHealthOverride;
+        target.IsConfinedToArea = source.IsConfinedToArea;
         return target;
     }
 
