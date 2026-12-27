@@ -590,4 +590,10 @@
   <data name="UpdateSeason2ArenaPensPlugIn_Description" xml:space="preserve">
     <value>This update opens the gaps in the fences of the pens of the Arena, so that the players can walk into the pens and out of them, and keeps the monsters of the pens inside: their spawn areas cover the whole pen and are confined to it. It overwrites the spawn areas of these spots.</value>
   </data>
+  <data name="UpdateSeason2NoEventMonstersInArenaPlugIn_Name" xml:space="preserve">
+    <value>Update Season 2: no event monsters in the Arena</value>
+  </data>
+  <data name="UpdateSeason2NoEventMonstersInArenaPlugIn_Description" xml:space="preserve">
+    <value>This update removes the spots of event and structure monsters from the Arena, which only keeps its leveling monsters and its NPCs: the three Guardian Statues of the castle siege in the middle of the Arena, which the client showed as orange ghosts, and the Chaos Castle monster, which roamed the whole Arena.</value>
+  </data>
 </root>

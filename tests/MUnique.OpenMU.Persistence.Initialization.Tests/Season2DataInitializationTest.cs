@@ -1010,6 +1010,65 @@ internal class Season2DataInitializationTest
         Assert.That(arena.MonsterSpawns.Count(s => s.IsConfinedToArea), Is.EqualTo(spawnsOfSpots.Count), "A second time changes nothing");
     }
 
+    /// <summary>
+    /// Tests that the Arena has no event or structure monsters, e.g. the Guardian Statues of the castle siege or the
+    /// monsters of Chaos Castle, but keeps its leveling monsters of other maps and its NPCs, and that the Guardian
+    /// Statue only spawns in the Valley of Loren, the map of the castle siege.
+    /// </summary>
+    [Test]
+    public void ArenaHasNoEventMonsters()
+    {
+        var arena = this._gameConfiguration.Maps.Single(m => m.Number == 6);
+        var monsterNumbers = arena.MonsterSpawns.Select(s => (int)s.MonsterDefinition!.Number).ToList();
+        Assert.Multiple(() =>
+        {
+            Assert.That(arena.MonsterSpawns.Where(s => UpdateSeason2NoEventMonstersInArenaPlugIn.IsEventMonster(s.MonsterDefinition!)).Select(s => s.MonsterDefinition!.Designation), Is.Empty);
+            Assert.That(arena.MonsterSpawns.Select(s => s.MonsterDefinition!.ObjectKind), Is.All.AnyOf(NpcObjectKind.Monster, NpcObjectKind.PassiveNpc));
+            Assert.That(monsterNumbers, Does.Not.Contain(283), "Guardian Statue");
+            Assert.That(monsterNumbers, Does.Not.Contain(173), "Chaos Castle 12");
+            Assert.That(monsterNumbers.Count(n => n == 64), Is.EqualTo(3), "The Orc Archers stay.");
+            Assert.That(monsterNumbers, Does.Contain(268), "The Death Angels of Kalima stay.");
+            Assert.That(monsterNumbers, Does.Contain(255), "Lumen the Barmaid stays.");
+            Assert.That(
+                this._gameConfiguration.Maps.Where(m => m.Number != 30).SelectMany(m => m.MonsterSpawns).Where(s => s.MonsterDefinition?.Number == 283).Select(s => s.GameMap!.Name.ToString()),
+                Is.Empty);
+        });
+    }
+
+    /// <summary>
+    /// Tests that the update removes the Guardian Statues and the Chaos Castle monster from the Arena of an existing
+    /// database, keeps the other spots, and that it changes nothing when it's applied a second time.
+    /// </summary>
+    [Test]
+    public async Task UpdateRemovesEventMonstersFromTheArenaAsync()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var arena = this._gameConfiguration.Maps.Single(m => m.Number == 6);
+        var otherSpawns = arena.MonsterSpawns.ToList();
+        var eventSpawns = new[] { (283, 61, 50), (283, 61, 39), (283, 69, 45), (173, 67, 56) }.Select(spot =>
+        {
+            var spawn = context.CreateNew<MonsterSpawnArea>();
+            spawn.GameMap = arena;
+            spawn.MonsterDefinition = this._gameConfiguration.Monsters.Single(m => m.Number == spot.Item1);
+            (spawn.X1, spawn.Y1, spawn.X2, spawn.Y2) = ((byte)spot.Item2, (byte)spot.Item3, (byte)spot.Item2, (byte)spot.Item3);
+            spawn.Quantity = 1;
+            spawn.SpawnTrigger = SpawnTrigger.Automatic;
+            arena.MonsterSpawns.Add(spawn);
+            return spawn;
+        }).ToList();
+
+        await UpdateSeason2NoEventMonstersInArenaPlugIn.RemoveEventMonstersFromArenaAsync(context, this._gameConfiguration).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(arena.MonsterSpawns.Intersect(eventSpawns), Is.Empty);
+            Assert.That(arena.MonsterSpawns, Is.EquivalentTo(otherSpawns), "The other spots stay");
+        });
+
+        await UpdateSeason2NoEventMonstersInArenaPlugIn.RemoveEventMonstersFromArenaAsync(context, this._gameConfiguration).ConfigureAwait(false);
+        Assert.That(arena.MonsterSpawns, Is.EquivalentTo(otherSpawns), "A second time changes nothing");
+    }
+
     private static byte GetTerrainAttributes(byte[] terrainData, (byte X, byte Y) tile) => terrainData[3 + (tile.Y * 256) + tile.X];
 
     /// <summary>

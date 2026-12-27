@@ -20,7 +20,7 @@ end
 303            06             3          047            071            047          071          -1             15             //Gigas Golem
 273            06             3          069            076            069          076          -1             15             //Necron
 268            06             3          069            072            069          072          -1             15             //Death Angel
-173            06             3          067            056            067          056          -1             15             //Chaos Castle
+//173            06             3          067            056            067          056          -1             15             //Chaos Castle
 290            06             3          048            057            048          057          -1             15             //Lizard Warrior
 75             06             3          048            038            048          038          -1             15             //Great Drakan
 430            06             3          063            029            063          029          -1             15             //Dark Skull Soldier
@@ -39,7 +39,8 @@ end
 432            06             3          084            012            084          012          -1             15             //Red Skeleton Knight
 432            06             3          090            037            090          037          -1             15             //Red Skeleton Knight
 356            06             3          090            056            090          056          -1             15             //Gigantis
-283            06             0          061            050            061          050          -1             1              //Boi do combom
-283            06             0          061            039            061          039          -1             1              //Boi do combom
-283            06             0          069            045            069          045          -1             1              //Boi do combom
+// Not imported: the Chaos Castle monster and the Guardian Statue of the castle siege belong to events, not to leveling spots (UpdateSeason2NoEventMonstersInArenaPlugIn).
+//283            06             0          061            050            061          050          -1             1              //Boi do combom
+//283            06             0          061            039            061          039          -1             1              //Boi do combom
+//283            06             0          069            045            069          045          -1             1              //Boi do combom
 end

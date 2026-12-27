@@ -45,6 +45,11 @@ they neither wander nor chase a player out of it, and stop at its border, where
 they still attack the players within their attack range. Players walk in and out
 freely. This makes spots in enclosures, like the fenced pens of the Arena on a
 Season 2 server, whose spawn areas cover the pens and are confined by default.
+The Arena of a Season 2 server only has leveling monsters and its NPCs: event and
+structure monsters, like the Guardian Statues of the castle siege and the
+monsters of Chaos Castle, aren't spawned there. Existing Season 2 databases get
+this with the mandatory configuration update *Update Season 2: no event monsters
+in the Arena*.
 
 **Undo** reverts your last action; it works for the whole editing session, until
 you save.

@@ -880,6 +880,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2: no event monsters in the Arena.
+        /// </summary>
+        public static string UpdateSeason2NoEventMonstersInArenaPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2NoEventMonstersInArenaPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update removes the spots of event and structure monsters from the Arena, which only keeps its leveling monsters and its NPCs.
+        /// </summary>
+        public static string UpdateSeason2NoEventMonstersInArenaPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2NoEventMonstersInArenaPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 lucky coin drop.
         /// </summary>
         public static string UpdateSeason2LuckyCoinDropPlugIn_Name {
