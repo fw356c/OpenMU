@@ -101,6 +101,7 @@ public class NewPlayersInScopeExtendedPlugIn : NewPlayersInScopePlugIn, INewPlay
         }
 
         await connection.SendAsync(Write).ConfigureAwait(false);
+        await this.SendOwnEffectsAsync(newPlayer).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -164,5 +165,31 @@ public class NewPlayersInScopeExtendedPlugIn : NewPlayersInScopePlugIn, INewPlay
         }
 
         await connection.SendAsync(Write).ConfigureAwait(false);
+        await this.SendOwnEffectsAsync(newPlayer).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends the active effects of the own player again, after its character was sent.
+    /// </summary>
+    /// <remarks>
+    /// The client creates its own character anew with this packet, e.g. after a map change, and forgets all of its effects.
+    /// The packet only contains the numbers of the effects which are visible for others. So the others, e.g. the seals,
+    /// would disappear, and the visible ones would lose their remaining time and values.
+    /// </remarks>
+    /// <param name="newPlayer">The player which was sent.</param>
+    private async ValueTask SendOwnEffectsAsync(Player newPlayer)
+    {
+        if (newPlayer != this.Player)
+        {
+            return;
+        }
+
+        foreach (var effect in newPlayer.MagicEffectList.GetActiveEffectsSnapshot())
+        {
+            if (effect.Id < MagicEffectsList.InvisibleEffectStartIndex)
+            {
+                await this.Player.InvokeViewPlugInAsync<IUpdateMagicEffectPlugIn>(p => p.UpdateMagicEffectAsync(effect, newPlayer)).ConfigureAwait(false);
+            }
+        }
     }
 }

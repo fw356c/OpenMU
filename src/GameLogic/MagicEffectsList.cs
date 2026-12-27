@@ -15,7 +15,11 @@ using MUnique.OpenMU.GameLogic.Views.World;
 /// </summary>
 public class MagicEffectsList : AsyncDisposable
 {
-    private const byte InvisibleEffectStartIndex = 200;
+    /// <summary>
+    /// The first number of the effects which are never shown by the client.
+    /// </summary>
+    public const byte InvisibleEffectStartIndex = 200;
+
     private readonly BitArray _contains = new(0x100);
     private readonly IAttackable _owner;
     private readonly Lock _sync = new();

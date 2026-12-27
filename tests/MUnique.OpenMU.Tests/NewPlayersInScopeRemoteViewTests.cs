@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Tests;
 
 using System.Buffers.Binary;
 using System.IO;
+using System.Reflection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using MUnique.OpenMU.AttributeSystem;
@@ -149,6 +150,44 @@ public class NewPlayersInScopeRemoteViewTests
         });
     }
 
+    /// <summary>
+    /// When the own character is sent, e.g. after a map change, all of its effects are sent after it with their remaining
+    /// time, because the client forgets them. That includes effects which others don't see, like the ones of seals.
+    /// </summary>
+    /// <param name="isTransformed">If set to <c>true</c>, the character is transformed.</param>
+    [TestCase(false)]
+    [TestCase(true)]
+    public async ValueTask OwnEffectsAreSentAfterOwnCharacterAsync(bool isTransformed)
+    {
+        const byte sealEffect = 40;
+        const byte visibleEffect = 5;
+        var (player, output) = CreateObserver(ExtendedClient);
+        var template = isTransformed
+            ? await CreateTransformedPlayerAsync().ConfigureAwait(false)
+            : await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+
+        // Entering the world needs a whole game server, so the remote player just takes over the character.
+        typeof(Player).GetField("_selectedCharacter", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(player, template.SelectedCharacter);
+        typeof(Player).GetProperty(nameof(Player.Attributes))!.SetValue(player, template.Attributes);
+
+        await player.MagicEffectList.AddEffectAsync(new MagicEffect(TimeSpan.FromDays(7), new MagicEffectDefinition { Number = sealEffect, InformObservers = false, SendDuration = true })).ConfigureAwait(false);
+        await player.MagicEffectList.AddEffectAsync(new MagicEffect(TimeSpan.FromMinutes(1), new MagicEffectDefinition { Number = visibleEffect, InformObservers = true, SendDuration = true })).ConfigureAwait(false);
+        output.SetLength(0);
+
+        await new NewPlayersInScopeExtendedPlugIn(player).NewPlayersInScopeAsync([player]).ConfigureAwait(false);
+
+        var packets = SplitPackets(output.ToArray());
+        Assert.That(packets, Has.Count.EqualTo(3));
+        var effects = packets.Skip(1).Select(p => new MagicEffectStatusExtended(p)).ToDictionary(p => p.EffectId);
+        Assert.Multiple(() =>
+        {
+            Assert.That(effects.Keys, Is.EquivalentTo(new[] { sealEffect, visibleEffect }));
+            Assert.That(effects.Values.All(e => e.IsActive && e.PlayerId == player.GetId(player)), Is.True);
+            Assert.That(effects[sealEffect].RemainingSeconds, Is.InRange((7 * 24 * 3600) - 10, 7 * 24 * 3600));
+            Assert.That(effects[visibleEffect].RemainingSeconds, Is.InRange(50, 60));
+        });
+    }
+
     private static async ValueTask<Player> CreateTransformedPlayerAsync()
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
@@ -163,6 +202,7 @@ public class NewPlayersInScopeRemoteViewTests
         var manager = new PlugInManager(null, new NullLoggerFactory(), null, null);
         manager.RegisterPlugIn<IViewPlugIn, AppearanceSerializer>();
         manager.RegisterPlugIn<IViewPlugIn, AppearanceSerializerExtended>();
+        manager.RegisterPlugIn<IViewPlugIn, DeActivateMagicEffectExtendedPlugIn>();
         var gameContext = new Mock<IGameServerContext>();
         gameContext.Setup(c => c.PersistenceContextProvider).Returns(new Mock<IPersistenceContextProvider>().Object);
         gameContext.Setup(c => c.Configuration).Returns(new GameConfiguration());
