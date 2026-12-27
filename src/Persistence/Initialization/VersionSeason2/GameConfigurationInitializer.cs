@@ -149,6 +149,8 @@ public class GameConfigurationInitializer : VersionSeasonSix.GameConfigurationIn
         // The lucky coin is the coin of the roulette (chat command /roleta).
         this.AddLuckyCoinDrop();
 
+        UpdateSeason2QuestItemDropsPlugIn.RaiseDropChances(this.GameConfiguration);
+
         this.RemoveLevelRequirementsOfSkills();
         this.UseItemLevelForChaosWeaponCrafting();
         this.AddVipBonuses();
