@@ -29,6 +29,11 @@ using MUnique.OpenMU.Web.AdminPanel.Properties;
 /// <c>+level</c> if the item has a level, e.g. <c>7179+8</c> for Box of Kundun +1. The original script has only the
 /// code; clients which read the field as a number stop at the '+' and still get it, while the open source client
 /// draws the picture of the item at its level.
+/// The price options of a package are ordered by price, so the buy dialog lists them from the cheapest. Their products
+/// are named after the package, followed by their quantity and duration if the package has several price options, e.g.
+/// "Lucky Coin x10" or "Seal of Wealth (7 dias)", so the storage and the confirmations show which option was bought.
+/// The products of packages which aren't for sale are written too, without their packages, so that the items of the
+/// cash shop storage which were bought before keep their names.
 /// </remarks>
 public static class CashShopClientScriptWriter
 {
@@ -132,12 +137,18 @@ public static class CashShopClientScriptWriter
                 {
                     viewOrder++;
                     packages.Add(PackageLine(categorySequence, viewOrder, package, descriptions.GetValueOrDefault(package.PackageSequence, string.Empty), coinName, culture));
-                    products.AddRange(package.Products
+                    products.AddRange(OrderedProducts(package)
                         .Where(product => writtenPriceSequences.Add((product.ProductSequence, product.PriceSequence)))
-                        .OrderBy(product => product.PriceSequence)
                         .SelectMany(product => ProductLines(package, product, culture)));
                 }
             }
+        }
+
+        foreach (var package in configuration.Packages.Where(p => !p.IsForSale).OrderBy(p => p.PackageSequence))
+        {
+            products.AddRange(OrderedProducts(package)
+                .Where(product => writtenPriceSequences.Add((product.ProductSequence, product.PriceSequence)))
+                .SelectMany(product => ProductLines(package, product, culture)));
         }
 
         return new Dictionary<string, byte[]>
@@ -205,7 +216,7 @@ public static class CashShopClientScriptWriter
 
     private static string PackageLine(int categorySequence, int viewOrder, CashShopPackage package, string description, string coinName, CultureInfo culture)
     {
-        var products = package.Products.OrderBy(p => p.PriceSequence).ToList();
+        var products = OrderedProducts(package).ToList();
         var productSequences = string.Concat(products.Select(p => p.ProductSequence).Distinct().Select(sequence => $"{sequence}|"));
         var priceSequences = package.IsBundle ? string.Empty : string.Concat(products.Select(p => $"{p.PriceSequence}|"));
         var price = package.IsBundle ? package.Price : products.Min(p => p.Price);
@@ -237,7 +248,7 @@ public static class CashShopClientScriptWriter
     {
         var name = package.IsBundle && product.ItemDefinition is { } item
             ? Sanitize(item.Name.GetTranslation(culture) ?? string.Empty, false)
-            : GetName(package, culture);
+            : GetOptionName(package, product, culture);
         var unit = Resources.ResourceManager.GetString(nameof(Resources.CashShopScriptQuantityUnit), culture) ?? Resources.CashShopScriptQuantityUnit;
         var itemCode = ScriptItem(product);
         yield return Line(product.ProductSequence, name, "Quantity", product.Quantity, unit, product.Price, product.PriceSequence, PropertyType, MustProperty, 1, ProductNotDeleted, StorageGroup, ShareFlag, itemCode, QuantityProperty, ConsumableProduct, CountUnit);
@@ -245,6 +256,61 @@ public static class CashShopClientScriptWriter
         {
             yield return Line(product.ProductSequence, name, "Duration", (long)product.Duration.TotalSeconds, "s", product.Price, product.PriceSequence, PropertyType, MustProperty, 2, ProductNotDeleted, StorageGroup, ShareFlag, itemCode, PeriodProperty, PeriodProduct, SecondsUnit);
         }
+    }
+
+    /// <summary>
+    /// Gets the price options of a package in the order of the script: by price, then by price sequence.
+    /// </summary>
+    private static IEnumerable<CashShopProduct> OrderedProducts(CashShopPackage package)
+    {
+        return package.Products.OrderBy(p => p.Price).ThenBy(p => p.PriceSequence);
+    }
+
+    /// <summary>
+    /// Gets the name of a price option: the name of the package, followed by the quantity and the duration of the
+    /// product if the package has several price options, e.g. "Lucky Coin x10" or "Seal of Wealth (7 dias)". The
+    /// quantity is left out when it's 1 and the product has a duration.
+    /// </summary>
+    private static string GetOptionName(CashShopPackage package, CashShopProduct product, CultureInfo culture)
+    {
+        var name = GetName(package, culture);
+        if (package.Products.Count < 2)
+        {
+            return name;
+        }
+
+        if (product.Quantity > 1 || product.Duration <= TimeSpan.Zero)
+        {
+            name += string.Create(CultureInfo.InvariantCulture, $" x{product.Quantity}");
+        }
+
+        if (product.Duration > TimeSpan.Zero)
+        {
+            name += $" ({FormatDuration(product.Duration, culture)})";
+        }
+
+        return name;
+    }
+
+    /// <summary>
+    /// Formats a duration in whole days, hours or minutes, e.g. "7 dias".
+    /// </summary>
+    private static string FormatDuration(TimeSpan duration, CultureInfo culture)
+    {
+        string Text(string resourceName, string fallback) => Resources.ResourceManager.GetString(resourceName, culture) ?? fallback;
+
+        if (duration == TimeSpan.FromDays(1))
+        {
+            return Text(nameof(Resources.CashShopScriptOneDay), Resources.CashShopScriptOneDay);
+        }
+
+        var (format, value) = duration.Ticks switch
+        {
+            var ticks when ticks % TimeSpan.TicksPerDay == 0 => (Text(nameof(Resources.CashShopScriptDays), Resources.CashShopScriptDays), duration.TotalDays),
+            var ticks when ticks % TimeSpan.TicksPerHour == 0 => (Text(nameof(Resources.CashShopScriptHours), Resources.CashShopScriptHours), duration.TotalHours),
+            _ => (Text(nameof(Resources.CashShopScriptMinutes), Resources.CashShopScriptMinutes), Math.Ceiling(duration.TotalMinutes)),
+        };
+        return string.Format(culture, format, (long)value);
     }
 
     private static string GetName(CashShopPackage package, CultureInfo culture)

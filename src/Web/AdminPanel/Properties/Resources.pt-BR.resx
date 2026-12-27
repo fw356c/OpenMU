@@ -2830,6 +2830,18 @@
   <data name="CashShopScriptQuantityUnit" xml:space="preserve">
     <value>un.</value>
   </data>
+  <data name="CashShopScriptOneDay" xml:space="preserve">
+    <value>1 dia</value>
+  </data>
+  <data name="CashShopScriptDays" xml:space="preserve">
+    <value>{0} dias</value>
+  </data>
+  <data name="CashShopScriptHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="CashShopScriptMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
   <data name="Avatar" xml:space="preserve">
     <value>Avatar</value>
   </data>

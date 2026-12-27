@@ -21,8 +21,10 @@ using MUnique.OpenMU.PlugIns;
 /// (<c>Data\InGameShopScript\512.2026.001</c>), which the admin panel exports from this catalog and the
 /// <see cref="CashShopSettings"/> (categories and descriptions, in Portuguese). The client sends the sequence numbers
 /// of the script, so changes of the catalog are only shown after the script was exported and shipped with the client.
-/// The VIP pass (the client's 30-Day Pass, 14/126) is delivered by the <see cref="VipDeliveryPlugIn"/>; its quantity
-/// is the number of VIP days. The seals are delivered into the inventory, and their effect lasts 30 minutes.
+/// The VIP pass (the client's 30-Day Pass, 14/126) is delivered by the <see cref="VipDeliveryPlugIn"/>; the duration of
+/// the product is the number of VIP days. Using a seal from the cash shop storage applies its buff directly, for the
+/// duration of the product (1, 7 or 30 days), see <see cref="BuffProductDelivery"/>; it never reaches the inventory.
+/// The prices are defaults for testing; the admin changes them in the cash shop catalog of the admin panel.
 /// </remarks>
 internal sealed class CashShopInitializer : InitializerBase
 {
@@ -77,16 +79,23 @@ internal sealed class CashShopInitializer : InitializerBase
     /// <summary>
     /// Gets the packages of the catalog, with the sequence numbers of the client script.
     /// </summary>
+    /// <remarks>
+    /// A package with several price options lets the player choose one in the buy dialog of the client, e.g. the
+    /// duration of a seal. The price sequences of the first catalog keep their meaning, except for the seals: their
+    /// price sequences 6 to 10, which were seals of 30 minutes, are the seals of 1 day now. The VIP pass for 30 days
+    /// of the first catalog (package 2) isn't for sale anymore, but its product stays, so that the passes which are
+    /// still in a cash shop storage can be used; package 1 offers all durations of the VIP pass.
+    /// </remarks>
     private static IReadOnlyList<PackageDefinition> Packages { get; } =
     [
-        new(1, 1, () => CashShopSeason2Texts.PackageVip7, () => CashShopSeason2Texts.CategoryVip, () => CashShopSeason2Texts.DescriptionVip7, 14, 126, 0, [new(1, 300, 7)]),
-        new(2, 2, () => CashShopSeason2Texts.PackageVip30, () => CashShopSeason2Texts.CategoryVip, () => CashShopSeason2Texts.DescriptionVip30, 14, 126, 0, [new(2, 1000, 30)]),
+        new(1, 1, () => CashShopSeason2Texts.PackageVip, () => CashShopSeason2Texts.CategoryVip, () => CashShopSeason2Texts.DescriptionVip, 14, 126, 0, [Days(16, 150, 3), Days(1, 300, 7), Days(17, 1000, 30), Days(18, 2500, 90)]),
+        new(2, 2, () => CashShopSeason2Texts.PackageVip30, () => CashShopSeason2Texts.CategoryVip, () => CashShopSeason2Texts.DescriptionVip, 14, 126, 0, [Days(2, 1000, 30)], IsForSale: false),
         new(3, 3, () => CashShopSeason2Texts.PackageLuckyCoin, () => CashShopSeason2Texts.CategoryRoulette, () => CashShopSeason2Texts.DescriptionLuckyCoin, 14, 100, 0, [new(3, 10, 1), new(4, 90, 10), new(5, 400, 50)]),
-        new(4, 4, () => CashShopSeason2Texts.PackageSealOfAscension, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfAscension, 13, 43, 0, [new(6, 50, 1)]),
-        new(5, 5, () => CashShopSeason2Texts.PackageSealOfWealth, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfWealth, 13, 44, 0, [new(7, 80, 1)]),
-        new(6, 6, () => CashShopSeason2Texts.PackageSealOfHealing, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfHealing, 13, 62, 0, [new(8, 60, 1)]),
-        new(7, 7, () => CashShopSeason2Texts.PackageSealOfDivinity, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfDivinity, 13, 63, 0, [new(9, 60, 1)]),
-        new(8, 8, () => CashShopSeason2Texts.PackageSealOfSustenance, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfSustenance, 13, 45, 0, [new(10, 30, 1)]),
+        new(4, 4, () => CashShopSeason2Texts.PackageSealOfAscension, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfAscension, 13, 43, 0, SealOptions(6, 19)),
+        new(5, 5, () => CashShopSeason2Texts.PackageSealOfWealth, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfWealth, 13, 44, 0, SealOptions(7, 21)),
+        new(6, 6, () => CashShopSeason2Texts.PackageSealOfHealing, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfHealing, 13, 62, 0, SealOptions(8, 23)),
+        new(7, 7, () => CashShopSeason2Texts.PackageSealOfDivinity, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfDivinity, 13, 63, 0, SealOptions(9, 25)),
+        new(8, 8, () => CashShopSeason2Texts.PackageSealOfSustenance, () => CashShopSeason2Texts.CategorySeals, () => CashShopSeason2Texts.DescriptionSealOfSustenance, 13, 45, 0, SealOptions(10, 27)),
         new(9, 9, () => CashShopSeason2Texts.PackageBoxOfKundun1, () => CashShopSeason2Texts.CategoryKundun, () => CashShopSeason2Texts.DescriptionBoxOfKundun, BoxOfKundunGroup, BoxOfKundunNumber, BoxOfKundunFirstLevel, [new(11, 100, 1)]),
         new(10, 10, () => CashShopSeason2Texts.PackageBoxOfKundun2, () => CashShopSeason2Texts.CategoryKundun, () => CashShopSeason2Texts.DescriptionBoxOfKundun, BoxOfKundunGroup, BoxOfKundunNumber, BoxOfKundunFirstLevel + 1, [new(12, 200, 1)]),
         new(11, 11, () => CashShopSeason2Texts.PackageBoxOfKundun3, () => CashShopSeason2Texts.CategoryKundun, () => CashShopSeason2Texts.DescriptionBoxOfKundun, BoxOfKundunGroup, BoxOfKundunNumber, BoxOfKundunFirstLevel + 2, [new(13, 400, 1)]),
@@ -111,26 +120,53 @@ internal sealed class CashShopInitializer : InitializerBase
         configuration.BannerYear = BannerYear;
         configuration.BannerYearId = BannerYearId;
         this.GameConfiguration.CashShopConfiguration = configuration;
+        ApplyPackages(this.Context, this.GameConfiguration, Packages.Select(p => p.Sequence));
+    }
 
-        foreach (var definition in Packages)
+    /// <summary>
+    /// Creates or updates the packages of the catalog with the specified sequences, and their price options: their
+    /// names, prices, quantities, durations and items, and whether they are for sale. Products which the catalog
+    /// doesn't define stay as they are; the price option of a product is identified by its sequences, so a product
+    /// is never added twice.
+    /// </summary>
+    /// <param name="context">The context.</param>
+    /// <param name="gameConfiguration">The game configuration with the cash shop configuration.</param>
+    /// <param name="packageSequences">The sequences of the packages.</param>
+    internal static void ApplyPackages(IContext context, GameConfiguration gameConfiguration, IEnumerable<int> packageSequences)
+    {
+        var configuration = gameConfiguration.CashShopConfiguration ?? throw new InvalidOperationException("The game configuration has no cash shop configuration.");
+        var sequences = packageSequences.ToHashSet();
+        foreach (var definition in Packages.Where(p => sequences.Contains(p.Sequence)))
         {
-            var package = this.Context.CreateNew<CashShopPackage>();
-            package.PackageSequence = definition.Sequence;
+            var package = configuration.Packages.FirstOrDefault(p => p.PackageSequence == definition.Sequence);
+            if (package is null)
+            {
+                package = context.CreateNew<CashShopPackage>();
+                package.PackageSequence = definition.Sequence;
+                package.CoinType = CashShopCoinType.WCoinC;
+                package.IsGiftable = true;
+                configuration.Packages.Add(package);
+            }
+
             package.Name = LocalizedString.FromResource(definition.Name);
-            package.CoinType = CashShopCoinType.WCoinC;
-            package.IsForSale = true;
-            package.IsGiftable = true;
-            configuration.Packages.Add(package);
+            package.IsForSale = definition.IsForSale;
+            var item = gameConfiguration.Items.FirstOrDefault(i => i.Group == definition.ItemGroup && i.Number == definition.ItemNumber);
             foreach (var option in definition.Options)
             {
-                var product = this.Context.CreateNew<CashShopProduct>();
-                product.ProductSequence = definition.ProductSequence;
-                product.PriceSequence = option.PriceSequence;
+                var product = package.Products.FirstOrDefault(p => p.ProductSequence == definition.ProductSequence && p.PriceSequence == option.PriceSequence);
+                if (product is null)
+                {
+                    product = context.CreateNew<CashShopProduct>();
+                    product.ProductSequence = definition.ProductSequence;
+                    product.PriceSequence = option.PriceSequence;
+                    package.Products.Add(product);
+                }
+
                 product.Price = option.Price;
                 product.Quantity = option.Quantity;
-                product.ItemDefinition = this.GameConfiguration.Items.FirstOrDefault(item => item.Group == definition.ItemGroup && item.Number == definition.ItemNumber);
+                product.Duration = TimeSpan.FromDays(option.Days);
+                product.ItemDefinition = item;
                 product.ItemLevel = definition.ItemLevel;
-                package.Products.Add(product);
             }
         }
     }
@@ -160,14 +196,28 @@ internal sealed class CashShopInitializer : InitializerBase
         plugInConfiguration.IsActive = true;
         var settings = plugInConfiguration.GetConfiguration<CashShopSettings>(PlainConfigurationReferenceHandler.Instance) ?? new CashShopSettings();
         settings.ScriptLanguage = ScriptLanguage;
-        settings.ScriptCategories = Packages.GroupBy(p => Text(p.Category))
+        var forSale = Packages.Where(p => p.IsForSale).ToList();
+        settings.ScriptCategories = forSale.GroupBy(p => Text(p.Category))
             .Select(group => new CashShopScriptCategory { Name = group.Key, PackageSequences = group.Select(p => p.Sequence).ToList() })
             .ToList();
-        settings.ScriptDescriptions = Packages
+        settings.ScriptDescriptions = forSale
             .Select(p => new CashShopScriptDescription { PackageSequence = p.Sequence, Text = Text(p.Description) })
             .ToList();
         plugInConfiguration.SetConfiguration(settings, PlainConfigurationReferenceHandler.Instance);
     }
+
+    /// <summary>
+    /// Creates the price options of a seal: 1, 7 and 30 days. The seal of 1 day keeps the price sequence of the first
+    /// catalog; the others get the next two price sequences.
+    /// </summary>
+    private static PriceOption[] SealOptions(int firstPriceSequence, int nextPriceSequence) =>
+    [
+        Days(firstPriceSequence, 30, 1),
+        Days(nextPriceSequence, 150, 7),
+        Days(nextPriceSequence + 1, 500, 30),
+    ];
+
+    private static PriceOption Days(int priceSequence, int price, int days) => new(priceSequence, price, 1, days);
 
     private static string Text(System.Linq.Expressions.Expression<Func<string>> resource)
     {
@@ -221,10 +271,11 @@ internal sealed class CashShopInitializer : InitializerBase
         byte ItemGroup,
         short ItemNumber,
         byte ItemLevel,
-        PriceOption[] Options);
+        PriceOption[] Options,
+        bool IsForSale = true);
 
     /// <summary>
-    /// A price option of a package.
+    /// A price option of a package, with the duration of its product in days; 0, if it has none.
     /// </summary>
-    private sealed record PriceOption(int PriceSequence, int Price, int Quantity);
+    private sealed record PriceOption(int PriceSequence, int Price, int Quantity, int Days = 0);
 }

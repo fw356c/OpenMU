@@ -111,16 +111,41 @@ public class CashShopClientScriptWriterTests
 
     /// <summary>
     /// Tests the product lines: a quantity for each price option, written once even if the package is in several
-    /// categories, and the period in seconds of a time-limited product.
+    /// categories, the period in seconds of a time-limited product, and the product of the package which isn't for
+    /// sale, without its package, so that its items in the storage keep their name.
     /// </summary>
     [Test]
     public void ProductsHaveQuantityAndPeriod()
     {
         var lines = this.ReadLines(CashShopClientScriptWriter.ProductFileName);
-        Assert.That(lines, Has.Length.EqualTo(7));
+        Assert.That(lines, Has.Length.EqualTo(8));
         Assert.That(lines[0], Is.EqualTo("1@VIP (7 dias)@Quantity@7@un.@300@1@142@145@1@144@673@518@7294@7@138@680"));
         Assert.That(lines.Count(l => l.StartsWith("3@", StringComparison.Ordinal)), Is.EqualTo(3));
         Assert.That(lines, Does.Contain("4@Ticket@Duration@86400@s@50@6@142@145@2@144@673@518@6780@2@135@386"));
+        Assert.That(lines[^1], Does.StartWith("6@Not for sale@Quantity@1@"));
+        Assert.That(this.ReadLines(CashShopClientScriptWriter.PackageFileName).Select(l => l.Split('@')[2]), Does.Not.Contain("6"));
+    }
+
+    /// <summary>
+    /// Tests that the products of a package with several price options are named after their quantity and duration,
+    /// so that the player sees which option he buys, and that the options are ordered by price.
+    /// </summary>
+    [Test]
+    public void PriceOptionsAreNamedAfterTheirQuantityAndDurationAndOrderedByPrice()
+    {
+        var seal = new BasicModel.ItemDefinition { Group = 13, Number = 44, Name = "Seal of Wealth" };
+        this._configuration.Packages.Add(CreatePackage(7, "Seal of Wealth", CashShopCoinType.WCoinC, (7, 21, 150, seal, 1, TimeSpan.FromDays(7)), (7, 9, 30, seal, 1, TimeSpan.FromDays(1)), (7, 22, 40, seal, 2, TimeSpan.FromHours(12))));
+
+        var products = this.ReadLines(CashShopClientScriptWriter.ProductFileName).Select(l => l.Split('@')).ToList();
+        var package = this.ReadLines(CashShopClientScriptWriter.PackageFileName).Select(l => l.Split('@')).Single(l => l[2] == "7");
+        Assert.Multiple(() =>
+        {
+            Assert.That(products.Where(p => p[0] == "3").Select(p => p[1]), Is.EqualTo(new[] { "Lucky Coin x1", "Lucky Coin x10", "Lucky Coin x50" }));
+            Assert.That(products.Where(p => p[0] == "7").Select(p => p[1]).Distinct(), Is.EqualTo(new[] { "Seal of Wealth (1 dia)", "Seal of Wealth x2 (12 h)", "Seal of Wealth (7 dias)" }));
+            Assert.That(package[23], Is.EqualTo("9|22|21|"), "ordered by price");
+            Assert.That(package[5], Is.EqualTo("30"), "the lowest price");
+            Assert.That(products.Single(p => p[0] == "1")[1], Is.EqualTo("VIP (7 dias)"), "A single price option keeps the name of the package.");
+        });
     }
 
     /// <summary>
@@ -172,8 +197,8 @@ public class CashShopClientScriptWriterTests
 
     /// <summary>
     /// Tests the export of the Season 2 catalog, as the update of a Season 2 database creates it: the zone of WCoin (C)
-    /// with the categories VIP, Roleta, Selos and Kundun, the Portuguese names and descriptions, and the item codes.
-    /// The client ships this export in Data\InGameShopScript\512.2026.001.
+    /// with the categories VIP, Roleta, Selos and Kundun, the Portuguese names and descriptions, the price options of
+    /// the VIP pass and the seals, and the item codes.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
@@ -193,16 +218,42 @@ public class CashShopClientScriptWriterTests
             "104@Kundun@200@201@1@4@0",
         }));
         var packages = Lines(CashShopClientScriptWriter.PackageFileName).Select(l => l.Split('@')).ToList();
-        Assert.That(packages.Select(p => p[2]), Is.EqualTo(Enumerable.Range(1, 13).Select(i => i.ToString(CultureInfo.InvariantCulture))));
-        Assert.That(packages[0][3], Is.EqualTo("VIP (7 dias)"));
-        Assert.That(packages[0][6], Does.StartWith("VIP na conta por 7 dias:#"));
-        Assert.That(packages[2][23], Is.EqualTo("3|4|5|"), "Lucky coins: 1, 10 and 50");
-        Assert.That(packages[12][3], Is.EqualTo("Box of Kundun +5"));
-        Assert.That(packages.Skip(8).Select(p => p[20]), Is.EqualTo(new[] { "7179+8", "7179+9", "7179+10", "7179+11", "7179+12" }), "Box of Kundun +1 to +5 is Box of Luck +8 to +12");
+        Assert.That(packages.Select(p => p[2]), Is.EqualTo(new[] { 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 }.Select(i => i.ToString(CultureInfo.InvariantCulture))));
+        Assert.That(packages[0][3], Is.EqualTo("VIP"));
+        Assert.That(packages[0][6], Does.StartWith("VIP na conta:#"));
+        Assert.That(packages[0][23], Is.EqualTo("16|1|17|18|"), "VIP: 3, 7, 30 and 90 days");
+        Assert.That(packages[1][23], Is.EqualTo("3|4|5|"), "Lucky coins: 1, 10 and 50");
+        Assert.That(packages.Skip(2).Take(5).Select(p => p[23]), Is.EqualTo(new[] { "6|19|20|", "7|21|22|", "8|23|24|", "9|25|26|", "10|27|28|" }), "Seals: 1, 7 and 30 days");
+        Assert.That(packages[11][3], Is.EqualTo("Box of Kundun +5"));
+        Assert.That(packages.Skip(7).Select(p => p[20]), Is.EqualTo(new[] { "7179+8", "7179+9", "7179+10", "7179+11", "7179+12" }), "Box of Kundun +1 to +5 is Box of Luck +8 to +12");
         Assert.That(packages[0][20], Is.EqualTo((14 * 512 + 126).ToString(CultureInfo.InvariantCulture)), "no level, no suffix");
         var products = Lines(CashShopClientScriptWriter.ProductFileName);
-        Assert.That(products, Has.Length.EqualTo(15));
-        Assert.That(products[^1], Does.StartWith("13@Box of Kundun +5@").And.Contains("@7179+12@"));
+        Assert.That(products, Has.Length.EqualTo(48));
+        Assert.That(products, Does.Contain("3@Lucky Coin x10@Quantity@10@un.@90@4@142@145@1@144@673@518@7268@7@138@680"));
+        Assert.That(products, Does.Contain("5@Seal of Wealth (7 dias)@Duration@604800@s@150@21@142@145@2@144@673@518@6700@2@135@386"));
+        Assert.That(products, Does.Contain("1@VIP (90 dias)@Duration@7776000@s@2500@18@142@145@2@144@673@518@7294@2@135@386"));
+        Assert.That(products[^1], Does.StartWith("2@VIP (30 dias)@Duration@2592000@"), "The VIP pass of the first catalog, for the storages.");
+    }
+
+    /// <summary>
+    /// Tests that the export of the Season 2 catalog is the script which the client ships in
+    /// <c>Data\InGameShopScript\512.2026.001</c>, of which this test has a copy: when the catalog changes, the script of
+    /// the client is exported again and both copies are replaced. The line breaks don't count.
+    /// </summary>
+    /// <param name="fileName">The name of the file.</param>
+    /// <returns>The task.</returns>
+    [TestCase(CashShopClientScriptWriter.CategoryFileName)]
+    [TestCase(CashShopClientScriptWriter.PackageFileName)]
+    [TestCase(CashShopClientScriptWriter.ProductFileName)]
+    public async Task Season2CatalogIsTheShippedScriptAsync(string fileName)
+    {
+        var (configuration, settings) = await CreateSeason2CatalogAsync().ConfigureAwait(false);
+        var files = CashShopClientScriptWriter.CreateFiles(configuration, settings);
+        var shipped = await File.ReadAllBytesAsync(Path.Combine(TestContext.CurrentContext.TestDirectory, "Pages", "Season2ClientScript", fileName)).ConfigureAwait(false);
+
+        // Git may store the files with other line breaks than the export; the client reads both.
+        static string Text(byte[] content) => Encoding.UTF8.GetString(content).ReplaceLineEndings("\n");
+        Assert.That(Text(files[fileName]), Is.EqualTo(Text(shipped)));
     }
 
     /// <summary>

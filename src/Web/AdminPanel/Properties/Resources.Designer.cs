@@ -8782,6 +8782,42 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 1 day.
+        /// </summary>
+        public static string CashShopScriptOneDay {
+            get {
+                return ResourceManager.GetString("CashShopScriptOneDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} days.
+        /// </summary>
+        public static string CashShopScriptDays {
+            get {
+                return ResourceManager.GetString("CashShopScriptDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h.
+        /// </summary>
+        public static string CashShopScriptHours {
+            get {
+                return ResourceManager.GetString("CashShopScriptHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} min.
+        /// </summary>
+        public static string CashShopScriptMinutes {
+            get {
+                return ResourceManager.GetString("CashShopScriptMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Clear castle chest.
         /// </summary>
         public static string CastleSiegeClearChest {

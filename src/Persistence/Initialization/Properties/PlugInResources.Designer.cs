@@ -898,6 +898,24 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Update Season 2: durations in the cash shop.
+        /// </summary>
+        public static string UpdateSeason2CashShopDurationsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("UpdateSeason2CashShopDurationsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This update offers the VIP pass of the cash shop for 3, 7, 30 and 90 days and the seals for 1, 7 and 30 days.
+        /// </summary>
+        public static string UpdateSeason2CashShopDurationsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("UpdateSeason2CashShopDurationsPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Season 2 lucky coin drop.
         /// </summary>
         public static string UpdateSeason2LuckyCoinDropPlugIn_Name {

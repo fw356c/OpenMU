@@ -55,5 +55,6 @@
   <ItemGroup>
     <None Update="Mcp/tools.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Mcp/operations-tools.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Pages/Season2ClientScript/*.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

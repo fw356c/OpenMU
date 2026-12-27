@@ -67,11 +67,11 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to VIP (7 days).
+        ///   Looks up a localized string similar to VIP.
         /// </summary>
-        public static string PackageVip7 {
+        public static string PackageVip {
             get {
-                return ResourceManager.GetString("PackageVip7", resourceCulture);
+                return ResourceManager.GetString("PackageVip", resourceCulture);
             }
         }
         
@@ -220,20 +220,11 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to VIP status of the account for 7 days:#+30% experience and +20% item drop,#more points per reset and more vault pages.#If the account is VIP already, the days add up..
+        ///   Looks up a localized string similar to VIP status of the account:#+30% experience and +20% item drop,#more points per reset and more vault pages.#If the account is VIP already, the days add up..
         /// </summary>
-        public static string DescriptionVip7 {
+        public static string DescriptionVip {
             get {
-                return ResourceManager.GetString("DescriptionVip7", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to VIP status of the account for 30 days:#+30% experience and +20% item drop,#more points per reset and more vault pages.#If the account is VIP already, the days add up..
-        /// </summary>
-        public static string DescriptionVip30 {
-            get {
-                return ResourceManager.GetString("DescriptionVip30", resourceCulture);
+                return ResourceManager.GetString("DescriptionVip", resourceCulture);
             }
         }
         
@@ -247,7 +238,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to +50% experience for 30 minutes..
+        ///   Looks up a localized string similar to +50% experience, for 1, 7 or 30 days.#Using it in the storage activates it at once.#Replaces another experience seal..
         /// </summary>
         public static string DescriptionSealOfAscension {
             get {
@@ -256,7 +247,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to +100% experience and +50% item drop for 30 minutes..
+        ///   Looks up a localized string similar to +100% experience and +50% item drop,#for 1, 7 or 30 days.#Using it in the storage activates it at once.#Replaces another experience seal..
         /// </summary>
         public static string DescriptionSealOfWealth {
             get {
@@ -265,7 +256,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No experience is gained for 30 minutes..
+        ///   Looks up a localized string similar to No experience is gained, for 1, 7 or 30 days.#Using it in the storage activates it at once.#Replaces another experience seal..
         /// </summary>
         public static string DescriptionSealOfSustenance {
             get {
@@ -274,7 +265,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to +50% experience and life recovery for 30 minutes..
+        ///   Looks up a localized string similar to +50% experience and life recovery,#for 1, 7 or 30 days.#Using it in the storage activates it at once.#Replaces another experience seal..
         /// </summary>
         public static string DescriptionSealOfHealing {
             get {
@@ -283,7 +274,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to +50% item drop and mana recovery for 30 minutes..
+        ///   Looks up a localized string similar to +50% item drop and mana recovery,#for 1, 7 or 30 days.#Using it in the storage activates it at once..
         /// </summary>
         public static string DescriptionSealOfDivinity {
             get {

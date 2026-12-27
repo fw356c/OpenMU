@@ -13,8 +13,7 @@ balance of these three coins, and a storage which holds the bought and the
 gifted items until the player uses them.
 
 :::note
-Not implemented yet: the event item list, and time-limited consumables like
-seals and scrolls.
+Not implemented yet: the event item list.
 :::
 
 ## Settings
@@ -83,10 +82,12 @@ for sale:
 
 * packages with items which aren't defined in the game configuration — most
   special cash shop items, like talismans;
-* packages with time-limited consumables (for example seals or scrolls for
-  1 day), because their effect would have to last as long as the product;
-  time-limited pets, rings, necklaces and wings are sold, see
-  [time-limited items](#time-limited-items);
+* packages with time-limited items which can't expire, for example a time-limited
+  jewel; time-limited pets, rings, necklaces and wings are sold, see
+  [time-limited items](#time-limited-items), and so are time-limited
+  [buff items](#buff-items) like seals for 7 days, whose buff lasts that long.
+  The Season 6 catalog has these buff item packages, but not for sale; an
+  administrator can put them on sale in the catalog;
 * packages with a [special item](#special-items) whose plugin is deactivated.
 
 ### Editing the catalog
@@ -96,8 +97,8 @@ edits the catalog:
 
 * The list shows every package with its coin type, price and flags. The column
   *Sellable* shows whether a player can buy it, or why not: a product without
-  item, a time-limited product whose item can't expire, no products, or a number
-  used twice.
+  item, a time-limited product whose item can't expire (and is no buff item or
+  special item), no products, or a number used twice.
 * **Edit** opens a package: number, name, coin type, bundle price, the flags,
   and its products with their numbers, price, item, item level, quantity and
   duration.
@@ -120,7 +121,15 @@ the script version (for example `512.2026.001`) and its `IBSCategory.txt`,
   are in no category are listed in one called *Other*.
 * The packages for sale are exported with their name (in the *Script Language*),
   the description of *Script Descriptions*, the price options with their
-  quantity and duration, the coin and whether they can be gifted.
+  quantity and duration, the coin and whether they can be gifted. The price
+  options are ordered by price, and the buy dialog of the client lists them with
+  their quantity, duration and price. If a package has several price options,
+  each product is named after its quantity and duration, for example
+  `Lucky Coin x10` or `Seal of Wealth (7 dias)`, so the storage shows which one
+  was bought.
+* The products of the packages which aren't for sale are exported, too, without
+  their package, so that the items which were bought before and still wait in a
+  storage keep their names.
 * The item of a package or product is written as its item code, followed by
   `+level` when the product creates the item with a level (`7179+8` is Box of
   Kundun +1, a Box of Luck +8). The open source client shows the picture of the
@@ -139,18 +148,31 @@ script `512.2026.001`, which the open source client of the server ships:
 
 | Category | Package | Price options |
 |---|---|---|
-| VIP | VIP (7 days), VIP (30 days) | 300 and 1000 |
+| VIP | VIP | 3 days for 150, 7 days for 300, 30 days for 1000, 90 days for 2500 |
 | Roleta | Lucky Coin | 1 for 10, 10 for 90, 50 for 400 |
-| Selos | Seal of Ascension, Seal of Wealth, Seal of Healing, Seal of Divinity, Seal of Sustenance | 50, 80, 60, 60 and 30 |
+| Selos | Seal of Ascension, Seal of Wealth, Seal of Healing, Seal of Divinity, Seal of Sustenance | each 1 day for 30, 7 days for 150, 30 days for 500 |
 | Kundun | Box of Kundun +1 to +5 | 100, 200, 400, 600 and 800 |
 
-The VIP packages are a [VIP pass](#special-items), the Lucky Coin is the coin of
-the roulette (`/roleta`), and a seal is put into the inventory and lasts
-30 minutes from its use (see [buff items](#buff-items)). The prices are for testing and can be changed in the catalog;
-the names, categories and descriptions of the exported script are in Portuguese.
-Existing Season 2 databases get the catalog, and the activated cash shop, with
-the configuration update *Add Season 2 cash shop*; a catalog of another client
-script, like the one of the Season 6 client, is replaced by it.
+The player chooses the price option (the number of coins, or the duration) in
+the buy dialog. The VIP package is a [VIP pass](#special-items), the Lucky Coin
+is the coin of the roulette (`/roleta`), and a seal applies its buff directly
+when it's used from the storage, for the chosen duration (see
+[buff items](#buff-items)). The prices are for testing: an administrator changes
+them in **Game configuration → Cash shop** (the price of each price option), then
+exports the client script and ships it with the client, so that the client shows
+the new prices. The names, categories and descriptions of the exported script
+are in Portuguese. Existing Season 2 databases get the catalog, and the
+activated cash shop, with the configuration update *Add Season 2 cash shop*; a
+catalog of another client script, like the one of the Season 6 client, is
+replaced by it.
+
+The mandatory configuration update *Update Season 2: durations in the cash shop*
+gives existing Season 2 databases the durations of the VIP pass and the seals,
+and overwrites their prices; the other packages stay as they are. The first
+catalog sold the VIP pass for 7 and 30 days in two packages and the seals for
+30 minutes: the VIP pass for 30 days of the second package isn't for sale
+anymore, but the ones in the storages can still be used, and the seals of
+30 minutes in the storages become seals of 1 day.
 
 ## Buying
 
@@ -310,7 +332,7 @@ on the **Plugins** page:
 | Cash shop: Magic Backpack | Magic Backpack | adds an inventory extension to the character, up to *Maximum Extensions* (at most 4) |
 | Cash shop: Summoner Character Card | Summoner Character Card | lets the account create Summoners |
 | Cash shop: Rage Fighter Character Card | Rage Fighter Character Card | lets the account create Rage Fighters |
-| Cash shop: VIP pass | VIP Pass (the client's 30-Day Pass) | grants the VIP status to the account for as many days as the product's quantity, or extends it (like `/setvip`) |
+| Cash shop: VIP pass | VIP Pass (the client's 30-Day Pass) | grants the VIP status to the account for the duration of the product in whole days (times its quantity), or extends it (like `/setvip`); a product without duration grants as many days as its quantity |
 
 An item can't be used when its effect is already applied, for example when the
 vault is already extended; it stays in the storage then. A new inventory
@@ -386,9 +408,15 @@ don't have a function yet.
 
 ### Buff items
 
-Seals, scrolls, elixirs and auras are put into the inventory. When a player uses
-one, it's consumed and gives a buff for a limited time. The values, durations and
-buff icons are the ones which the game client shows for these items:
+Seals, scrolls, elixirs and auras give a buff for a limited time. Like in the
+original game, using one from the cash shop storage applies its buff directly;
+it never goes into the inventory. The buff lasts for the duration of the product,
+for example 7 days, or, for a product without duration, as long as in the table
+below, times the quantity. A buff item which is in the inventory anyway (for
+example a seal which an older server delivered there) is used with a right
+click: it's consumed and gives its buff for the duration of the table. The
+values, durations and buff icons are the ones which the game client shows for
+these items:
 
 | Item | Effect | Duration |
 |---|---|---|
@@ -416,10 +444,18 @@ buff icons are the ones which the game client shows for these items:
 
 Only one seal of experience (Ascension, Wealth, Sustenance, Healing and the
 master seals) and one elixir is active at the same time; using another one
-replaces it. The same applies to the Scrolls of Battle and Strength. The Seal of
+replaces it, also when the active one has more time left, and the game client
+warns about it before it uses an item of the storage. Using the same seal again
+replaces it, too: the new duration starts, the remaining time of the old one is
+not added. The same applies to the Scrolls of Battle and Strength. The Seal of
 Sustenance also blocks the bonus experience of pets and rings. The buffs of
 seals, elixirs and auras stay when the character dies, the buffs of scrolls end.
-All of these buffs end when the character leaves the game.
+
+The character keeps its buffs when it leaves the game, and gets them back with
+the time they have left when it enters the world again. The time also runs while
+the character is offline, like the period items of the original game: a seal of
+7 days ends 7 days after it was used. The game client shows the buff icon with
+the time left.
 
 The item drop rate raises the chances of the drop item groups of a killed
 monster which drop items, for the player who killed it. The chance of money

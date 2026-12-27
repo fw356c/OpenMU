@@ -596,4 +596,10 @@
   <data name="UpdateSeason2NoEventMonstersInArenaPlugIn_Description" xml:space="preserve">
     <value>This update removes the spots of event and structure monsters from the Arena, which only keeps its leveling monsters and its NPCs: the three Guardian Statues of the castle siege in the middle of the Arena, which the client showed as orange ghosts, and the Chaos Castle monster, which roamed the whole Arena.</value>
   </data>
+  <data name="UpdateSeason2CashShopDurationsPlugIn_Name" xml:space="preserve">
+    <value>Update Season 2: durations in the cash shop</value>
+  </data>
+  <data name="UpdateSeason2CashShopDurationsPlugIn_Description" xml:space="preserve">
+    <value>This update offers the VIP pass of the cash shop for 3, 7, 30 and 90 days and the seals for 1, 7 and 30 days, which the player chooses in the buy dialog. It overwrites the prices of the VIP passes and the seals; the seals of 30 minutes in the cash shop storages become seals of 1 day.</value>
+  </data>
 </root>

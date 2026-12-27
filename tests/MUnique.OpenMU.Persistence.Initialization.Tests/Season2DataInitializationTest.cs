@@ -916,9 +916,10 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that the cash shop is open and sells the catalog of the Season 2 script for WCoin (C): the VIP passes for
-    /// 7 and 30 days, the lucky coins in packs of 1, 10 and 50, five seals and the boxes of Kundun +1 to +5, and that
-    /// the categories and descriptions of the exported client script are set.
+    /// Tests that the cash shop is open and sells the catalog of the Season 2 script for WCoin (C): the VIP pass for
+    /// 3, 7, 30 and 90 days, the lucky coins in packs of 1, 10 and 50, five seals for 1, 7 and 30 days and the boxes of
+    /// Kundun +1 to +5, and that the categories and descriptions of the exported client script are set. The VIP pass
+    /// for 30 days of the first catalog isn't for sale anymore, but its product stays for the cash shop storages.
     /// </summary>
     [Test]
     public void CashShopSellsTheSeason2Catalog()
@@ -928,25 +929,77 @@ internal class Season2DataInitializationTest
         CashShopProduct Product(int priceSequence) => packages.SelectMany(p => p.Products).Single(p => p.PriceSequence == priceSequence);
         var cashShop = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.CashShop.CashShopFeaturePlugIn).GUID);
         var settings = cashShop.GetConfiguration<MUnique.OpenMU.GameLogic.CashShop.CashShopSettings>(PlainConfigurationReferenceHandler.Instance)!;
+        var forSale = Enumerable.Range(1, 13).Where(sequence => sequence != 2).ToList();
         Assert.Multiple(() =>
         {
             Assert.That((configuration.ScriptSaleZone, configuration.ScriptYear, configuration.ScriptYearId), Is.EqualTo(((short)512, (short)2026, (short)1)));
             Assert.That(packages.Select(p => p.PackageSequence), Is.EqualTo(Enumerable.Range(1, 13)));
-            Assert.That(packages, Has.All.Matches<CashShopPackage>(p => p.IsForSale && p.CoinType == CashShopCoinType.WCoinC && !p.IsBundle));
-            Assert.That(packages.SelectMany(p => p.Products), Has.All.Matches<CashShopProduct>(p => MUnique.OpenMU.GameLogic.CashShop.CashShopProductExtensions.CanBeDelivered(p)));
-            Assert.That((Product(1).ItemDefinition!.Group, Product(1).ItemDefinition!.Number, Product(1).Quantity), Is.EqualTo(((byte)14, (short)126, 7)), "VIP for 7 days");
-            Assert.That(Product(2).Quantity, Is.EqualTo(30), "VIP for 30 days");
+            Assert.That(packages.Where(p => p.IsForSale).Select(p => p.PackageSequence), Is.EqualTo(forSale));
+            Assert.That(packages, Has.All.Matches<CashShopPackage>(p => p.CoinType == CashShopCoinType.WCoinC && !p.IsBundle));
+            Assert.That(packages.SelectMany(p => p.Products), Has.All.Matches<CashShopProduct>(p => MUnique.OpenMU.GameLogic.CashShop.CashShopProductDelivery.IsDeliverable(p)));
+            Assert.That(packages[0].Products.Select(p => (p.ProductSequence, p.PriceSequence, p.Price, p.Duration.Days, p.Quantity)), Is.EquivalentTo(new[] { (1, 16, 150, 3, 1), (1, 1, 300, 7, 1), (1, 17, 1000, 30, 1), (1, 18, 2500, 90, 1) }), "VIP for 3, 7, 30 and 90 days");
+            Assert.That((Product(1).ItemDefinition!.Group, Product(1).ItemDefinition!.Number), Is.EqualTo(((byte)14, (short)126)));
+            Assert.That((Product(2).ProductSequence, MUnique.OpenMU.GameLogic.CashShop.VipDeliveryPlugIn.GetDays(Product(2))), Is.EqualTo((2, 30)), "The VIP pass for 30 days of the first catalog");
             Assert.That(new[] { 3, 4, 5 }.Select(s => Product(s).Quantity), Is.EqualTo(new[] { 1, 10, 50 }), "Lucky coins");
             Assert.That(Product(3).ItemDefinition!.Number, Is.EqualTo(100));
-            Assert.That(new[] { 6, 7, 8, 9, 10 }.Select(s => Product(s).ItemDefinition!.Number), Is.EqualTo(new short[] { 43, 44, 62, 63, 45 }), "Seals");
+            Assert.That(packages.Skip(3).Take(5).Select(p => p.Products.Single(product => product.Duration == TimeSpan.FromDays(1)).PriceSequence), Is.EqualTo(new[] { 6, 7, 8, 9, 10 }), "The seals of the first catalog are the seals of 1 day.");
+            Assert.That(packages.Skip(3).Take(5).Select(p => p.Products.First().ItemDefinition!.Number), Is.EqualTo(new short[] { 43, 44, 62, 63, 45 }), "Seals");
+            foreach (var seal in packages.Skip(3).Take(5))
+            {
+                Assert.That(seal.Products.Select(p => (p.ProductSequence, p.Price, p.Duration.Days, p.Quantity)), Is.EquivalentTo(new[] { (seal.PackageSequence, 30, 1, 1), (seal.PackageSequence, 150, 7, 1), (seal.PackageSequence, 500, 30, 1) }), $"Seal package {seal.PackageSequence}");
+            }
+
+            Assert.That(packages.SelectMany(p => p.Products).Select(p => p.PriceSequence), Is.Unique);
             Assert.That(Enumerable.Range(11, 5).Select(s => (Product(s).ItemDefinition!.Number, Product(s).ItemLevel)), Is.EqualTo(Enumerable.Range(8, 5).Select(level => ((short)11, (byte)level))), "Boxes of Kundun");
             Assert.That(cashShop.IsActive, Is.True);
             Assert.That(this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.CashShop.VipDeliveryPlugIn).GUID).IsActive, Is.True);
             Assert.That(settings.ScriptLanguage, Is.EqualTo("pt-BR"));
             Assert.That(settings.ScriptCategories.Select(c => c.Name), Is.EqualTo(new[] { "VIP", "Roleta", "Selos", "Kundun" }));
-            Assert.That(settings.ScriptCategories.SelectMany(c => c.PackageSequences), Is.EqualTo(Enumerable.Range(1, 13)));
-            Assert.That(settings.ScriptDescriptions.Single(d => d.PackageSequence == 1).Text, Does.StartWith("VIP na conta por 7 dias"));
+            Assert.That(settings.ScriptCategories.SelectMany(c => c.PackageSequences), Is.EqualTo(forSale));
+            Assert.That(settings.ScriptDescriptions.Single(d => d.PackageSequence == 1).Text, Does.StartWith("VIP na conta:#"));
+            Assert.That(settings.ScriptDescriptions.Single(d => d.PackageSequence == 4).Text, Does.Contain("1, 7 ou 30 dias"));
         });
+    }
+
+    /// <summary>
+    /// Tests that the update of the durations turns the first catalog of Season 2, with the VIP passes for 7 and 30 days
+    /// in two packages and the seals of 30 minutes, into the catalog with the durations, keeps the other packages as they
+    /// are, and changes nothing when it runs again.
+    /// </summary>
+    [Test]
+    public void CashShopDurationsUpdateTurnsTheFirstCatalogIntoTheDurations()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var current = this._gameConfiguration.CashShopConfiguration;
+        try
+        {
+            this._gameConfiguration.CashShopConfiguration = null;
+            new VersionSeason2.CashShopInitializer(context, this._gameConfiguration).Initialize();
+            var configuration = this._gameConfiguration.CashShopConfiguration!;
+            RevertToTheFirstSeason2Catalog(configuration);
+            configuration.Packages.Single(p => p.PackageSequence == 3).Products.Single(p => p.PriceSequence == 4).Price = 77;
+
+            UpdateSeason2CashShopDurationsPlugIn.ApplyDurations(context, this._gameConfiguration);
+            var afterFirstRun = configuration.Packages.SelectMany(p => p.Products).Select(p => (p.ProductSequence, p.PriceSequence, p.Price, p.Quantity, p.Duration)).OrderBy(p => p.PriceSequence).ToList();
+            UpdateSeason2CashShopDurationsPlugIn.ApplyDurations(context, this._gameConfiguration);
+
+            var products = configuration.Packages.SelectMany(p => p.Products).ToList();
+            Assert.Multiple(() =>
+            {
+                Assert.That(configuration.Packages, Has.Count.EqualTo(13));
+                Assert.That(products, Has.Count.EqualTo(4 + 1 + 3 + (5 * 3) + 5));
+                Assert.That(products.Select(p => (p.ProductSequence, p.PriceSequence, p.Price, p.Quantity, p.Duration)).OrderBy(p => p.PriceSequence), Is.EqualTo(afterFirstRun), "A second run changes nothing.");
+                Assert.That(configuration.Packages.Single(p => p.PackageSequence == 2).IsForSale, Is.False);
+                Assert.That(products.Single(p => p.PriceSequence == 6).Duration, Is.EqualTo(TimeSpan.FromDays(1)), "The seal of 30 minutes is a seal of 1 day.");
+                Assert.That(products.Single(p => p.PriceSequence == 6).Price, Is.EqualTo(30));
+                Assert.That(products.Single(p => p.PriceSequence == 18).Duration, Is.EqualTo(TimeSpan.FromDays(90)));
+                Assert.That(products.Single(p => p.PriceSequence == 4).Price, Is.EqualTo(77), "The lucky coins stay as they are.");
+            });
+        }
+        finally
+        {
+            this._gameConfiguration.CashShopConfiguration = current;
+        }
     }
 
     /// <summary>
@@ -967,6 +1020,7 @@ internal class Season2DataInitializationTest
         var updated = this._gameConfiguration.CashShopConfiguration!;
         Assert.That(updated.ScriptYear, Is.EqualTo(2026));
         Assert.That(updated.Packages, Has.Count.EqualTo(13));
+        Assert.That(updated.Packages.SelectMany(p => p.Products).Count(), Is.EqualTo(28));
 
         await AddSeason2CashShopPlugIn.AddCashShopAsync(context, this._gameConfiguration).ConfigureAwait(false);
         Assert.That(this._gameConfiguration.CashShopConfiguration, Is.SameAs(updated), "A catalog of the Season 2 script stays.");
@@ -1076,6 +1130,37 @@ internal class Season2DataInitializationTest
                 this._gameConfiguration.Maps.Where(m => m.Number != 30).SelectMany(m => m.MonsterSpawns).Where(s => s.MonsterDefinition?.Number == 283).Select(s => s.GameMap!.Name.ToString()),
                 Is.Empty);
         });
+    }
+
+    /// <summary>
+    /// Changes the catalog back to the first catalog of Season 2: the VIP passes for 7 and 30 days, whose quantity was
+    /// the number of days, in two packages for sale, and the seals of 30 minutes for 50, 80, 60, 60 and 30 WCoin (C).
+    /// </summary>
+    private static void RevertToTheFirstSeason2Catalog(CashShopConfiguration configuration)
+    {
+        foreach (var package in configuration.Packages)
+        {
+            package.IsForSale = true;
+            foreach (var product in package.Products.Where(p => p.PriceSequence > 15).ToList())
+            {
+                package.Products.Remove(product);
+            }
+        }
+
+        var products = configuration.Packages.SelectMany(p => p.Products).ToList();
+        foreach (var (priceSequence, days) in new[] { (1, 7), (2, 30) })
+        {
+            var vip = products.Single(p => p.PriceSequence == priceSequence);
+            vip.Quantity = days;
+            vip.Duration = TimeSpan.Zero;
+        }
+
+        foreach (var (priceSequence, price) in new[] { (6, 50), (7, 80), (8, 60), (9, 60), (10, 30) })
+        {
+            var seal = products.Single(p => p.PriceSequence == priceSequence);
+            seal.Price = price;
+            seal.Duration = TimeSpan.Zero;
+        }
     }
 
     /// <summary>
