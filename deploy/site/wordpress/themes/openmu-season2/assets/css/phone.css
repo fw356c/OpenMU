@@ -191,6 +191,9 @@ body.s2-skin {
 .s2-tabs__item--download { position: relative; }
 .s2-tabs__item--download .s2-icon { position: absolute; bottom: 21px; }
 
+/* The page keeps its layers to itself: without this, text with a z-index shows through the open menu. */
+main { isolation: isolate; }
+
 /* ---- Portal: one column, in the order of a visit -------------------------------------------- */
 .s2-skin .s2-page { padding-top: 12px !important; }
 .cls-portal--three.s2-portal,
