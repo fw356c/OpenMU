@@ -81,7 +81,7 @@ function openmu_season2_avatar( string $name, int $size = 24, string $class = ''
 
 /**
  * Puts the avatars into the blocks of OpenMU WP Connect: before each character link of the ranking and of the
- * character list of the account, and before the name in the character view (armory and account).
+ * character list of the account, and into the portrait of the character view (armory and account).
  *
  * @param string $content The rendered block.
  * @param array  $block   The block.
@@ -97,10 +97,10 @@ function openmu_season2_avatar_render_block( string $content, array $block ): st
 		static fn( array $m ): string => $m[1] . openmu_season2_avatar( rawurldecode( html_entity_decode( $m[2] ) ), 22, 's2-avatar--inline' ),
 		$content
 	);
-	// The name in the character view.
+	// In the character view it goes into the corner of the portrait: the title bar with the name is too low for it.
 	return (string) preg_replace_callback(
-		'/(<h[1-6][^>]*class="[^"]*openmu-cv__name[^"]*"[^>]*>)([^<]+)/',
-		static fn( array $m ): string => $m[1] . openmu_season2_avatar( html_entity_decode( trim( $m[2] ) ), 64, 's2-avatar--large' ) . $m[2],
+		'/(<h[1-6][^>]*class="[^"]*openmu-cv__name[^"]*"[^>]*>)([^<]+)(<\/h[1-6]>\s*<div class="openmu-cv__portrait[^>]*>)/',
+		static fn( array $m ): string => $m[0] . openmu_season2_avatar( html_entity_decode( trim( $m[2] ) ), 64, 's2-avatar--large' ),
 		$content
 	);
 }
