@@ -40,6 +40,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 {
     private const int IceSkillNumber = 7;
 
+    /// <summary>
+    /// How many times longer the durability of the dark raven lasts, compared to the original game.
+    /// </summary>
+    private const double RavenDurationFactor = 3;
+
     private static readonly MagicEffectDefinition GMEffect = new GameMasterMagicEffectDefinition
     {
         InformObservers = true,
@@ -1369,6 +1374,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         double hitsPerOneItemDurability = this.GameContext.Configuration.HitsPerOneItemDurability;
         hitsPerOneItemDurability *= 800f / 564; // The original values. We keep the same relative factor.
         var decrement = damage * 0.02 / (hitsPerOneItemDurability + attributes[Stats.TrainablePetDurationIncrease]);
+        decrement /= RavenDurationFactor;
         await this.DecreaseItemDurabilityAsync(item, decrement).ConfigureAwait(false);
 
         if (item.Durability == 0.0)

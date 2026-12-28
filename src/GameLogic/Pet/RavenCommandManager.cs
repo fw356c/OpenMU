@@ -45,6 +45,11 @@ public class RavenCommandManager : Disposable, IPetCommandManager
     private TimeSpan AttackDelay => TimeSpan.FromMilliseconds(Math.Max(100, 1500 - (this._petAttackerSurrogate.Attributes[Stats.AttackSpeed] * 10)));
 
     /// <summary>
+    /// Gets a value indicating whether the pet has durability left. Without it, it stays with its owner until it's repaired.
+    /// </summary>
+    private bool CanPetAttack => this._pet.Durability > 0.0;
+
+    /// <summary>
     /// Sets the behaviour.
     /// </summary>
     /// <param name="newBehaviour">The new behaviour.</param>
@@ -55,9 +60,9 @@ public class RavenCommandManager : Disposable, IPetCommandManager
         this._attackCts?.Dispose();
         this._attackCts = null;
 
-        if (this._pet.Durability == 0.0)
+        if (!this.CanPetAttack)
         {
-            this._currentBehaviour = PetBehaviour.Idle;
+            newBehaviour = PetBehaviour.Idle;
         }
 
         this._currentBehaviour = newBehaviour;
@@ -101,7 +106,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
             this._owner.Logger.LogDebug($"Pet attacks target: {target}");
         }
 
-        if (this._owner.IsAtSafezone())
+        if (!this.CanPetAttack || this._owner.IsAtSafezone())
         {
             return;
         }
@@ -144,7 +149,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
                 .Where(this.IsValidTarget)
                 .Take(2);
             this._targetBuffer.AddRange(targets);
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 3 && this.CanPetAttack; i++)
             {
                 var target = this._targetBuffer[i % this._targetBuffer.Count];
                 await this._owner.ForEachWorldObserverAsync<IPetAttackViewPlugIn>(
