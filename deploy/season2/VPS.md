@@ -121,6 +121,8 @@ container `update-server` (nginx, só `GET`/`HEAD`, arquivos estáticos):
 - `http://<IP-da-VM>:8082/android-data/manifest.json` (+ `.sig`) e `/android-data/files/...`: os dados do
   jogo no Android (telas, textos, mapas, itens). O app baixa só os arquivos que mudaram, sem instalar um APK
   novo; o APK só é obrigatório quando o código nativo do jogo mudou.
+- `http://<IP-da-VM>:8082/sounds/manifest.json` (+ `.sig`) e `/sounds/files/...`: os sons e as músicas, que não vêm do
+  GitHub: quem tem os arquivos publica com `src/updater/sounds/publish-sounds.ps1` do cliente. Reinstalar não apaga.
 
 De onde vêm: cada build dos workflows "Season 2 Windows build" e "Season 2 Android build" do
 `fw356c/MuMain` (rodados no `season2-custom`) vira uma GitHub Release (`season2-pc-<n>` e
