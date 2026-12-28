@@ -46,7 +46,7 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
-   │     status-badge, play-button, classes; Configurações > MU Season 2 (rates, inauguração, links)
+   │     status-badge, classes, downloads (versões das Releases do MuMain), tab-bar; Configurações > MU Season 2 (rates, inauguração, links)
    ├─ i18n/*.pt_BR.json + build.py → languages/{themes,plugins}/*.po/.mo (tradução do tema e do plugin nolt)
    └─ content/commands.html, download.html  (conteúdo das páginas Comandos e Download)
 ```
@@ -84,7 +84,7 @@ Cuidados que já morderam:
 ## O que falta / ideias
 
 1. Logo do servidor no lugar do texto "MU SEASON 2" (o `logo.png` do darks é "Heroes XIII", não serve).
-2. Celular: não foi testado (layout cai para 1 coluna abaixo de 760 px; barra de menu com ícones pode apertar).
+2. Celular (até 760 px): layout próprio em `assets/css/phone.css`, com barra fixa embaixo (bloco `tab-bar`).
 3. Páginas internas (Ranking, Eventos, Armory, Mini games, Notícias): só herdaram o estilo das caixas; vale
    passar uma a uma no padrão do darks (título com placa, breadcrumb como o `breadcrumber-custom` do darks).
 4. Notícias: criar a categoria/visual dos posts como no darks (título em faixa, imagem 680x283, "Leia mais").

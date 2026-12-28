@@ -11,8 +11,8 @@
 # DOMAIN: the address of the site; its DNS must point to the public IP of this VM (for HTTPS).
 # PANEL_URL: the admin panel of the game server as this VM reaches it: the private IP of the game server's VM in
 #   the same VCN and port 8080 (the game server opens it with SITE_IP, see deploy/season2/VPS.md).
-# Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), CLIENT_URL (the download link of the client, kept for later
-#   runs), THEME_REF and PLUGIN_REF (commits of the theme and the plugin), SITE_REF (branch of our part, season2),
+# Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), THEME_REF and PLUGIN_REF (commits of the theme and the
+#   plugin), SITE_REF (branch of our part, season2),
 #   SITE_FILES (a local copy of deploy/site/wordpress instead), SKIN_ZIP (the zip of the owner's licensed site
 #   template "darks"; else the first ~/darks*.zip; kept for later runs; SKIN=0 removes the skin), INSTALL_DIR
 #   (/opt/openmu-site), SKIP_TLS=1 (no certificate, plain HTTP).
@@ -391,7 +391,7 @@ fi
 wp plugin activate openmu-season2
 [[ "$(wp theme list --status=active --field=name)" == openmu-season2 ]] || wp theme activate openmu-season2
 # The pages which the theme created in English get Portuguese titles, and the Commands page our commands, as long as
-# nobody changed them; the Download page gets the link of the client (CLIENT_URL) while it still has the theme's text.
+# nobody changed them; so does the Download page, whose block finds the newest clients by itself.
 for page in home:Home:Início news:News:Notícias events:Events:Eventos commands:Commands:Comandos account:Account:Conta; do
     IFS=: read -r slug english portuguese <<<"$page"
     id=$(wp post list --post_type=page --name="$slug" --field=ID)
@@ -404,17 +404,12 @@ if [[ -n "$id" ]] && wp post get "$id" --field=post_content | grep -q "/battleso
     wp post update "$id" /tmp/openmu-commands.html
     rm -f /tmp/openmu-commands.html
 fi
-client_url="${CLIENT_URL:-$(setting CLIENT_URL)}"
-if [[ -n "$client_url" ]]; then
-    sudo sed -i '/^CLIENT_URL=/d' "$env_file"
-    echo "CLIENT_URL=$client_url" | sudo tee -a "$env_file" >/dev/null
-    id=$(wp post list --post_type=page --name=download --field=ID)
-    if [[ -n "$id" ]] && wp post get "$id" --field=post_content | grep -q "Launcher only\|Download the game"; then
-        escaped=${client_url//\\/\\\\}; escaped=${escaped//#/\\#}; escaped=${escaped//&/\\&}
-        sudo cat "$site_files/content/download.html" | sed "s#{{CLIENT_URL}}#$escaped#" >/tmp/openmu-download.html
-        wp post update "$id" /tmp/openmu-download.html
-        rm -f /tmp/openmu-download.html
-    fi
+id=$(wp post list --post_type=page --name=download --field=ID)
+# The text of the parent theme, or our first one, which sent the players to Main.exe instead of the launcher.
+if [[ -n "$id" ]] && wp post get "$id" --field=post_content | grep -q "Launcher only\|Download the game\|abra o Main.exe"; then
+    sudo cat "$site_files/content/download.html" >/tmp/openmu-download.html
+    wp post update "$id" /tmp/openmu-download.html
+    rm -f /tmp/openmu-download.html
 fi
 # The pages of the VIP and Moedas buttons, once; their text is edited in WordPress afterwards.
 for page in "vip:VIP:<!-- wp:paragraph --><p>Conta VIP: mais experiência e mais drop para todos os personagens da conta.</p><!-- /wp:paragraph -->" \

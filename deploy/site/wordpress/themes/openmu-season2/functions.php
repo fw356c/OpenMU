@@ -34,6 +34,8 @@ function openmu_season2_theme_assets(): void {
 		// skin.css finds the images relative to itself, in wp-content/uploads/openmu-season2-skin.
 		wp_enqueue_style( 'openmu-season2-skin', $uri . 'skin.css', array( 'openmu-season2-theme' ), $version );
 	}
+	// After the skin: on a phone, held either way, the page has its own layout.
+	wp_enqueue_style( 'openmu-season2-phone', $uri . 'phone.css', array( 'openmu-season2-theme' ), $version, '(max-width: 760px), (max-height: 500px) and (pointer: coarse)' );
 }
 add_action( 'wp_enqueue_scripts', 'openmu_season2_theme_assets', 30 );
 

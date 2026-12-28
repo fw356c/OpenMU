@@ -116,8 +116,8 @@ porta 8081, só para ler os avatares; libere TCP 8081 na Security List), a funç
 
 ## Manutenção
 
-- **Link do cliente:** `CLIENT_URL=<link> bash ~/install-site.sh` coloca o link na página Download (uma vez; depois
-  o texto da página é editado no WordPress).
+- **Página Download:** mostra sozinha a versão mais nova do PC e do Android, lida das Releases públicas do
+  `fw356c/MuMain` (até 10 minutos depois de publicadas). Os textos ficam em `plugins/openmu-season2/downloads.php`.
 
 - **Atualizar** WordPress, tema e plugin: `bash ~/install-site.sh` (sem variáveis; ele lembra as da primeira vez).
 - **Trocar a chave da API:** `KEEP_API_KEY=0 bash ~/install-site.sh`.
