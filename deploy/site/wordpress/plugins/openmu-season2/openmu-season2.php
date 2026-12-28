@@ -2,7 +2,7 @@
 /**
  * Plugin Name: OpenMU Season 2
  * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração, atalhos, downloads e barra do celular) e avatares dos personagens. Usa a conexão do plugin OpenMU WP Connect.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Requires Plugins: openmu-wp-connect
@@ -14,12 +14,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OPENMU_SEASON2_VERSION', '0.3.0' );
+define( 'OPENMU_SEASON2_VERSION', '0.4.0' );
 define( 'OPENMU_SEASON2_OPTION', 'openmu_season2' );
 
 require_once __DIR__ . '/avatars.php';
 require_once __DIR__ . '/downloads.php';
 require_once __DIR__ . '/tab-bar.php';
+require_once __DIR__ . '/login-panel.php';
 
 /**
  * The settings with their defaults: the rates shown in the Server box, the opening of the server and the links

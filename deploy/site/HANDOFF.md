@@ -46,7 +46,7 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
-   │     status-badge, classes, downloads (versões das Releases do MuMain), tab-bar; Configurações > MU Season 2 (rates, inauguração, links)
+   │     status-badge, classes, downloads (versões das Releases do MuMain), tab-bar; login-panel.php faz da caixa Conta o único login; Configurações > MU Season 2 (rates, inauguração, links)
    ├─ i18n/*.pt_BR.json + build.py → languages/{themes,plugins}/*.po/.mo (tradução do tema e do plugin nolt)
    └─ content/commands.html, download.html  (conteúdo das páginas Comandos e Download)
 ```

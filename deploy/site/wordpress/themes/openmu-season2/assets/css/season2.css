@@ -419,3 +419,15 @@ body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-wi
 
 /* The bar of the phone (phone.css). */
 .s2-tabs { display: none; }
+
+/* ---- The login, in the box at the top of the left column ------------------------------------- */
+.s2-login__form { display: grid; gap: 10px; }
+.s2-login__bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.s2-login__bottom a { color: #c6e4f5; font-size: 0.85rem; }
+.s2-login__bottom button { min-width: 96px; text-transform: uppercase; }
+.s2-login__message { margin: 0 0 12px; font-size: 0.85rem; line-height: 1.4; }
+.s2-login__message.is-error { color: #ff8a80; }
+.s2-login__message.is-ok { color: #4ade80; }
+/* The registration alone on the page: one column, and its title is already the title of the window. */
+.s2-register .openmu-account__forms { grid-template-columns: minmax(0, 480px); justify-content: center; }
+.s2-register .openmu-account__form .openmu-account__title { display: none; }

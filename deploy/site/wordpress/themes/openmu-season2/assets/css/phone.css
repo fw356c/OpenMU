@@ -214,6 +214,14 @@ body.s2-skin {
 .s2-portal .openmu-events__event:nth-child(n + 6) { display: none; }
 /* The sidebar of the inner pages repeats the front page. */
 .cls-portal--two > .cls-portal__left { display: none; }
+/* The login is on the page of "Conta" only, above the registration. */
+.s2-portal .cls-account:not(.is-logged-in) { display: none; }
+.s2-register .cls-portal--two > .cls-portal__left { display: block; order: 0; }
+.s2-register .cls-portal__left .s2-side > :not(.cls-account) { display: none; }
+.s2-login__bottom a { padding-block: 12px; font-size: 1rem; }
+.s2-register .s2-login__bottom { justify-content: stretch; }
+.s2-register .s2-login__bottom a { display: none; }
+.s2-register .s2-login__bottom button { width: 100%; }
 
 /* ---- Boxes ---------------------------------------------------------------------------------- */
 .s2-skin .is-style-mu-window > .mu-window__title,
