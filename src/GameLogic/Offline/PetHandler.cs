@@ -53,7 +53,7 @@ internal sealed class PetHandler
     }
 
     /// <summary>
-    /// Checks the pet durability and sets the pet to idle if it has run out.
+    /// Checks the durability of the dark raven and sets it to idle if it has run out.
     /// </summary>
     public async ValueTask CheckPetDurabilityAsync()
     {
@@ -64,7 +64,7 @@ internal sealed class PetHandler
 
         try
         {
-            if (this._player.Inventory?.GetItem(InventoryConstants.PetSlot) is { } pet && !pet.HasEffect(DateTime.UtcNow))
+            if (this._player.Inventory?.GetItem(InventoryConstants.RightHandSlot) is { } pet && !pet.HasEffect(DateTime.UtcNow))
             {
                 await this.PetCommandManager.SetBehaviourAsync(PetBehaviour.Idle, null).ConfigureAwait(false);
             }
