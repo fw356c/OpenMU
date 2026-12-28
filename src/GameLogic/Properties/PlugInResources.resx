@@ -1402,6 +1402,8 @@
   <data name="SymbolOfKundunStackedPlugIn_Description" xml:space="preserve"><value>This plugin transforms a stack of symbol of kundun into a lost map.</value></data>
   <data name="DuelSpawnGatePlugIn_Name" xml:space="preserve"><value>DuelSpawnGatePlugIn</value></data>
   <data name="DuelSpawnGatePlugIn_Description" xml:space="preserve"><value>Spawns a player which is in a duel at its side of the duel area.</value></data>
+  <data name="DuelArenaFeaturePlugIn_Name" xml:space="preserve"><value>Duel Arena</value></data>
+  <data name="DuelArenaFeaturePlugIn_Description" xml:space="preserve"><value>Active: the duels take place in the duel arena, with spectators. Inactive: the players fight where they are, like in the early seasons.</value></data>
   <data name="SoccerSpawnGatePlugIn_Name" xml:space="preserve"><value>SoccerSpawnGatePlugIn</value></data>
   <data name="SoccerSpawnGatePlugIn_Description" xml:space="preserve"><value>Spawns a player of a running soccer match on the soccer ground.</value></data>
   <data name="PetExperiencePlugIn_Name" xml:space="preserve"><value>PetExperiencePlugIn</value></data>

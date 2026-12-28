@@ -759,7 +759,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             if (this.DuelRoom is { State: DuelState.DuelStarted } duelRoom && duelRoom.IsDuelist(this))
             {
                 await duelRoom.CancelDuelAsync().ConfigureAwait(false);
-                if (this.GameContext.Configuration.DuelConfiguration?.Exit is { } exit)
+                if (!duelRoom.IsInPlace && this.GameContext.Configuration.DuelConfiguration?.Exit is { } exit)
                 {
                     await this._mapTransitions.PlaceAtGateAsync(exit).ConfigureAwait(false);
                 }
@@ -1554,7 +1554,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <param name="killedPlayer">The player killed.</param>
     internal async ValueTask AfterKilledPlayerAsync(Player killedPlayer)
     {
-        if (this.DuelRoom?.State == DuelState.DuelStarted)
+        if (this.DuelRoom is { State: DuelState.DuelStarted or DuelState.DuelFinished } duelRoom
+            && duelRoom.IsDuelist(this)
+            && duelRoom.IsDuelist(killedPlayer))
         {
             return;
         }
@@ -1755,7 +1757,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             moveToNextSafezone = true;
         }
 
-        if (this.DuelRoom is { })
+        if (this.DuelRoom is { IsInPlace: false })
         {
             moveToNextSafezone = true;
         }

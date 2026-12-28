@@ -107,21 +107,17 @@ public class DuelActions
             return;
         }
 
-        if (duelArea.FirstPlayerGate is null || duelArea.SecondPlayerGate is null)
+        if (DuelArenaFeaturePlugIn.IsArenaAvailable(player.GameContext, duelArea))
         {
-            player.Logger.LogError("Duel area with index {index} has missing exit gates.", duelRoom.Index);
-            await duelRoom.ResetAndDisposeAsync(DuelStartResult.FailedByError).ConfigureAwait(false);
-            return;
+            duelRoom.State = DuelState.DuelAccepted;
+            await duelRoom.Requester.WarpToAsync(duelArea.FirstPlayerGate!).ConfigureAwait(false);
+            await duelRoom.Opponent.WarpToAsync(duelArea.SecondPlayerGate!).ConfigureAwait(false);
         }
-
-        // we risk that the money is not sufficient anymore,
-        // but we don't care anymore if it fails.
-        player.TryRemoveMoney(duelConfig.EntranceFee);
-        target.TryRemoveMoney(duelConfig.EntranceFee);
-        duelRoom.State = DuelState.DuelAccepted;
-
-        await duelRoom.Requester.WarpToAsync(duelArea.FirstPlayerGate).ConfigureAwait(false);
-        await duelRoom.Opponent.WarpToAsync(duelArea.SecondPlayerGate).ConfigureAwait(false);
+        else
+        {
+            duelRoom.InPlaceMap = player.CurrentMap?.Definition;
+            duelRoom.State = DuelState.DuelAccepted;
+        }
 
         _ = Task.Run(duelRoom.RunDuelAsync);
     }

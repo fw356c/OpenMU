@@ -23,7 +23,9 @@ public class DuelSpawnGatePlugIn : IPlayerSpawnGateSelectionPlugIn
             return ValueTask.CompletedTask;
         }
 
-        if (player.DuelRoom is { State: DuelState.DuelAccepted or DuelState.DuelStarted } duelRoom
+        // The last killed player of a duel in place stays at the spot, too, like its opponent.
+        if (player.DuelRoom is { } duelRoom
+            && (duelRoom.State is DuelState.DuelAccepted or DuelState.DuelStarted || duelRoom is { IsInPlace: true, State: DuelState.DuelFinished })
             && duelRoom.GetSpawnGate(player) is { } duelExitGate)
         {
             args.Gate = duelExitGate;

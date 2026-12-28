@@ -55,9 +55,9 @@ public class SelfDefensePlugIn : IPeriodicTaskPlugIn, IAttackableGotHitPlugIn, I
             return;
         }
 
-        if (attackerPlayer.DuelRoom is not null || defender.DuelRoom is not null)
+        if (attackerPlayer.DuelRoom is { } duelRoom && duelRoom.IsDuelist(attackerPlayer) && duelRoom.IsDuelist(defender))
         {
-            // No self-defense during a duel.
+            // No self-defense between the opponents of a duel. Others can attack them in a duel in place.
             return;
         }
 

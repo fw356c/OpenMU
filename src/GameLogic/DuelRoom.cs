@@ -92,6 +92,21 @@ public sealed class DuelRoom : AsyncDisposable
     public DuelArea Area { get; }
 
     /// <summary>
+    /// Gets the map on which the duel takes place.
+    /// </summary>
+    public GameMapDefinition? Map => this.InPlaceMap ?? this.Area.FirstPlayerGate?.Map;
+
+    /// <summary>
+    /// Gets a value indicating whether the players fight where they are, instead of in the <see cref="Area"/>.
+    /// </summary>
+    public bool IsInPlace => this.InPlaceMap is not null;
+
+    /// <summary>
+    /// Gets or sets the map on which the players fight where they are; <c>null</c>, if they fight in the <see cref="Area"/>.
+    /// </summary>
+    public GameMapDefinition? InPlaceMap { get; set; }
+
+    /// <summary>
     /// Gets the index of the area of the duel.
     /// </summary>
     public int Index { get; }
@@ -188,9 +203,10 @@ public sealed class DuelRoom : AsyncDisposable
     }
 
     /// <summary>
-    /// Gets a value indicating whether the duel room still has spectator slots.
+    /// Gets a value indicating whether the duel room still has spectator slots. A duel in place has none, because
+    /// everybody on the map can watch it.
     /// </summary>
-    public bool IsOpen => this.Spectators.Count < this._maximumSpectators;
+    public bool IsOpen => !this.IsInPlace && this.Spectators.Count < this._maximumSpectators;
 
     /// <summary>
     /// Gets a value indicating whether the player is participating in the duel as a duelist.
@@ -248,8 +264,8 @@ public sealed class DuelRoom : AsyncDisposable
                 await Task.Delay(500, cancellationToken).ConfigureAwait(false);
             }
 
-            if (this.Requester.CurrentMap?.Definition != this.Area.FirstPlayerGate?.Map
-                || this.Opponent.CurrentMap?.Definition != this.Area.SecondPlayerGate?.Map)
+            if (this.Requester.CurrentMap?.Definition != this.Map
+                || this.Opponent.CurrentMap?.Definition != this.Map)
             {
                 throw new InvalidOperationException("Duel cannot start when any of the players left the duel map");
             }
@@ -263,6 +279,12 @@ public sealed class DuelRoom : AsyncDisposable
                 await this.AllPlayers.ForEachAsync(p => p.ShowLocalizedGoldenMessageAsync(nameof(PlayerMessage.DuelBattleBeginsInSecondsFormat), seconds)).ConfigureAwait(false);
                 await Task.Delay(1000, cancellationToken).ConfigureAwait(false);
             }
+
+            // The fee is only taken when the duel really starts. We risk that the money is not sufficient anymore,
+            // but we don't care if it fails.
+            var entranceFee = this.Requester.GameContext.Configuration.DuelConfiguration?.EntranceFee ?? 0;
+            this.Requester.TryRemoveMoney(entranceFee);
+            this.Opponent.TryRemoveMoney(entranceFee);
 
             await this.Requester.InvokeViewPlugInAsync<IShowDuelRequestResultPlugIn>(p => p.ShowDuelRequestResultAsync(DuelStartResult.Success, this.Opponent)).ConfigureAwait(false);
             await this.Opponent.InvokeViewPlugInAsync<IShowDuelRequestResultPlugIn>(p => p.ShowDuelRequestResultAsync(DuelStartResult.Success, this.Requester)).ConfigureAwait(false);
@@ -317,9 +339,22 @@ public sealed class DuelRoom : AsyncDisposable
     /// Gets the spawn gate of the player.
     /// </summary>
     /// <param name="player">The player.</param>
-    /// <returns>The gate where the player is teleported to.</returns>
+    /// <returns>The gate where the player is teleported to. In a duel in place, it's where the player is.</returns>
     public ExitGate? GetSpawnGate(Player player)
     {
+        if (this.IsInPlace)
+        {
+            return new ExitGate
+            {
+                Map = this.InPlaceMap,
+                X1 = player.Position.X,
+                Y1 = player.Position.Y,
+                X2 = player.Position.X,
+                Y2 = player.Position.Y,
+                Direction = player.Rotation,
+            };
+        }
+
         if (this.Opponent == player)
         {
             return this.Area.SecondPlayerGate;
@@ -340,7 +375,7 @@ public sealed class DuelRoom : AsyncDisposable
     /// <returns>A <see cref="ValueTask"/> with the result.</returns>
     public async ValueTask<bool> TryAddSpectatorAsync(Player player)
     {
-        if (this.Area.SpectatorsGate is not { } spectatorsGate)
+        if (this.IsInPlace || this.Area.SpectatorsGate is not { } spectatorsGate)
         {
             return false;
         }
@@ -438,6 +473,11 @@ public sealed class DuelRoom : AsyncDisposable
 
     private async ValueTask MovePlayersToExitAsync()
     {
+        if (this.IsInPlace)
+        {
+            return;
+        }
+
         var duelConfig = this.Requester.GameContext.Configuration.DuelConfiguration;
         var exitGate = duelConfig?.Exit;
         var duelArenaMapNumber = this.Area.FirstPlayerGate?.Map?.Number;

@@ -272,6 +272,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // leads into a map of a later season, e.g. the one of Atlans to Elbeland.
         await UpdateSeason2NoWaysIntoLaterMapsPlugIn.RemoveWaysIntoInactiveMapsAsync(context, gameConfiguration).ConfigureAwait(false);
 
+        // The players duel where they are; the duel arena is available, too, when its plug-in is activated.
+        UpdateSeason2DuelPlugIn.ConfigureDuels(context, gameConfiguration);
+
         // Crywolf, the Valley of Loren and the Barracks are in the move window, too; the first two with the
         // values of the former server, the Barracks for high level characters.
         if (gameConfiguration.WarpList.FirstOrDefault(w => w.Index == CrywolfWarpIndex) is { } crywolf)

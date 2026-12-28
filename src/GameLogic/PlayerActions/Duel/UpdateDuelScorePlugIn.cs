@@ -23,7 +23,17 @@ public class UpdateDuelScorePlugIn : IAttackableGotKilledPlugIn
     /// <param name="killer">The killer.</param>
     public async ValueTask AttackableGotKilledAsync(IAttackable killed, IAttacker? killer)
     {
-        if (killer is Player { DuelRoom: not null } killerPlayer
+        if (killed is Player { DuelRoom: { IsInPlace: true, State: DuelState.DuelStarted } inPlaceRoom } duelist
+            && inPlaceRoom.IsDuelist(duelist)
+            && killer.GetResponsiblePlayer()?.IsDuelOpponent(duelist) is not true)
+        {
+            // Others can interfere with a duel in place, e.g. monsters. It's a normal death then, otherwise
+            // two friends could use a duel to respawn at the spot, with full health.
+            await inPlaceRoom.CancelDuelAsync().ConfigureAwait(false);
+            return;
+        }
+
+        if (killer.GetResponsiblePlayer() is { DuelRoom: not null } killerPlayer
             && killed is Player { DuelRoom: not null } killedPlayer
             && killerPlayer.DuelRoom == killedPlayer.DuelRoom)
         {

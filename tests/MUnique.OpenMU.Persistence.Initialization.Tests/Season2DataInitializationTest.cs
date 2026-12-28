@@ -45,7 +45,8 @@ internal class Season2DataInitializationTest
     {
         Assert.Multiple(() =>
         {
-            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2).Select(m => m.Name.ToString()), Is.Empty);
+            // The duel arena is the exception: only duels lead there, when an admin activates its plug-in.
+            Assert.That(this._gameConfiguration.Maps.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number != 64).Select(m => m.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.CharacterClasses.Where(c => c.IsActive && c.IntroducedIn > GameVersion.Season2).Select(c => c.Name.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Monsters.Where(m => m.IsActive && m.IntroducedIn > GameVersion.Season2 && m.Number is not (>= 549 and <= 556)).Select(m => m.Designation.ToString()), Is.Empty);
             Assert.That(this._gameConfiguration.Items.Where(i => i.IsActive && i.IntroducedIn > GameVersion.Season2 && !IsLevel380Item(i)).Select(i => i.Name.ToString()), Is.Empty);
@@ -1295,6 +1296,24 @@ internal class Season2DataInitializationTest
 
         await UpdateSeason2NoEventMonstersInArenaPlugIn.RemoveEventMonstersFromArenaAsync(context, this._gameConfiguration).ConfigureAwait(false);
         Assert.That(arena.MonsterSpawns, Is.EquivalentTo(otherSpawns), "A second time changes nothing");
+    }
+
+    /// <summary>
+    /// The duels take place where the players are, and the arena is ready for the case that an admin activates its plug-in.
+    /// </summary>
+    [Test]
+    public void DuelsAreInPlaceAndTheArenaIsReady()
+    {
+        var duels = this._gameConfiguration.DuelConfiguration!;
+        Assert.Multiple(() =>
+        {
+            Assert.That(this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(MUnique.OpenMU.GameLogic.PlugIns.DuelArenaFeaturePlugIn).GUID).IsActive, Is.False);
+            Assert.That(duels.DuelAreas, Has.Count.EqualTo(4));
+            Assert.That(duels.DuelAreas.All(a => a.FirstPlayerGate!.Map!.IsActive && a.SecondPlayerGate!.Map!.IsActive && a.SpectatorsGate!.Map!.IsActive), Is.True);
+            Assert.That(duels.Exit, Is.Null, "The exit led to Vulcanus, which is inactive");
+            Assert.That(duels.DuelAreas.First().FirstPlayerGate!.Map!.SafezoneMap?.Number, Is.EqualTo(0), "The players leave the arena to Lorencia");
+            Assert.That(this._gameConfiguration.WarpList.Any(w => w.Gate?.Map?.Number == 64), Is.False, "Nobody warps into the arena");
+        });
     }
 
     private static byte GetTerrainAttributes(byte[] terrainData, (byte X, byte Y) tile) => terrainData[3 + (tile.Y * 256) + tile.X];

@@ -3652,6 +3652,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Active: the duels take place in the duel arena, with spectators. Inactive: the players fight where they are, like in the early seasons..
+        /// </summary>
+        public static string DuelArenaFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("DuelArenaFeaturePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duel Arena.
+        /// </summary>
+        public static string DuelArenaFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("DuelArenaFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to DuelSpawnGatePlugIn.
         /// </summary>
         public static string DuelSpawnGatePlugIn_Name {
