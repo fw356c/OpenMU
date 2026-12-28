@@ -4,8 +4,12 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using Moq;
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
+using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.Interfaces;
 
 /// <summary>
 /// Tests the automatic stat points of <see cref="AutoStatPoints"/>, which are set by the chat command /auto.
@@ -100,6 +104,35 @@ public class AutoStatPointsTest
         {
             Assert.That(attributes[Stats.BaseStrength], Is.EqualTo(strength + 2));
             Assert.That(attributes[Stats.BaseAgility], Is.EqualTo(agility + 2));
+        });
+    }
+
+    /// <summary>
+    /// Tests that a stat at the maximum which its character class configures gets no more points and no message, although
+    /// the target is higher: otherwise the player would be told about the maximum after each kill.
+    /// </summary>
+    [Test]
+    public async ValueTask StatAtConfiguredMaximumIsLeftAloneAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var character = player.SelectedCharacter!;
+        character.Id = Guid.NewGuid();
+        var energy = (int)player.Attributes![Stats.BaseEnergy];
+        var energyDefinition = character.CharacterClass!.GetStatAttribute(Stats.BaseEnergy)!;
+        energyDefinition.Attribute = new AttributeDefinition(Stats.BaseEnergy.Id, "Base Energy", string.Empty) { MaximumValue = energy + 10 };
+        AutoStatPoints.SetTarget(player, Stats.BaseEnergy, energy + 1000);
+
+        character.LevelUpPoints = 30;
+        await AutoStatPoints.DistributeAsync(player).ConfigureAwait(false);
+        Assert.That(player.Attributes[Stats.BaseEnergy], Is.EqualTo(energy + 10));
+
+        var messages = Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!);
+        messages.Invocations.Clear();
+        await AutoStatPoints.DistributeAsync(player).ConfigureAwait(false);
+        Assert.Multiple(() =>
+        {
+            Assert.That(character.LevelUpPoints, Is.EqualTo(20));
+            Assert.That(messages.Invocations, Is.Empty);
         });
     }
 }

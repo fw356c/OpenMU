@@ -116,6 +116,16 @@ public static class AutoStatPoints
             return;
         }
 
+        // The configured maximum of a stat is in the character class; the keys here are the static definitions, which may
+        // not know it. Without it, a stat at its maximum would be tried again after each kill.
+        foreach (var stat in targets.Keys.ToList())
+        {
+            if (character.CharacterClass?.GetStatAttribute(stat)?.Attribute?.MaximumValue is { } maximum && maximum > 0)
+            {
+                targets[stat] = Math.Min(targets[stat], (int)maximum);
+            }
+        }
+
         var amounts = SplitPoints(character.Id, targets, attributes, character.LevelUpPoints);
         foreach (var (attribute, amount) in amounts)
         {
