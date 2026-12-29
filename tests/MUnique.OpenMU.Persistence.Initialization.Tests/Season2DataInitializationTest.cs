@@ -10,6 +10,8 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerShopCurrencies;
+using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -158,6 +160,67 @@ internal class Season2DataInitializationTest
                 Assert.That(groups.SelectMany(g => Enumerable.Range(0, 20).Select(_ => dropGenerator.GenerateItemDrop(g)?.Definition)).Where(d => d is not null && items.Contains(d)), Is.Empty);
             });
         }
+    }
+
+    /// <summary>
+    /// Tests that WCoin (C) is allowed in stores and trades, that a lost Crywolf battle only lowers the success rate of the
+    /// chaos machine, and that the update keeps the other values of a customized configuration.
+    /// </summary>
+    /// <param name="state">The state of the configurations before the update.</param>
+    [TestCase("initialized")]
+    [TestCase("customized")]
+    [TestCase("empty")]
+    [TestCase("missing")]
+    public void ShopCoinsAndCrywolfPenaltyAreActive(string state)
+    {
+        var configurations = this._gameConfiguration.PlugInConfigurations;
+        var shop = configurations.Single(c => c.TypeId == typeof(PlayerShopCurrenciesFeaturePlugIn).GUID);
+        var crywolf = configurations.Single(c => c.TypeId == typeof(CrywolfPlugIn).GUID);
+        var handler = PlainConfigurationReferenceHandler.Instance;
+        switch (state)
+        {
+            case "customized":
+                shop.IsActive = false;
+                shop.SetConfiguration(new PlayerShopCurrenciesConfiguration { MaximumCoinAmount = 77 }, handler);
+                crywolf.SetConfiguration(new CrywolfEventDefinition { ChaosRateBenefit = 9, StartTimes = [new TimeOnly(21, 15)] }, handler);
+                break;
+            case "empty":
+                shop.CustomConfiguration = null;
+                crywolf.CustomConfiguration = null;
+                break;
+            case "missing":
+                configurations.Remove(shop);
+                configurations.Remove(crywolf);
+                break;
+        }
+
+        if (state != "initialized")
+        {
+            using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+            UpdateSeason2ShopCoinsAndCrywolfPenaltyPlugIn.ActivateCoinsAndPenalty(context, this._gameConfiguration);
+        }
+
+        shop = configurations.Single(c => c.TypeId == typeof(PlayerShopCurrenciesFeaturePlugIn).GUID);
+        crywolf = configurations.Single(c => c.TypeId == typeof(CrywolfPlugIn).GUID);
+        var definition = crywolf.GetConfiguration<CrywolfEventDefinition>(handler)!;
+        var shopJson = System.Text.Json.Nodes.JsonNode.Parse(shop.CustomConfiguration!)!;
+        Assert.Multiple(() =>
+        {
+            Assert.That(shop.IsActive, Is.True);
+            Assert.That(crywolf.IsActive, Is.True);
+            Assert.That((bool)shopJson["IsWCoinCAllowed"]!, Is.True);
+            Assert.That((bool)shopJson["IsWCoinPAllowed"]!, Is.False);
+            Assert.That(definition.IsPenaltyActive, Is.True);
+            Assert.That(definition.ChaosRatePenalty, Is.EqualTo(10));
+            Assert.That(definition.JewelDropPenaltyPercentage, Is.EqualTo(100));
+            Assert.That(definition.ExperiencePenaltyPercentage, Is.EqualTo(100));
+            if (state == "customized")
+            {
+                Assert.That((int)shopJson["MaximumCoinAmount"]!, Is.EqualTo(77));
+                Assert.That(definition.ChaosRateBenefit, Is.EqualTo(9));
+                Assert.That(definition.StartTimes, Is.EqualTo(new[] { new TimeOnly(21, 15) }));
+            }
+        });
     }
 
     /// <summary>
