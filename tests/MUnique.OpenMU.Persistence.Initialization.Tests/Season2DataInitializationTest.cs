@@ -9,7 +9,9 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.PlugIns;
@@ -118,6 +120,44 @@ internal class Season2DataInitializationTest
                 Is.Not.Empty.And.All.Matches<byte?>(max => max is null or >= 150),
                 "The Scroll of Archangel +7 drops from the monsters which dropped the +8.");
         });
+    }
+
+    /// <summary>
+    /// Tests that the illusion temple is switched off, with its schedule, its NPC and its items, that no monster drop
+    /// and no event reward gives one of these items, and that the update does the same for an existing database.
+    /// </summary>
+    [Test]
+    public void IllusionTempleIsInactive()
+    {
+        var temples = this._gameConfiguration.MiniGameDefinitions.Where(d => d.Type == MiniGameType.IllusionTemple).ToList();
+        var items = this._gameConfiguration.Items.Where(i => i.Group == 13 && UpdateSeason2NoIllusionTemplePlugIn.ItemNumbers.Contains(i.Number)).ToList();
+        var mirage = this._gameConfiguration.Monsters.Single(m => m.Number == 385);
+        var schedule = this._gameConfiguration.PlugInConfigurations.Single(c => c.TypeId == typeof(IllusionTempleStartPlugIn).GUID);
+        var dropGenerator = new DefaultDropGenerator(this._gameConfiguration, Rand.GetRandomizer());
+        AssertInactive();
+
+        temples.ForEach(t => t.IsActive = true);
+        items.ForEach(i => i.IsActive = true);
+        mirage.IsActive = true;
+        schedule.IsActive = true;
+        UpdateSeason2NoIllusionTemplePlugIn.DeactivateIllusionTemple(this._gameConfiguration);
+        AssertInactive();
+
+        void AssertInactive()
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(temples, Has.Count.EqualTo(6));
+                Assert.That(temples.Select(t => t.IsActive), Is.All.False);
+                Assert.That(items, Has.Count.EqualTo(4));
+                Assert.That(items.Select(i => i.IsActive), Is.All.False);
+                Assert.That(mirage.IsActive, Is.False);
+                Assert.That(schedule.IsActive, Is.False);
+                var groups = this._gameConfiguration.DropItemGroups.Where(g => g.PossibleItems.Any(items.Contains)).ToList();
+                Assert.That(groups, Is.Not.Empty);
+                Assert.That(groups.SelectMany(g => Enumerable.Range(0, 20).Select(_ => dropGenerator.GenerateItemDrop(g)?.Definition)).Where(d => d is not null && items.Contains(d)), Is.Empty);
+            });
+        }
     }
 
     /// <summary>

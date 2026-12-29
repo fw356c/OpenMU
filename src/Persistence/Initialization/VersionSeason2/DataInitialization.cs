@@ -320,6 +320,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // monsters give their tickets or the items of these tickets.
         await UpdateSeason2MasterEventsPlugIn.RemoveMasterEventsAsync(context, gameConfiguration).ConfigureAwait(false);
 
+        // The Illusion Temple is switched off, with its schedule, its NPC, its tickets and the items of the tickets.
+        UpdateSeason2NoIllusionTemplePlugIn.DeactivateIllusionTemple(gameConfiguration);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 
