@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.PlayerStore;
 
+using System.Threading;
 using MUnique.OpenMU.GameLogic.PlayerShopCurrencies;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views;
@@ -177,10 +178,7 @@ public class BuyRequestAction
 
         if (itemSold)
         {
-            // The item is already saved for the buyer, so the seller's payment shouldn't wait for the next periodic save.
-            // Not awaited: this packet handler holds the persistence lock of the buyer, and a seller which buys from the
-            // buyer at the same time would wait for it, see PlayerPersistence.
-            _ = Task.Run(() => SaveSellerAsync(requestedPlayer));
+            SaveInBackground(player, requestedPlayer);
 
             if (requestedPlayer.ShopStorage.Items.Any())
             {
@@ -194,15 +192,41 @@ public class BuyRequestAction
         }
     }
 
-    private static async Task SaveSellerAsync(Player seller)
+    /// <summary>
+    /// Saves the buyer and then the seller. The item is already saved for the buyer, so the payment shouldn't wait for
+    /// the next periodic save on either side, and what the seller got isn't saved without what the buyer paid.
+    /// </summary>
+    /// <param name="buyer">The buyer.</param>
+    /// <param name="seller">The seller.</param>
+    /// <remarks>
+    /// Not awaited by the caller: its packet handler holds the persistence lock of the buyer, and a seller which buys
+    /// from the buyer at the same time would wait for it, see <see cref="PlayerPersistence"/>. The execution context
+    /// doesn't flow into the task, as it says that the lock is already held; the save has to wait for it.
+    /// </remarks>
+    private static void SaveInBackground(Player buyer, Player seller)
+    {
+        using (ExecutionContext.SuppressFlow())
+        {
+            _ = Task.Run(async () =>
+            {
+                if (await TrySaveAsync(buyer).ConfigureAwait(false))
+                {
+                    await TrySaveAsync(seller).ConfigureAwait(false);
+                }
+            });
+        }
+    }
+
+    private static async Task<bool> TrySaveAsync(Player player)
     {
         try
         {
-            await seller.SaveProgressAsync().ConfigureAwait(false);
+            return await player.SaveProgressAsync().ConfigureAwait(false);
         }
         catch (Exception ex)
         {
-            seller.Logger.LogError(ex, "Couldn't save the progress of {seller} after selling an item in the player store.", seller);
+            player.Logger.LogError(ex, "Couldn't save the progress of {player} after a sale in a player store.", player);
+            return false;
         }
     }
 
