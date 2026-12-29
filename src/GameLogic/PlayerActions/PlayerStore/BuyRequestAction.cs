@@ -177,6 +177,11 @@ public class BuyRequestAction
 
         if (itemSold)
         {
+            // The item is already saved for the buyer, so the seller's payment shouldn't wait for the next periodic save.
+            // Not awaited: this packet handler holds the persistence lock of the buyer, and a seller which buys from the
+            // buyer at the same time would wait for it, see PlayerPersistence.
+            _ = Task.Run(() => SaveSellerAsync(requestedPlayer));
+
             if (requestedPlayer.ShopStorage.Items.Any())
             {
                 // this update may be sent to other players as well which are currently looking at the store
@@ -186,6 +191,18 @@ public class BuyRequestAction
             {
                 await this._closeStoreAction.CloseStoreAsync(requestedPlayer).ConfigureAwait(false);
             }
+        }
+    }
+
+    private static async Task SaveSellerAsync(Player seller)
+    {
+        try
+        {
+            await seller.SaveProgressAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            seller.Logger.LogError(ex, "Couldn't save the progress of {seller} after selling an item in the player store.", seller);
         }
     }
 
