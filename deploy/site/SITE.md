@@ -73,6 +73,13 @@ A porta 8080 **nunca** com origem `0.0.0.0/0`: é o Admin Panel.
 3. Em "current ip", coloque o **IP público da VM do site** e clique em update ip.
 
 Depois dá para trocar por um domínio próprio: aponte o domínio para o mesmo IP e rode o script com o novo `DOMAIN`.
+O endereço antigo continua funcionando e redireciona para o novo. Para atender também o `www` (ou outros
+endereços), passe-os em `SITE_ALIASES`, separados por espaço; cada um ganha certificado próprio, e a lista fica
+guardada para as próximas atualizações:
+
+```bash
+DOMAIN=meumu.com.br SITE_ALIASES="www.meumu.com.br meumu.duckdns.org" bash install-site.sh
+```
 
 ## 4. Abrir o painel para o site (na VM do servidor)
 
