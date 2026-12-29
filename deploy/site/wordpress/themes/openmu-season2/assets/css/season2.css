@@ -330,20 +330,6 @@ body {
 .s2-menu { border-block: 1px solid var(--s2-edge); background: linear-gradient(180deg, #0f1729, #080d18); box-shadow: 0 6px 18px rgb(0 0 0 / 50%); }
 .s2-menu__in { min-height: 64px; gap: 1rem; }
 .s2-nav { flex: 1; }
-.s2-play {
-	flex-shrink: 0;
-	padding: 0.6em 1.4em;
-	border: 1px solid var(--s2-red);
-	border-radius: 3px;
-	background: linear-gradient(180deg, #8e0f19, #50070d);
-	color: #fff !important;
-	font: 700 0.8rem/1 var(--cls-head);
-	letter-spacing: 0.1em;
-	text-decoration: none;
-	text-transform: uppercase;
-	box-shadow: 0 0 14px rgb(212 32 42 / 40%);
-}
-.s2-play:hover { filter: brightness(1.15); }
 
 /* Status badge */
 .s2-badge {
@@ -424,3 +410,57 @@ body {
 	font-variant: normal;
 }
 .openmu-account__message { padding: 12px 16px; border: 1px solid #28334c; border-radius: 5px; background: rgb(6 11 22 / 70%); }
+
+/* ---- Download page: a card for each client ---------------------------------------------------- */
+.s2-icon { flex: none; }
+.s2-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.s2-download { display: flex; flex-direction: column; padding: 20px; border: 1px solid #28334c; border-radius: 5px; background: #060b16; }
+.s2-download--pc { order: -1; }
+.s2-download__head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.s2-download__head .s2-icon { width: 44px; height: 44px; color: var(--s2-gold); }
+.s2-download__title { margin: 0; color: #fff1bb; font: 700 1.1rem/1.2 var(--cls-head); }
+.s2-download__needs { margin: 4px 0 0; color: #8fa3bd; font-size: 0.82rem; }
+.s2-download__button {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 2px 12px;
+	min-height: 54px;
+	padding: 8px 16px;
+	border: 1px solid var(--s2-red);
+	border-radius: 3px;
+	background: linear-gradient(180deg, #a3121d, #5c0810);
+	box-shadow: 0 0 14px rgb(212 32 42 / 40%);
+	color: #fff !important;
+	font-size: 1.05rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+.s2-download__button:hover { filter: brightness(1.15); }
+.s2-download__button small { color: #ffdcd8; font-size: 0.82rem; font-weight: 400; }
+.s2-download__version { margin: 10px 0 0; color: #8fa3bd; font-size: 0.82rem; text-align: center; }
+.s2-download__steps { display: grid; gap: 10px; margin: 18px 0 0; padding: 18px 0 0 1.3em; border-top: 1px solid #28334c; line-height: 1.5; }
+.s2-download__steps li::marker { color: var(--s2-gold); font-weight: 700; }
+.s2-downloads__note { margin: 16px 0 0; }
+.s2-downloads__note a { color: var(--s2-gold); }
+
+/* The events page lists each game server under its name. */
+article .openmu-events .is-style-mu-window > .openmu-events__server-name { display: block; }
+body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-window__title { height: auto; margin: 0 0 6px; padding: 10px 0; border-bottom: 1px solid var(--s2-edge); background: none; box-shadow: none; color: var(--s2-gold); line-height: 1.3; text-align: left; }
+body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-window__title::before { content: none; }
+
+/* The bar of the phone (phone.css). */
+.s2-tabs { display: none; }
+
+/* ---- The login, in the box at the top of the left column ------------------------------------- */
+.s2-login__form { display: grid; gap: 10px; }
+.s2-login__bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.s2-login__bottom a { color: #c6e4f5; font-size: 0.85rem; }
+.s2-login__bottom button { min-width: 96px; text-transform: uppercase; }
+.s2-login__message { margin: 0 0 12px; font-size: 0.85rem; line-height: 1.4; }
+.s2-login__message.is-error { color: #ff8a80; }
+.s2-login__message.is-ok { color: #4ade80; }
+/* The registration alone on the page: one column, and its title is already the title of the window. */
+.s2-register .openmu-account__forms { grid-template-columns: minmax(0, 480px); justify-content: center; }
+.s2-register .openmu-account__form .openmu-account__title { display: none; }

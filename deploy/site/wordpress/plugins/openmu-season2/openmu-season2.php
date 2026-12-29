@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: OpenMU Season 2
- * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração e atalhos) e avatares dos personagens. Usa a conexão do plugin OpenMU WP Connect.
- * Version: 0.3.0
+ * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração, atalhos, downloads e barra do celular) e avatares dos personagens. Usa a conexão do plugin OpenMU WP Connect.
+ * Version: 0.5.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Requires Plugins: openmu-wp-connect
@@ -14,10 +14,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OPENMU_SEASON2_VERSION', '0.3.0' );
+define( 'OPENMU_SEASON2_VERSION', '0.5.0' );
 define( 'OPENMU_SEASON2_OPTION', 'openmu_season2' );
 
 require_once __DIR__ . '/avatars.php';
+require_once __DIR__ . '/downloads.php';
+require_once __DIR__ . '/tab-bar.php';
+require_once __DIR__ . '/login-panel.php';
 require_once __DIR__ . '/rates.php';
 
 /**
@@ -276,7 +279,7 @@ function openmu_season2_render_countdown(): string {
 function openmu_season2_render_shortcuts(): string {
 	$settings = openmu_season2_settings();
 	$items    = array(
-		array( 'download', 'Download', 'Cliente completo', home_url( '/download/' ) ),
+		array( 'download', 'Download', 'PC e Android', home_url( '/download/' ) ),
 		array( 'register', 'Registrar', 'Grátis para jogar', home_url( '/account/' ) ),
 		array( 'vip', 'VIP', 'Mais EXP e drop', home_url( $settings['vip_url'] ) ),
 		array( 'coins', 'Moedas', 'Em breve', home_url( $settings['coins_url'] ) ),
@@ -298,13 +301,6 @@ function openmu_season2_render_status_badge(): string {
 	return '<div class="s2-badge ' . ( $online ? 'is-online' : 'is-offline' ) . '">'
 		. '<span class="s2-badge__name">' . esc_html( get_bloginfo( 'name' ) ) . '<i aria-hidden="true"></i></span>'
 		. '<span class="s2-badge__players">' . ( $online ? esc_html( sprintf( 'Online: %s', number_format_i18n( $players ) ) ) : 'Offline' ) . '</span></div>';
-}
-
-/**
- * The "Jogar agora" button of the menu bar, to the Download page.
- */
-function openmu_season2_render_play_button(): string {
-	return '<a class="s2-play" href="' . esc_url( home_url( '/download/' ) ) . '">Jogar agora</a>';
 }
 
 /**
@@ -338,6 +334,7 @@ function openmu_season2_render_classes(): string {
 function openmu_season2_register(): void {
 	$base = plugin_dir_url( __FILE__ );
 	wp_register_script( 'openmu-season2', $base . 'assets/countdown.js', array(), OPENMU_SEASON2_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_register_script( 'openmu-season2-tab-bar', $base . 'assets/tab-bar.js', array(), OPENMU_SEASON2_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	$blocks = array(
 		'server-info'   => 'openmu_season2_render_server_info',
 		'guild-ranking' => 'openmu_season2_render_guild_ranking',
@@ -347,10 +344,11 @@ function openmu_season2_register(): void {
 		'countdown'     => 'openmu_season2_render_countdown',
 		'shortcuts'     => 'openmu_season2_render_shortcuts',
 		'status-badge'  => 'openmu_season2_render_status_badge',
-		'play-button'   => 'openmu_season2_render_play_button',
 		'classes'       => 'openmu_season2_render_classes',
 		'server-rates'  => 'openmu_season2_render_server_rates',
 		'vip-benefits'  => 'openmu_season2_render_vip_benefits',
+		'downloads'     => 'openmu_season2_render_downloads',
+		'tab-bar'       => 'openmu_season2_render_tab_bar',
 	);
 	foreach ( $blocks as $name => $callback ) {
 		register_block_type(

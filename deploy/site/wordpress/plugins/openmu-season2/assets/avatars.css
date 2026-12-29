@@ -23,7 +23,9 @@
 	object-fit: cover;
 }
 .s2-avatar--inline { margin-right: .4em; }
-.s2-avatar--large { margin-right: .5em; border-width: 2px; }
+.s2-avatar--large { position: absolute; top: 10px; left: 10px; z-index: 1; border-width: 2px; }
+/* The portrait styles every picture in it; this one fills its circle. */
+.openmu-cv__portrait .s2-avatar img { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
 
 .s2-avatar-panel { margin-top: 2rem; }
 .s2-avatar-panel__message { padding: .5rem .75rem; border-left: 3px solid; }

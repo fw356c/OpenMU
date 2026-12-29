@@ -46,14 +46,15 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
-   │     status-badge, play-button, classes; Configurações > MU Season 2 (rates, inauguração, links)
+   │     status-badge, classes, downloads (versões das Releases do MuMain), tab-bar; login-panel.php faz da caixa Conta o único login; Configurações > MU Season 2 (rates, inauguração, links)
    ├─ i18n/*.pt_BR.json + build.py → languages/{themes,plugins}/*.po/.mo (tradução do tema e do plugin nolt)
    └─ content/commands.html, download.html  (comandos da página Informações e página Download)
 ```
 
 Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, guarda em
 `/opt/openmu-site/skin.zip` e extrai só `assets/bb-images` e `assets/images/full-class` para
-`wp-content/uploads/openmu-season2-skin/`. `skin.css` usa caminhos relativos `../../../../uploads/...`.
+`wp-content/uploads/openmu-season2-skin/`. Marca (logo e ícones): `BRAND_ZIP` ou `~/mu-skadi-site*.zip`, em
+`uploads/openmu-season2-brand/`; também fora do repositório. `skin.css` usa caminhos relativos `../../../../uploads/...`.
 
 ## API do servidor usada pelo site (fork, `src/Web/AdminPanel*`)
 
@@ -85,7 +86,7 @@ Cuidados que já morderam:
 ## O que falta / ideias
 
 1. Logo do servidor no lugar do texto "MU SEASON 2" (o `logo.png` do darks é "Heroes XIII", não serve).
-2. Celular: não foi testado (layout cai para 1 coluna abaixo de 760 px; barra de menu com ícones pode apertar).
+2. Celular (até 760 px): layout próprio em `assets/css/phone.css`, com barra fixa embaixo (bloco `tab-bar`).
 3. Páginas internas (Ranking, Eventos, Armory, Mini games, Notícias): só herdaram o estilo das caixas; vale
    passar uma a uma no padrão do darks (título com placa, breadcrumb como o `breadcrumber-custom` do darks).
 4. Notícias: criar a categoria/visual dos posts como no darks (título em faixa, imagem 680x283, "Leia mais").
