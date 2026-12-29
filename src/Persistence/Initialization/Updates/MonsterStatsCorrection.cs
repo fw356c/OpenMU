@@ -51,6 +51,11 @@ internal sealed record MonsterStatsCorrection(short Number)
     public int? DefenseRate { get; init; }
 
     /// <summary>
+    /// Gets the resistance against poison; 255 is immunity.
+    /// </summary>
+    public int? PoisonResistance { get; init; }
+
+    /// <summary>
     /// Gets the move range.
     /// </summary>
     public byte? MoveRange { get; init; }
@@ -99,6 +104,7 @@ internal sealed record MonsterStatsCorrection(short Number)
         SetAttribute(context, gameConfiguration, monster, Stats.DefenseBase, this.Defense);
         SetAttribute(context, gameConfiguration, monster, Stats.AttackRatePvm, this.AttackRate);
         SetAttribute(context, gameConfiguration, monster, Stats.DefenseRatePvm, this.DefenseRate);
+        SetAttribute(context, gameConfiguration, monster, Stats.PoisonResistance, this.PoisonResistance);
         monster.MoveRange = this.MoveRange ?? monster.MoveRange;
         monster.AttackRange = this.AttackRange ?? monster.AttackRange;
         monster.ViewRange = this.ViewRange ?? monster.ViewRange;

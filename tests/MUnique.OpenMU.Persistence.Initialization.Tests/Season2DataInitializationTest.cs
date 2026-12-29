@@ -10,6 +10,8 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlayerShopCurrencies;
+using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -158,6 +160,173 @@ internal class Season2DataInitializationTest
                 Assert.That(groups.SelectMany(g => Enumerable.Range(0, 20).Select(_ => dropGenerator.GenerateItemDrop(g)?.Definition)).Where(d => d is not null && items.Contains(d)), Is.Empty);
             });
         }
+    }
+
+    /// <summary>
+    /// Tests that WCoin (C) is allowed in stores and trades, that a lost Crywolf battle only lowers the success rate of the
+    /// chaos machine, and that the update keeps the other values of a customized configuration.
+    /// </summary>
+    /// <param name="state">The state of the configurations before the update.</param>
+    [TestCase("initialized")]
+    [TestCase("customized")]
+    [TestCase("empty")]
+    [TestCase("missing")]
+    public void ShopCoinsAndCrywolfPenaltyAreActive(string state)
+    {
+        var configurations = this._gameConfiguration.PlugInConfigurations;
+        var shop = configurations.Single(c => c.TypeId == typeof(PlayerShopCurrenciesFeaturePlugIn).GUID);
+        var crywolf = configurations.Single(c => c.TypeId == typeof(CrywolfPlugIn).GUID);
+        var handler = PlainConfigurationReferenceHandler.Instance;
+        switch (state)
+        {
+            case "customized":
+                shop.IsActive = false;
+                shop.SetConfiguration(new PlayerShopCurrenciesConfiguration { MaximumCoinAmount = 77 }, handler);
+                crywolf.SetConfiguration(new CrywolfEventDefinition { ChaosRateBenefit = 9, StartTimes = [new TimeOnly(21, 15)] }, handler);
+                break;
+            case "empty":
+                shop.CustomConfiguration = null;
+                crywolf.CustomConfiguration = null;
+                break;
+            case "missing":
+                configurations.Remove(shop);
+                configurations.Remove(crywolf);
+                break;
+        }
+
+        if (state != "initialized")
+        {
+            using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+            UpdateSeason2ShopCoinsAndCrywolfPenaltyPlugIn.ActivateCoinsAndPenalty(context, this._gameConfiguration);
+        }
+
+        shop = configurations.Single(c => c.TypeId == typeof(PlayerShopCurrenciesFeaturePlugIn).GUID);
+        crywolf = configurations.Single(c => c.TypeId == typeof(CrywolfPlugIn).GUID);
+        var definition = crywolf.GetConfiguration<CrywolfEventDefinition>(handler)!;
+        var shopJson = System.Text.Json.Nodes.JsonNode.Parse(shop.CustomConfiguration!)!;
+        Assert.Multiple(() =>
+        {
+            Assert.That(shop.IsActive, Is.True);
+            Assert.That(crywolf.IsActive, Is.True);
+            Assert.That((bool)shopJson["IsWCoinCAllowed"]!, Is.True);
+            Assert.That((bool)shopJson["IsWCoinPAllowed"]!, Is.False);
+            Assert.That(definition.IsPenaltyActive, Is.True);
+            Assert.That(definition.ChaosRatePenalty, Is.EqualTo(10));
+            Assert.That(definition.JewelDropPenaltyPercentage, Is.EqualTo(100));
+            Assert.That(definition.ExperiencePenaltyPercentage, Is.EqualTo(100));
+            if (state == "customized")
+            {
+                Assert.That((int)shopJson["MaximumCoinAmount"]!, Is.EqualTo(77));
+                Assert.That(definition.ChaosRateBenefit, Is.EqualTo(9));
+                Assert.That(definition.StartTimes, Is.EqualTo(new[] { new TimeOnly(21, 15) }));
+            }
+        });
+    }
+
+    /// <summary>
+    /// Tests that the bosses have their stats and are immune to poison, that beginners and quests keep their monsters, and
+    /// that applying the update a second time doesn't add the rewards again.
+    /// </summary>
+    [Test]
+    public void BossesAreStrong()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        UpdateSeason2BossStrengthPlugIn.StrengthenBosses(context, this._gameConfiguration);
+        Assert.Multiple(() =>
+        {
+            foreach (var correction in UpdateSeason2BossStrengthPlugIn.Corrections)
+            {
+                var monster = this._gameConfiguration.Monsters.Single(m => m.Number == correction.Number);
+                Assert.That((int)monster[Stats.MaximumHealth], Is.EqualTo(correction.MaximumHealth), monster.Designation.ToString());
+                Assert.That(monster[Stats.AttackRatePvm], Is.EqualTo(correction.AttackRate), monster.Designation.ToString());
+                Assert.That(monster[Stats.PoisonResistance], Is.EqualTo(255), monster.Designation.ToString());
+            }
+
+            // Golden Budge Dragon, Golden Goblin, Gorgon, Ice Queen and Balrog
+            foreach (var number in new short[] { 43, 78, 18, 25, 38 })
+            {
+                Assert.That(this._gameConfiguration.Monsters.Single(m => m.Number == number)[Stats.MaximumHealth], Is.LessThan(10000));
+            }
+
+            foreach (var number in UpdateSeason2BossStrengthPlugIn.RewardBosses)
+            {
+                var groups = this._gameConfiguration.Monsters.Single(m => m.Number == number).DropItemGroups;
+                Assert.That(groups.Where(g => g.ItemType == SpecialItemType.RandomItem).Select(g => g.PossibleItems.Count), Is.EquivalentTo(new[] { 4, 4, 4, 4, 2 }));
+                Assert.That(groups.Count(g => g.ItemType == SpecialItemType.Ancient), Is.EqualTo(number == 349 ? 0 : 1));
+                var excellents = groups.Where(g => g.ItemType == SpecialItemType.Excellent).ToList();
+                Assert.That(excellents, Has.Count.EqualTo(number == 275 ? 2 : 1));
+                foreach (var item in excellents.SelectMany(g => g.PossibleItems))
+                {
+                    Assert.That(item.Requirements.Any(q => q.Attribute == Stats.Level && q.MinimumValue == 380), Is.True, item.Name.ToString());
+                    Assert.That(item.MaximumSockets, Is.Zero, item.Name.ToString());
+                }
+
+                Assert.That(excellents.Select(g => g.PossibleItems.Count), Is.All.EqualTo(29));
+            }
+        });
+    }
+
+    /// <summary>
+    /// Tests the guaranteed drops of the invasion monsters: packed jewels of Red Dragon (10) and White Wizard (20), and boxes
+    /// of Kundun of the golden monsters.
+    /// </summary>
+    /// <param name="number">The number of the monster.</param>
+    /// <param name="levels">The levels of the dropped items.</param>
+    [TestCase(44, 0)]
+    [TestCase(135, 1)]
+    [TestCase(54, 8)]
+    [TestCase(81, 9)]
+    [TestCase(83, 10)]
+    [TestCase(79, 9, 10, 10)]
+    [TestCase(78, 8)]
+    [TestCase(53, 9)]
+    [TestCase(80, 11)]
+    [TestCase(82, 12)]
+    public void InvasionMonsterDropsReward(int number, params int[] levels)
+    {
+        var monster = this._gameConfiguration.Monsters.Single(m => m.Number == number);
+        var generator = new DefaultDropGenerator(this._gameConfiguration, Rand.GetRandomizer());
+        Assert.That(monster.NumberOfMaximumItemDrops, Is.EqualTo(levels.Length));
+        for (var i = 0; i < 200; i++)
+        {
+            var items = monster.DropItemGroups.Where(g => g.Chance >= 1).Select(generator.GenerateItemDrop).ToList();
+            Assert.That(items.Select(item => (int)item!.Level), Is.EquivalentTo(levels));
+            var expected = number is 44 or 135 ? UpdateSeason2BossStrengthPlugIn.PackedJewels : [(14, 11)];
+            Assert.That(items.All(item => expected.Contains((item!.Definition!.Group, item.Definition.Number))), Is.True);
+        }
+    }
+
+    /// <summary>
+    /// Tests that Kundun always drops an ancient item, two excellent items of level 380 and three to five jewels, and
+    /// sometimes a rare one.
+    /// </summary>
+    [Test]
+    public async Task KundunDropsRewardAsync()
+    {
+        const int kills = 2000;
+        var kundun = this._gameConfiguration.Monsters.Single(m => m.Number == 275);
+        var generator = new DefaultDropGenerator(this._gameConfiguration, Rand.GetRandomizer());
+        var map = this._gameConfiguration.Maps.Single(m => m.Number == 36);
+        var groups = kundun.DropItemGroups.Where(g => g.Chance >= 1).ToList();
+        var ancients = 0;
+        for (var i = 0; i < kills; i++)
+        {
+            var items = groups.Select(g => g.PossibleItems.Count > 0 ? generator.GenerateItemDrop(g) : generator.GenerateItemDrop([g]).Item).ToList();
+            Assert.That(items, Has.Count.EqualTo(6).And.None.Null);
+            var excellents = items.Where(item => UpdateSeason2BossStrengthPlugIn.Level380Items.Contains((item!.Definition!.Group, item.Definition.Number)) && item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Excellent)).ToList();
+            Assert.That(excellents.Select(item => (int)item!.Level), Is.EquivalentTo(new[] { 2, 4 }));
+            Assert.That(items.Count(item => UpdateSeason2BossStrengthPlugIn.CommonJewels.Contains((item!.Definition!.Group, item.Definition.Number))), Is.EqualTo(3));
+            ancients += items.Count(item => item!.ItemSetGroups.Any(s => s.AncientSetDiscriminator != 0));
+        }
+
+        Assert.That(ancients, Is.EqualTo(kills));
+        Assert.That(kundun.NumberOfMaximumItemDrops, Is.EqualTo(8));
+
+        // The two drops by chance compete with the usual drops of the map.
+        var usual = map.DropItemGroups.Where(g => (g.MinimumMonsterLevel ?? 0) <= 147 && (g.MaximumMonsterLevel ?? 255) >= 147 && g.Monster is null).Sum(g => g.Chance);
+        var chances = kundun.DropItemGroups.Where(g => g.Chance < 1).ToDictionary(g => g.Description.ToString()!, g => g.Chance / (usual + 1.0));
+        await TestContext.Out.WriteLineAsync($"usual {usual:0.000}; " + string.Join("; ", chances.Select(c => $"{c.Key} {c.Value:P1} per drop, {1 - Math.Pow(1 - c.Value, 2):P1} per kill"))).ConfigureAwait(false);
+        Assert.That(chances.Values, Is.All.GreaterThan(0.03));
     }
 
     /// <summary>

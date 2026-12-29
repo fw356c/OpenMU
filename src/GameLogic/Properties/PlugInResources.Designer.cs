@@ -3661,6 +3661,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rules of the configured bosses: an area attack from time to time, the drop goes to the party which dealt the most damage, and a limit for the wear of armor and pets.
+        /// </summary>
+        public static string BossFightFeaturePlugIn_Description {
+            get {
+                return ResourceManager.GetString("BossFightFeaturePlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Boss fights
+        /// </summary>
+        public static string BossFightFeaturePlugIn_Name {
+            get {
+                return ResourceManager.GetString("BossFightFeaturePlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Duel Arena.
         /// </summary>
         public static string DuelArenaFeaturePlugIn_Name {

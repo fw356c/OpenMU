@@ -9,6 +9,7 @@ using System.Diagnostics;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Bosses;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
@@ -26,6 +27,7 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
     private readonly IEventStateProvider? _eventStateProvider;
     private readonly IDropGenerator _dropGenerator;
     private readonly PlugInManager _plugInManager;
+    private readonly BossDamageTracker _bossDamage = new();
 
     private int _health;
 
@@ -184,6 +186,7 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
     public override void Initialize()
     {
         base.Initialize();
+        this._bossDamage.Clear();
         this.Health = this.SpawnArea.MaximumHealthOverride ?? (int)this.Attributes[Stats.MaximumHealth];
         this.IsAlive = true;
     }
@@ -235,9 +238,13 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             return;
         }
 
-        var killed = this.TryHit(hitInfo.TotalDamage, attacker);
-
         var player = this.GetHitNotificationTarget(attacker);
+        if (player is not null && BossFightFeaturePlugIn.GetRules(player.GameContext, this.Definition.Number) is not null)
+        {
+            this._bossDamage.Add(player, Math.Min(hitInfo.TotalDamage, this.Health));
+        }
+
+        var killed = this.TryHit(hitInfo.TotalDamage, attacker);
         if (player is not null)
         {
             if (isFinalStreakHit.HasValue)
@@ -331,6 +338,10 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
     /// <param name="attacker">The attacker which killed this instance.</param>
     protected virtual async ValueTask OnDeathAsync(IAttacker attacker)
     {
+        // It's determined before the respawn starts, which forgets the damage.
+        var bossDropOwner = this._bossDamage.GetDropOwner(this.CurrentMap);
+        this._bossDamage.Clear();
+
         if (this.ShouldRespawn)
         {
             _ = Task.Run(async () =>
@@ -374,6 +385,7 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
                     selectedCharacter.StateRemainingSeconds -= (int)this.Attributes[Stats.Level];
                 }
 
+                (player, experienceShares) = this.GetDropOwner(player, experienceShares, bossDropOwner);
                 if (this.DropDelay > TimeSpan.Zero)
                 {
                     _ = this.DropItemDelayedAsync(player, experienceShares); // don't wait for completion.
@@ -384,6 +396,22 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Gets the player who gets the drop, and the players who share its money: usually those of the killer, but the drop
+    /// of a boss goes to the party which dealt the most damage, so that nobody can steal it with the last hit.
+    /// </summary>
+    private (Player Owner, IReadOnlyList<ExperienceShare> Shares) GetDropOwner(Player killer, IReadOnlyList<ExperienceShare> killerShares, Player? owner)
+    {
+        if (owner is null || owner == killer || (owner.Party is { } party && party == killer.Party))
+        {
+            return (killer, killerShares);
+        }
+
+        var members = owner.Party?.PartyList.OfType<Player>().Where(member => member.CurrentMap == this.CurrentMap).ToList() ?? [owner];
+        var experience = killerShares.Sum(share => share.Experience) / Math.Max(1, members.Count);
+        return (owner, members.Select(member => new ExperienceShare(member, experience)).ToList());
     }
 
     private async ValueTask RemoveFromMapAndDisposeAsync()
