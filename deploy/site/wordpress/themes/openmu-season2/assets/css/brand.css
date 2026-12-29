@@ -1,0 +1,11 @@
+/* The server's logo in place of the written name; loaded after the other stylesheets, only when the logo is installed
+   (functions.php). */
+.s2-header .s2-header__title { display: block; filter: none; line-height: 0; }
+.s2-header .s2-header__title a { display: inline-block; background: none; }
+.s2-logo { width: 380px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 16px rgb(0 0 0 / 85%)); }
+@media (max-width: 760px) {
+	.s2-logo { width: 250px; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+	.s2-logo { width: 165px; }
+}

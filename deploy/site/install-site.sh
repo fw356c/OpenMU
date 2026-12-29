@@ -14,7 +14,8 @@
 # Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), THEME_REF and PLUGIN_REF (commits of the theme and the
 #   plugin), SITE_REF (branch of our part, season2),
 #   SITE_FILES (a local copy of deploy/site/wordpress instead), SKIN_ZIP (the zip of the owner's licensed site
-#   template "darks"; else the first ~/darks*.zip; kept for later runs; SKIN=0 removes the skin), INSTALL_DIR
+#   template "darks"; else the first ~/darks*.zip; kept for later runs; SKIN=0 removes the skin), BRAND_ZIP (the
+#   zip with the server's logo and icons; else the first ~/mu-skadi-site*.zip) and SITE_NAME (Mu Skadi), INSTALL_DIR
 #   (/opt/openmu-site), SKIP_TLS=1 (no certificate, plain HTTP).
 #
 # The API key of the panel is asked on the terminal (it is not shown and doesn't land in the shell history) and kept
@@ -35,6 +36,8 @@ PLUGIN_REF="${PLUGIN_REF:-f6e0cc44d9c11dacd2c6923dd4f50e3a3f06b78d}"
 # Our theme, plugin and translations: deploy/site/wordpress of this branch (SITE_FILES=<folder> uses a local copy).
 SITE_REPO="${SITE_REPO:-https://github.com/fw356c/OpenMU.git}"
 SITE_REF="${SITE_REF:-season2}"
+# The name of the server on the site, set together with its logo.
+SITE_NAME="${SITE_NAME:-Mu Skadi}"
 
 log() { printf '\n\033[1;32m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
@@ -387,6 +390,25 @@ elif sudo test -f "$INSTALL_DIR/skin.zip"; then
     sudo mv "$skin_dir.new" "$skin_dir"
     sudo chown -R www-data: "$skin_dir"
     echo "Skin instalada (imagens do tema em $skin_dir)."
+fi
+# The brand of the server: its logo and icons, from the owner's zip on this VM (BRAND_ZIP, else the first
+# ~/mu-skadi-site*.zip). Like the skin they stay on this VM and never go into the repository.
+brand_zip="${BRAND_ZIP:-$(ls ~/mu-skadi-site*.zip 2>/dev/null | head -n 1 || true)}"
+if [[ -n "$brand_zip" && -f "$brand_zip" ]]; then
+    sudo cp "$brand_zip" "$INSTALL_DIR/brand.zip"
+fi
+brand_dir="$WEB_ROOT/wp-content/uploads/openmu-season2-brand"
+if sudo test -f "$INSTALL_DIR/brand.zip"; then
+    sudo rm -rf "$brand_dir.new"
+    sudo mkdir -p "$brand_dir.new"
+    sudo unzip -q -o -j "$INSTALL_DIR/brand.zip" logo.webp icon.png touch-icon.png -d "$brand_dir.new" \
+        || fail "o zip $INSTALL_DIR/brand.zip precisa ter logo.webp, icon.png e touch-icon.png."
+    sudo rm -rf "$brand_dir"
+    sudo mv "$brand_dir.new" "$brand_dir"
+    sudo chown -R www-data: "$brand_dir"
+    # The name goes with the logo, unless somebody gave the site another one.
+    [[ "$(wp option get blogname)" != "MU Season 2" ]] || wp option update blogname "$SITE_NAME"
+    echo "Marca instalada (logo e ícones em $brand_dir)."
 fi
 wp plugin activate openmu-season2
 [[ "$(wp theme list --status=active --field=name)" == openmu-season2 ]] || wp theme activate openmu-season2

@@ -53,7 +53,8 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
 
 Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, guarda em
 `/opt/openmu-site/skin.zip` e extrai só `assets/bb-images` e `assets/images/full-class` para
-`wp-content/uploads/openmu-season2-skin/`. `skin.css` usa caminhos relativos `../../../../uploads/...`.
+`wp-content/uploads/openmu-season2-skin/`. Marca (logo e ícones): `BRAND_ZIP` ou `~/mu-skadi-site*.zip`, em
+`uploads/openmu-season2-brand/`; também fora do repositório. `skin.css` usa caminhos relativos `../../../../uploads/...`.
 
 ## API do servidor usada pelo site (fork, `src/Web/AdminPanel*`)
 
