@@ -35,13 +35,16 @@ RETRY_DELAY_SECONDS = 10
 RELEASES_FOLDER = "releases"
 STAGING_PREFIX = ".staging-"
 
-# channel: (tag prefix, the release's assets the channel needs). The APK channel before the data channel: data that
-# needs a newer APK (its minEngine) is served only after that APK is.
+# channel: (tag prefix, the release's assets the channel needs). The data channel before the APK channel: the APK holds
+# no game data, so an app that installs it needs its data served already. An app older than the data goes on with what it
+# has until the APK follows, in the same run.
 CHANNELS = {
     "pc": ("season2-pc-", ["pc-update.zip"]),
-    "android": ("season2-android-", ["android.json", "android.json.sig"]),
     "android-data": ("season2-android-", ["android-data.zip"]),
+    "android": ("season2-android-", ["android.json", "android.json.sig"]),
 }
+# A channel that stays as it is while another one couldn't be updated.
+WAITS_FOR = {"android": "android-data"}
 # The channels served from one archive of a signed manifest.json and its files/ (the PC launcher's format).
 ARCHIVES = {
     "pc": "pc-update.zip",
@@ -66,12 +69,15 @@ def main():
             print(f"Aviso: {error}", file=sys.stderr)
             return 1
 
-        failed = False
+        failed = set()
         for channel in CHANNELS:
+            if WAITS_FOR.get(channel) in failed:
+                print(f"{channel}: espera o canal {WAITS_FOR[channel]}, que falhou.", file=sys.stderr)
+                continue
             try:
                 changed, message = update_channel(root, channel, releases, arguments.keep)
             except FetchError as error:
-                failed = True
+                failed.add(channel)
                 print(f"{channel}: ERRO: {error}", file=sys.stderr)
                 continue
             if changed or not arguments.quiet:
@@ -152,6 +158,8 @@ def stage_archive(release, staging, archive_name):
         entries.append(manifest["launcher"])
     for entry in entries:
         require_file(staging, os.path.join("files", *entry["path"].split("/")))
+    for pack in manifest.get("packs", []):
+        require_file(staging, os.path.join("packs", os.path.basename(pack["name"])))
 
 
 def stage_android(release, staging):
@@ -169,11 +177,10 @@ def link_unchanged_files(served_channel, staging):
         previous = read_manifest(served_channel, "manifest.json")
     except FetchError:
         return
-    previous_hashes = {entry["path"]: entry.get("sha256") for entry in previous.get("files", [])}
-    for entry in read_manifest(staging, "manifest.json").get("files", []):
-        if previous_hashes.get(entry["path"]) != entry.get("sha256"):
+    previous_hashes = dict(hashed_files(previous))
+    for relative, sha256 in hashed_files(read_manifest(staging, "manifest.json")):
+        if previous_hashes.get(relative) != sha256:
             continue
-        relative = os.path.join("files", *entry["path"].split("/"))
         old_file = os.path.join(served_channel, relative)
         new_file = os.path.join(staging, relative)
         try:
@@ -183,6 +190,14 @@ def link_unchanged_files(served_channel, staging):
                 os.replace(temporary, new_file)
         except OSError:
             continue  # a plain copy works as well
+
+
+def hashed_files(manifest):
+    """The (path in the channel, SHA-256) of a manifest's files and packs."""
+    for entry in manifest.get("files", []):
+        yield os.path.join("files", *entry["path"].split("/")), entry.get("sha256")
+    for pack in manifest.get("packs", []):
+        yield os.path.join("packs", os.path.basename(pack["name"])), pack.get("sha256")
 
 
 def point_channel_at(root, channel, name):

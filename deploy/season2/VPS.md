@@ -120,8 +120,9 @@ container `update-server` (nginx, só `GET`/`HEAD`, arquivos estáticos):
   manifesto com a pasta do jogo e baixa só os arquivos que mudaram.
 - `http://<IP-da-VM>:8082/android/android.json` (+ `.sig`) e o APK.
 - `http://<IP-da-VM>:8082/android-data/manifest.json` (+ `.sig`) e `/android-data/files/...`: os dados do
-  jogo no Android (telas, textos, mapas, itens). O app baixa só os arquivos que mudaram, sem instalar um APK
-  novo; o APK só é obrigatório quando o código nativo do jogo mudou.
+  jogo no Android (telas, textos, mapas, itens), que não vêm no APK. Na primeira abertura o app baixa tudo em pacotes
+  (`/android-data/packs/`, cerca de 480 MB); depois, só os arquivos que mudaram, sem instalar um APK novo. O APK só é
+  obrigatório quando o código nativo do jogo mudou, e só é servido depois dos dados dele.
 - `http://<IP-da-VM>:8082/sounds/manifest.json` (+ `.sig`) e `/sounds/files/...`: os sons e as músicas, que não vêm do
   GitHub: quem tem os arquivos publica com `src/updater/sounds/publish-sounds.ps1` do cliente. Reinstalar não apaga.
 - `http://<IP-da-VM>:8082/launcher-skin/manifest.json` (+ `.sig`) e `/launcher-skin/files/...`: a arte do launcher do PC,
