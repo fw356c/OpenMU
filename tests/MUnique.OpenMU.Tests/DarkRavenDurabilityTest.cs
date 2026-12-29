@@ -5,6 +5,9 @@
 namespace MUnique.OpenMU.Tests;
 
 using System.Threading;
+using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.MiniGames;
 using Moq;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel;
@@ -85,6 +88,109 @@ public class DarkRavenDurabilityTest
 
         Assert.That(100 - raven.Durability, Is.EqualTo(originalDecrement / 3).Within(0.0001));
         Assert.That(originalDecrement, Is.GreaterThan(0));
+    }
+
+    /// <summary>
+    /// A raven, which already attacks when its owner enters the chaos castle, pauses there and goes on afterwards.
+    /// </summary>
+    [Test]
+    public async Task RavenPausesInChaosCastleAsync()
+    {
+        var (owner, _) = await CreateOwnerWithRavenAsync(100).ConfigureAwait(false);
+        var hits = 0;
+        var target = CreateTarget(owner);
+        target.Setup(t => t.AttackByAsync(It.IsAny<IAttacker>(), It.IsAny<SkillEntry?>(), It.IsAny<bool>(), It.IsAny<double>(), It.IsAny<bool?>()))
+            .Callback(() => Interlocked.Increment(ref hits));
+        await owner.PetCommandManager!.SetBehaviourAsync(PetBehaviour.AttackTarget, target.Object).ConfigureAwait(false);
+        await Task.Delay(500).ConfigureAwait(false);
+        Assert.That(hits, Is.GreaterThan(0));
+
+        owner.CurrentMiniGame = CreateChaosCastle();
+        await Task.Delay(300).ConfigureAwait(false);
+        var hitsAtEntrance = hits;
+        await Task.Delay(700).ConfigureAwait(false);
+        Assert.That(hits, Is.EqualTo(hitsAtEntrance));
+
+        owner.CurrentMiniGame = null;
+        await Task.Delay(500).ConfigureAwait(false);
+        owner.RemovePetCommandManager();
+        Assert.That(hits, Is.GreaterThan(hitsAtEntrance));
+    }
+
+    /// <summary>
+    /// A raven doesn't follow commands to attack in the chaos castle.
+    /// </summary>
+    /// <param name="behaviour">The requested behaviour.</param>
+    [TestCase(PetBehaviour.AttackTarget)]
+    [TestCase(PetBehaviour.AttackWithOwner)]
+    public async Task RavenIgnoresCommandsInChaosCastleAsync(PetBehaviour behaviour)
+    {
+        var (owner, _) = await CreateOwnerWithRavenAsync(100).ConfigureAwait(false);
+        var target = CreateTarget(owner);
+        owner.LastAttackedTarget.SetTarget(target.Object);
+        owner.CurrentMiniGame = CreateChaosCastle();
+
+        await owner.PetCommandManager!.SetBehaviourAsync(behaviour, target.Object).ConfigureAwait(false);
+        await Task.Delay(500).ConfigureAwait(false);
+
+        target.Verify(t => t.AttackByAsync(It.IsAny<IAttacker>(), It.IsAny<SkillEntry?>(), It.IsAny<bool>(), It.IsAny<double>(), It.IsAny<bool?>()), Times.Never);
+    }
+
+    /// <summary>
+    /// A raven, which was sent to attack in the safezone, attacks outside of it, and stops when its owner returns until
+    /// the next command. With a running MU Helper, which gives its command only once, it goes on.
+    /// </summary>
+    /// <param name="isHelperRunning">If set to <c>true</c>, the MU Helper of the owner is running.</param>
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task RavenStopsWhenItsOwnerReturnsToTheSafezoneAsync(bool isHelperRunning)
+    {
+        var (owner, _) = await CreateOwnerWithRavenAsync(100).ConfigureAwait(false);
+        if (isHelperRunning)
+        {
+            owner.Attributes!.AddElement(new SimpleElement(1, AggregateType.AddRaw), Stats.IsMuHelperActive);
+        }
+
+        var hits = 0;
+        var target = CreateTarget(owner);
+        target.Setup(t => t.AttackByAsync(It.IsAny<IAttacker>(), It.IsAny<SkillEntry?>(), It.IsAny<bool>(), It.IsAny<double>(), It.IsAny<bool?>()))
+            .Callback(() => Interlocked.Increment(ref hits));
+        void SetSafezone(bool isSafe) => owner.CurrentMap!.Terrain.ApplyTerrainAttribute(owner.Position.X, owner.Position.Y, TerrainAttributeType.Safezone, isSafe);
+
+        SetSafezone(true);
+        await owner.PetCommandManager!.SetBehaviourAsync(PetBehaviour.AttackTarget, target.Object).ConfigureAwait(false);
+        await Task.Delay(400).ConfigureAwait(false);
+        Assert.That(hits, Is.Zero);
+
+        SetSafezone(false);
+        await Task.Delay(500).ConfigureAwait(false);
+        Assert.That(hits, Is.GreaterThan(0));
+
+        SetSafezone(true);
+        await Task.Delay(500).ConfigureAwait(false);
+        var hitsAtReturn = hits;
+        SetSafezone(false);
+        await Task.Delay(700).ConfigureAwait(false);
+        var hitsAfterwards = hits;
+        owner.RemovePetCommandManager();
+
+        Assert.That(hitsAfterwards, isHelperRunning ? Is.GreaterThan(hitsAtReturn) : Is.EqualTo(hitsAtReturn));
+    }
+
+    private static ChaosCastleContext CreateChaosCastle()
+    {
+        var gameContext = new Mock<IGameContext>();
+        gameContext.SetupGet(c => c.LoggerFactory).Returns(NullLoggerFactory.Instance);
+        gameContext.SetupGet(c => c.DropGenerator).Returns(NullDropGenerator.Instance);
+        var mapInitializer = new Mock<IMapInitializer>();
+        mapInitializer.Setup(m => m.CreateGameMap(It.IsAny<GameMapDefinition>()))
+            .Returns<GameMapDefinition>(map => new GameMap(map, TimeSpan.FromMinutes(1), 16));
+        var definition = new Mock<MiniGameDefinition>();
+        definition.SetupGet(d => d.Rewards).Returns(new List<MiniGameReward>());
+        definition.SetupGet(d => d.SpawnWaves).Returns(new List<MiniGameSpawnWave>());
+        definition.SetupGet(d => d.Entrance).Returns(new ExitGate { Map = new BasicModel.GameMapDefinition { Number = 18 } });
+        definition.Object.Type = MiniGameType.ChaosCastle;
+        return new ChaosCastleContext(new MiniGameMapKey(18, 1, string.Empty), definition.Object, gameContext.Object, mapInitializer.Object);
     }
 
     private static Mock<IAttackable> CreateTarget(Player owner)

@@ -83,6 +83,10 @@ public sealed class ChaosCastleContext : MiniGameContext
     public override bool AllowPlayerKilling => true;
 
     /// <inheritdoc />
+    /// <remarks>The client doesn't even show the dark raven on the maps of the chaos castle.</remarks>
+    public override bool AreAttackPetsAllowed => false;
+
+    /// <inheritdoc />
     protected override Player? Winner => this._winner;
 
     /// <inheritdoc />

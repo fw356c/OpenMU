@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.Views.Pet;
 using Nito.AsyncEx;
@@ -29,6 +30,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
 
     private CancellationTokenSource? _attackCts;
     private PetBehaviour _currentBehaviour;
+    private bool _wasOwnerOutsideOfSafezone;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RavenCommandManager" /> class.
@@ -45,9 +47,15 @@ public class RavenCommandManager : Disposable, IPetCommandManager
     private TimeSpan AttackDelay => TimeSpan.FromMilliseconds(Math.Max(100, 1500 - (this._petAttackerSurrogate.Attributes[Stats.AttackSpeed] * 10)));
 
     /// <summary>
-    /// Gets a value indicating whether the pet has durability left. Without it, it stays with its owner until it's repaired.
+    /// Gets a value indicating whether the pet has durability left and may attack in the current mini game of its owner.
+    /// Otherwise, it stays with its owner until it's repaired or the owner left the game.
     /// </summary>
-    private bool CanPetAttack => this._pet.Durability > 0.0;
+    private bool CanPetAttack => this._pet.Durability > 0.0 && this._owner.CurrentMiniGame is not { AreAttackPetsAllowed: false };
+
+    /// <summary>
+    /// Gets a value indicating whether a helper plays for the owner, online or offline.
+    /// </summary>
+    private bool IsHelperRunning => this._owner is OfflinePlayer || this._owner.Attributes?[Stats.IsMuHelperActive] > 0;
 
     /// <summary>
     /// Sets the behaviour.
@@ -66,6 +74,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
         }
 
         this._currentBehaviour = newBehaviour;
+        this._wasOwnerOutsideOfSafezone = false;
 
         await this._owner.InvokeViewPlugInAsync<IPetBehaviourChangedViewPlugIn>(p => p.PetBehaviourChangedAsync(this._pet, this._currentBehaviour, target)).ConfigureAwait(false);
         if (newBehaviour == PetBehaviour.Idle)
@@ -179,6 +188,12 @@ public class RavenCommandManager : Disposable, IPetCommandManager
             while (true)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                if (this.HasOwnerReturnedToSafezone())
+                {
+                    this._owner.Logger.LogDebug("The owner returned to a safezone, the pet stops attacking.");
+                    await this.SetBehaviourAsync(PetBehaviour.Idle, null).ConfigureAwait(false);
+                    return;
+                }
 
                 if (!target.IsAlive)
                 {
@@ -217,6 +232,12 @@ public class RavenCommandManager : Disposable, IPetCommandManager
             while (true)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                if (this.HasOwnerReturnedToSafezone())
+                {
+                    this._owner.Logger.LogDebug("The owner returned to a safezone, the pet stops attacking.");
+                    await this.SetBehaviourAsync(PetBehaviour.Idle, null).ConfigureAwait(false);
+                    return;
+                }
 
                 if (!this._owner.IsAtSafezone())
                 {
@@ -263,6 +284,12 @@ public class RavenCommandManager : Disposable, IPetCommandManager
             while (true)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+                if (this.HasOwnerReturnedToSafezone())
+                {
+                    this._owner.Logger.LogDebug("The owner returned to a safezone, the pet stops attacking.");
+                    await this.SetBehaviourAsync(PetBehaviour.Idle, null).ConfigureAwait(false);
+                    return;
+                }
 
                 if (this._owner.LastAttackedTarget.TryGetTarget(out var lastTarget)
                     && lastTarget != currentTarget)
@@ -292,6 +319,24 @@ public class RavenCommandManager : Disposable, IPetCommandManager
         }
 
         this._owner.Logger.LogDebug("Ending attack with the pet.");
+    }
+
+    /// <summary>
+    /// Determines whether the owner left the safezone since the last command and is back in one. The pet then stops until
+    /// the next command, like in the original game. A command given in the safezone still counts outside of it.
+    /// </summary>
+    /// <remarks>
+    /// The helpers give their command only once, when they start, so the pet goes on for them.
+    /// </remarks>
+    private bool HasOwnerReturnedToSafezone()
+    {
+        if (!this._owner.IsAtSafezone())
+        {
+            this._wasOwnerOutsideOfSafezone = true;
+            return false;
+        }
+
+        return this._wasOwnerOutsideOfSafezone && !this.IsHelperRunning;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

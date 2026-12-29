@@ -276,6 +276,11 @@ public class MiniGameContext : AsyncDisposable, IEventStateProvider
     public virtual ExitGate? GetSpawnGate(Player player) => null;
 
     /// <summary>
+    /// Gets a value indicating whether the attack pets of the players, e.g. the dark raven, attack during this game.
+    /// </summary>
+    public virtual bool AreAttackPetsAllowed => true;
+
+    /// <summary>
     /// Determines whether an item allowed to be equipped during this game.
     /// </summary>
     /// <param name="item">The item.</param>
