@@ -474,6 +474,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <inheritdoc/>
     public bool IsTeleporting { get; internal set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the character is being reset. Nothing damages it meanwhile, because its
+    /// stats are at their base values until the points are given back, while it still stands between the monsters.
+    /// </summary>
+    internal bool IsResetting { get; set; }
+
     /// <inheritdoc/>
     public DeathInformation? LastDeath { get; private set; }
 
@@ -823,6 +829,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
 
         if (!this.IsAlive
+            || this.IsResetting
             || this.IsAttackBlockedBySafezone(attacker)
             || this.IsAttackPreventedByPlugIns(attacker))
         {
@@ -1852,6 +1859,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private async ValueTask HitAsync(HitInfo hitInfo, IAttacker attacker, Skill? skill, bool? isFinalStreakHit = null)
     {
+        if (this.IsResetting)
+        {
+            return;
+        }
+
         this._summon.RegisterHit(attacker);
         var healthDamage = hitInfo.HealthDamage;
         int oversd = (int)(this.Attributes![Stats.CurrentShield] - hitInfo.ShieldDamage);

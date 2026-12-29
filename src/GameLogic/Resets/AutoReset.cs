@@ -45,7 +45,6 @@ public static class AutoReset
 
     /// <summary>
     /// Resets the character, if the automatic reset is on and the character reached the required level.
-    /// The level up points are added to the stats of the chat command /auto afterwards.
     /// If the reset fails, e.g. because of missing money, the automatic reset is turned off,
     /// so that the failure message isn't shown again after each kill.
     /// </summary>
@@ -66,9 +65,6 @@ public static class AutoReset
         {
             SetEnabled(player, false);
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AutoResetFailed)).ConfigureAwait(false);
-            return;
         }
-
-        await AutoStatPoints.DistributeAsync(player).ConfigureAwait(false);
     }
 }

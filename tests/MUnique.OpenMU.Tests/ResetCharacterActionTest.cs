@@ -14,6 +14,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.GameLogic.Resets;
+using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.PlugIns;
 
@@ -262,6 +263,51 @@ public class ResetCharacterActionTest
         var configuration = new ResetConfiguration { MoveHome = true, VipKeepsPosition = vipKeepsPosition };
 
         Assert.That(ResetCharacterAction.MovesHome(player, configuration), Is.EqualTo(expectedMovesHome));
+    }
+
+    /// <summary>
+    /// Verifies that the points of the chat command /auto are already spent and the life is full, when the client gets the
+    /// character after the reset, and that nothing hurts the character until then.
+    /// </summary>
+    [Test]
+    public async Task CharacterIsReadyToFightBeforeClientIsUpdatedAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var attributes = player.Attributes!;
+        player.SelectedCharacter!.Id = Guid.NewGuid();
+        player.IsAlive = true;
+        attributes[Stats.Level] = 400;
+        attributes[Stats.BaseVitality] = 2000;
+        attributes[Stats.CurrentHealth] = attributes[Stats.MaximumHealth];
+        AutoStatPoints.SetTarget(player, Stats.BaseVitality, 1000);
+
+        var configuration = this.CreateConfiguration(new ItemDefinition());
+        configuration.RequiredMoney = 0;
+        configuration.RequiredResetItem = null;
+        configuration.ResetStats = true;
+        player.GameContext.FeaturePlugIns.AddPlugIn(new ResetFeaturePlugIn { Configuration = configuration }, true);
+
+        var healthAtUpdate = 0f;
+        var vitalityAtUpdate = 0f;
+        var view = Mock.Get(player.ViewPlugIns.GetPlugIn<IUpdateCharacterBaseStatsPlugIn>()!);
+        view.Setup(v => v.UpdateCharacterBaseStatsAsync()).Returns(async () =>
+        {
+            vitalityAtUpdate = attributes[Stats.BaseVitality];
+            await player.ApplyDamageAsync(player, 50).ConfigureAwait(false);
+            healthAtUpdate = attributes[Stats.CurrentHealth];
+        });
+
+        await new ResetCharacterAction(player).ResetCharacterAsync().ConfigureAwait(false);
+
+        TestContext.Out.WriteLine($"vitality {vitalityAtUpdate}, life {healthAtUpdate} at the update; {attributes[Stats.CurrentHealth]} / {attributes[Stats.MaximumHealth]} afterwards");
+        Assert.Multiple(() =>
+        {
+            Assert.That((int)attributes[Stats.Resets], Is.EqualTo(1));
+            Assert.That(vitalityAtUpdate, Is.GreaterThan(500));
+            Assert.That(healthAtUpdate, Is.EqualTo(attributes[Stats.MaximumHealth]));
+            Assert.That(attributes[Stats.CurrentHealth], Is.EqualTo(attributes[Stats.MaximumHealth]));
+            Assert.That(player.IsResetting, Is.False);
+        });
     }
 
     private ResetConfiguration CreateConfiguration(ItemDefinition requiredItem)

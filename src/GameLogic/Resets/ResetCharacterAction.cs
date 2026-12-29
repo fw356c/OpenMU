@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions;
+using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.Login;
@@ -83,24 +84,14 @@ public class ResetCharacterAction
             return;
         }
 
-        this._player.Attributes[Stats.Resets] = resetProgression.NextResetCount;
-        this._player.Attributes[Stats.Level] = configuration.LevelAfterReset;
-        this._player.SelectedCharacter.Experience = GetExperienceForLevel(this._player.GameContext, configuration.LevelAfterReset);
-        this.UpdateStats(configuration, resetProgression);
-        var resendCharacter = !configuration.LogOut && this.RequiresCharacterResend(configuration);
-        var moveHome = this.MovesHome(configuration);
-        if (moveHome && !resendCharacter)
+        this._player.IsResetting = true;
+        try
         {
-            await this.MoveHomeAsync(warp: !configuration.LogOut).ConfigureAwait(false);
+            await this.ApplyResetAsync(configuration, resetProgression).ConfigureAwait(false);
         }
-
-        if (configuration.LogOut)
+        finally
         {
-            await this._logoutAction.LogoutAsync(this._player, LogoutType.BackToCharacterSelection).ConfigureAwait(false);
-        }
-        else
-        {
-            await this.UpdateClientStatsAsync(configuration).ConfigureAwait(false);
+            this._player.IsResetting = false;
         }
     }
 
@@ -134,6 +125,35 @@ public class ResetCharacterAction
         }
 
         return experienceTable[Math.Min(level, experienceTable.Length - 1)];
+    }
+
+    private async ValueTask ApplyResetAsync(ResetConfiguration configuration, ResetProgression resetProgression)
+    {
+        this._player.Attributes![Stats.Resets] = resetProgression.NextResetCount;
+        this._player.Attributes![Stats.Level] = configuration.LevelAfterReset;
+        this._player.SelectedCharacter!.Experience = GetExperienceForLevel(this._player.GameContext, configuration.LevelAfterReset);
+        this.UpdateStats(configuration, resetProgression);
+
+        // The character comes back between the monsters, if it keeps its position. So it gets the points of /auto and its
+        // full life before that, and not after the next kill or level up.
+        await AutoStatPoints.DistributeAsync(this._player).ConfigureAwait(false);
+        this._player.SetReclaimableAttributesToMaximum();
+
+        var resendCharacter = !configuration.LogOut && this.RequiresCharacterResend(configuration);
+        var moveHome = this.MovesHome(configuration);
+        if (moveHome && !resendCharacter)
+        {
+            await this.MoveHomeAsync(warp: !configuration.LogOut).ConfigureAwait(false);
+        }
+
+        if (configuration.LogOut)
+        {
+            await this._logoutAction.LogoutAsync(this._player, LogoutType.BackToCharacterSelection).ConfigureAwait(false);
+        }
+        else
+        {
+            await this.UpdateClientStatsAsync(configuration).ConfigureAwait(false);
+        }
     }
 
     private async ValueTask ShowMessageAsync(string messageKey, params object?[] args)
