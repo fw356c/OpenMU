@@ -122,6 +122,17 @@ public class GameServerController : ControllerBase
     }
 
     /// <summary>
+    /// Notifies the game server that an account logged in on a game server.
+    /// </summary>
+    /// <param name="data">The arguments of the login.</param>
+    [HttpPost(nameof(IGameServer.AccountLoggedInAsync))]
+    [Topic("pubsub", nameof(IGameServer.AccountLoggedInAsync))]
+    public ValueTask AccountLoggedInAsync([FromBody] PlayerLoggedInArguments data)
+    {
+        return this._gameServer.AccountLoggedInAsync(data.ServerId, data.LoginName);
+    }
+
+    /// <summary>
     /// Notifies the game server that a guild joined an alliance.
     /// </summary>
     /// <param name="data">The guilds of the alliance.</param>

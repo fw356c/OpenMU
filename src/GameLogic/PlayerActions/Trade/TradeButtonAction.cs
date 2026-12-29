@@ -7,12 +7,19 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Trade;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Trade;
 using MUnique.OpenMU.Persistence;
+using Nito.AsyncEx;
 
 /// <summary>
 /// Action to change the trade button state.
 /// </summary>
 public class TradeButtonAction : BaseTradeAction
 {
+    /// <summary>
+    /// Serializes finishing the trades. It requires the locks of the states of both traders, and two
+    /// traders who confirm at the same time would otherwise wait for each other forever.
+    /// </summary>
+    private static readonly AsyncLock FinishTradeLock = new();
+
     /// <summary>
     /// Tries to change the trade button change to the new <paramref name="tradeButtonState"/>.
     /// </summary>
@@ -34,12 +41,28 @@ public class TradeButtonAction : BaseTradeAction
             && tradingPartner is not null
             && tradingPartner.PlayerState.CurrentState == PlayerState.TradeButtonPressed)
         {
+            // Both traders may have pressed the button at the same time, so that both get here.
+            using var finishLock = await FinishTradeLock.LockAsync().ConfigureAwait(false);
+            if (trader.TradingPartner != tradingPartner
+                || trader.PlayerState.CurrentState != PlayerState.TradeButtonPressed
+                || tradingPartner.PlayerState.CurrentState != PlayerState.TradeButtonPressed)
+            {
+                // The trade already ended in the meantime, or one of the traders took its confirmation back.
+                return;
+            }
+
             TradeResult result = await this.InternalFinishTradeAsync(trader, tradingPartner).ConfigureAwait(false);
             if (result != TradeResult.Success)
             {
-                await this.CancelTradeAsync(tradingPartner, false).ConfigureAwait(false);
-                await this.CancelTradeAsync(trader, false).ConfigureAwait(false);
+                await this.CancelTradeAsync(tradingPartner).ConfigureAwait(false);
+                await this.CancelTradeAsync(trader).ConfigureAwait(false);
                 (trader as Player)?.Logger.LogDebug($"Cancelled the trade because of unfinished state. trader: {trader.Name}, partner:{tradingPartner.Name}");
+            }
+            else
+            {
+                // The items are already saved, but the zen is part of the characters.
+                await this.SaveAfterTradeAsync(trader).ConfigureAwait(false);
+                await this.SaveAfterTradeAsync(tradingPartner).ConfigureAwait(false);
             }
 
             await trader.InvokeViewPlugInAsync<ITradeFinishedPlugIn>(p => p.TradeFinishedAsync(result)).ConfigureAwait(false);
@@ -90,14 +113,27 @@ public class TradeButtonAction : BaseTradeAction
         }
     }
 
+    private static async ValueTask TakeBackAsync(IEnumerable<Item> items, ITrader receiver, ITrader owner, IReadOnlyDictionary<Item, byte> offeredSlots)
+    {
+        foreach (var item in items)
+        {
+            if (receiver.Inventory!.Items?.Contains(item) is not true)
+            {
+                continue;
+            }
+
+            await receiver.Inventory.RemoveItemAsync(item).ConfigureAwait(false);
+            await owner.TemporaryStorage!.AddItemAsync(offeredSlots[item], item).ConfigureAwait(false);
+        }
+    }
+
     private async ValueTask<TradeResult> InternalFinishTradeAsync(ITrader trader, ITrader tradingPartner)
     {
         await using var context = await trader.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
         await using var partnerContext = await tradingPartner.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
         if (!context.Allowed || !partnerContext.Allowed)
         {
-            context.Allowed = false;
-            partnerContext.Allowed = false;
+            KeepTradeState();
             (trader as Player)?.Logger.LogDebug($"Unexpected player states. {trader.Name}:{trader.PlayerState}, {tradingPartner.Name}:{tradingPartner.PlayerState}");
             return TradeResult.Cancelled;
         }
@@ -108,12 +144,14 @@ public class TradeButtonAction : BaseTradeAction
         {
             await SendMoneyLimitMessagesAsync(trader, tradingPartner).ConfigureAwait(false);
             await SendMoneyLimitMessagesAsync(tradingPartner, trader).ConfigureAwait(false);
+            KeepTradeState();
             return TradeResult.Cancelled;
         }
 
         using var itemContext = trader.GameContext.PersistenceContextProvider.CreateNewTradeContext();
         var traderItems = trader.TemporaryStorage!.Items.ToList();
         var tradePartnerItems = tradingPartner.TemporaryStorage!.Items.ToList();
+        var offeredSlots = traderItems.Concat(tradePartnerItems).ToDictionary<Item, Item, byte>(item => item, item => item.ItemSlot, ReferenceEqualityComparer.Instance);
 
         // Checked here, and not only when an item is moved into the trade: the temporary storage
         // is shared with other windows (e.g. the chaos machine), so it may already contain items.
@@ -122,6 +160,7 @@ public class TradeButtonAction : BaseTradeAction
         var partnerItemsAreTradable = await this.CheckItemsAreTradableAsync(tradingPartner, tradePartnerItems).ConfigureAwait(false);
         if (!traderItemsAreTradable || !partnerItemsAreTradable)
         {
+            KeepTradeState();
             return TradeResult.Cancelled;
         }
 
@@ -133,6 +172,8 @@ public class TradeButtonAction : BaseTradeAction
             // TODO: Maybe notify which player has the full inventory.
             await this.SendMessageAsync(trader, nameof(PlayerMessage.InventoryFull)).ConfigureAwait(false);
             await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.InventoryFull)).ConfigureAwait(false);
+            await TakeBackOfferedItemsAsync().ConfigureAwait(false);
+            KeepTradeState();
             return TradeResult.FailedByFullInventory;
         }
 
@@ -186,10 +227,46 @@ public class TradeButtonAction : BaseTradeAction
 
             await this.SendMessageAsync(trader, nameof(PlayerMessage.UnexpectedErrorDuringClosingTrade)).ConfigureAwait(false);
             await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.UnexpectedErrorDuringClosingTrade)).ConfigureAwait(false);
-            context.Allowed = false;
-            partnerContext.Allowed = false;
+            await TakeBackOfferedItemsAsync().ConfigureAwait(false);
+            this.TryAttachAgain(traderItems, trader);
+            this.TryAttachAgain(tradePartnerItems, tradingPartner);
+            KeepTradeState();
             (trader as Player)?.Logger.LogError(exception, $"An unexpected error occured during closing the trade. trader: {trader.Name}, partner:{tradingPartner.Name}");
             return TradeResult.Cancelled;
+        }
+
+        // The traders stay in the state of the trade until it's cancelled by the caller,
+        // so that no other action can change their inventories in between.
+        void KeepTradeState()
+        {
+            context.Allowed = false;
+            partnerContext.Allowed = false;
+        }
+
+        // The cancellation only gives back what a trader still has, so the offered items have to be back
+        // in the trade window of their owner before.
+        async ValueTask TakeBackOfferedItemsAsync()
+        {
+            await TakeBackAsync(traderItems, tradingPartner, trader, offeredSlots).ConfigureAwait(false);
+            await TakeBackAsync(tradePartnerItems, trader, tradingPartner, offeredSlots).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Attaches the items, which were detached for a trade which couldn't be saved, to the context of their owner again.
+    /// Otherwise, later changes of them (e.g. selling or dropping them) wouldn't be saved.
+    /// </summary>
+    /// <param name="items">The items.</param>
+    /// <param name="owner">The owner of the items.</param>
+    private void TryAttachAgain(IEnumerable<Item> items, ITrader owner)
+    {
+        try
+        {
+            this.AttachTransferredItemsToPersistenceContext(items, owner.PersistenceContext);
+        }
+        catch (Exception ex)
+        {
+            owner.Logger.LogError(ex, "Couldn't attach the items of a failed trade of {owner} again.", owner.Name);
         }
     }
 
@@ -207,6 +284,18 @@ public class TradeButtonAction : BaseTradeAction
             notTradable);
         await this.SendMessageAsync(trader, nameof(PlayerMessage.ItemCannotBeTraded)).ConfigureAwait(false);
         return false;
+    }
+
+    private async ValueTask SaveAfterTradeAsync(ITrader trader)
+    {
+        try
+        {
+            await trader.SaveProgressAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            trader.Logger.LogError(ex, "Couldn't save the progress of {trader} after a trade.", trader.Name);
+        }
     }
 
     private void CallPlugIn(IEnumerable<Item> items, ITrader source, ITrader target)

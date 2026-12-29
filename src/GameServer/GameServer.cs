@@ -410,6 +410,15 @@ public sealed partial class GameServer : IGameServer, IDisposable, IAsyncDisposa
         }
     }
 
+    /// <inheritdoc />
+    public async ValueTask AccountLoggedInAsync(byte serverId, string loginName)
+    {
+        if (serverId != this.Id)
+        {
+            await this._gameContext.OfflinePlayerManager.StopAsync(loginName).ConfigureAwait(false);
+        }
+    }
+
     /// <inheritdoc/>
     public ValueTask SendGlobalMessageAsync(string message, MessageType messageType)
     {

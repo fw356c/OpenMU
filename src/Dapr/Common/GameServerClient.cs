@@ -105,6 +105,10 @@ public sealed partial class GameServerClient : ManageableServerClient, IGameServ
         => this.PublishAsync(nameof(this.PlayerAlreadyLoggedInAsync), new PlayerLoggedInArguments(serverId, loginName));
 
     /// <inheritdoc />
+    public ValueTask AccountLoggedInAsync(byte serverId, string loginName)
+        => this.PublishAsync(nameof(this.AccountLoggedInAsync), new PlayerLoggedInArguments(serverId, loginName));
+
+    /// <inheritdoc />
     public ValueTask AllianceCreatedAsync(uint masterGuildId, uint memberGuildId)
         => this.PublishAsync(nameof(this.AllianceCreatedAsync), new AllianceChangedArguments(masterGuildId, memberGuildId));
 

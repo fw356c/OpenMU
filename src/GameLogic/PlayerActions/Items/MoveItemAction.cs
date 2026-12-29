@@ -395,8 +395,9 @@ public class MoveItemAction
         if (targetItem != null)
         {
             var insidePlayerInventory = toStorage.Storage == player.Inventory && fromStorage.Storage == player.Inventory;
-            if (!insidePlayerInventory)
+            if (!insidePlayerInventory || targetItem == item)
             {
+                // An item which is stacked onto itself would be removed.
                 return Movement.None;
             }
 

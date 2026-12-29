@@ -92,8 +92,9 @@ public class BackupInventoryTests
         player.BackupInventory = new BackupItemStorage(player.Inventory.ItemStorage);
         player.TradingPartner = new Mock<ITrader>().Object;
 
-        // The offered item is not in the inventory anymore.
+        // The offered item is not in the inventory anymore, but in the trade storage.
         await player.Inventory.RemoveItemAsync(tradedItem).ConfigureAwait(false);
+        await player.TemporaryStorage!.AddItemAsync(0, tradedItem).ConfigureAwait(false);
 
         await player.RemoveFromGameAsync().ConfigureAwait(false);
         await player.SetSelectedCharacterAsync(selectedCharacter).ConfigureAwait(false);

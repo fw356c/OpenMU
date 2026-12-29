@@ -84,6 +84,14 @@ public static class PlayerState
         Dead.PossibleTransitions!.Add(PlayerState.ChangingMap);
         NpcDialogOpened.PossibleTransitions.Add(PlayerState.ChangingMap);
 
+        // A player can be killed at any time while it's on a map. Otherwise, an opened dialog
+        // or a request which isn't answered would make it immortal.
+        TradeButtonPressed.PossibleTransitions.Add(PlayerState.Dead);
+        TradeRequested.PossibleTransitions.Add(PlayerState.Dead);
+        NpcDialogOpened.PossibleTransitions.Add(PlayerState.Dead);
+        PartyRequest.PossibleTransitions.Add(PlayerState.Dead);
+        GuildRequest.PossibleTransitions.Add(PlayerState.Dead);
+
         // A player can log out back to the character selection at any time while it's in the game,
         // so every in-game state has to be able to advance to the authenticated state.
         State[] inGameStates =
@@ -246,6 +254,16 @@ public static class PlayerState
     /// TODO: set this state.
     /// </summary>
     public static State GuildRequest { get; }
+
+    /// <summary>
+    /// Determines whether the state belongs to a trade, which was requested or is open.
+    /// </summary>
+    /// <param name="state">The state.</param>
+    /// <returns><c>true</c>, if the state belongs to a trade; otherwise, <c>false</c>.</returns>
+    public static bool IsTradeState(this State state)
+    {
+        return state == TradeRequested || state == TradeOpened || state == TradeButtonPressed;
+    }
 
     /// <summary>
     /// Determines whether the state is <see cref="Disconnected"/> or <see cref="Finished"/>.

@@ -50,6 +50,8 @@ public sealed class OfflinePlayerManager
         }
 
         var sentinel = createPlayer(realPlayer.GameContext);
+        var starting = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        sentinel.Starting = starting.Task;
 
         // Atomically claim the slot to prevent racing during initialization.
         if (!this._activePlayers.TryAdd(loginName, sentinel))
@@ -58,28 +60,13 @@ public sealed class OfflinePlayerManager
             return false;
         }
 
-        if (chargeZenCost && !this.TryChargeInitialZenCost(realPlayer))
-        {
-            await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
-            return false;
-        }
-
         try
         {
-            await this.TransitionToOfflineAsync(realPlayer).ConfigureAwait(false);
-
-            if (!await sentinel.InitializeAsync(loginName, characterName).ConfigureAwait(false))
-            {
-                await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
-                return false;
-            }
-
-            return true;
+            return await this.StartAsync(realPlayer, loginName, characterName, sentinel, chargeZenCost).ConfigureAwait(false);
         }
-        catch
+        finally
         {
-            await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
-            throw;
+            starting.SetResult();
         }
     }
 
@@ -89,6 +76,15 @@ public sealed class OfflinePlayerManager
     /// <param name="loginName">The account login name.</param>
     public async ValueTask StopAsync(string loginName)
     {
+        if (this._activePlayers.TryGetValue(loginName, out var startingPlayer))
+        {
+            // The account can already log in again while the offline player is still loading it. Without waiting,
+            // the session would go on after it was stopped, next to the one of the player who logged in.
+#pragma warning disable VSTHRD003 // The start never waits for a stop, so this can't be a deadlock.
+            await startingPlayer.Starting.ConfigureAwait(false);
+#pragma warning restore VSTHRD003
+        }
+
         if (!this._activePlayers.TryRemove(loginName, out var offlinePlayer))
         {
             // The session might have been started and stopped outside the manager (e.g. in tests).
@@ -138,16 +134,49 @@ public sealed class OfflinePlayerManager
     internal bool TryAdd(string loginName, OfflinePlayer offlinePlayer)
         => this._activePlayers.TryAdd(loginName, offlinePlayer);
 
+    private async ValueTask<bool> StartAsync(Player realPlayer, string loginName, string characterName, OfflinePlayer sentinel, bool chargeZenCost)
+    {
+        if (chargeZenCost && !this.TryChargeInitialZenCost(realPlayer))
+        {
+            await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
+            return false;
+        }
+
+        try
+        {
+            await this.TransitionToOfflineAsync(realPlayer).ConfigureAwait(false);
+
+            if (!await sentinel.InitializeAsync(loginName, characterName).ConfigureAwait(false))
+            {
+                await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
+                return false;
+            }
+
+            return true;
+        }
+        catch
+        {
+            await this.RemoveAndDisposeAsync(loginName, sentinel).ConfigureAwait(false);
+            throw;
+        }
+    }
+
     private async ValueTask TransitionToOfflineAsync(Player realPlayer)
     {
-        await this.LogOffFromLoginServerAsync(realPlayer).ConfigureAwait(false);
-
         // Send a close-game packet so the client exits cleanly without auto-reconnecting.
         // DisconnectAsync will then fire PlayerDisconnected, which triggers
         // RemovePlayerAsync (player list cleanup) and OnPlayerDisconnectedAsync (dispose).
         await realPlayer.InvokeViewPlugInAsync<ILogoutPlugIn>(p => p.LogoutAsync(LogoutType.CloseGame)).ConfigureAwait(false);
 
-        await realPlayer.DisconnectAsync().ConfigureAwait(false);
+        try
+        {
+            await realPlayer.DisconnectAsync().ConfigureAwait(false);
+        }
+        finally
+        {
+            // Not before the disconnect saved the progress. Otherwise, a login in between would load the old state.
+            await this.LogOffFromLoginServerAsync(realPlayer).ConfigureAwait(false);
+        }
     }
 
     /// <summary>
@@ -193,7 +222,7 @@ public sealed class OfflinePlayerManager
     /// <param name="player">The player being transitioned to offline.</param>
     private async ValueTask LogOffFromLoginServerAsync(Player player)
     {
-        // The registration is released here, so that the following disconnect of the player doesn't log off again.
+        // Usually, the game server already logged it off when the player disconnected.
         if (player.GameContext is not IGameServerContext gsCtx
             || player.ReleaseLoginServerRegistration() is not { } loginName)
         {

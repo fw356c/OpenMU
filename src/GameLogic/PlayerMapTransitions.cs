@@ -159,6 +159,12 @@ internal sealed class PlayerMapTransitions
             return;
         }
 
+        await player.CloseTradeIfNeededAsync().ConfigureAwait(false);
+
+        // The npc stays behind, so its dialog can't be used anymore.
+        player.OpenedNpc = null;
+        player.Vault = null;
+
         await this.PlaceAtGateAsync(gate).ConfigureAwait(false);
         player.CurrentMap = null; // Will be set again, when the client acknowledged the map change by F3 12 packet.
 
@@ -206,6 +212,7 @@ internal sealed class PlayerMapTransitions
             // It requires a slightly different logic.
             player.CurrentMap = await this.GetMapToEnterAsync(player.SelectedCharacter!.CurrentMap!).ConfigureAwait(false) ?? throw new InvalidOperationException("Current map not found.");
             await respawnPlugIn.RespawnAsync().ConfigureAwait(false);
+            await this.ReturnItemsOfClosedDialogAsync().ConfigureAwait(false);
             await player.PlayerState.TryAdvanceToAsync(GameLogic.PlayerState.EnteredWorld).ConfigureAwait(false);
             player.IsAlive = true;
             await player.CurrentMap!.AddAsync(player).ConfigureAwait(false);
@@ -260,6 +267,7 @@ internal sealed class PlayerMapTransitions
             return;
         }
 
+        await this.ReturnItemsOfClosedDialogAsync().ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(GameLogic.PlayerState.EnteredWorld).ConfigureAwait(false);
         player.IsAlive = true;
 
@@ -395,6 +403,16 @@ internal sealed class PlayerMapTransitions
         }
 
         return host.Map;
+    }
+
+    /// <summary>
+    /// Returns the items which are left in the tray of a crafting npc, whose dialog ended by a map change or
+    /// the death of the player. It's done when the player enters the map, because no crafting can be running then.
+    /// </summary>
+    private async ValueTask ReturnItemsOfClosedDialogAsync()
+    {
+        this._player.BackupInventory = null;
+        await this._player.ReturnTemporaryStorageItemsAsync().ConfigureAwait(false);
     }
 
     /// <summary>

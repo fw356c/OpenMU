@@ -110,6 +110,11 @@ public class OfflinePlayer : Player
     public virtual bool RespawnAndContinue => false;
 
     /// <summary>
+    /// Gets or sets the task which completes when the start of the session by the <see cref="OfflinePlayerManager"/> ended.
+    /// </summary>
+    internal Task Starting { get; set; } = Task.CompletedTask;
+
+    /// <summary>
     /// Gets actions queued from outside the AI tick (e.g. skill learning on level-up), which the
     /// <see cref="OfflinePlayerMuHelper"/> drains at the start of each tick. This serializes such
     /// mutations with the combat handler, so e.g. the skill list is never modified while combat is

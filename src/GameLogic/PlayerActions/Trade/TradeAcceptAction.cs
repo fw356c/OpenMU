@@ -91,6 +91,13 @@ public class TradeAcceptAction : BaseTradeAction
             trader.Logger.LogWarning("Could not return the items of the temporary storage of {trader} to the inventory before opening a trade.", trader);
         }
 
+        if (trader is Player player)
+        {
+            // An npc whose dialog was left without closing it must not be usable during the trade.
+            player.OpenedNpc = null;
+            player.Vault = null;
+        }
+
         trader.BackupInventory = new BackupItemStorage(trader.Inventory!.ItemStorage);
         trader.TradingMoney = 0;
     }

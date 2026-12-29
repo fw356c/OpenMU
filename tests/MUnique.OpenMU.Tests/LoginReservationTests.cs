@@ -10,6 +10,7 @@ using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Login;
@@ -90,6 +91,82 @@ public class LoginReservationTests
         Assert.That(player.Account, Is.SameAs(this._account));
         this.VerifyLoginResult(player, LoginResult.Ok);
         this._loginServer.Verify(l => l.LogOffAsync(It.IsAny<string>(), It.IsAny<byte>()), Times.Never);
+    }
+
+    /// <summary>
+    /// The account may have an offline session on another game server. It ends after the account was reserved,
+    /// and before it's loaded, so that there are never two diverging copies of the account in the game.
+    /// </summary>
+    [Test]
+    public async ValueTask EndsOfflineSessionOfOtherServersBeforeLoadingAsync()
+    {
+        this.SetupReservation(true);
+        this._eventPublisher
+            .Setup(e => e.AccountLoggedInAsync(It.IsAny<byte>(), LoginName))
+            .Callback(() => this._calls.Add("end offline session"));
+        var player = await this.CreatePlayerAtLoginScreenAsync().ConfigureAwait(false);
+
+        await new LoginAction().LoginAsync(player, LoginName, "pw").ConfigureAwait(false);
+
+        Assert.That(this._calls, Is.EqualTo(new[] { "reserve", "end offline session", "load" }));
+    }
+
+    /// <summary>
+    /// A login on another game server stops the offline session, a login on the same one is handled by the login itself.
+    /// </summary>
+    /// <param name="serverId">The server of the login; the offline session runs on server 1.</param>
+    /// <param name="isActive">Whether the offline session is still active afterwards.</param>
+    [TestCase(1, true)]
+    [TestCase(2, false)]
+    public async ValueTask LoginOnOtherServerStopsOfflineSessionAsync(byte serverId, bool isActive)
+    {
+        await using var gameServer = TestGameServers.Create(new Persistence.BasicModel.GameConfiguration());
+        var manager = gameServer.Context.OfflinePlayerManager;
+        Assert.That(manager.TryAdd(LoginName, new OfflinePlayer(gameServer.Context)), Is.True);
+
+        await gameServer.AccountLoggedInAsync(serverId, LoginName).ConfigureAwait(false);
+
+        Assert.That(manager.IsActive(LoginName), Is.EqualTo(isActive));
+    }
+
+    /// <summary>
+    /// An offline session which is about to start is stopped after it started, and not in between.
+    /// </summary>
+    [Test]
+    public async ValueTask StopWaitsForTheStartOfTheOfflineSessionAsync()
+    {
+        await using var gameServer = TestGameServers.Create(new Persistence.BasicModel.GameConfiguration());
+        var manager = gameServer.Context.OfflinePlayerManager;
+        var starting = new TaskCompletionSource();
+        manager.TryAdd(LoginName, new OfflinePlayer(gameServer.Context) { Starting = starting.Task });
+
+        var stopping = manager.StopAsync(LoginName).AsTask();
+        Assert.That(stopping.IsCompleted, Is.False);
+        starting.SetResult();
+        await stopping.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+
+        Assert.That(manager.IsActive(LoginName), Is.False);
+    }
+
+    /// <summary>
+    /// The account is logged off after the player disconnected and saved its progress, and not before.
+    /// </summary>
+    [Test]
+    public async ValueTask OfflineSessionStartLogsOffAfterSavingAsync()
+    {
+        var player = await this.CreatePlayerAtLoginScreenAsync().ConfigureAwait(false);
+        await PlayerTestHelper.EnterWorldAsync(player, PlayerTestHelper.CreateCharacter(player.GameContext)).ConfigureAwait(false);
+        player.SelectedCharacter!.Name = "qa1";
+        player.SetLoginServerRegistration(LoginName);
+        State? stateAtLogOff = null;
+        this._loginServer
+            .Setup(l => l.LogOffAsync(LoginName, It.IsAny<byte>()))
+            .Callback(() => stateAtLogOff = player.PlayerState.CurrentState);
+
+        await player.GameContext.OfflinePlayerManager.StartAsync(player, LoginName, context => new OfflinePlayer(context), false).ConfigureAwait(false);
+
+        this._loginServer.Verify(l => l.LogOffAsync(LoginName, It.IsAny<byte>()), Times.Once);
+        Assert.That(stateAtLogOff, Is.EqualTo(PlayerState.Finished));
     }
 
     /// <summary>

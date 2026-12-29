@@ -1437,6 +1437,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// </summary>
     public async ValueTask RemoveFromGameAsync()
     {
+        await this.CloseTradeIfNeededAsync().ConfigureAwait(false);
+
         if (this.Party is { } party)
         {
             await party.LeaveTemporarilyAsync(this).ConfigureAwait(false);
@@ -1969,10 +1971,15 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private async ValueTask OnDeathAsync(IAttacker? killer)
     {
+        await this.CloseTradeIfNeededAsync().ConfigureAwait(false);
         if (!await this.PlayerState.TryAdvanceToAsync(GameLogic.PlayerState.Dead).ConfigureAwait(false))
         {
             return;
         }
+
+        // Items in the tray of a crafting npc are returned when the player respawns.
+        this.OpenedNpc = null;
+        this.Vault = null;
 
         await this._movement.StopWalkingAsync().ConfigureAwait(false);
         await this.ResetPetBehaviorAsync().ConfigureAwait(false);
@@ -2708,10 +2715,13 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         await this.DecreaseItemDurabilityAsync(weapon, decrement).ConfigureAwait(false);
     }
 
-    private async ValueTask CloseTradeIfNeededAsync()
+    /// <summary>
+    /// Cancels the trade of this player, if there is one, so that the items and the zen
+    /// of both traders are given back before this player leaves the state of the trade.
+    /// </summary>
+    internal async ValueTask CloseTradeIfNeededAsync()
     {
-        if (this.PlayerState.CurrentState == GameLogic.PlayerState.TradeButtonPressed
-            || this.PlayerState.CurrentState == GameLogic.PlayerState.TradeOpened)
+        if (this.PlayerState.CurrentState.IsTradeState())
         {
             var cancelAction = new TradeCancelAction();
             await cancelAction.CancelTradeAsync(this).ConfigureAwait(false);

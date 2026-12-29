@@ -303,6 +303,13 @@ public class LoginAction
                 }
             }
 
+            if (reserved)
+            {
+                // The account may have an offline session on another game server. It isn't registered at the login server,
+                // so it has to end and save its progress before the account is loaded here.
+                await gameServerContext.EventPublisher.AccountLoggedInAsync(gameServerContext.Id, username).ConfigureAwait(false);
+            }
+
             var loadedAccount = await player.PersistenceContext.GetAccountByLoginNameAsync(username).ConfigureAwait(false);
             if (loadedAccount is null)
             {

@@ -59,6 +59,14 @@ public interface IEventPublisher
     ValueTask PlayerAlreadyLoggedInAsync(byte serverId, string loginName);
 
     /// <summary>
+    /// Notifies that an account logged in on a game server. The other game servers end the
+    /// offline session (e.g. offline leveling) of the account, before the account gets loaded.
+    /// </summary>
+    /// <param name="serverId">The identifier of the server on which the account logged in.</param>
+    /// <param name="loginName">The login name.</param>
+    ValueTask AccountLoggedInAsync(byte serverId, string loginName);
+
+    /// <summary>
     /// Publishes an event of the game to the whole server, e.g. to notify external systems like Discord.
     /// </summary>
     /// <param name="gameEvent">The game event.</param>

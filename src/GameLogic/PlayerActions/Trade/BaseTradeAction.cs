@@ -60,48 +60,33 @@ public class BaseTradeAction
     /// Cancels the trade.
     /// </summary>
     /// <param name="trader">The trader.</param>
-    /// <param name="checkState">If set to <c>true</c>, the player state is checked. Otherwise, it's ignored.</param>
-    protected async ValueTask CancelTradeAsync(ITrader trader, bool checkState = true)
+    protected async ValueTask CancelTradeAsync(ITrader trader)
     {
         CancelledTrades.Add(1);
+        var isInventoryChanged = false;
         await using (var context = await trader.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false))
         {
-            if (checkState && !context.Allowed)
+            if (!context.Allowed)
             {
+                return;
+            }
+
+            if (!trader.PlayerState.CurrentState.IsTradeState())
+            {
+                // The trade isn't open for this trader (anymore), e.g. because it died or changes the map.
+                // There is nothing to give back, and the state doesn't belong to the trade.
+                context.Allowed = false;
+                trader.TradingPartner = null;
+                trader.BackupInventory = null;
                 return;
             }
 
             var zenBefore = trader.Money;
             var tradingMoney = trader.TradingMoney;
             trader.TradingMoney = 0;
-            if (trader.BackupInventory != null)
+            if (trader.BackupInventory is { } backup)
             {
-                trader.Inventory!.Clear();
-                trader.BackupInventory.RestoreItemStates();
-                foreach (var item in trader.BackupInventory.Items)
-                {
-                    try
-                    {
-                        if (!await trader.Inventory.AddItemAsync(item.ItemSlot, item).ConfigureAwait(false)
-                            && !await trader.Inventory.AddItemAsync(item).ConfigureAwait(false))
-                        {
-                            trader.Logger.LogError(
-                                "Failed to restore item {item} during trade cancellation for {trader}.",
-                                item,
-                                trader.Name);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        trader.Logger.LogError(
-                            ex,
-                            "Error restoring item {item} during trade cancellation for {trader}.",
-                            item,
-                            trader.Name);
-                    }
-                }
-
-                trader.BackupInventory = null;
+                isInventoryChanged = !await backup.RestoreAsync(trader.Inventory!, trader.TemporaryStorage, trader.Logger, trader.Name).ConfigureAwait(false);
             }
 
             // Only the zen of the trade window goes back. Restoring the zen of the backup instead would
@@ -111,6 +96,10 @@ public class BaseTradeAction
                 inventory.ItemStorage.Money = MoneyAfterReturn(zenBefore, tradingMoney);
             }
 
+            // Before the state is changed, so that no other action sees the state of the ended trade.
+            trader.TradingPartner = null;
+            trader.BackupInventory = null;
+
             if (trader.Money != zenBefore)
             {
                 // The zen of the trade window is back in the inventory, so the client needs to know.
@@ -118,7 +107,12 @@ public class BaseTradeAction
             }
         }
 
-        this.ResetTradeState(trader);
+        if (isInventoryChanged && trader is Player player)
+        {
+            // The client restores its inventory to the state when the trade was opened, so it has to get the actual one.
+            await player.ReturnTemporaryStorageItemsAsync().ConfigureAwait(false);
+            await player.InvokeViewPlugInAsync<IUpdateInventoryListPlugIn>(p => p.UpdateInventoryListAsync()).ConfigureAwait(false);
+        }
     }
 
     /// <summary>

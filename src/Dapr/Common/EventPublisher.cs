@@ -138,6 +138,23 @@ public class EventPublisher : IEventPublisher
     }
 
     /// <inheritdoc />
+    public async ValueTask AccountLoggedInAsync(byte serverId, string loginName)
+    {
+        try
+        {
+            await this._daprClient
+                .PublishEventAsync(
+                    PubSubName,
+                    nameof(IGameServer.AccountLoggedInAsync),
+                    new PlayerLoggedInArguments(serverId, loginName)).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            this._logger.LogError(ex, "Unexpected error when publishing the login of an account");
+        }
+    }
+
+    /// <inheritdoc />
     public async ValueTask GameEventAsync(GameEvent gameEvent)
     {
         try

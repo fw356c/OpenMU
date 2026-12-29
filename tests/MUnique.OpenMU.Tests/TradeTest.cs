@@ -203,12 +203,11 @@ public class TradeTest
         validItem.SetupAllProperties();
         validItem.Object.ItemSlot = 21;
 
-        trader1.BackupInventory = new BackupItemStorage(trader1.Inventory!.ItemStorage)
-        {
-            Items = new List<Item> { brokenItem.Object, validItem.Object },
-        };
-
         var inventoryMock = Mock.Get(trader1.Inventory!);
+        var items = new List<Item> { brokenItem.Object, validItem.Object };
+        Mock.Get(trader1.Inventory!.ItemStorage).Setup(s => s.Items).Returns(items);
+        inventoryMock.Setup(i => i.Items).Returns(items);
+        trader1.BackupInventory = new BackupItemStorage(trader1.Inventory.ItemStorage);
         inventoryMock.Setup(i => i.AddItemAsync(20, brokenItem.Object)).Throws(new InvalidOperationException("broken test item"));
         inventoryMock.Setup(i => i.AddItemAsync(21, validItem.Object)).Returns(new ValueTask<bool>(true));
 
@@ -464,13 +463,14 @@ public class TradeTest
     {
         var trader = new Mock<ITrader>();
         trader.SetupAllProperties();
+        trader.Setup(t => t.Logger).Returns(NullLogger.Instance);
         trader.Setup(t => t.PlayerState).Returns(new StateMachine(playerState));
         var inventory = new Mock<IInventoryStorage>();
         var itemStorage = new Mock<ItemStorage>();
         itemStorage.Setup(i => i.Items).Returns(new List<Item>());
         inventory.Setup(i => i.ItemStorage).Returns(itemStorage.Object);
         trader.Setup(t => t.Inventory).Returns(inventory.Object);
-        trader.Object.BackupInventory = new BackupItemStorage(itemStorage.Object) { Items = new List<Item>() };
+        trader.Object.BackupInventory = new BackupItemStorage(itemStorage.Object);
         var temporaryStorage = new Mock<IStorage>();
         temporaryStorage.Setup(t => t.Items).Returns(new List<Item>());
         trader.Setup(t => t.TemporaryStorage).Returns(temporaryStorage.Object);

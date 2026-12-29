@@ -88,6 +88,14 @@ public interface IGameServer : IManageableServer, IFriendSystemSubscriber
     ValueTask PlayerAlreadyLoggedInAsync(byte serverId, string loginName);
 
     /// <summary>
+    /// Notifies that an account logged in on a game server. The other game servers end the
+    /// offline session (e.g. offline leveling) of the account, before the account gets loaded.
+    /// </summary>
+    /// <param name="serverId">The identifier of the server on which the account logged in.</param>
+    /// <param name="loginName">The login name.</param>
+    ValueTask AccountLoggedInAsync(byte serverId, string loginName);
+
+    /// <summary>
     /// Notifies the game server that an alliance between two guilds has been created.
     /// </summary>
     /// <param name="masterGuildId">The master guild identifier.</param>
