@@ -19890,6 +19890,94 @@ public readonly struct CastleChestTakeCoinsRequest
     /// <returns>The packet as byte span.</returns>
     public static implicit operator Memory<byte>(CastleChestTakeCoinsRequest packet) => packet._data; 
 }
+
+
+/// <summary>
+/// Is sent by the client when: The player offers account coins in the opened trade (custom extension).
+/// Causes reaction on server side: The offer replaces the previous one of the player, if the coins are allowed by the server (see PlayerShopPriceTypesExtended) and available. Both traders get the new offer (TradeCoinsUpdate). The coins stay in the account until the trade is finished.
+/// </summary>
+public readonly struct SetTradeCoins
+{
+    private readonly Memory<byte> _data;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SetTradeCoins"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    public SetTradeCoins(Memory<byte> data)
+        : this(data, true)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SetTradeCoins"/> struct.
+    /// </summary>
+    /// <param name="data">The underlying data.</param>
+    /// <param name="initialize">If set to <c>true</c>, the header data is automatically initialized and written to the underlying span.</param>
+    private SetTradeCoins(Memory<byte> data, bool initialize)
+    {
+        this._data = data;
+        if (initialize)
+        {
+            var header = this.Header;
+            header.Type = HeaderType;
+            header.Code = Code;
+            header.Length = (byte)Math.Min(data.Length, Length);
+        }
+    }
+
+    /// <summary>
+    /// Gets the header type of this data packet.
+    /// </summary>
+    public static byte HeaderType => 0xC1;
+
+    /// <summary>
+    /// Gets the operation code of this data packet.
+    /// </summary>
+    public static byte Code => 0xFE;
+
+    /// <summary>
+    /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
+    /// </summary>
+    public static int Length => 10;
+
+    /// <summary>
+    /// Gets the header of this packet.
+    /// </summary>
+    public C1Header Header => new (this._data);
+
+    /// <summary>
+    /// Gets or sets the amount of coins; 0, if no coins are offered.
+    /// </summary>
+    public uint Amount
+    {
+        get => ReadUInt32LittleEndian(this._data.Span[4..]);
+        set => WriteUInt32LittleEndian(this._data.Span[4..], value);
+    }
+
+    /// <summary>
+    /// Gets or sets the coins, with the values of PriceItemType of PlayerShopItemExtended: 0xFFF0 = WCoin (C), 0xFFF1 = WCoin (P), 0xFFF2 = Goblin Points.
+    /// </summary>
+    public ushort CoinType
+    {
+        get => ReadUInt16LittleEndian(this._data.Span[8..]);
+        set => WriteUInt16LittleEndian(this._data.Span[8..], value);
+    }
+
+    /// <summary>
+    /// Performs an implicit conversion from a Memory of bytes to a <see cref="SetTradeCoins"/>.
+    /// </summary>
+    /// <param name="packet">The packet as span.</param>
+    /// <returns>The packet as struct.</returns>
+    public static implicit operator SetTradeCoins(Memory<byte> packet) => new (packet, false);
+
+    /// <summary>
+    /// Performs an implicit conversion from <see cref="SetTradeCoins"/> to a Memory of bytes.
+    /// </summary>
+    /// <param name="packet">The packet as struct.</param>
+    /// <returns>The packet as byte span.</returns>
+    public static implicit operator Memory<byte>(SetTradeCoins packet) => packet._data; 
+}
     /// <summary>
     /// The state of the trade button.
     /// </summary>

@@ -4293,5 +4293,59 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CastleChestFull", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} can't be offered in this trade..
+        /// </summary>
+        public static string TradeCoinsNotAllowed {
+            get {
+                return ResourceManager.GetString("TradeCoinsNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can offer at most {0} {1}..
+        /// </summary>
+        public static string TradeCoinsTooMany {
+            get {
+                return ResourceManager.GetString("TradeCoinsTooMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You don't have enough {0}..
+        /// </summary>
+        public static string TradeCoinsNotEnough {
+            get {
+                return ResourceManager.GetString("TradeCoinsNotEnough", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You gave {0} {1} in the trade..
+        /// </summary>
+        public static string TradeCoinsGiven {
+            get {
+                return ResourceManager.GetString("TradeCoinsGiven", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You received {0} {1} in the trade..
+        /// </summary>
+        public static string TradeCoinsReceived {
+            get {
+                return ResourceManager.GetString("TradeCoinsReceived", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trade cancelled: the offered coins couldn't be transferred..
+        /// </summary>
+        public static string TradeCoinsFailed {
+            get {
+                return ResourceManager.GetString("TradeCoinsFailed", resourceCulture);
+            }
+        }
     }
 }

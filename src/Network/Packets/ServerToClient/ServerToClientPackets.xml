@@ -18104,6 +18104,35 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1Header</HeaderType>
+      <Code>FE</Code>
+      <Name>TradeCoinsUpdate</Name>
+      <Length>10</Length>
+      <Direction>ServerToClient</Direction>
+      <SentWhen>One of the traders changed the offered account coins, or the change of the player was refused (custom extension).</SentWhen>
+      <CausedReaction>The client shows the coins in the trade window. It overrides the previous offer of the same trader.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>3</Index>
+          <Type>Boolean</Type>
+          <Name>IsOwnOffer</Name>
+          <Description>If true, it's the offer of the player who receives the message; otherwise, of the trade partner.</Description>
+        </Field>
+        <Field>
+          <Index>4</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Amount</Name>
+          <Description>The amount of coins; 0, if no coins are offered.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>CoinType</Name>
+          <Description>The coins, with the values of PriceItemType of PlayerShopItemExtended: 0xFFF0 = WCoin (C), 0xFFF1 = WCoin (P), 0xFFF2 = Goblin Points.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>

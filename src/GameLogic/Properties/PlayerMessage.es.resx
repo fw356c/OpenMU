@@ -1555,4 +1555,22 @@ Extensiones de inventario: {18}</value>
   <data name="CastleChestFull" xml:space="preserve">
     <value>El cofre del castillo está lleno, así que no se puede cobrar la entrada. Inténtalo más tarde.</value>
   </data>
+  <data name="TradeCoinsNotAllowed" xml:space="preserve">
+    <value>{0} no se puede ofrecer en este intercambio.</value>
+  </data>
+  <data name="TradeCoinsTooMany" xml:space="preserve">
+    <value>Puedes ofrecer como máximo {0} {1}.</value>
+  </data>
+  <data name="TradeCoinsNotEnough" xml:space="preserve">
+    <value>No tienes suficiente {0}.</value>
+  </data>
+  <data name="TradeCoinsGiven" xml:space="preserve">
+    <value>Diste {0} {1} en el intercambio.</value>
+  </data>
+  <data name="TradeCoinsReceived" xml:space="preserve">
+    <value>Recibiste {0} {1} en el intercambio.</value>
+  </data>
+  <data name="TradeCoinsFailed" xml:space="preserve">
+    <value>Intercambio cancelado: no se pudieron transferir las monedas ofrecidas.</value>
+  </data>
 </root>

@@ -34,6 +34,11 @@ public interface ITrader : IWorldObserver
     int TradingMoney { get; set; }
 
     /// <summary>
+    /// Gets or sets the account coins which are currently offered in the trade; <c>null</c>, if there are none.
+    /// </summary>
+    TradeCoinOffer? TradingCoins { get; set; }
+
+    /// <summary>
     /// Gets or sets the short guild identifier.
     /// </summary>
     GuildMemberStatus? GuildStatus { get; set; }

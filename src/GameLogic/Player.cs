@@ -370,6 +370,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <inheritdoc/>
     public int TradingMoney { get; set; }
 
+    /// <inheritdoc/>
+    public TradeCoinOffer? TradingCoins { get; set; }
+
     /// <summary>
     /// Gets or sets the duel room in which the player is currently fighting or spectating.
     /// </summary>

@@ -6247,4 +6247,34 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="SetTradeCoins" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="amount">The amount of coins; 0, if no coins are offered.</param>
+    /// <param name="coinType">The coins, with the values of PriceItemType of PlayerShopItemExtended: 0xFFF0 = WCoin (C), 0xFFF1 = WCoin (P), 0xFFF2 = Goblin Points.</param>
+    /// <remarks>
+    /// Is sent by the client when: The player offers account coins in the opened trade (custom extension).
+    /// Causes reaction on server side: The offer replaces the previous one of the player, if the coins are allowed by the server (see PlayerShopPriceTypesExtended) and available. Both traders get the new offer (TradeCoinsUpdate). The coins stay in the account until the trade is finished.
+    /// </remarks>
+    public static async ValueTask SendSetTradeCoinsAsync(this IConnection? connection, uint @amount, ushort @coinType)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = SetTradeCoinsRef.Length;
+            var packet = new SetTradeCoinsRef(connection.Output.GetSpan(length)[..length]);
+            packet.Amount = @amount;
+            packet.CoinType = @coinType;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}
