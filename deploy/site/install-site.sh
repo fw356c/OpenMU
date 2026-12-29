@@ -392,7 +392,7 @@ wp plugin activate openmu-season2
 [[ "$(wp theme list --status=active --field=name)" == openmu-season2 ]] || wp theme activate openmu-season2
 # The pages which the theme created in English get Portuguese titles, and the Commands page our commands, as long as
 # nobody changed them; the Download page gets the link of the client (CLIENT_URL) while it still has the theme's text.
-for page in home:Home:Início news:News:Notícias events:Events:Eventos commands:Commands:Comandos account:Account:Conta; do
+for page in home:Home:Início news:News:Notícias events:Events:Eventos commands:Commands:Informações account:Account:Conta; do
     IFS=: read -r slug english portuguese <<<"$page"
     id=$(wp post list --post_type=page --name="$slug" --field=ID)
     [[ -n "$id" && "$(wp post get "$id" --field=post_title)" == "$english" ]] && wp post update "$id" --post_title="$portuguese"
@@ -403,6 +403,37 @@ if [[ -n "$id" ]] && wp post get "$id" --field=post_content | grep -q "/battleso
     sudo cat "$site_files/content/commands.html" >/tmp/openmu-commands.html
     wp post update "$id" /tmp/openmu-commands.html
     rm -f /tmp/openmu-commands.html
+fi
+# The pages of the VIP and Moedas buttons, once; their text is edited in WordPress afterwards.
+for page in "vip:VIP:<!-- wp:paragraph --><p>Conta VIP: mais experiência e mais drop para todos os personagens da conta.</p><!-- /wp:paragraph -->" \
+    "moedas:Moedas:<!-- wp:paragraph --><p>Em breve.</p><!-- /wp:paragraph -->"; do
+    slug=${page%%:*}; rest=${page#*:}; title=${rest%%:*}; content=${rest#*:}
+    if [[ -z "$(wp post list --post_type=page --name="$slug" --field=ID)" ]]; then
+        wp post create --post_type=page --post_status=publish --post_name="$slug" --post_title="$title" --post_content="$content" --menu_order=90
+    fi
+done
+# The former Comandos page becomes Informações: the rates of the server above the commands. The VIP page gets the
+# table of the benefits. Both only once and without touching the text which is already there.
+if [[ "$(wp option get openmu_season2_rates_pages 2>/dev/null || true)" != 1 ]]; then
+    id=$(wp post list --post_type=page --name=commands --field=ID)
+    if [[ -n "$id" ]]; then
+        [[ "$(wp post get "$id" --field=post_title)" == Comandos ]] && wp post update "$id" --post_title=Informações
+        content=$(wp post get "$id" --field=post_content)
+        if [[ "$content" != *"wp:openmu-season2/server-rates"* ]]; then
+            wp post update "$id" --post_content="<!-- wp:openmu-season2/server-rates /-->
+<!-- wp:heading --><h2 class=\"wp-block-heading\">Comandos</h2><!-- /wp:heading -->
+$content"
+        fi
+    fi
+    id=$(wp post list --post_type=page --name=vip --field=ID)
+    if [[ -n "$id" ]]; then
+        content=$(wp post get "$id" --field=post_content)
+        if [[ "$content" != *"wp:openmu-season2/vip-benefits"* ]]; then
+            wp post update "$id" --post_content="$content
+<!-- wp:openmu-season2/vip-benefits /-->"
+        fi
+    fi
+    wp option update openmu_season2_rates_pages 1
 fi
 client_url="${CLIENT_URL:-$(setting CLIENT_URL)}"
 if [[ -n "$client_url" ]]; then
@@ -416,14 +447,6 @@ if [[ -n "$client_url" ]]; then
         rm -f /tmp/openmu-download.html
     fi
 fi
-# The pages of the VIP and Moedas buttons, once; their text is edited in WordPress afterwards.
-for page in "vip:VIP:<!-- wp:paragraph --><p>Conta VIP: mais experiência e mais drop para todos os personagens da conta.</p><!-- /wp:paragraph -->" \
-    "moedas:Moedas:<!-- wp:paragraph --><p>Em breve.</p><!-- /wp:paragraph -->"; do
-    slug=${page%%:*}; rest=${page#*:}; title=${rest%%:*}; content=${rest#*:}
-    if [[ -z "$(wp post list --post_type=page --name="$slug" --field=ID)" ]]; then
-        wp post create --post_type=page --post_status=publish --post_name="$slug" --post_title="$title" --post_content="$content" --menu_order=90
-    fi
-done
 
 if [[ "${KEEP_API_KEY:-1}" == 0 ]] || ! wp config has OPENMU_WP_CONNECT_API_KEY; then
     echo

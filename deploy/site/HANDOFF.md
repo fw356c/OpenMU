@@ -48,7 +48,7 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
    │     status-badge, play-button, classes; Configurações > MU Season 2 (rates, inauguração, links)
    ├─ i18n/*.pt_BR.json + build.py → languages/{themes,plugins}/*.po/.mo (tradução do tema e do plugin nolt)
-   └─ content/commands.html, download.html  (conteúdo das páginas Comandos e Download)
+   └─ content/commands.html, download.html  (comandos da página Informações e página Download)
 ```
 
 Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, guarda em
@@ -79,7 +79,8 @@ Cuidados que já morderam:
 - wp-cli sempre como `www-data` (`sudo -u www-data env WP_CLI_CACHE_DIR=/var/cache/wp-cli wp --path=...`).
 - O tema pai estiliza botões/campos com `:where(...)`; os overrides ficam em `season2.css` com `:is(...)`.
 - Rodar o instalador de novo é seguro: troca tema/plugins pelos do GitHub, mantém banco, chave e páginas
-  editadas (só reescreve Comandos/Download enquanto ainda têm o texto padrão do tema pai).
+  editadas (só reescreve comandos/Download enquanto ainda têm o texto padrão do tema pai; os blocos `server-rates` e
+  `vip-benefits` entram uma vez nas páginas Informações e VIP, sem mexer no texto que já está lá).
 
 ## O que falta / ideias
 

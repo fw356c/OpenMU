@@ -11,7 +11,9 @@ login, cadastro e troca de senha com a conta do jogo), e com a nossa parte em `w
   ranking de guilds com as marcas, Castle Siege, staff, VIP da conta e os botões Download, Registrar, VIP e Moedas.
   As rates, a data da inauguração e os links ficam em **Configurações > MU Season 2** no WordPress;
 - **tradução pt_BR** do tema e do plugin (`wordpress/i18n`, gerada com `build.py`), páginas em português e a
-  página de Comandos com os comandos do servidor;
+  página **Informações** (antiga Comandos): XP, drop, resets, chances das joias e da Chaos Machine, lidos da
+  configuração do servidor (mudou no painel, muda no site em até 2 minutos), e os comandos. A página **VIP** compara
+  a conta Free com a VIP da mesma forma;
 - um ajuste (`wordpress/patches`) que faz o login do site guardar o VIP da conta. O site nunca acessa o banco do jogo; ele chama a API de site
 do Admin Panel pela rede interna, com uma chave que só libera as funções do site.
 

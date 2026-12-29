@@ -125,6 +125,39 @@ body {
 .s2-side .openmu-ranking { overflow: visible !important; }
 .s2-side .openmu-ranking > * { overflow: visible !important; }
 
+/* ---- Rates of the pages Informações and VIP --------------------------------------------------- */
+.s2-rates { margin: 12px 0 28px; }
+.s2-rates__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 20px; }
+.s2-rates__part { margin: 0 0 24px; }
+.s2-rates .s2-rates__title { margin: 0 0 8px; color: var(--s2-gold); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.s2-rates__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.s2-rates__table :is(th, td) { padding: 8px 12px; border: 1px solid var(--s2-edge); text-align: left; vertical-align: middle; }
+.s2-rates .s2-rates__table tr:last-child td { border-bottom: 1px solid var(--s2-edge); }
+.s2-rates__table thead th { color: var(--s2-quiet); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.s2-rates__table tbody th { color: #fff; font-weight: 600; }
+.s2-rates__table td:last-child,
+.s2-rates__table thead th:last-child { text-align: right; }
+.s2-rates__part--wide td:nth-child(2) { color: #3ee07a; font-weight: 600; white-space: nowrap; }
+.s2-rates__part--wide td:nth-child(3) { color: var(--s2-quiet); font-size: 0.8rem; }
+.s2-rates__part--wide :is(td, thead th):nth-child(3):last-child { text-align: left; }
+.s2-rates__part--wide td:nth-child(4) { white-space: nowrap; }
+.s2-rates__part--vip :is(td, thead th:not(:first-child)) { text-align: center; }
+.s2-rates__part--vip td:last-child { color: #3ee07a; font-weight: 600; }
+.s2-rates__table .s2-rates__group th { color: var(--s2-gold); background: rgb(255 255 255 / 3%); font-size: 0.78rem; }
+
+/* On a phone the wide tables are lists: the name, then the labelled values. */
+@media (max-width: 640px) {
+	.s2-rates__part--wide thead { display: none; }
+	.s2-rates__part--wide :is(table, tbody, tr, th, td) { display: block; }
+	.s2-rates__part--wide tr { border: 1px solid var(--s2-edge); margin-bottom: 8px; padding: 6px 0; }
+	.s2-rates__part--wide :is(th, td) { border: 0; padding: 3px 12px; }
+	.s2-rates__part--wide td,
+	.s2-rates__part--wide td:last-child { text-align: left; white-space: normal; }
+	.s2-rates .s2-rates__part--wide tr:last-child td { border: 0; }
+	.s2-rates__part--wide td:empty { display: none; }
+	.s2-rates__part--wide td::before { content: attr(data-label) ": "; color: var(--s2-quiet); font-weight: 400; }
+}
+
 /* ---- Guild marks and Castle Siege ----------------------------------------------------------- */
 .s2-mark {
 	display: block;
