@@ -6622,7 +6622,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Allows players to set the prices of the items in their personal store in configured items like jewels, or in account coins, too. Only the open source client shows these prices; with other clients, they can be set by chat command..
+        ///   Looks up a localized string similar to Allows players to set the prices of the items in their personal store in configured items like jewels, or in account coins, too. The allowed account coins can also be offered in a trade. Only the open source client shows these prices; with other clients, they can be set by chat command..
         /// </summary>
         public static string PlayerShopCurrenciesFeaturePlugIn_Description {
             get {

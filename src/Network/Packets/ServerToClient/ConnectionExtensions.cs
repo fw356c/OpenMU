@@ -10917,4 +10917,36 @@ public static class ConnectionExtensions
         }
 
         await connection.SendAsync(WritePacket).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends a <see cref="TradeCoinsUpdate" /> to this connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <param name="isOwnOffer">If true, it's the offer of the player who receives the message; otherwise, of the trade partner.</param>
+    /// <param name="amount">The amount of coins; 0, if no coins are offered.</param>
+    /// <param name="coinType">The coins, with the values of PriceItemType of PlayerShopItemExtended: 0xFFF0 = WCoin (C), 0xFFF1 = WCoin (P), 0xFFF2 = Goblin Points.</param>
+    /// <remarks>
+    /// Is sent by the server when: One of the traders changed the offered account coins, or the change of the player was refused (custom extension).
+    /// Causes reaction on client side: The client shows the coins in the trade window. It overrides the previous offer of the same trader.
+    /// </remarks>
+    public static async ValueTask SendTradeCoinsUpdateAsync(this IConnection? connection, bool @isOwnOffer, uint @amount, ushort @coinType)
+    {
+        if (connection is null)
+        {
+            return;
+        }
+
+        int WritePacket()
+        {
+            var length = TradeCoinsUpdateRef.Length;
+            var packet = new TradeCoinsUpdateRef(connection.Output.GetSpan(length)[..length]);
+            packet.IsOwnOffer = @isOwnOffer;
+            packet.Amount = @amount;
+            packet.CoinType = @coinType;
+
+            return packet.Header.Length;
+        }
+
+        await connection.SendAsync(WritePacket).ConfigureAwait(false);
     }}

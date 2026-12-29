@@ -4801,6 +4801,29 @@
         </Field>
       </Fields>
     </Packet>
+    <Packet>
+      <HeaderType>C1Header</HeaderType>
+      <Code>FE</Code>
+      <Name>SetTradeCoins</Name>
+      <Length>10</Length>
+      <Direction>ClientToServer</Direction>
+      <SentWhen>The player offers account coins in the opened trade (custom extension).</SentWhen>
+      <CausedReaction>The offer replaces the previous one of the player, if the coins are allowed by the server (see PlayerShopPriceTypesExtended) and available. Both traders get the new offer (TradeCoinsUpdate). The coins stay in the account until the trade is finished.</CausedReaction>
+      <Fields>
+        <Field>
+          <Index>4</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Amount</Name>
+          <Description>The amount of coins; 0, if no coins are offered.</Description>
+        </Field>
+        <Field>
+          <Index>8</Index>
+          <Type>ShortLittleEndian</Type>
+          <Name>CoinType</Name>
+          <Description>The coins, with the values of PriceItemType of PlayerShopItemExtended: 0xFFF0 = WCoin (C), 0xFFF1 = WCoin (P), 0xFFF2 = Goblin Points.</Description>
+        </Field>
+      </Fields>
+    </Packet>
   </Packets>
   <Enums>
     <Enum>

@@ -1120,4 +1120,22 @@ Inventarerweiterungen: {18}</value>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Geänderte Plugin- und Event-Konfigurationen: {0}.</value>
   </data>
+  <data name="TradeCoinsNotAllowed" xml:space="preserve">
+    <value>{0} kann in diesem Handel nicht angeboten werden.</value>
+  </data>
+  <data name="TradeCoinsTooMany" xml:space="preserve">
+    <value>Sie können höchstens {0} {1} anbieten.</value>
+  </data>
+  <data name="TradeCoinsNotEnough" xml:space="preserve">
+    <value>Sie haben nicht genug {0}.</value>
+  </data>
+  <data name="TradeCoinsGiven" xml:space="preserve">
+    <value>Sie haben {0} {1} im Handel abgegeben.</value>
+  </data>
+  <data name="TradeCoinsReceived" xml:space="preserve">
+    <value>Sie haben {0} {1} im Handel erhalten.</value>
+  </data>
+  <data name="TradeCoinsFailed" xml:space="preserve">
+    <value>Handel abgebrochen: Die angebotenen Münzen konnten nicht übertragen werden.</value>
+  </data>
 </root>

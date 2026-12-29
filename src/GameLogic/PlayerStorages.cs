@@ -238,6 +238,7 @@ internal sealed class PlayerStorages
         // revert every other change of the balance since the backup was created.
         inventory.ItemStorage.Money = BaseTradeAction.MoneyAfterReturn(inventory.ItemStorage.Money, this._player.TradingMoney);
         this._player.TradingMoney = 0;
+        this._player.TradingCoins = null;
         this.BackupInventory = null;
         if (this.TemporaryStorage is not { ItemStorage.Items.Count: > 0 })
         {

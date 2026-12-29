@@ -100,5 +100,6 @@ public class TradeAcceptAction : BaseTradeAction
 
         trader.BackupInventory = new BackupItemStorage(trader.Inventory!.ItemStorage);
         trader.TradingMoney = 0;
+        trader.TradingCoins = null;
     }
 }

@@ -1555,4 +1555,22 @@ Extensões de inventário: {18}</value>
   <data name="CastleChestFull" xml:space="preserve">
     <value>O baú do castelo está cheio, então a taxa de entrada não pode ser cobrada. Tente novamente mais tarde.</value>
   </data>
+  <data name="TradeCoinsNotAllowed" xml:space="preserve">
+    <value>{0} não pode ser oferecido nesta troca.</value>
+  </data>
+  <data name="TradeCoinsTooMany" xml:space="preserve">
+    <value>Você pode oferecer no máximo {0} {1}.</value>
+  </data>
+  <data name="TradeCoinsNotEnough" xml:space="preserve">
+    <value>Você não tem {0} suficiente.</value>
+  </data>
+  <data name="TradeCoinsGiven" xml:space="preserve">
+    <value>Você deu {0} {1} na troca.</value>
+  </data>
+  <data name="TradeCoinsReceived" xml:space="preserve">
+    <value>Você recebeu {0} {1} na troca.</value>
+  </data>
+  <data name="TradeCoinsFailed" xml:space="preserve">
+    <value>Troca cancelada: as moedas oferecidas não puderam ser transferidas.</value>
+  </data>
 </root>

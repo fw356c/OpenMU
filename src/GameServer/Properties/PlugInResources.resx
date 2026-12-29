@@ -3107,4 +3107,16 @@
   <data name="CraftingBonusViewPlugIn_Description" xml:space="preserve">
     <value>Sends the crafting bonuses of the castle owner and of the Crywolf fortress to the open source client, which shows them next to the success rate of the chaos machine.</value>
   </data>
+  <data name="TradeCoinsHandlerPlugIn_Name" xml:space="preserve">
+    <value>Trade Coins Handler Plug In</value>
+  </data>
+  <data name="TradeCoinsHandlerPlugIn_Description" xml:space="preserve">
+    <value>Packet handler for offers of account coins in a trade (0xFE identifier).</value>
+  </data>
+  <data name="ShowTradeCoinsPlugIn_Name" xml:space="preserve">
+    <value>Show Trade Coins</value>
+  </data>
+  <data name="ShowTradeCoinsPlugIn_Description" xml:space="preserve">
+    <value>The default implementation of the IShowTradeCoinsPlugIn which is forwarding everything to the game client with specific data packets.</value>
+  </data>
 </root>

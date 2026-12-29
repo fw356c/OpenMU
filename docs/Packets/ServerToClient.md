@@ -413,3 +413,4 @@
   * [C1 FB 02 - RouletteMultiSpinResult (by server)](C1-FB-02-RouletteMultiSpinResult_by-server.md)
   * [C2 FC 00 - InvasionStatus (by server)](C2-FC-00-InvasionStatus_by-server.md)
   * [C1 FD 00 - VaultPageInformation (by server)](C1-FD-00-VaultPageInformation_by-server.md)
+  * [C1 FE - TradeCoinsUpdate (by server)](C1-FE-TradeCoinsUpdate_by-server.md)

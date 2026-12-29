@@ -41,28 +41,45 @@ public class TradeButtonAction : BaseTradeAction
             && tradingPartner is not null
             && tradingPartner.PlayerState.CurrentState == PlayerState.TradeButtonPressed)
         {
+            TradeResult result;
+            IReadOnlyList<TradeCoinTransfer> coinTransfers;
+
             // Both traders may have pressed the button at the same time, so that both get here.
-            using var finishLock = await FinishTradeLock.LockAsync().ConfigureAwait(false);
-            if (trader.TradingPartner != tradingPartner
-                || trader.PlayerState.CurrentState != PlayerState.TradeButtonPressed
-                || tradingPartner.PlayerState.CurrentState != PlayerState.TradeButtonPressed)
+            using (await FinishTradeLock.LockAsync().ConfigureAwait(false))
             {
-                // The trade already ended in the meantime, or one of the traders took its confirmation back.
-                return;
+                if (trader.TradingPartner != tradingPartner
+                    || trader.PlayerState.CurrentState != PlayerState.TradeButtonPressed
+                    || tradingPartner.PlayerState.CurrentState != PlayerState.TradeButtonPressed)
+                {
+                    // The trade already ended in the meantime, or one of the traders took its confirmation back.
+                    return;
+                }
+
+                coinTransfers = TradeCoinTransfer.Create(trader, tradingPartner);
+                result = await this.InternalFinishTradeAsync(trader, tradingPartner, coinTransfers).ConfigureAwait(false);
+                if (result != TradeResult.Success)
+                {
+                    await this.CancelTradeAsync(tradingPartner).ConfigureAwait(false);
+                    await this.CancelTradeAsync(trader).ConfigureAwait(false);
+                    (trader as Player)?.Logger.LogDebug($"Cancelled the trade because of unfinished state. trader: {trader.Name}, partner:{tradingPartner.Name}");
+                }
             }
 
-            TradeResult result = await this.InternalFinishTradeAsync(trader, tradingPartner).ConfigureAwait(false);
-            if (result != TradeResult.Success)
+            if (result == TradeResult.Success)
             {
-                await this.CancelTradeAsync(tradingPartner).ConfigureAwait(false);
-                await this.CancelTradeAsync(trader).ConfigureAwait(false);
-                (trader as Player)?.Logger.LogDebug($"Cancelled the trade because of unfinished state. trader: {trader.Name}, partner:{tradingPartner.Name}");
-            }
-            else
-            {
-                // The items are already saved, but the zen is part of the characters.
-                await this.SaveAfterTradeAsync(trader).ConfigureAwait(false);
-                await this.SaveAfterTradeAsync(tradingPartner).ConfigureAwait(false);
+                // The items are already saved, but the zen is part of the characters, and the coins of the accounts.
+                // It's done without the lock: saving waits for the running packet handler of the partner, which may
+                // wait for the lock, when it pressed the button at the same time.
+                // Who gave coins is saved first, so that a crash in between can't duplicate them.
+                foreach (var savedTrader in coinTransfers.Select(transfer => transfer.Giver).Concat([trader, tradingPartner]).Distinct())
+                {
+                    await this.SaveAfterTradeAsync(savedTrader).ConfigureAwait(false);
+                }
+
+                foreach (var coinTransfer in coinTransfers)
+                {
+                    await coinTransfer.NotifyAsync().ConfigureAwait(false);
+                }
             }
 
             await trader.InvokeViewPlugInAsync<ITradeFinishedPlugIn>(p => p.TradeFinishedAsync(result)).ConfigureAwait(false);
@@ -127,7 +144,7 @@ public class TradeButtonAction : BaseTradeAction
         }
     }
 
-    private async ValueTask<TradeResult> InternalFinishTradeAsync(ITrader trader, ITrader tradingPartner)
+    private async ValueTask<TradeResult> InternalFinishTradeAsync(ITrader trader, ITrader tradingPartner, IReadOnlyList<TradeCoinTransfer> coinTransfers)
     {
         await using var context = await trader.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
         await using var partnerContext = await tradingPartner.PlayerState.TryBeginAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
@@ -164,6 +181,14 @@ public class TradeButtonAction : BaseTradeAction
             return TradeResult.Cancelled;
         }
 
+        if (!TradeCoinTransfer.TryWithdraw(coinTransfers))
+        {
+            await this.SendMessageAsync(trader, nameof(PlayerMessage.TradeCoinsFailed)).ConfigureAwait(false);
+            await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.TradeCoinsFailed)).ConfigureAwait(false);
+            KeepTradeState();
+            return TradeResult.Cancelled;
+        }
+
         this.AttachItemsToPersistenceContext(traderItems, itemContext);
         this.AttachItemsToPersistenceContext(tradePartnerItems, itemContext);
 
@@ -172,7 +197,7 @@ public class TradeButtonAction : BaseTradeAction
             // TODO: Maybe notify which player has the full inventory.
             await this.SendMessageAsync(trader, nameof(PlayerMessage.InventoryFull)).ConfigureAwait(false);
             await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.InventoryFull)).ConfigureAwait(false);
-            await TakeBackOfferedItemsAsync().ConfigureAwait(false);
+            await TakeBackOffersAsync().ConfigureAwait(false);
             KeepTradeState();
             return TradeResult.FailedByFullInventory;
         }
@@ -193,6 +218,10 @@ public class TradeButtonAction : BaseTradeAction
             // post-commit attachment or client notification can fail.
             trader.Money += trader.TradingPartner.TradingMoney;
             trader.TradingPartner.Money += trader.TradingMoney;
+            foreach (var coinTransfer in coinTransfers)
+            {
+                coinTransfer.Complete();
+            }
 
             // Attaching a transferred item's entire graph would walk the receiving
             // inventory and can collide with items that context already tracks.
@@ -227,7 +256,7 @@ public class TradeButtonAction : BaseTradeAction
 
             await this.SendMessageAsync(trader, nameof(PlayerMessage.UnexpectedErrorDuringClosingTrade)).ConfigureAwait(false);
             await this.SendMessageAsync(tradingPartner, nameof(PlayerMessage.UnexpectedErrorDuringClosingTrade)).ConfigureAwait(false);
-            await TakeBackOfferedItemsAsync().ConfigureAwait(false);
+            await TakeBackOffersAsync().ConfigureAwait(false);
             this.TryAttachAgain(traderItems, trader);
             this.TryAttachAgain(tradePartnerItems, tradingPartner);
             KeepTradeState();
@@ -244,9 +273,14 @@ public class TradeButtonAction : BaseTradeAction
         }
 
         // The cancellation only gives back what a trader still has, so the offered items have to be back
-        // in the trade window of their owner before.
-        async ValueTask TakeBackOfferedItemsAsync()
+        // in the trade window of their owner before. The coins go back to the account directly.
+        async ValueTask TakeBackOffersAsync()
         {
+            foreach (var coinTransfer in coinTransfers)
+            {
+                coinTransfer.GiveBack();
+            }
+
             await TakeBackAsync(traderItems, tradingPartner, trader, offeredSlots).ConfigureAwait(false);
             await TakeBackAsync(tradePartnerItems, trader, tradingPartner, offeredSlots).ConfigureAwait(false);
         }

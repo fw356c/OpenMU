@@ -77,6 +77,7 @@ public class BaseTradeAction
                 // There is nothing to give back, and the state doesn't belong to the trade.
                 context.Allowed = false;
                 trader.TradingPartner = null;
+                trader.TradingCoins = null;
                 trader.BackupInventory = null;
                 return;
             }
@@ -84,6 +85,7 @@ public class BaseTradeAction
             var zenBefore = trader.Money;
             var tradingMoney = trader.TradingMoney;
             trader.TradingMoney = 0;
+            trader.TradingCoins = null;
             if (trader.BackupInventory is { } backup)
             {
                 isInventoryChanged = !await backup.RestoreAsync(trader.Inventory!, trader.TemporaryStorage, trader.Logger, trader.Name).ConfigureAwait(false);
@@ -123,6 +125,7 @@ public class BaseTradeAction
     {
         trader.TradingPartner = null;
         trader.TradingMoney = 0;
+        trader.TradingCoins = null;
         trader.BackupInventory = null;
         trader.TemporaryStorage!.Clear();
     }

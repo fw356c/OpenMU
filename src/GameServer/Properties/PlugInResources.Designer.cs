@@ -9041,5 +9041,41 @@ namespace MUnique.OpenMU.GameServer.Properties {
                 return ResourceManager.GetString("CraftingBonusViewPlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trade Coins Handler Plug In.
+        /// </summary>
+        public static string TradeCoinsHandlerPlugIn_Name {
+            get {
+                return ResourceManager.GetString("TradeCoinsHandlerPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet handler for offers of account coins in a trade (0xFE identifier)..
+        /// </summary>
+        public static string TradeCoinsHandlerPlugIn_Description {
+            get {
+                return ResourceManager.GetString("TradeCoinsHandlerPlugIn_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Trade Coins.
+        /// </summary>
+        public static string ShowTradeCoinsPlugIn_Name {
+            get {
+                return ResourceManager.GetString("ShowTradeCoinsPlugIn_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The default implementation of the IShowTradeCoinsPlugIn which is forwarding everything to the game client with specific data packets..
+        /// </summary>
+        public static string ShowTradeCoinsPlugIn_Description {
+            get {
+                return ResourceManager.GetString("ShowTradeCoinsPlugIn_Description", resourceCulture);
+            }
+        }
     }
 }

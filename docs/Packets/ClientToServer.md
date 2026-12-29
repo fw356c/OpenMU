@@ -220,3 +220,4 @@
   * [C1 FB 02 - RouletteMultiSpinRequest (by client)](C1-FB-02-RouletteMultiSpinRequest_by-client.md)
   * [C1 FC 00 - InvasionStatusRequest (by client)](C1-FC-00-InvasionStatusRequest_by-client.md)
   * [C1 FD 00 - VaultPageChangeRequest (by client)](C1-FD-00-VaultPageChangeRequest_by-client.md)
+  * [C1 FE - SetTradeCoins (by client)](C1-FE-SetTradeCoins_by-client.md)

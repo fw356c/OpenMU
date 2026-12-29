@@ -1555,4 +1555,22 @@ Inventory Extensions: {18}</value>
   <data name="CastleChestFull" xml:space="preserve">
     <value>The castle chest is full, so the entry fee can't be collected. Try again later.</value>
   </data>
+  <data name="TradeCoinsNotAllowed" xml:space="preserve">
+    <value>{0} can't be offered in this trade.</value>
+  </data>
+  <data name="TradeCoinsTooMany" xml:space="preserve">
+    <value>You can offer at most {0} {1}.</value>
+  </data>
+  <data name="TradeCoinsNotEnough" xml:space="preserve">
+    <value>You don't have enough {0}.</value>
+  </data>
+  <data name="TradeCoinsGiven" xml:space="preserve">
+    <value>You gave {0} {1} in the trade.</value>
+  </data>
+  <data name="TradeCoinsReceived" xml:space="preserve">
+    <value>You received {0} {1} in the trade.</value>
+  </data>
+  <data name="TradeCoinsFailed" xml:space="preserve">
+    <value>Trade cancelled: the offered coins couldn't be transferred.</value>
+  </data>
 </root>

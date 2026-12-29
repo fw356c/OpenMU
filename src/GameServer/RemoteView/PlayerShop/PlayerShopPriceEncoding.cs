@@ -91,9 +91,17 @@ internal static class PlayerShopPriceEncoding
         }
 
         var amount = moneyPrice > int.MaxValue ? -1 : (int)moneyPrice;
+        return new ShopPrice(amount, CoinType: GetCoinType(priceItemType));
+    }
+
+    /// <summary>
+    /// Gets the account coin of the value of <c>PriceItemType</c>.
+    /// </summary>
+    /// <param name="priceItemType">The value of <c>PriceItemType</c>.</param>
+    /// <returns>The coin type; <c>null</c>, if the value isn't one of an account coin.</returns>
+    public static CashShopCoinType? GetCoinType(ushort priceItemType)
+    {
         var coinType = (CashShopCoinType)(priceItemType - FirstAccountCoinPriceItemType);
-        return priceItemType >= FirstAccountCoinPriceItemType && Enum.IsDefined(coinType)
-            ? new ShopPrice(amount, CoinType: coinType)
-            : new ShopPrice(amount);
+        return priceItemType >= FirstAccountCoinPriceItemType && Enum.IsDefined(coinType) ? coinType : null;
     }
 }
