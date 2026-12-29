@@ -54,8 +54,8 @@ public sealed class CombatBalanceSimulationTest
         ("DL", 16, 61, 2, 40),
     ];
 
-    // The strongest monsters of season 2: Kundun, the Balrog, the Red Dragon and the Death Beam Knight.
-    private static readonly short[] Monsters = [275, 38, 44, 63];
+    // The strongest monsters of season 2: Kundun, the Balrog, the Red Dragon, the Death Beam Knight, and the Golden Dragon and Soldier.
+    private static readonly short[] Monsters = [275, 38, 44, 63, 79, 54];
 
     private GameServerContext _gameContext = null!;
     private GameConfiguration _configuration = null!;
@@ -201,6 +201,31 @@ public sealed class CombatBalanceSimulationTest
             table.AppendLine($"| {attacker.Name} | " + string.Join(" | ", cells) + " |");
         }
 
+        table.AppendLine();
+        table.AppendLine("Monster against player: the chance to hit, and the average damage of a hit (health + SD) in relation to the health.");
+        table.AppendLine();
+        table.AppendLine("| Monster \\ Defender | " + string.Join(" | ", players.Select(p => p.Name)) + " |");
+        table.AppendLine("|---|" + string.Join(string.Empty, players.Select(_ => "---|")));
+        foreach (var (name, monster) in monsters)
+        {
+            var cells = new List<string>();
+            foreach (var defender in players)
+            {
+                var damages = new List<double>();
+                for (var i = 0; i < Hits; i++)
+                {
+                    var hit = await monster.CalculateDamageAsync(defender.Player, null, false).ConfigureAwait(false);
+                    damages.Add(hit.HealthDamage + hit.ShieldDamage);
+                }
+
+                var landed = damages.Where(d => d > 0).DefaultIfEmpty(0).ToList();
+                var health = defender.Player.Attributes![Stats.MaximumHealth];
+                cells.Add($"{100.0 * damages.Count(d => d > 0) / Hits:0}%: {landed.Average():0} ({100 * landed.Average() / health:0.0}% of health)");
+            }
+
+            table.AppendLine($"| {name} | " + string.Join(" | ", cells) + " |");
+        }
+
         TestContext.Out.WriteLine(table.ToString());
         if (Environment.GetEnvironmentVariable("COMBAT_SIMULATION_OUTPUT") is { Length: > 0 } output)
         {
@@ -228,8 +253,9 @@ public sealed class CombatBalanceSimulationTest
 
     private async ValueTask<Monster?> SpawnMonsterAsync(MonsterDefinition definition)
     {
-        // A spawn area of the monster on its map, where its points are valid.
-        if (this._configuration.Maps.SelectMany(m => m.MonsterSpawns).FirstOrDefault(s => s.MonsterDefinition == definition) is not { GameMap: { } mapDefinition } spawn
+        // A spawn area of the monster on its map, where its points are valid; that of any other for the monsters of invasions.
+        var spawns = this._configuration.Maps.SelectMany(m => m.MonsterSpawns).ToList();
+        if ((spawns.FirstOrDefault(s => s.MonsterDefinition == definition) ?? spawns.First(s => s.MonsterDefinition?.Number == 275)) is not { GameMap: { } mapDefinition } spawn
             || await this._gameContext.GetMapAsync((ushort)mapDefinition.Number).ConfigureAwait(false) is not { } map)
         {
             return null;

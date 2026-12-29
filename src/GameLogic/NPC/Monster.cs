@@ -8,6 +8,7 @@ using System.Buffers;
 using System.Diagnostics;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Bosses;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
 using MUnique.OpenMU.PlugIns;
@@ -38,6 +39,8 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     private bool _isCalculatingPath;
 
     private bool _isReadyToWalk;
+
+    private DateTime? _nextAreaAttack;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Monster" /> class.
@@ -120,14 +123,16 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     /// <param name="target">The target.</param>
     public async ValueTask AttackAsync(IAttackable target)
     {
+        var areaTargets = this.GetAreaAttackTargets(target);
         var hitInfo = await target.AttackByAsync(this, null, false).ConfigureAwait(false);
 
         await this.ForEachWorldObserverAsync<IShowAnimationPlugIn>(p => p.ShowMonsterAttackAnimationAsync(this, target, this.GetDirectionTo(target)), true).ConfigureAwait(false);
-        if (this.Definition.AttackSkill is { } attackSkill)
-        {
-            await target.TryApplyElementalEffectsAsync(this, attackSkill, this._skillPowerUps, this._skillPowerUpDuration, hitInfo).ConfigureAwait(false);
+        await this.ApplyAttackSkillAsync(target, hitInfo).ConfigureAwait(false);
 
-            await this.ForEachWorldObserverAsync<IShowSkillAnimationPlugIn>(p => p.ShowSkillAnimationAsync(this, target, attackSkill, true), true).ConfigureAwait(false);
+        foreach (var areaTarget in areaTargets)
+        {
+            hitInfo = await areaTarget.AttackByAsync(this, null, false).ConfigureAwait(false);
+            await this.ApplyAttackSkillAsync(areaTarget, hitInfo).ConfigureAwait(false);
         }
     }
 
@@ -381,6 +386,45 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
             From = node.PreviousPoint,
             To = new Point(node.X, node.Y),
         };
+    }
+
+    private async ValueTask ApplyAttackSkillAsync(IAttackable target, HitInfo? hitInfo)
+    {
+        if (this.Definition.AttackSkill is not { } attackSkill)
+        {
+            return;
+        }
+
+        await target.TryApplyElementalEffectsAsync(this, attackSkill, this._skillPowerUps, this._skillPowerUpDuration, hitInfo).ConfigureAwait(false);
+
+        await this.ForEachWorldObserverAsync<IShowSkillAnimationPlugIn>(p => p.ShowSkillAnimationAsync(this, target, attackSkill, true), true).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Gets the players who are hit together with the target, when it's time for the area attack of a boss.
+    /// </summary>
+    private IReadOnlyList<Player> GetAreaAttackTargets(IAttackable target)
+    {
+        if (this.IsSummonedMonster
+            || (target as Player ?? (target as Monster)?.SummonedBy) is not { } targetPlayer
+            || BossFightFeaturePlugIn.GetRules(targetPlayer.GameContext, this.Definition.Number)?.Monster is not { } rules
+            || rules.AreaAttackInterval <= TimeSpan.Zero)
+        {
+            return [];
+        }
+
+        var now = DateTime.UtcNow;
+        this._nextAreaAttack ??= now.Add(rules.AreaAttackInterval);
+        if (now < this._nextAreaAttack)
+        {
+            return [];
+        }
+
+        this._nextAreaAttack = now.Add(rules.AreaAttackInterval);
+        return this.CurrentMap.GetAttackablesInRange(this.Position, rules.AreaAttackRange)
+            .OfType<Player>()
+            .Where(player => player != target && player.IsActive() && !player.IsInvisible && !player.IsAtSafezone())
+            .ToList();
     }
 
     private TimeSpan GetStepDelay(WalkingStep? step)

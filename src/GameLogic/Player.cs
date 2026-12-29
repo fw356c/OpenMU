@@ -10,6 +10,7 @@ using System.Globalization;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Bosses;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.MuHelper;
@@ -895,7 +896,14 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         bool isPvpDamage = attacker is Player or IPlayerSurrogate;
         float damage = isPvpDamage ? hitInfo.TotalDamage : attacker.Attributes[Stats.MinimumPhysBaseDmg];
-        await this.DecreaseItemDurabilityAfterHitAsync(damage, isPvpDamage, skill, hitInfo.PetDamage).ConfigureAwait(false);
+        float petDamage = hitInfo.PetDamage;
+        if (attacker is AttackableNpcBase npc && BossFightFeaturePlugIn.GetRules(this.GameContext, npc.Definition.Number)?.Configuration is { } bossFight)
+        {
+            damage = Math.Min(damage, bossFight.MaximumArmorWearDamage);
+            petDamage = Math.Min(petDamage, bossFight.MaximumPetWearDamage);
+        }
+
+        await this.DecreaseItemDurabilityAfterHitAsync(damage, isPvpDamage, skill, petDamage).ConfigureAwait(false);
 
         if (attacker as IPlayerSurrogate is { } playerSurrogate)
         {

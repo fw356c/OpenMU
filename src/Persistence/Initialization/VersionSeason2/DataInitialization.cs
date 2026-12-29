@@ -323,6 +323,9 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         // The Illusion Temple is switched off, with its schedule, its NPC, its tickets and the items of the tickets.
         UpdateSeason2NoIllusionTemplePlugIn.DeactivateIllusionTemple(gameConfiguration);
 
+        // Kundun, Erohim, the dragon and wizard of the invasions and the stronger golden monsters are fights for full characters.
+        UpdateSeason2BossStrengthPlugIn.StrengthenBosses(context, gameConfiguration);
+
         await context.SaveChangesAsync().ConfigureAwait(false);
     }
 
