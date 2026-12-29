@@ -8,12 +8,17 @@ using System.Threading;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
+using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
+using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
 using MUnique.OpenMU.Persistence.InMemory;
+using MUnique.OpenMU.PlugIns;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
 using MUnique.OpenMU.Web.AdminPanel.Operations.Website;
@@ -541,6 +546,78 @@ public class WebsiteOperationsTests
         Assert.That((overview.CastleOwner!.Name, overview.CastleOwner.Master), Is.EqualTo(("Big", "Beta")));
         Assert.That(overview.Staff, Is.EqualTo(new[] { new WebsiteStaffMember("Admin", true) }));
         Assert.That((await operations.OverviewAsync(1, CancellationToken.None).ConfigureAwait(false)).GuildRanking, Has.Count.EqualTo(1));
+    }
+
+    /// <summary>
+    /// The overview contains the rates which the game configuration defines: the stored configuration of a plug-in, the
+    /// default of a plug-in without one, and nothing of an inactive plug-in or of a broken configuration.
+    /// </summary>
+    [Test]
+    public async Task OverviewContainsRatesAsync()
+    {
+        var persistence = new InMemoryPersistenceContextProvider();
+        using var context = persistence.CreateNewContext();
+        var gameConfiguration = context.CreateNew<GameConfiguration>();
+        gameConfiguration.ExperienceRate = 600;
+        gameConfiguration.MaximumLevel = 400;
+        var randomItems = context.CreateNew<DropItemGroup>();
+        randomItems.ItemType = SpecialItemType.RandomItem;
+        randomItems.Chance = 0.5;
+        gameConfiguration.DropItemGroups.Add(randomItems);
+        var vipBonus = context.CreateNew<MUnique.OpenMU.AttributeSystem.AttributeRelationship>();
+        vipBonus.InputAttribute = Stats.IsVip;
+        vipBonus.InputOperand = 0.3f;
+        vipBonus.TargetAttribute = Stats.BonusExperienceRate;
+        AddClass(context, gameConfiguration, 0, "Dark Wizard").AttributeCombinations.Add(vipBonus);
+
+        AddPlugIn(typeof(SoulJewelConsumeHandlerPlugIn)).SetConfiguration(new UpgradeItemLevelConfiguration { SuccessRatePercentage = 60, SuccessRateBonusWithLuckPercentage = 20, MaximumLevel = 8, ResetToLevel0WhenFailMinLevel = 7 }, null);
+        AddPlugIn(typeof(LifeJewelConsumeHandlerPlugIn));
+        AddPlugIn(typeof(HarmonyJewelConsumeHandlerPlugIn)).IsActive = false;
+        AddPlugIn(typeof(LowerRefineStoneConsumeHandlerPlugIn)).CustomConfiguration = "broken";
+        AddPlugIn(typeof(OfflineLevelingChatCommandPlugIn)).SetConfiguration(new OfflineLevelingConfiguration { Hours = 3, VipHours = 10 }, null);
+        AddPlugIn(typeof(ResetFeaturePlugIn)).SetConfiguration(
+            new ResetConfiguration { RequiredLevel = 350, VipKeepsPosition = true, PointsTiers = [new() { MinimumResetCount = 1, PointsGranted = 400, VipPointsGranted = 500 }] },
+            null);
+
+        var goblin = context.CreateNew<MonsterDefinition>();
+        goblin.IsActive = true;
+        gameConfiguration.Monsters.Add(goblin);
+        var upgrade = context.CreateNew<ItemCrafting>();
+        upgrade.Number = 3;
+        upgrade.Name = "+10 Item Combination";
+        upgrade.SimpleCraftingSettings = context.CreateNew<SimpleCraftingSettings>();
+        upgrade.SimpleCraftingSettings.SuccessPercent = 60;
+        upgrade.SimpleCraftingSettings.SuccessPercentageAdditionForLuck = 25;
+        upgrade.SimpleCraftingSettings.SuccessPercentageAdditionForExcellentItem = -10;
+        upgrade.SimpleCraftingSettings.Money = 2_000_000;
+        goblin.ItemCraftings.Add(upgrade);
+        var ticket = context.CreateNew<ItemCrafting>();
+        ticket.Number = 2;
+        ticket.Name = "Devil's Square Ticket";
+        goblin.ItemCraftings.Add(ticket);
+
+        var rates = (await CreateOperations(WebManager(WebsitePermissions.Overview), persistence, gameConfiguration).OverviewAsync(10, CancellationToken.None).ConfigureAwait(false)).Rates;
+
+        Assert.That((rates.Experience, rates.VipExperienceBonus, rates.ItemDrop, rates.VipItemDropBonus, rates.MaximumLevel), Is.EqualTo((600d, 30d, (double?)50d, 0d, 400)));
+        Assert.That(rates.ExperienceByResets, Is.Empty);
+        Assert.That((rates.Reset!.RequiredLevel, rates.Reset.Limit, rates.Reset.VipKeepsPosition), Is.EqualTo((350, (int?)null, true)));
+        Assert.That(rates.Reset.Points, Is.EqualTo(new[] { new WebsiteResetPoints(1, 400, 500) }));
+        Assert.That(rates.AccountLimits, Is.EqualTo(new[] { new WebsiteAccountLimit("offlineLevelingHours", 3, 10) }));
+        Assert.That(rates.Jewels, Is.EqualTo(new[] { new WebsiteJewelRate("soul", 60, 20, 9, 7), new WebsiteJewelRate("life", 50, 0, null, null) }));
+        Assert.That(rates.Mixes, Is.EqualTo(new[]
+        {
+            new WebsiteMixRate(2, "Devil's Square Ticket", null, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            new WebsiteMixRate(3, "+10 Item Combination", 60, 100, 25, -10, 0, 0, 0, 0, 2_000_000, 0),
+        }));
+
+        PlugInConfiguration AddPlugIn(Type type)
+        {
+            var plugIn = context.CreateNew<PlugInConfiguration>();
+            plugIn.TypeId = type.GUID;
+            plugIn.IsActive = true;
+            gameConfiguration.PlugInConfigurations.Add(plugIn);
+            return plugIn;
+        }
     }
 
     /// <summary>

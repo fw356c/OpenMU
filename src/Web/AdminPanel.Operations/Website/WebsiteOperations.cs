@@ -230,7 +230,7 @@ public sealed class WebsiteOperations(
     /// <summary>Reads the overview of the server for the front page of a website.</summary>
     /// <param name="guildCount">The number of guilds of the guild ranking, up to <see cref="MaximumRankingCount"/>.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The totals, the castle owner, the best guilds and the staff.</returns>
+    /// <returns>The totals, the castle owner, the best guilds, the staff and the rates.</returns>
     /// <remarks>
     /// The guilds are ranked by their score, then by their number of members and their name. The castle owner is the
     /// saved state of the castle siege. The staff are the game master characters; one is online when its account is in the game.
@@ -291,7 +291,8 @@ public sealed class WebsiteOperations(
             .Take(AdminReadResult.MaximumRows)
             .Select(gameMaster => new WebsiteStaffMember(gameMaster.CharacterName, onlineAccounts.Contains(gameMaster.LoginName)))
             .ToList();
-        return new WebsiteOverview(accountStatistics.AccountCount, accountStatistics.CharacterCount, guildStatistics.GuildCount, castleOwner, ranking, staff);
+        var rates = new WebsiteRatesReader(gameConfiguration, new ByDataSourceReferenceHandler(configurations)).Read();
+        return new WebsiteOverview(accountStatistics.AccountCount, accountStatistics.CharacterCount, guildStatistics.GuildCount, castleOwner, ranking, staff, rates);
     }
 
     /// <summary>Reads the public profile of a character, with its equipped items.</summary>

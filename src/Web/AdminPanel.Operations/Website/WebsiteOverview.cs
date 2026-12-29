@@ -5,7 +5,7 @@
 namespace MUnique.OpenMU.Web.AdminPanel.Operations.Website;
 
 /// <summary>
-/// The overview of the server for the front page of a website: totals, the castle owner, the best guilds and the staff.
+/// The overview of the server for the front page of a website: totals, the castle owner, the best guilds, the staff and the rates.
 /// </summary>
 /// <param name="Accounts">The number of accounts.</param>
 /// <param name="Characters">The number of characters.</param>
@@ -13,13 +13,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Operations.Website;
 /// <param name="CastleOwner">The guild which owns the castle of the castle siege; <c>null</c>, if no guild owns it.</param>
 /// <param name="GuildRanking">The best guilds, by score and number of members.</param>
 /// <param name="Staff">The game masters, with whether their account is in the game.</param>
+/// <param name="Rates">The rates of the server: experience, drops, resets, jewels and combinations.</param>
 public sealed record WebsiteOverview(
     int Accounts,
     int Characters,
     int Guilds,
     WebsiteGuild? CastleOwner,
     IReadOnlyList<WebsiteGuild> GuildRanking,
-    IReadOnlyList<WebsiteStaffMember> Staff);
+    IReadOnlyList<WebsiteStaffMember> Staff,
+    WebsiteRates Rates);
 
 /// <summary>
 /// A guild, as a website shows it.
