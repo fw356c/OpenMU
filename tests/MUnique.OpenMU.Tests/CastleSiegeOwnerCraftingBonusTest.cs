@@ -130,6 +130,29 @@ public class CastleSiegeOwnerCraftingBonusTest
         Assert.That(owner.GetCraftingBonus(), Is.EqualTo(new CraftingBonusInformation(40, 0, 40)));
     }
 
+    /// <summary>
+    /// Tests that the bonus still applies after the player went back to the character selection and entered the world again,
+    /// where it gets new attributes.
+    /// </summary>
+    [Test]
+    public async ValueTask BonusStillAppliesAfterEnteringTheWorldAgainAsync()
+    {
+        var (gameContext, owner) = await CreateServerAsync(new CastleSiegeOwnerBenefitConfiguration { CraftingBonusPercentage = 40 }, isActive: true).ConfigureAwait(false);
+        await RunPeriodicTasksAsync(gameContext).ConfigureAwait(false);
+        var character = owner.SelectedCharacter!;
+        var firstAttributes = owner.Attributes!;
+
+        await owner.PlayerState.TryAdvanceToAsync(PlayerState.CharacterSelection).ConfigureAwait(false);
+        await owner.SetSelectedCharacterAsync(null).ConfigureAwait(false);
+        await owner.SetSelectedCharacterAsync(character).ConfigureAwait(false);
+        owner.GuildStatus = new GuildMemberStatus(OwnerGuildId, GuildPosition.GuildMaster);
+        await owner.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
+        await RunPeriodicTasksAsync(gameContext).ConfigureAwait(false);
+
+        Assert.That(owner.Attributes, Is.Not.SameAs(firstAttributes));
+        Assert.That(owner.GetCraftingBonus(), Is.EqualTo(new CraftingBonusInformation(40, 0, 40)));
+    }
+
     private static async ValueTask RunPeriodicTasksAsync(GameServerContext gameContext)
     {
         var periodicTasks = gameContext.PlugInManager.GetActivePlugInsOf<IPeriodicTaskPlugIn>().ToList();

@@ -104,9 +104,9 @@ public sealed class CastleSiegeOwnerBenefitPlugIn : IFeaturePlugIn, IPeriodicTas
     {
         if (currentState.IsDisconnectedOrFinished())
         {
-            if (this._elements.TryGetValue(player, out var elements) && this._elements.Remove(player) && player.Attributes is { } attributes)
+            if (this._elements.TryGetValue(player, out var elements) && this._elements.Remove(player))
             {
-                elements.DetachFrom(attributes);
+                elements.Detach();
             }
 
             return;
@@ -157,9 +157,10 @@ public sealed class CastleSiegeOwnerBenefitPlugIn : IFeaturePlugIn, IPeriodicTas
 
             elements = new BenefitElements();
             this._elements.AddOrUpdate(player, elements);
-            elements.AttachTo(attributes);
         }
 
+        // The player gets new attributes each time it enters the world with a character.
+        elements.EnsureAttachedTo(attributes);
         elements.Apply(hasBenefits ? configuration : null);
     }
 
@@ -198,18 +199,33 @@ public sealed class CastleSiegeOwnerBenefitPlugIn : IFeaturePlugIn, IPeriodicTas
 
         private readonly SimpleElement _craftingBonus = new(0, AggregateType.AddRaw);
 
+        private IAttributeSystem? _attributes;
+
         public int CraftingBonus => (int)this._craftingBonus.Value;
 
-        public void AttachTo(IAttributeSystem attributes)
+        public void EnsureAttachedTo(IAttributeSystem attributes)
         {
+            if (ReferenceEquals(this._attributes, attributes))
+            {
+                return;
+            }
+
+            this.Detach();
+            this._attributes = attributes;
             attributes.AddElement(this._experienceMultiplier, Stats.ExperienceRate);
             attributes.AddElement(this._experienceMultiplier, Stats.MasterExperienceRate);
             attributes.AddElement(this._itemDropRateBonus, Stats.BonusItemDropRate);
             attributes.AddElement(this._craftingBonus, Stats.CraftingBonusPercentage);
         }
 
-        public void DetachFrom(IAttributeSystem attributes)
+        public void Detach()
         {
+            if (this._attributes is not { } attributes)
+            {
+                return;
+            }
+
+            this._attributes = null;
             attributes.RemoveElement(this._experienceMultiplier, Stats.ExperienceRate);
             attributes.RemoveElement(this._experienceMultiplier, Stats.MasterExperienceRate);
             attributes.RemoveElement(this._itemDropRateBonus, Stats.BonusItemDropRate);
