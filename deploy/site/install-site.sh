@@ -9,6 +9,9 @@
 #   DOMAIN=meumu.duckdns.org PANEL_URL=http://10.0.0.123:8080 bash install-site.sh
 #
 # DOMAIN: the address of the site; its DNS must point to the public IP of this VM (for HTTPS).
+# SITE_ALIASES: other addresses of the same site, separated by spaces (e.g. "www.meumu.com.br meumu.duckdns.org"):
+#   each gets its own certificate and redirects to https://DOMAIN. When DOMAIN changes, the old one joins them by
+#   itself, so links and launchers with the old address keep working. Kept for later runs; SITE_ALIASES="" drops them.
 # PANEL_URL: the admin panel of the game server as this VM reaches it: the private IP of the game server's VM in
 #   the same VCN and port 8080 (the game server opens it with SITE_IP, see deploy/season2/VPS.md).
 # Optional: ADMIN_EMAIL (WordPress and Let's Encrypt), THEME_REF and PLUGIN_REF (commits of the theme and the
@@ -48,11 +51,22 @@ fail() { printf '\n\033[1;31mERRO: %s\033[0m\n' "$*" >&2; exit 1; }
 
 env_file="$INSTALL_DIR/site.env"
 # A second run takes the settings of the first one.
+old_domain=""
 if sudo test -f "$env_file"; then
-    [[ -n "$DOMAIN" ]] || DOMAIN=$(sudo sed -n 's/^DOMAIN=//p' "$env_file")
+    old_domain=$(sudo sed -n 's/^DOMAIN=//p' "$env_file")
+    [[ -n "$DOMAIN" ]] || DOMAIN=$old_domain
     [[ -n "$PANEL_URL" ]] || PANEL_URL=$(sudo sed -n 's/^PANEL_URL=//p' "$env_file")
+    [[ -n "${SITE_ALIASES+set}" ]] || SITE_ALIASES=$(sudo sed -n 's/^SITE_ALIASES=//p' "$env_file")
 fi
 [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] || fail "informe o endereço do site: DOMAIN=meumu.duckdns.org bash install-site.sh"
+# The other addresses: the old domain when it changes, without the main one and without repeats.
+aliases=()
+for name in ${SITE_ALIASES:-} $([[ -n "$old_domain" && "$old_domain" != "$DOMAIN" ]] && echo "$old_domain"); do
+    name=${name,,}
+    [[ "$name" =~ ^[a-z0-9.-]+\.[a-z]{2,}$ ]] || fail "endereço inválido em SITE_ALIASES: $name"
+    [[ "$name" == "${DOMAIN,,}" || " ${aliases[*]:-} " == *" $name "* ]] || aliases+=("$name")
+done
+SITE_ALIASES="${aliases[*]:-}"
 [[ "$PANEL_URL" =~ ^https?://[^/]+$ ]] || fail "informe o painel do servidor do jogo: PANEL_URL=http://<IP privado da VM do MU>:8080 bash install-site.sh"
 ADMIN_EMAIL="${ADMIN_EMAIL:-}"
 
@@ -132,6 +146,7 @@ if ! sudo test -f "$env_file"; then
     sudo tee "$env_file" >/dev/null <<EOF
 # Written by install-site.sh. Passwords are random; keep this file private.
 DOMAIN=$DOMAIN
+SITE_ALIASES=$SITE_ALIASES
 PANEL_URL=$PANEL_URL
 DB_PASSWORD=$(random 32)
 WP_ADMIN_USER=admin
@@ -140,6 +155,11 @@ EOF
     sudo chmod 600 "$env_file"
 else
     sudo sed -i -e "s|^DOMAIN=.*|DOMAIN=$DOMAIN|" -e "s|^PANEL_URL=.*|PANEL_URL=$PANEL_URL|" "$env_file"
+    if sudo grep -q '^SITE_ALIASES=' "$env_file"; then
+        sudo sed -i "s|^SITE_ALIASES=.*|SITE_ALIASES=$SITE_ALIASES|" "$env_file"
+    else
+        sudo sed -i "/^DOMAIN=/a SITE_ALIASES=$SITE_ALIASES" "$env_file"
+    fi
 fi
 setting() { sudo sed -n "s/^$1=//p" "$env_file"; }
 db_password=$(setting DB_PASSWORD)
@@ -240,6 +260,32 @@ server {
 }
 EOF
     fi
+    # The other addresses only redirect to the main one, each over HTTPS with its own certificate once it has one.
+    local name scheme=http
+    sudo test -f "$cert_dir/fullchain.pem" && scheme=https
+    for name in "${aliases[@]}"; do
+        if sudo test -f "/etc/letsencrypt/live/$name/fullchain.pem"; then
+            sudo tee -a /etc/nginx/sites-available/openmu-site >/dev/null <<EOF
+
+server {
+    $(listen_on "443 ssl http2")
+    server_name $name;
+    ssl_certificate /etc/letsencrypt/live/$name/fullchain.pem; ssl_certificate_key /etc/letsencrypt/live/$name/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3; ssl_session_cache shared:SSL:5m; ssl_session_timeout 1d;
+    location / { return 301 $scheme://$DOMAIN\$request_uri; }
+}
+EOF
+        fi
+        sudo tee -a /etc/nginx/sites-available/openmu-site >/dev/null <<EOF
+
+server {
+    $(listen_on 80)
+    server_name $name;
+    location /.well-known/acme-challenge/ { root $WEB_ROOT; }
+    location / { return 301 $scheme://$DOMAIN\$request_uri; }
+}
+EOF
+    done
     sudo ln -sf /etc/nginx/sites-available/openmu-site /etc/nginx/sites-enabled/openmu-site
     sudo rm -f /etc/nginx/sites-enabled/default
     sudo nginx -t -q || fail "a configuração do nginx tem erro (veja acima)."
@@ -262,17 +308,26 @@ elif sudo iptables -S INPUT 2>/dev/null | grep -q -- "-j REJECT"; then
 fi
 
 write_nginx
-if [[ "${SKIP_TLS:-}" != 1 ]] && ! sudo test -f "$cert_dir/fullchain.pem"; then
+if [[ "${SKIP_TLS:-}" != 1 ]]; then
     email_args=(--register-unsafely-without-email)
     [[ -n "$ADMIN_EMAIL" ]] && email_args=(-m "$ADMIN_EMAIL")
-    if sudo certbot certonly --webroot -w "$WEB_ROOT" -d "$DOMAIN" --non-interactive --agree-tos "${email_args[@]}" -q; then
-        write_nginx
-        echo "Certificado HTTPS instalado (renova sozinho)."
-    else
-        echo "Aviso: não consegui o certificado HTTPS. Confira se $DOMAIN aponta para o IP público desta VM e se as"
-        echo "portas 80 e 443 estão liberadas na Security List; depois rode o script de novo. Por enquanto: HTTP."
-    fi
+    new_cert=0
+    # One certificate per address (the main one first), so that an address whose DNS doesn't answer yet doesn't
+    # hold back the others.
+    for name in "$DOMAIN" "${aliases[@]}"; do
+        sudo test -f "/etc/letsencrypt/live/$name/fullchain.pem" && continue
+        if sudo certbot certonly --webroot -w "$WEB_ROOT" -d "$name" --non-interactive --agree-tos "${email_args[@]}" -q; then
+            new_cert=1
+            echo "Certificado HTTPS de $name instalado (renova sozinho)."
+        else
+            echo "Aviso: não consegui o certificado HTTPS de $name. Confira se ele aponta para o IP público desta VM e"
+            echo "se as portas 80 e 443 estão liberadas na Security List; depois rode o script de novo."
+            [[ "$name" == "$DOMAIN" ]] && echo "Por enquanto: HTTP."
+        fi
+    done
+    [[ $new_cert == 0 ]] || write_nginx
 fi
+[[ ${#aliases[@]} == 0 ]] || echo "Também atendem, redirecionando para $DOMAIN: ${aliases[*]}"
 # The renewal reloads nginx so that it takes the new certificate.
 sudo mkdir -p /etc/letsencrypt/renewal-hooks/deploy
 printf '#!/bin/sh\nsystemctl reload nginx\n' | sudo tee /etc/letsencrypt/renewal-hooks/deploy/reload-nginx >/dev/null
