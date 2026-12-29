@@ -33,6 +33,13 @@ using Nito.AsyncEx;
 /// </summary>
 public sealed partial class GameServer : IGameServer, IDisposable, IAsyncDisposable, IGameServerContextProvider, IConnectionSource
 {
+    /// <summary>
+    /// The time in which the client of a logged in account has to acknowledge the warning about another login,
+    /// before its connection counts as lost. Slow mobile connections answer within a second or two; the client
+    /// which logs in waits 10 seconds for its answer.
+    /// </summary>
+    private static readonly TimeSpan LostConnectionTimeout = TimeSpan.FromSeconds(4);
+
     private readonly ILogger<GameServer> _logger;
 
     private readonly IGameServerContext _gameContext;
@@ -404,10 +411,25 @@ public sealed partial class GameServer : IGameServer, IDisposable, IAsyncDisposa
         var players = await this._gameContext.GetPlayersAsync().ConfigureAwait(false);
         var affectedPlayer = players.FirstOrDefault(p => p.Account?.LoginName == loginName);
 
-        if (affectedPlayer is not null)
+        if (affectedPlayer is null)
         {
-            await affectedPlayer.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.LoginAttemptWarning)).ConfigureAwait(false);
+            return;
         }
+
+        // Not awaited before the check: sending to a lost connection may block when its buffers are full.
+        var warning = affectedPlayer.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.LoginAttemptWarning)).AsTask();
+        if (affectedPlayer is RemotePlayer remotePlayer
+            && await remotePlayer.IsConnectionLostAsync(LostConnectionTimeout).ConfigureAwait(false))
+        {
+            // Usually it's the same player who comes back after the network of the phone dropped or changed.
+            // Without this, the login is refused until the LostConnectionDetectionPlugIn notices it minutes
+            // later, while the character stands unattended in the world.
+            this._logger.LogInformation("Disconnecting {Player}, because its account logs in again and its client can't be reached anymore.", affectedPlayer);
+            await affectedPlayer.DisconnectAsync().ConfigureAwait(false);
+            return;
+        }
+
+        await warning.ConfigureAwait(false);
     }
 
     /// <inheritdoc />

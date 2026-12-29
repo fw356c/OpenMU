@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameServer.RemoteView;
 
 using System.Buffers;
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Views;
@@ -18,6 +19,11 @@ using MUnique.OpenMU.PlugIns;
 /// </summary>
 public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress
 {
+    /// <summary>
+    /// The interval in which <see cref="IsConnectionLostAsync"/> looks for an acknowledgment.
+    /// </summary>
+    private static readonly TimeSpan AcknowledgmentCheckInterval = TimeSpan.FromMilliseconds(50);
+
     private readonly byte[] _packetBuffer = new byte[0xFF];
 
     private readonly string? _ipAddress;
@@ -101,6 +107,34 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress
     /// <inheritdoc />
     protected override bool IsPlayerStoreOpeningAfterEnterSupported => this.ClientVersion.Season > 100;
 
+    /// <summary>
+    /// Determines whether the connection got lost without being closed, e.g. because the network of a mobile
+    /// client changed. It needs data which is being sent to the client, which a reachable client acknowledges.
+    /// </summary>
+    /// <param name="timeout">The time in which a reachable client acknowledges the data.</param>
+    /// <returns><c>true</c>, if the client can't be reached anymore; <c>false</c>, if it can or if that's unknown.</returns>
+    internal async ValueTask<bool> IsConnectionLostAsync(TimeSpan timeout)
+    {
+        var started = Stopwatch.GetTimestamp();
+        while (this.Connection is { Connected: true, TransportState: { } state })
+        {
+            var elapsed = Stopwatch.GetElapsedTime(started);
+            if (state.SinceLastAcknowledgment <= elapsed)
+            {
+                return false;
+            }
+
+            if (elapsed >= timeout)
+            {
+                return state.HasUnacknowledgedData;
+            }
+
+            await Task.Delay(AcknowledgmentCheckInterval).ConfigureAwait(false);
+        }
+
+        return false;
+    }
+
     /// <inheritdoc />
     protected override ICustomPlugInContainer<IViewPlugIn> CreateViewPlugInContainer()
     {
@@ -110,6 +144,17 @@ public class RemotePlayer : Player, IClientVersionProvider, IHasIpAddress
     /// <inheritdoc/>
     protected override async ValueTask InternalDisconnectAsync()
     {
+        if (this.Account is not null)
+        {
+            // The connection is still open when the server ends the session, and already closed when the client or the network did.
+            this.Logger.LogInformation(
+                "Player {Player} left, ended by {Side}. Last sign of life of its client: {LastAliveReport}, address: {Address}.",
+                this,
+                this.Connection is { Connected: true } ? "the server" : "the client or its network",
+                this.LastAliveReport?.ToString("HH:mm:ss 'UTC'") ?? "none",
+                this.IpAddress);
+        }
+
         await base.InternalDisconnectAsync().ConfigureAwait(false);
         if (this.Connection is { Connected: true })
         {

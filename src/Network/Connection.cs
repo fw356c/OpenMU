@@ -101,6 +101,9 @@ public sealed class Connection : PacketPipeReaderBase, IConnection
     /// <inheritdoc />
     public AsyncLock OutputLock { get; }
 
+    /// <inheritdoc />
+    public TransportState? TransportState => this.SocketConnection is { } socketConnection ? Network.TransportState.Read(socketConnection.Socket) : null;
+
     /// <summary>
     /// Gets the name of the meter.
     /// </summary>

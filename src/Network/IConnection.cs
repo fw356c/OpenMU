@@ -66,6 +66,16 @@ public interface IConnection : IDisposable
     AsyncLock OutputLock { get; }
 
     /// <summary>
+    /// Gets how the other side answers on the transport level, or <c>null</c>, if that's unknown,
+    /// e.g. because the operating system doesn't tell it.
+    /// </summary>
+    /// <remarks>
+    /// The network stack of the other side acknowledges the received data, even when its application is busy or
+    /// frozen. So sent data which stays unacknowledged means that the other side can't be reached anymore.
+    /// </remarks>
+    TransportState? TransportState => null;
+
+    /// <summary>
     /// Begins receiving from the client.
     /// </summary>
     /// <returns>The async task.</returns>

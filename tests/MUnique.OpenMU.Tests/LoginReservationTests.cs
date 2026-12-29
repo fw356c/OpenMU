@@ -188,6 +188,33 @@ public class LoginReservationTests
     }
 
     /// <summary>
+    /// When the game server ends the lost session of the account, the same login succeeds. The account is loaded
+    /// only afterwards, so with everything the old session saved.
+    /// </summary>
+    [Test]
+    public async ValueTask GetsTheAccountOfALostSessionAsync()
+    {
+        var oldSessionEnded = false;
+        this._loginServer
+            .Setup(l => l.TryLoginAsync(LoginName, It.IsAny<byte>()))
+            .Callback(() => this._calls.Add("reserve"))
+            .ReturnsAsync(() => oldSessionEnded);
+        this._eventPublisher
+            .Setup(e => e.PlayerAlreadyLoggedInAsync(It.IsAny<byte>(), LoginName))
+            .Callback(() =>
+            {
+                this._calls.Add("end lost session");
+                oldSessionEnded = true;
+            });
+        var player = await this.CreatePlayerAtLoginScreenAsync().ConfigureAwait(false);
+
+        await new LoginAction().LoginAsync(player, LoginName, "pw").ConfigureAwait(false);
+
+        Assert.That(this._calls, Is.EqualTo(new[] { "reserve", "end lost session", "reserve", "load" }));
+        this.VerifyLoginResult(player, LoginResult.Ok);
+    }
+
+    /// <summary>
     /// A template account may be logged in several times, so it neither needs nor keeps a reservation.
     /// </summary>
     /// <param name="reserved">Whether the login server granted the reservation.</param>

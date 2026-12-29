@@ -287,6 +287,14 @@ public class LoginAction
             // session logged off: two diverging copies of the character, and the database ended up
             // with both of them - duplicated items, and items on top of each other.
             var reserved = await gameServerContext.LoginServer.TryLoginAsync(username, gameServerContext.Id).ConfigureAwait(false);
+            if (!reserved)
+            {
+                // The game server of the old session ends it, when its client can't be reached anymore. Then the
+                // account is saved and free, so the player who lost the connection gets in with this login.
+                await gameServerContext.EventPublisher.PlayerAlreadyLoggedInAsync(gameServerContext.Id, username).ConfigureAwait(false);
+                reserved = await gameServerContext.LoginServer.TryLoginAsync(username, gameServerContext.Id).ConfigureAwait(false);
+            }
+
             if (reserved)
             {
                 // Remembered while the state change is in progress, which a disconnect waits for.
@@ -335,9 +343,10 @@ public class LoginAction
 
             if (!reserved && !loadedAccount.IsTemplate)
             {
+                // The game servers were notified above already.
                 context.Allowed = false;
                 await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.AccountAlreadyConnected)).ConfigureAwait(false);
-                await NotifyAlreadyLoggedInAsync(gameServerContext, username).ConfigureAwait(false);
+                await gameServerContext.EventPublisher.GameEventAsync(new AccountLoginBlockedEvent(gameServerContext.Id, DateTime.UtcNow, username)).ConfigureAwait(false);
                 return (false, null);
             }
 

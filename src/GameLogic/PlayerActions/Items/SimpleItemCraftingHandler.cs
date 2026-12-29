@@ -41,13 +41,14 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
             var itemCount = foundItems.Sum(i => i.IsStackable() ? i.Durability : 1);
             if (itemCount < requiredItem.MinimumAmount)
             {
-                player.Logger.LogWarning("LackingMixItems: Suspicious action for player with name: {0}, could be hack attempt. Missing item(s): {1}", player.Name, requiredItem);
+                // Nothing suspicious: the crafting of the inserted items is found by trying all of them, see ItemCraftAction.
+                player.Logger.LogDebug("The inserted items of player {0} don't fit to a crafting. Missing item(s): {1}", player.Name, requiredItem);
                 return CraftingResult.LackingMixItems;
             }
 
             if (itemCount > requiredItem.MaximumAmount && requiredItem.MaximumAmount > 0)
             {
-                player.Logger.LogWarning("TooManyItems: Suspicious action for player with name: {0}, could be hack attempt. ItemCount: {1}, Required: {2}", player.Name, itemCount, requiredItem);
+                player.Logger.LogDebug("The inserted items of player {0} don't fit to a crafting. ItemCount: {1}, Required: {2}", player.Name, itemCount, requiredItem);
                 return CraftingResult.TooManyItems;
             }
 
