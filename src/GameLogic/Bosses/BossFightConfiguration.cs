@@ -27,7 +27,7 @@ public class BossFightConfiguration
     public float MaximumPetWearDamage { get; set; } = 30;
 
     /// <summary>
-    /// Creates the default boss monsters: Kundun and Erohim with an area attack, the dragon and wizard of the invasions
+    /// Creates the default boss monsters: Kundun, Erohim and Nightmare with an area attack, Balgass, the dragon and wizard of the invasions
     /// and the stronger golden monsters without one.
     /// </summary>
     /// <returns>The default boss monsters.</returns>
@@ -35,6 +35,8 @@ public class BossFightConfiguration
     [
         new() { MonsterNumber = 275, AreaAttackInterval = TimeSpan.FromSeconds(6), AreaAttackRange = 8 }, // Kundun
         new() { MonsterNumber = 295, AreaAttackInterval = TimeSpan.FromSeconds(6), AreaAttackRange = 8 }, // Erohim
+        new() { MonsterNumber = 361, AreaAttackInterval = TimeSpan.FromSeconds(6), AreaAttackRange = 8 }, // Nightmare
+        new() { MonsterNumber = 349 }, // Balgass, who has area skills in the crywolf event
         new() { MonsterNumber = 44 }, // Red Dragon
         new() { MonsterNumber = 135 }, // White Wizard
         new() { MonsterNumber = 53 }, // Golden Titan

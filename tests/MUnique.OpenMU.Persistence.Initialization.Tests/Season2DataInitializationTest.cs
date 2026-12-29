@@ -188,14 +188,54 @@ internal class Season2DataInitializationTest
             foreach (var number in UpdateSeason2BossStrengthPlugIn.RewardBosses)
             {
                 var groups = this._gameConfiguration.Monsters.Single(m => m.Number == number).DropItemGroups;
-                Assert.That(groups, Has.Count.EqualTo(6));
-                Assert.That(groups.Where(g => g.ItemType != SpecialItemType.Ancient).Select(g => g.PossibleItems.Count), Is.EquivalentTo(new[] { 4, 4, 4, 4, 2 }));
+                Assert.That(groups.Where(g => g.ItemType == SpecialItemType.RandomItem).Select(g => g.PossibleItems.Count), Is.EquivalentTo(new[] { 4, 4, 4, 4, 2 }));
+                Assert.That(groups.Count(g => g.ItemType == SpecialItemType.Ancient), Is.EqualTo(number == 349 ? 0 : 1));
+                var excellents = groups.Where(g => g.ItemType == SpecialItemType.Excellent).ToList();
+                Assert.That(excellents, Has.Count.EqualTo(number == 275 ? 2 : 1));
+                foreach (var item in excellents.SelectMany(g => g.PossibleItems))
+                {
+                    Assert.That(item.Requirements.Any(q => q.Attribute == Stats.Level && q.MinimumValue == 380), Is.True, item.Name.ToString());
+                    Assert.That(item.MaximumSockets, Is.Zero, item.Name.ToString());
+                }
+
+                Assert.That(excellents.Select(g => g.PossibleItems.Count), Is.All.EqualTo(29));
             }
         });
     }
 
     /// <summary>
-    /// Tests that Kundun always drops an ancient item and three to five jewels, and sometimes a rare one.
+    /// Tests the guaranteed drops of the invasion monsters: packed jewels of Red Dragon (10) and White Wizard (20), and boxes
+    /// of Kundun of the golden monsters.
+    /// </summary>
+    /// <param name="number">The number of the monster.</param>
+    /// <param name="levels">The levels of the dropped items.</param>
+    [TestCase(44, 0)]
+    [TestCase(135, 1)]
+    [TestCase(54, 8)]
+    [TestCase(81, 9)]
+    [TestCase(83, 10)]
+    [TestCase(79, 9, 10, 10)]
+    [TestCase(78, 8)]
+    [TestCase(53, 9)]
+    [TestCase(80, 11)]
+    [TestCase(82, 12)]
+    public void InvasionMonsterDropsReward(int number, params int[] levels)
+    {
+        var monster = this._gameConfiguration.Monsters.Single(m => m.Number == number);
+        var generator = new DefaultDropGenerator(this._gameConfiguration, Rand.GetRandomizer());
+        Assert.That(monster.NumberOfMaximumItemDrops, Is.EqualTo(levels.Length));
+        for (var i = 0; i < 200; i++)
+        {
+            var items = monster.DropItemGroups.Where(g => g.Chance >= 1).Select(generator.GenerateItemDrop).ToList();
+            Assert.That(items.Select(item => (int)item!.Level), Is.EquivalentTo(levels));
+            var expected = number is 44 or 135 ? UpdateSeason2BossStrengthPlugIn.PackedJewels : [(14, 11)];
+            Assert.That(items.All(item => expected.Contains((item!.Definition!.Group, item.Definition.Number))), Is.True);
+        }
+    }
+
+    /// <summary>
+    /// Tests that Kundun always drops an ancient item, two excellent items of level 380 and three to five jewels, and
+    /// sometimes a rare one.
     /// </summary>
     [Test]
     public async Task KundunDropsRewardAsync()
@@ -209,12 +249,15 @@ internal class Season2DataInitializationTest
         for (var i = 0; i < kills; i++)
         {
             var items = groups.Select(g => g.PossibleItems.Count > 0 ? generator.GenerateItemDrop(g) : generator.GenerateItemDrop([g]).Item).ToList();
-            Assert.That(items, Has.Count.EqualTo(4).And.None.Null);
+            Assert.That(items, Has.Count.EqualTo(6).And.None.Null);
+            var excellents = items.Where(item => UpdateSeason2BossStrengthPlugIn.Level380Items.Contains((item!.Definition!.Group, item.Definition.Number)) && item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Excellent)).ToList();
+            Assert.That(excellents.Select(item => (int)item!.Level), Is.EquivalentTo(new[] { 2, 4 }));
             Assert.That(items.Count(item => UpdateSeason2BossStrengthPlugIn.CommonJewels.Contains((item!.Definition!.Group, item.Definition.Number))), Is.EqualTo(3));
             ancients += items.Count(item => item!.ItemSetGroups.Any(s => s.AncientSetDiscriminator != 0));
         }
 
         Assert.That(ancients, Is.EqualTo(kills));
+        Assert.That(kundun.NumberOfMaximumItemDrops, Is.EqualTo(8));
 
         // The two drops by chance compete with the usual drops of the map.
         var usual = map.DropItemGroups.Where(g => (g.MinimumMonsterLevel ?? 0) <= 147 && (g.MaximumMonsterLevel ?? 255) >= 147 && g.Monster is null).Sum(g => g.Chance);

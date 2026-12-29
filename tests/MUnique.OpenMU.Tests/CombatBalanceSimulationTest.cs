@@ -54,8 +54,8 @@ public sealed class CombatBalanceSimulationTest
         ("DL", 16, 61, 2, 40),
     ];
 
-    // The strongest monsters of season 2: Kundun, the Balrog, the Red Dragon, the Death Beam Knight, and the Golden Dragon and Soldier.
-    private static readonly short[] Monsters = [275, 38, 44, 63, 79, 54];
+    // The strongest monsters of season 2: Kundun, the Balrog, the Red Dragon, the Death Beam Knight, and the Golden Dragon and Soldier, Nightmare and Balgass.
+    private static readonly short[] Monsters = [275, 38, 44, 63, 79, 54, 361, 349];
 
     private GameServerContext _gameContext = null!;
     private GameConfiguration _configuration = null!;
