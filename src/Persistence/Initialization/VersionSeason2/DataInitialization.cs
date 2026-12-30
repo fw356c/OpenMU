@@ -325,6 +325,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
 
         // Kundun, Erohim, the dragon and wizard of the invasions and the stronger golden monsters are fights for full characters.
         UpdateSeason2BossStrengthPlugIn.StrengthenBosses(context, gameConfiguration);
+        await UpdateSeason2BossBalancePlugIn.BalanceBossesAsync(context, gameConfiguration).ConfigureAwait(false);
 
         // WCoin (C) in personal stores and trades, and a lower success rate at the chaos machine after a lost Crywolf battle.
         UpdateSeason2ShopCoinsAndCrywolfPenaltyPlugIn.ActivateCoinsAndPenalty(context, gameConfiguration);

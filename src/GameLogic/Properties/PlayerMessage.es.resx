@@ -436,7 +436,7 @@
     <value>¡Aparecieron las dos manos de Maya! ¡Derrota a ambas!</value>
   </data>
   <data name="KanturuMayaHandsFallen" xml:space="preserve">
-    <value>¡Cayeron las manos de Maya! Recoge tu botín — el Nightmare despierta en 10 segundos...</value>
+    <value>¡Cayeron las manos de Maya! El Nightmare despierta en 10 segundos...</value>
   </data>
   <data name="KanturuNightmareGuardiansAppeared" xml:space="preserve">
     <value>¡Aparecieron los guardianes del Nightmare! ¡El NIGHTMARE despierta en 3 segundos!</value>

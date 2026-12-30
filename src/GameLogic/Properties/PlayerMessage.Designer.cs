@@ -1445,7 +1445,7 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Maya&apos;s hands have fallen! Collect your loot — the Nightmare awakens in 10 seconds....
+        ///   Looks up a localized string similar to Maya&apos;s hands have fallen! The Nightmare awakens in 10 seconds....
         /// </summary>
         public static string KanturuMayaHandsFallen {
             get {

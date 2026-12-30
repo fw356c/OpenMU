@@ -49,7 +49,10 @@ public class UpdateSeason2BossStrengthPlugIn : UpdatePlugInBase
     /// </summary>
     internal const int GuaranteedJewels = 3;
 
-    private const string RewardPrefix = "Boss reward: ";
+    /// <summary>
+    /// The start of the descriptions of the drop groups of the bosses.
+    /// </summary>
+    internal const string RewardPrefix = "Boss reward: ";
 
     private const short Kundun = 275;
 

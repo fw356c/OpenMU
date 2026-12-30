@@ -14,6 +14,12 @@ using Nito.AsyncEx;
 public class DefaultDropGenerator : IDropGenerator
 {
     /// <summary>
+    /// The number of excellent options of a full item. A drop group of a monster with this number (or more) and a chance of
+    /// 100 percent to add each of them makes full items, which have luck, too.
+    /// </summary>
+    public const int ExcellentOptionsOfFullItem = 6;
+
+    /// <summary>
     /// The amount of money which is dropped at least, and added to the gained experience.
     /// </summary>
     private const int BaseMoneyDrop = 7;
@@ -89,7 +95,11 @@ public class DefaultDropGenerator : IDropGenerator
         {
             this.PartitionDropGroups(monster.DropItemGroups ?? []);
             this.PartitionDropGroups(character.DropItemGroups ?? [], monster);
-            this.PartitionDropGroups(map.DropItemGroups ?? [], monster);
+            if (!HasOnlyOwnDrops(monster))
+            {
+                this.PartitionDropGroups(map.DropItemGroups ?? [], monster);
+            }
+
             this.PartitionDropGroups(await GetQuestItemGroupsAsync(player).ConfigureAwait(false) ?? [], monster);
         }
 
@@ -274,6 +284,22 @@ public class DefaultDropGenerator : IDropGenerator
 
         return true;
     }
+
+    /// <summary>
+    /// Determines whether the drops by chance of the monster itself add up to 100 percent, so that nothing is left for the
+    /// drops of the map.
+    /// </summary>
+    private static bool HasOnlyOwnDrops(MonsterDefinition monster)
+    {
+        const double tolerance = 0.000001;
+        return monster.DropItemGroups?.Where(group => group.Chance < 1.0).Sum(group => group.Chance) >= 1.0 - tolerance;
+    }
+
+    /// <summary>
+    /// Determines whether the group gives its items all excellent options for sure.
+    /// </summary>
+    private static bool IsFullItemGroup(DropItemGroup group)
+        => group is { ItemType: SpecialItemType.Excellent, ExcellentOptionsAddChance: >= 1, ExcellentOptionsMaximumOptionsPerItem: >= ExcellentOptionsOfFullItem };
 
     private static bool IsValidOptionLevelDrop(byte value)
         => value is >= MinItemOptionLevelDrop and <= MaxItemOptionLevelDrop;
@@ -574,12 +600,41 @@ public class DefaultDropGenerator : IDropGenerator
         return item;
     }
 
+    /// <summary>
+    /// Completes an item with all excellent options: it always has luck, and no additional option, which is left to the player.
+    /// </summary>
+    private static void MakeFullItem(Item item)
+    {
+        foreach (var additionalOption in item.ItemOptions.Where(link => object.Equals(link.ItemOption?.OptionType, ItemOptionTypes.Option)).ToList())
+        {
+            item.ItemOptions.Remove(additionalOption);
+        }
+
+        if (item.ItemOptions.All(link => !object.Equals(link.ItemOption?.OptionType, ItemOptionTypes.Luck))
+            && item.Definition!.PossibleItemOptions.SelectMany(o => o.PossibleOptions).FirstOrDefault(o => object.Equals(o.OptionType, ItemOptionTypes.Luck)) is { } luck)
+        {
+            item.ItemOptions.Add(new ItemOptionLink { ItemOption = luck });
+        }
+    }
+
     private Item? GenerateItemFromGroup(MonsterDefinition monster, DropItemGroup selectedGroup)
     {
         var isDropSpecificForMonster = monster.DropItemGroups.Contains(selectedGroup);
         if (isDropSpecificForMonster)
         {
-            return this.GenerateItemDrop(selectedGroup, selectedGroup.PossibleItems!);
+            var item = this.GenerateItemDrop(selectedGroup, selectedGroup.PossibleItems!);
+            if (item is not null && IsFullItemGroup(selectedGroup))
+            {
+                MakeFullItem(item);
+            }
+
+            if (item is { Definition.MaximumItemLevel: 0 } && item.IsStackable() && selectedGroup.ItemLevel > 1)
+            {
+                // These items have no level, so the one of the group is the size of the stack.
+                item.Durability = Math.Min(selectedGroup.ItemLevel.Value, item.Definition!.Durability);
+            }
+
+            return item;
         }
 
         // The items of the group are configured explicitly, so only their own drop level

@@ -251,9 +251,10 @@ internal class Season2DataInitializationTest
             foreach (var number in UpdateSeason2BossStrengthPlugIn.RewardBosses)
             {
                 var groups = this._gameConfiguration.Monsters.Single(m => m.Number == number).DropItemGroups;
-                Assert.That(groups.Where(g => g.ItemType == SpecialItemType.RandomItem).Select(g => g.PossibleItems.Count), Is.EquivalentTo(new[] { 4, 4, 4, 4, 2 }));
+                Assert.That(groups.Where(g => g.ItemType == SpecialItemType.RandomItem).Select(g => g.PossibleItems.Count), Is.EquivalentTo(new[] { 1, 9, 7, 5, 4 }), "Lucky coins, packs of jewels, custom jewels, talismans of the third and second wings");
+                Assert.That(groups.Where(g => g.Chance < 1).Sum(g => g.Chance), Is.EqualTo(1.0).Within(0.0000001));
                 Assert.That(groups.Count(g => g.ItemType == SpecialItemType.Ancient), Is.EqualTo(number == 349 ? 0 : 1));
-                var excellents = groups.Where(g => g.ItemType == SpecialItemType.Excellent).ToList();
+                var excellents = groups.Where(g => g is { ItemType: SpecialItemType.Excellent, Chance: >= 1 }).ToList();
                 Assert.That(excellents, Has.Count.EqualTo(number == 275 ? 2 : 1));
                 foreach (var item in excellents.SelectMany(g => g.PossibleItems))
                 {
@@ -297,36 +298,82 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
-    /// Tests that Kundun always drops an ancient item, two excellent items of level 380 and three to five jewels, and
-    /// sometimes a rare one.
+    /// Tests that the bosses keep 70 percent of their health and everything else, and that the hands of Maya drop nothing
+    /// while Nightmare keeps its rewards.
     /// </summary>
     [Test]
-    public async Task KundunDropsRewardAsync()
+    public async Task BossesHaveLessHealthAndMayaHandsDropNothingAsync()
     {
-        const int kills = 2000;
-        var kundun = this._gameConfiguration.Monsters.Single(m => m.Number == 275);
-        var generator = new DefaultDropGenerator(this._gameConfiguration, Rand.GetRandomizer());
-        var map = this._gameConfiguration.Maps.Single(m => m.Number == 36);
-        var groups = kundun.DropItemGroups.Where(g => g.Chance >= 1).ToList();
-        var ancients = 0;
-        for (var i = 0; i < kills; i++)
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        MonsterDefinition Monster(short number) => this._gameConfiguration.Monsters.Single(m => m.Number == number);
+        foreach (var correction in UpdateSeason2BossStrengthPlugIn.Corrections)
         {
-            var items = groups.Select(g => g.PossibleItems.Count > 0 ? generator.GenerateItemDrop(g) : generator.GenerateItemDrop([g]).Item).ToList();
-            Assert.That(items, Has.Count.EqualTo(6).And.None.Null);
-            var excellents = items.Where(item => UpdateSeason2BossStrengthPlugIn.Level380Items.Contains((item!.Definition!.Group, item.Definition.Number)) && item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Excellent)).ToList();
-            Assert.That(excellents.Select(item => (int)item!.Level), Is.EquivalentTo(new[] { 2, 4 }));
-            Assert.That(items.Count(item => UpdateSeason2BossStrengthPlugIn.CommonJewels.Contains((item!.Definition!.Group, item.Definition.Number))), Is.EqualTo(3));
-            ancients += items.Count(item => item!.ItemSetGroups.Any(s => s.AncientSetDiscriminator != 0));
+            correction.ApplyTo(context, this._gameConfiguration);
         }
 
-        Assert.That(ancients, Is.EqualTo(kills));
-        Assert.That(kundun.NumberOfMaximumItemDrops, Is.EqualTo(8));
+        foreach (var number in UpdateSeason2BossBalancePlugIn.MayaHands)
+        {
+            Monster(number).NumberOfMaximumItemDrops = 3;
+        }
 
-        // The two drops by chance compete with the usual drops of the map.
-        var usual = map.DropItemGroups.Where(g => (g.MinimumMonsterLevel ?? 0) <= 147 && (g.MaximumMonsterLevel ?? 255) >= 147 && g.Monster is null).Sum(g => g.Chance);
-        var chances = kundun.DropItemGroups.Where(g => g.Chance < 1).ToDictionary(g => g.Description.ToString()!, g => g.Chance / (usual + 1.0));
-        await TestContext.Out.WriteLineAsync($"usual {usual:0.000}; " + string.Join("; ", chances.Select(c => $"{c.Key} {c.Value:P1} per drop, {1 - Math.Pow(1 - c.Value, 2):P1} per kill"))).ConfigureAwait(false);
-        Assert.That(chances.Values, Is.All.GreaterThan(0.03));
+        var goblinHealth = Monster(78)[Stats.MaximumHealth];
+
+        await UpdateSeason2BossBalancePlugIn.BalanceBossesAsync(context, this._gameConfiguration).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            foreach (var correction in UpdateSeason2BossStrengthPlugIn.Corrections)
+            {
+                var boss = Monster(correction.Number);
+                Assert.That(boss[Stats.MaximumHealth], Is.EqualTo(correction.MaximumHealth!.Value * 0.7).Within(100), boss.Designation.ToString());
+                Assert.That(boss[Stats.MaximumPhysBaseDmg], Is.EqualTo(correction.MaximumPhysicalDamage), boss.Designation.ToString());
+            }
+
+            Assert.That(Monster(78)[Stats.MaximumHealth], Is.EqualTo(goblinHealth), "Golden Goblin");
+            Assert.That(Monster(361).NumberOfMaximumItemDrops, Is.EqualTo(5), "Nightmare");
+            Assert.That(UpdateSeason2BossBalancePlugIn.MayaHands.Select(number => (int)Monster(number).NumberOfMaximumItemDrops), Is.All.Zero, "Hands of Maya");
+        });
+    }
+
+    /// <summary>
+    /// Tests that monsters don't drop items of level 380 or more at random, while the bosses keep them, and that no
+    /// ancient item gets lost by that.
+    /// </summary>
+    [Test]
+    public async Task Level380ItemsAreOnlyRewardsAsync()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        static bool IsHighLevel(ItemDefinition item) => item.Requirements.Any(r => r.Attribute == Stats.Level && r.MinimumValue >= 380);
+        var highLevelItems = this._gameConfiguration.Items.Where(IsHighLevel).ToList();
+        foreach (var item in highLevelItems.Where(i => i.Group < 12))
+        {
+            item.DropsFromMonsters = true;
+        }
+
+        var others = this._gameConfiguration.Items.Count(i => i.DropsFromMonsters && !IsHighLevel(i));
+        await UpdateSeason2BossBalancePlugIn.BalanceBossesAsync(context, this._gameConfiguration).ConfigureAwait(false);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(highLevelItems, Has.Count.GreaterThan(29));
+            Assert.That(highLevelItems.Where(i => i.DropsFromMonsters), Is.Empty);
+            Assert.That(this._gameConfiguration.Items.Count(i => i.DropsFromMonsters), Is.EqualTo(others));
+            Assert.That(highLevelItems.Where(i => i.PossibleItemSetGroups.Any(g => g.Options?.PossibleOptions.Any(o => o.OptionType == ItemOptionTypes.AncientOption) ?? false)), Is.Empty);
+            var sources = this._gameConfiguration.DropItemGroups.Where(g => g.PossibleItems.Any(IsHighLevel)).ToList();
+            Assert.That(this._gameConfiguration.Monsters.Where(m => m.DropItemGroups.Any(sources.Contains)).Select(m => m.Number), Is.EquivalentTo(UpdateSeason2BossStrengthPlugIn.RewardBosses));
+            Assert.That(this._gameConfiguration.Maps.Where(m => m.DropItemGroups.Any(sources.Contains)), Is.Empty);
+        });
+    }
+
+    /// <summary>
+    /// Tests that only the bosses with their own drops by chance do without the drops of the map.
+    /// </summary>
+    [Test]
+    public void OnlyBossesDropNothingOfTheMap()
+    {
+        const short DoppelgangerFinalChest = 542; // Of season 6, this event is inactive.
+        var monsters = this._gameConfiguration.Monsters.Where(m => m.DropItemGroups.Where(g => g.Chance < 1).Sum(g => g.Chance) > 0.999).Select(m => m.Number).Except([DoppelgangerFinalChest]);
+        Assert.That(monsters, Is.EquivalentTo(UpdateSeason2BossStrengthPlugIn.RewardBosses));
     }
 
     /// <summary>
