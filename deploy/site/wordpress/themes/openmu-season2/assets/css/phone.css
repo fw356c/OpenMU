@@ -140,7 +140,7 @@ body.s2-skin {
 	text-decoration: none;
 	cursor: pointer;
 }
-.s2-tabs__item:is([aria-current], [aria-expanded="true"]) { color: var(--s2-ice); }
+.s2-tabs__item:is([aria-current], [aria-expanded="true"]) { color: var(--s2-gold); }
 .s2-tabs__item:focus-visible { outline: 2px solid var(--s2-ice); outline-offset: -4px; }
 /* The jewel in the middle. */
 .s2-tabs__item--download { justify-content: flex-end; padding-bottom: 11px; color: #fff; }
@@ -206,6 +206,13 @@ main { isolation: isolate; }
 .s2-start__title { margin: 0 auto 16px; font-size: 1.375rem; text-align: center; }
 .s2-shortcuts { gap: 8px 10px; }
 .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) { padding: 12px 16px; }
+.s2-skin .s2-nav .is-menu-open .wp-block-navigation-item { border-left: 1px solid var(--s2-edge); }
+.s2-skin .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) { min-height: 96px; }
+.s2-skin .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) b { font-size: 1.125rem; }
+/* The heroes smaller, and none behind the text of the two low buttons. */
+.s2-skin .s2-shortcut::before { width: 50%; background-size: 140px auto; background-position: right -18px bottom; opacity: 0.6; }
+.s2-skin .s2-shortcut--register::before { background-position: right -52px bottom; }
+.s2-skin .s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins)::before { content: none; }
 .s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins) { min-height: 44px; padding: 0 16px; align-content: center; }
 
 /* Classes: a strip to swipe. */

@@ -42,7 +42,7 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
    │   ├─ parts/sidebar-right.html Servidor, Castle Siege, staff
    │   ├─ templates/front-page.html  centro: download/registro, eventos, resets, notícias; embaixo, as classes
    │   ├─ assets/css/season2.css   visual escuro (funciona sem o zip)
-   │   ├─ assets/css/skin.css      arte do darks no topo, no rodapé e no Castle Siege (só carrega se ela existir)
+   │   ├─ assets/css/skin.css      arte do darks: topo, títulos das caixas, botões do começo, Castle Siege e rodapé (só carrega se ela existir)
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
@@ -59,7 +59,8 @@ Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, g
 ### Regras do visual (desde a versão 0.6.0)
 
 - Cores e medidas nas variáveis do começo de `season2.css`: fundo neutro frio, vermelho só na ação principal da
-  página, azul-gelo da logo nos links e no item atual.
+  página, azul-gelo da logo nos links, dourado em posições de ranking, subtítulos e destaque do menu.
+- A garra do darks fica só nos quadros principais (centro da home, Classes e título das páginas).
 - O corte de lâmina (`--s2-blade`) fica só no botão principal e embaixo do item atual do menu.
 - Títulos sem maiúsculas forçadas nem espaçamento entre letras; sem brilhos e sem degradê em caixas e botões.
 

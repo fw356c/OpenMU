@@ -1,10 +1,13 @@
 /* MU Season 2 Dark, skin: the images of the owner's licensed site template ("darks"), which install-site.sh puts in
  * wp-content/uploads/openmu-season2-skin. They are not part of the repository; this file is only loaded when they
  * are there (functions.php). The paths are relative to this file: themes/openmu-season2/assets/css.
- * The art stays in the header, the castle and the classes; menu, boxes and buttons are plain (season2.css). */
+ * The art dresses the header, the titles of the boxes, the buttons of the start, the castle and the classes. */
 
 body.s2-skin {
+	/* Under the menu goes on the glow of the header's art, below the feet of its heroes, and fades out. */
 	background:
+		linear-gradient(180deg, transparent 430px, var(--s2-bg) 920px) center top / 100% 926px no-repeat,
+		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-top.jpg) center -97px no-repeat,
 		linear-gradient(180deg, var(--s2-bg), transparent) center bottom / 100% 805px no-repeat,
 		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-bottom.jpg) center bottom no-repeat,
 		var(--s2-bg);
@@ -29,6 +32,45 @@ body.s2-skin {
 		linear-gradient(180deg, transparent 68px, var(--s2-panel) 68px);
 }
 .s2-skin .s2-menu__in { justify-content: center; }
+
+.s2-skin .s2-nav .wp-block-navigation-item + .wp-block-navigation-item { border-left: 1px solid var(--s2-edge); }
+
+/* ---- Boxes: the plate behind the title and the red light at the foot; the claw only on the main ones --------- */
+.s2-skin :is(.is-style-mu-window, .s2-box) { background: var(--s2-panel) url(../../../../uploads/openmu-season2-skin/bb-images/sidebar-block-bg.png) center bottom no-repeat; }
+.s2-skin .is-style-mu-window .is-style-mu-window { background: none; }
+.s2-skin :is(.is-style-mu-window > .mu-window__title, .is-style-mu-window > :is(h2, h3, h4):first-child, .s2-box__title) {
+	margin: 0 0 12px;
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--s2-edge);
+	border-radius: 5px 5px 0 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/sidebar-title-bg.jpg) center / cover no-repeat;
+	color: #fff;
+}
+.s2-skin article.is-style-mu-window > h1.mu-window__title { margin-bottom: 20px; padding-block: 18px; }
+.s2-skin :is(article.is-style-mu-window > h1.mu-window__title, .s2-main .is-style-mu-window > h2:first-child, .s2-box--classes > .s2-box__title)::before {
+	content: "";
+	position: absolute;
+	inset: -12px -10px auto auto;
+	width: 64px;
+	height: 76px;
+	border-radius: 0;
+	background: url(../../../../uploads/openmu-season2-skin/bb-images/sidebar-title-img.png) no-repeat;
+	box-shadow: none;
+	pointer-events: none;
+}
+
+/* ---- Start: a hero of the game on each button ------------------------------------------------ */
+.s2-skin .s2-shortcut { position: relative; overflow: hidden; }
+.s2-skin .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) { display: flex; flex-direction: column; justify-content: center; min-height: 112px; box-sizing: border-box; }
+.s2-skin .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) b { font: 600 1.375rem/1.25 var(--cls-head); }
+.s2-skin .s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins) { align-content: center; min-height: 56px; border-radius: 6px; background-color: var(--s2-panel); box-shadow: inset 0 0 0 1px var(--s2-edge); }
+.s2-skin .s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins) b { color: var(--s2-gold); font: 600 1rem/1.4 var(--cls-head); }
+.s2-skin .s2-shortcut::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 58%; background: var(--s2-hero) no-repeat; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+.s2-skin .s2-shortcut :is(b, small) { position: relative; }
+.s2-skin .s2-shortcut--download::before { --s2-hero: url(../../../../uploads/openmu-season2-skin/full-class/dk.png) right 4px top 15% / 230px auto; }
+.s2-skin .s2-shortcut--register::before { --s2-hero: url(../../../../uploads/openmu-season2-skin/full-class/fe.png) right -56px top 12% / 230px auto; }
+.s2-skin .s2-shortcut--vip::before { --s2-hero: url(../../../../uploads/openmu-season2-skin/full-class/dl.png) right -24px top 8% / 180px auto; }
+.s2-skin .s2-shortcut--coins::before { --s2-hero: url(../../../../uploads/openmu-season2-skin/full-class/mg.png) right -24px top 20% / 180px auto; }
 
 /* ---- Castle Siege: the mark in the round frame ---------------------------------------------- */
 .s2-skin .s2-castle {

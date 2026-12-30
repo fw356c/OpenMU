@@ -12,6 +12,7 @@
 	--s2-red: #b81f29;
 	--s2-red-hi: #cf2b35;
 	--s2-ice: #a5d8ea;
+	--s2-gold: #e3c27a;
 	--s2-ok: #4cc38a;
 	--s2-strong: #e8eef5;
 	--s2-text: #a9b4c3;
@@ -111,11 +112,11 @@ article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size:
 .is-style-mu-window tr:last-child td { border-bottom: 0; }
 .s2-table td:last-child,
 .s2-table th:last-child { text-align: right; }
-.openmu-ranking tbody tr:nth-child(n) .openmu-ranking__place { color: var(--s2-quiet); font-weight: 400; text-shadow: none; }
+.openmu-ranking tbody tr:nth-child(n) .openmu-ranking__place { color: var(--s2-gold); font-weight: 600; text-shadow: none; }
 :is(article, .s2-main) .openmu-ranking:not(.openmu-minigame-ranking) :is(th, td):nth-child(6) { padding-inline-start: 32px; }
 .s2-table--pairs td:first-child { color: var(--s2-quiet); }
 .s2-table--pairs td:last-child { color: var(--s2-strong); font-weight: 500; }
-.s2-rank { width: 1.5em; color: var(--s2-quiet); }
+.s2-rank { width: 1.5em; color: var(--s2-gold); font-weight: 600; }
 .s2-name { display: block; color: var(--s2-strong); font-weight: 500; }
 .s2-sub { display: block; color: var(--s2-quiet); font-size: 0.75rem; }
 .s2-on { color: var(--s2-ok) !important; }
@@ -133,7 +134,7 @@ article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size:
 .s2-rates { margin: 12px 0 28px; }
 .s2-rates__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 20px; }
 .s2-rates__part { margin: 0 0 24px; }
-.s2-rates .s2-rates__title { margin: 0 0 8px; color: var(--s2-ice); font-size: 1rem; }
+.s2-rates .s2-rates__title { margin: 0 0 8px; color: var(--s2-gold); font-size: 1rem; }
 .s2-rates__table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .s2-rates__table :is(th, td) { padding: 8px 12px; border: 1px solid var(--s2-edge); text-align: left; vertical-align: middle; }
 .s2-rates .s2-rates__table tr:last-child td { border-bottom: 1px solid var(--s2-edge); }
@@ -309,11 +310,11 @@ article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size:
 
 .s2-menu { border-block: 1px solid var(--s2-edge); background: var(--s2-panel); }
 .s2-menu__in { min-height: 56px; gap: 1rem; }
-.s2-nav { flex: 0 1 auto; font: 500 0.875rem/1 var(--cls-body); letter-spacing: 0; text-transform: none; }
+.s2-nav { flex: 0 1 auto; font: 600 0.9375rem/1 var(--cls-head); letter-spacing: 0; text-transform: none; }
 .s2-nav :is(.wp-block-navigation__container, .wp-block-page-list) { gap: 0; justify-content: center; }
 .s2-nav .wp-block-navigation-item.wp-block-navigation-item { border: 0; letter-spacing: 0; }
 .s2-nav :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link) { position: relative; padding: 20px 14px; color: var(--s2-text); }
-.s2-nav [aria-current="page"] { color: #fff; }
+.s2-nav :is(a:hover, [aria-current="page"]) { color: var(--s2-gold); }
 .s2-nav .wp-block-navigation-item__content[aria-current="page"]::after { inset: auto 14px 8px; width: auto; height: 3px; border-radius: 0; background: var(--s2-red-hi); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 
 /* Status badge */
