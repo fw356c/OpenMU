@@ -36,5 +36,7 @@ echo "== Salvamentos que falharam (todos os jogadores)"
 grep -cE "Error when saving the progress|Couldn't save" "$LOG"
 echo "== Motivos"
 grep -oE '^ *(--->)? ?[A-Za-z.]+Exception.*' "$LOG" | cut -c1-260 | sort | uniq -c | sort -rn | head -15
+echo "== O que travou o salvamento"
+grep -oE '(Save conflict for|Dropping) .*|Error stopping offline player.*|Failed to initialize offline player.*|Error while disconnecting player.*' "$LOG" | sed -E 's/Id=[0-9a-f-]+//g' | cut -c1-200 | sort | uniq -c | sort -rn | head -15
 echo "== Linhas do personagem ou da conta (as últimas 120)"
 grep -E '^20[0-9]{2}-' "$LOG" | grep -iF -e "$NAME" -e "$LOGIN" | cut -c1-300 | tail -120
