@@ -77,9 +77,11 @@ body.s2-skin {
 	-webkit-mask: linear-gradient(90deg, transparent calc(50% - 195px), #000 calc(50% - 95px) calc(50% + 95px), transparent calc(50% + 195px)), linear-gradient(#000 60%, transparent);
 	-webkit-mask-composite: source-in;
 	mask: linear-gradient(90deg, transparent calc(50% - 195px), #000 calc(50% - 95px) calc(50% + 95px), transparent calc(50% + 195px)) intersect, linear-gradient(#000 60%, transparent);
+	/* The picture has a piece of the wide art's smoke behind the ornament: cut along the ornament's upper edge. */
+	clip-path: polygon(0 22px, calc(50% - 107px) 22px, calc(50% - 62px) 21px, calc(50% - 47px) 17px, calc(50% - 33px) 11px, calc(50% - 20px) 10px, calc(50% - 8px) 4px, calc(50% - 9px) 8px, calc(50% - 7px) 13px, calc(50% - 2px) 14px, calc(50% + 3px) 13px, calc(50% + 5px) 8px, calc(50% + 4px) 4px, calc(50% + 17px) 10px, calc(50% + 30px) 11px, calc(50% + 44px) 17px, calc(50% + 58px) 21px, calc(50% + 105px) 22px, 100% 22px, 100% 100%, 0 100%);
 }
-/* A mask would cut the open menu, which is inside. */
-.s2-skin .s2-menu:has(.is-menu-open) { -webkit-mask: none; mask: none; }
+/* The mask and the cut would hide the open menu, which is inside. */
+.s2-skin .s2-menu:has(.is-menu-open) { -webkit-mask: none; mask: none; clip-path: none; }
 .s2-nav .wp-block-navigation__responsive-container-open { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .s2-nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
 
@@ -164,12 +166,12 @@ main { isolation: isolate; }
 .s2-portal :is(.cls-portal__left, .cls-portal__right, .s2-side, .cls-main) { display: contents; }
 .s2-portal .s2-shortcuts { order: 1; }
 .s2-portal .s2-events { order: 2; }
-.s2-portal .cls-news { order: 3; }
-.s2-portal .s2-ranking { order: 4; }
-.s2-portal .s2-box--castle { order: 5; }
-.s2-portal .s2-box--guilds { order: 6; }
-.s2-portal .openmu-minigame-ranking { order: 7; }
-.s2-portal .s2-box--server { order: 8; }
+.s2-portal .s2-box--server { order: 3; }
+.s2-portal .cls-news { order: 4; }
+.s2-portal .s2-ranking { order: 5; }
+.s2-portal .s2-box--castle { order: 6; }
+.s2-portal .s2-box--guilds { order: 7; }
+.s2-portal .openmu-minigame-ranking { order: 8; }
 .s2-portal .s2-box--classes { order: 9; }
 .s2-portal .s2-box--staff { order: 10; }
 .s2-portal .cls-account { order: 11; }
