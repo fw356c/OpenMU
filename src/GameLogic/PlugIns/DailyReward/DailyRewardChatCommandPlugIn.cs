@@ -66,6 +66,13 @@ public class DailyRewardChatCommandPlugIn : ChatCommandPlugInBase<DailyRewardCha
             return;
         }
 
+        // Without a way to remember the day, there is no reward.
+        if (player.GameContext.Configuration.Attributes.FirstOrDefault(a => a == Stats.DailyRewardLastClaimDay) is not { } definition)
+        {
+            player.Logger.LogError("The daily reward needs the attribute '{Attribute}' in the configuration.", Stats.DailyRewardLastClaimDay);
+            return;
+        }
+
         if (GetRewardOfDay((this.Configuration ??= new DailyRewardConfiguration()).Rewards, today) is not { } reward)
         {
             return;
@@ -79,7 +86,6 @@ public class DailyRewardChatCommandPlugIn : ChatCommandPlugInBase<DailyRewardCha
 
         if (lastClaim is null)
         {
-            var definition = player.GameContext.Configuration.Attributes.First(a => a == Stats.DailyRewardLastClaimDay);
             lastClaim = player.PersistenceContext.CreateNew<StatAttribute>(definition, 0f);
             account.Attributes.Add(lastClaim);
         }
