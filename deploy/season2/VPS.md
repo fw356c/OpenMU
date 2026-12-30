@@ -106,6 +106,7 @@ Todos os comandos abaixo rodam na VM, na pasta `/opt/openmu-season2/server`.
 |---|---|
 | Ver o log | `sudo docker compose logs -f openmu` |
 | Medir a conexão dos jogadores online (10 min) | `bash /opt/openmu-season2/src/deploy/season2/measure-connections.sh` |
+| Ver o que o servidor sabe de um personagem (resets em cada backup, log) | `bash /opt/openmu-season2/src/deploy/season2/check-character.sh NOME` |
 | Reiniciar | `sudo docker compose restart openmu` |
 | Atualizar para o código mais novo do `season2` | `bash ~/install-vps.sh` (mantém o banco e as senhas) |
 | Backups | ficam em `backups/`, um por dia, os últimos 7 |
