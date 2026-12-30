@@ -336,6 +336,24 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that only Nightmare loses another 30 percent of its current health.
+    /// </summary>
+    [Test]
+    public void NightmareHasLessHealth()
+    {
+        var health = this._gameConfiguration.Monsters
+            .SelectMany(m => m.Attributes.Where(a => a.AttributeDefinition?.Id == Stats.MaximumHealth.Id).Select(a => (m.Number, Attribute: a, Before: a.Value)))
+            .ToList();
+        var nightmare = health.Single(h => h.Number == UpdateSeason2NightmareHealthPlugIn.NightmareNumber);
+        nightmare.Attribute.Value = 700_000_000;
+
+        UpdateSeason2NightmareHealthPlugIn.LowerHealth(this._gameConfiguration);
+
+        Assert.That(nightmare.Attribute.Value, Is.EqualTo(490_000_000).Within(100));
+        Assert.That(health.Where(h => h.Number != nightmare.Number).All(h => h.Attribute.Value.Equals(h.Before)), Is.True);
+    }
+
+    /// <summary>
     /// Tests that monsters don't drop items of level 380 or more at random, while the bosses keep them, and that no
     /// ancient item gets lost by that.
     /// </summary>
