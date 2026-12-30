@@ -327,6 +327,7 @@ public class DataInitialization : VersionSeasonSix.DataInitialization, IDataInit
         UpdateSeason2BossStrengthPlugIn.StrengthenBosses(context, gameConfiguration);
         await UpdateSeason2BossBalancePlugIn.BalanceBossesAsync(context, gameConfiguration).ConfigureAwait(false);
         UpdateSeason2NightmareHealthPlugIn.LowerHealth(gameConfiguration);
+        UpdateSeason2NightmareDefensePlugIn.LowerDefense(context, gameConfiguration);
 
         // WCoin (C) in personal stores and trades, and a lower success rate at the chaos machine after a lost Crywolf battle.
         UpdateSeason2ShopCoinsAndCrywolfPenaltyPlugIn.ActivateCoinsAndPenalty(context, gameConfiguration);

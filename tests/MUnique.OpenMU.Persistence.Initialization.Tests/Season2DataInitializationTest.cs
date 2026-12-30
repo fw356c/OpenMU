@@ -354,6 +354,24 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that Nightmare gets the defense of Kundun and keeps its health.
+    /// </summary>
+    [Test]
+    public void NightmareHasTheDefenseOfKundun()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        MonsterDefinition Monster(short number) => this._gameConfiguration.Monsters.Single(m => m.Number == number);
+        var nightmare = Monster(UpdateSeason2NightmareHealthPlugIn.NightmareNumber);
+        var health = nightmare[Stats.MaximumHealth];
+        nightmare.Attributes.Single(a => a.AttributeDefinition?.Id == Stats.DefenseBase.Id).Value = 7500;
+
+        UpdateSeason2NightmareDefensePlugIn.LowerDefense(context, this._gameConfiguration);
+
+        Assert.That(nightmare[Stats.DefenseBase], Is.EqualTo(Monster(275)[Stats.DefenseBase]));
+        Assert.That(nightmare[Stats.MaximumHealth], Is.EqualTo(health));
+    }
+
+    /// <summary>
     /// Tests that monsters don't drop items of level 380 or more at random, while the bosses keep them, and that no
     /// ancient item gets lost by that.
     /// </summary>
