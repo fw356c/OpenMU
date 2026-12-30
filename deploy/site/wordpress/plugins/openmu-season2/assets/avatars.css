@@ -7,10 +7,10 @@
 	flex: none;
 	overflow: hidden;
 	border-radius: 50%;
-	border: 1px solid #6b5a3a;
-	background: radial-gradient(circle at 35% 30%, #4a3c24, #1b150c);
-	color: #e8c574;
-	font-weight: 700;
+	border: 1px solid rgb(226 236 246 / 18%);
+	background: #151c27;
+	color: #a9b4c3;
+	font-weight: 600;
 	line-height: 1;
 	vertical-align: middle;
 }
@@ -50,7 +50,7 @@
 	cursor: grab;
 	touch-action: none;
 	background: #000;
-	border: 1px solid #6b5a3a;
+	border: 1px solid rgb(226 236 246 / 18%);
 }
 .s2-avatar-crop__canvas:active { cursor: grabbing; }
 .s2-avatar-crop__zoom input { width: 256px; max-width: 100%; }

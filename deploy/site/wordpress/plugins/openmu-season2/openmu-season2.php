@@ -2,7 +2,7 @@
 /**
  * Plugin Name: OpenMU Season 2
  * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração, atalhos, downloads e barra do celular) e avatares dos personagens. Usa a conexão do plugin OpenMU WP Connect.
- * Version: 0.5.0
+ * Version: 0.6.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Requires Plugins: openmu-wp-connect
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OPENMU_SEASON2_VERSION', '0.5.0' );
+define( 'OPENMU_SEASON2_VERSION', '0.6.0' );
 define( 'OPENMU_SEASON2_OPTION', 'openmu_season2' );
 
 require_once __DIR__ . '/avatars.php';
@@ -154,7 +154,7 @@ function openmu_season2_render_server_info(): string {
 		$html .= '<tr><td>' . esc_html( $row[0] ) . '</td><td>' . esc_html( $row[1] ) . '</td></tr>';
 	}
 	$html .= '</tbody></table>';
-	return openmu_season2_box( 'Server info', $html, 's2-box--server' );
+	return openmu_season2_box( 'Servidor', $html, 's2-box--server' );
 }
 
 /**
@@ -274,21 +274,22 @@ function openmu_season2_render_countdown(): string {
 }
 
 /**
- * The four shortcut banners: Download, Registrar, VIP and Moedas.
+ * The start of the front page: what the server is, the buttons Download and Registrar and the links VIP and Moedas.
  */
 function openmu_season2_render_shortcuts(): string {
 	$settings = openmu_season2_settings();
 	$items    = array(
-		array( 'download', 'Download', 'PC e Android', home_url( '/download/' ) ),
-		array( 'register', 'Registrar', 'Grátis para jogar', home_url( '/account/' ) ),
+		array( 'download', 'Baixar o jogo', 'PC e Android', home_url( '/download/' ) ),
+		array( 'register', 'Criar conta', 'Grátis para jogar', home_url( '/account/' ) ),
 		array( 'vip', 'VIP', 'Mais EXP e drop', home_url( $settings['vip_url'] ) ),
 		array( 'coins', 'Moedas', 'Em breve', home_url( $settings['coins_url'] ) ),
 	);
-	$html = '<nav class="s2-shortcuts" aria-label="Atalhos">';
+	$html = '<section class="s2-start"><h1 class="s2-start__title">' . esc_html( sprintf( 'MU %s no PC e no Android, com a mesma conta', $settings['version'] ) ) . '</h1>'
+		. '<nav class="s2-shortcuts" aria-label="Atalhos">';
 	foreach ( $items as $item ) {
 		$html .= '<a class="s2-shortcut s2-shortcut--' . $item[0] . '" href="' . esc_url( $item[3] ) . '"><b>' . esc_html( $item[1] ) . '</b><small>' . esc_html( $item[2] ) . '</small></a>';
 	}
-	return $html . '</nav>';
+	return $html . '</nav></section>';
 }
 
 /**

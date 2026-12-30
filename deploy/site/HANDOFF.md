@@ -38,11 +38,11 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
 └─ nossa parte: deploy/site/wordpress/   (o instalador faz sparse clone do branch season2)
    ├─ themes/openmu-season2/      tema filho "MU Season 2 Dark"
    │   ├─ parts/header.html        topo: título, contagem, selo de status, barra de menu
-   │   ├─ parts/sidebar-left.html  conta, VIP, guilds, resets, BC/DS/CC
-   │   ├─ parts/sidebar-right.html atalhos, Server info, Castle Siege, staff, eventos
-   │   ├─ templates/front-page.html
+   │   ├─ parts/sidebar-left.html  conta, VIP, guilds, BC/DS/CC
+   │   ├─ parts/sidebar-right.html Servidor, Castle Siege, staff
+   │   ├─ templates/front-page.html  centro: download/registro, eventos, resets, notícias; embaixo, as classes
    │   ├─ assets/css/season2.css   visual escuro (funciona sem o zip)
-   │   ├─ assets/css/skin.css      visual com as imagens do darks (só carrega se elas existirem)
+   │   ├─ assets/css/skin.css      arte do darks no topo, no rodapé e no Castle Siege (só carrega se ela existir)
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
@@ -55,6 +55,13 @@ Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, g
 `/opt/openmu-site/skin.zip` e extrai só `assets/bb-images` e `assets/images/full-class` para
 `wp-content/uploads/openmu-season2-skin/`. Marca (logo e ícones): `BRAND_ZIP` ou `~/mu-skadi-site*.zip`, em
 `uploads/openmu-season2-brand/`; também fora do repositório. `skin.css` usa caminhos relativos `../../../../uploads/...`.
+
+### Regras do visual (desde a versão 0.6.0)
+
+- Cores e medidas nas variáveis do começo de `season2.css`: fundo neutro frio, vermelho só na ação principal da
+  página, azul-gelo da logo nos links e no item atual.
+- O corte de lâmina (`--s2-blade`) fica só no botão principal e embaixo do item atual do menu.
+- Títulos sem maiúsculas forçadas nem espaçamento entre letras; sem brilhos e sem degradê em caixas e botões.
 
 ## API do servidor usada pelo site (fork, `src/Web/AdminPanel*`)
 
