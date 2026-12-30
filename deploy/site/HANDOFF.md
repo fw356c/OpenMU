@@ -37,16 +37,16 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
 │            + patch deploy/site/wordpress/patches/openmu-wp-connect-vip.patch (guarda isVip/vipUntil do login)
 └─ nossa parte: deploy/site/wordpress/   (o instalador faz sparse clone do branch season2)
    ├─ themes/openmu-season2/      tema filho "MU Season 2 Dark"
-   │   ├─ parts/header.html        topo: título, contagem, selo de status, barra de menu
-   │   ├─ parts/sidebar-left.html  conta, VIP, guilds, resets, BC/DS/CC
-   │   ├─ parts/sidebar-right.html atalhos, Server info, Castle Siege, staff, eventos
-   │   ├─ templates/front-page.html
+   │   ├─ parts/header.html        topo: título, contagem, barra de menu
+   │   ├─ parts/sidebar-left.html  conta, VIP, guilds, BC/DS/CC
+   │   ├─ parts/sidebar-right.html Servidor, Castle Siege, staff
+   │   ├─ templates/front-page.html  centro: download/registro, eventos, resets, notícias; embaixo, as classes
    │   ├─ assets/css/season2.css   visual escuro (funciona sem o zip)
-   │   ├─ assets/css/skin.css      visual com as imagens do darks (só carrega se elas existirem)
+   │   ├─ assets/css/skin.css      arte do darks: topo, títulos das caixas, botões do começo, Castle Siege e rodapé (só carrega se ela existir)
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
-   │     status-badge, classes, downloads (versões das Releases do MuMain), tab-bar; login-panel.php faz da caixa Conta o único login; Configurações > MU Season 2 (rates, inauguração, links)
+   │     classes, downloads (versões das Releases do MuMain), tab-bar; login-panel.php faz da caixa Conta o único login; Configurações > MU Season 2 (rates, inauguração, links)
    ├─ i18n/*.pt_BR.json + build.py → languages/{themes,plugins}/*.po/.mo (tradução do tema e do plugin nolt)
    └─ content/commands.html, download.html  (comandos da página Informações e página Download)
 ```
@@ -55,6 +55,16 @@ Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, g
 `/opt/openmu-site/skin.zip` e extrai só `assets/bb-images` e `assets/images/full-class` para
 `wp-content/uploads/openmu-season2-skin/`. Marca (logo e ícones): `BRAND_ZIP` ou `~/mu-skadi-site*.zip`, em
 `uploads/openmu-season2-brand/`; também fora do repositório. `skin.css` usa caminhos relativos `../../../../uploads/...`.
+
+### Regras do visual (desde a versão 0.6.0)
+
+- Cores e medidas nas variáveis do começo de `season2.css`: fundo neutro frio, vermelho só na ação principal da
+  página, azul-gelo da logo nos links, dourado em posições de ranking, subtítulos e destaque do menu.
+- Movimento só no topo: gelo, brasas e a magia da mão (`assets/js/header.js`, só com o darks) e a luz da logo
+  (`brand.css`; as posições dos olhos são as da imagem da logo). Quem pede menos movimento no sistema vê tudo parado.
+- A garra do darks fica só nos quadros principais (centro da home, Classes e título das páginas).
+- O corte de lâmina (`--s2-blade`) fica só no botão principal e embaixo do item atual do menu.
+- Títulos sem maiúsculas forçadas nem espaçamento entre letras; sem brilhos e sem degradê em caixas e botões.
 
 ## API do servidor usada pelo site (fork, `src/Web/AdminPanel*`)
 

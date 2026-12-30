@@ -3,24 +3,34 @@
  * OpenMU Season 2 (.s2-box) share one look: a dark panel with a title bar. */
 
 :root {
-	--s2-bg: #060a12;
-	--s2-panel: #0c1322;
-	--s2-panel-2: #101a2e;
-	--s2-edge: #1d2a45;
-	--s2-edge-hi: #2c3f66;
-	--s2-red: #d4202a;
-	--s2-red-hi: #ff4a4a;
-	--s2-text: #c7cfdd;
-	--s2-quiet: #7f8aa3;
-	--s2-gold: #f0c96a;
+	/* A cold neutral ramp; red only for the main action, ice (from the logo) for links and the current place. */
+	--s2-bg: #070a10;
+	--s2-panel: #0b1018;
+	--s2-panel-2: #151c27;
+	--s2-edge: rgb(226 236 246 / 9%);
+	--s2-edge-hi: rgb(226 236 246 / 18%);
+	--s2-red: #b81f29;
+	--s2-red-hi: #cf2b35;
+	--s2-ice: #a5d8ea;
+	--s2-gold: #e3c27a;
+	--s2-ok: #4cc38a;
+	--s2-strong: #e8eef5;
+	--s2-text: #a9b4c3;
+	--s2-quiet: #8490a1;
+	/* The cut of the logo's blades: on the main action and under the current page of the menu, nowhere else. */
+	--s2-blade: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+	--s2-ease: cubic-bezier(0.22, 1, 0.36, 1);
 	--cls-text: var(--s2-text);
 	--cls-quiet: var(--s2-quiet);
-	--cls-gold: var(--s2-gold);
+	--cls-gold: var(--s2-ice);
+	--cls-gold-hi: var(--s2-strong);
+	--cls-notice: var(--s2-ice);
 }
 
 body {
-	background: radial-gradient(ellipse at 50% 0, #14203a 0, var(--s2-bg) 60%) fixed, var(--s2-bg);
+	background: var(--s2-bg);
 	color: var(--s2-text);
+	font-variant-numeric: tabular-nums;
 }
 
 /* ---- Windows and boxes ---------------------------------------------------------------------- */
@@ -30,45 +40,39 @@ body {
 	padding: 0 0 12px;
 	border: 1px solid var(--s2-edge);
 	border-image: none;
-	border-radius: 4px;
-	background: linear-gradient(180deg, var(--s2-panel-2), var(--s2-panel));
-	box-shadow: 0 8px 24px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 255 255 / 4%);
+	border-radius: 6px;
+	background: var(--s2-panel);
+	box-shadow: none;
 	color: var(--s2-text);
 }
 .is-style-mu-window::before { content: none; }
 .is-style-mu-window > :not(:first-child),
-.s2-box__body { padding-inline: 14px; }
+.s2-box__body { padding-inline: 16px; }
 .is-style-mu-window > .mu-window__title,
 .is-style-mu-window > :is(h2, h3, h4):first-child,
 .s2-box__title {
 	position: relative;
 	inset: auto;
 	overflow: visible;
-	white-space: normal;
-	margin: 0 0 10px;
-	padding: 11px 14px 11px 18px;
-	border-bottom: 1px solid var(--s2-edge);
-	background: linear-gradient(90deg, #1a2744, #0f1729 70%);
-	color: #e9edf5;
-	font: 700 0.8rem/1.2 var(--cls-head);
-	letter-spacing: 0.12em;
+	height: auto;
+	margin: 0 0 8px;
+	padding: 16px 16px 8px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--s2-strong);
+	font: 600 1rem/1.25 var(--cls-head);
+	letter-spacing: 0;
 	text-align: left;
-	text-transform: uppercase;
-	text-shadow: 0 1px 2px #000;
+	text-shadow: none;
+	text-transform: none;
+	white-space: normal;
 }
+/* The title of a page. */
+article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size: 1.75rem; }
 .is-style-mu-window > .mu-window__title::before,
 .is-style-mu-window > :is(h2, h3, h4):first-child::before,
-.s2-box__title::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 8px;
-	bottom: 8px;
-	width: 3px;
-	border-radius: 2px;
-	background: var(--s2-red);
-	box-shadow: 0 0 8px var(--s2-red);
-}
+.s2-box__title::before { content: none; }
 /* A window inside a window loses its own panel (the plugin's windows inside a box of the template). */
 .is-style-mu-window .is-style-mu-window,
 .s2-box .is-style-mu-window {
@@ -86,37 +90,38 @@ body {
 .is-style-mu-window table {
 	width: 100%;
 	border-collapse: collapse;
-	font-size: 0.82rem;
+	font-size: 0.875rem;
 }
 .s2-table th,
 .is-style-mu-window th {
-	padding: 6px 4px;
+	padding: 8px 4px;
 	color: var(--s2-quiet);
-	font-weight: 600;
-	font-size: 0.7rem;
-	letter-spacing: 0.06em;
+	font: 400 0.75rem/1.3 var(--cls-body);
+	letter-spacing: 0;
+	text-transform: none;
 	text-align: left;
-	text-transform: uppercase;
 	border-bottom: 1px solid var(--s2-edge);
 }
 .s2-table td,
 .is-style-mu-window td {
-	padding: 7px 4px;
-	border-bottom: 1px solid rgb(255 255 255 / 5%);
+	padding: 8px 4px;
+	border-bottom: 1px solid var(--s2-edge);
 	vertical-align: middle;
 }
 .s2-table tr:last-child td,
 .is-style-mu-window tr:last-child td { border-bottom: 0; }
 .s2-table td:last-child,
 .s2-table th:last-child { text-align: right; }
+.openmu-ranking tbody tr:nth-child(n) .openmu-ranking__place { color: var(--s2-gold); font-weight: 600; text-shadow: none; }
+:is(article, .s2-main) .openmu-ranking:not(.openmu-minigame-ranking) :is(th, td):nth-child(6) { padding-inline-start: 32px; }
 .s2-table--pairs td:first-child { color: var(--s2-quiet); }
-.s2-table--pairs td:last-child { color: #fff; font-weight: 600; }
-.s2-rank { width: 1.5em; color: var(--s2-gold); font-weight: 700; }
-.s2-name { display: block; color: #fff; font-weight: 600; }
-.s2-sub { display: block; color: var(--s2-quiet); font-size: 0.72rem; }
-.s2-on { color: #3ee07a !important; }
+.s2-table--pairs td:last-child { color: var(--s2-strong); font-weight: 500; }
+.s2-rank { width: 1.5em; color: var(--s2-gold); font-weight: 600; }
+.s2-name { display: block; color: var(--s2-strong); font-weight: 500; }
+.s2-sub { display: block; color: var(--s2-quiet); font-size: 0.75rem; }
+.s2-on { color: var(--s2-ok) !important; }
 .s2-off { color: var(--s2-quiet) !important; font-weight: 400 !important; }
-.s2-note { margin: 4px 0; color: var(--s2-quiet); font-size: 0.82rem; }
+.s2-note { margin: 4px 0; color: var(--s2-quiet); font-size: 0.875rem; }
 
 /* The sidebar ranking of the plugin is narrow: no horizontal scroll, the place column stays visible. */
 .s2-side .openmu-ranking table { table-layout: auto; }
@@ -129,21 +134,21 @@ body {
 .s2-rates { margin: 12px 0 28px; }
 .s2-rates__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 20px; }
 .s2-rates__part { margin: 0 0 24px; }
-.s2-rates .s2-rates__title { margin: 0 0 8px; color: var(--s2-gold); font-size: 0.95rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.s2-rates__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.s2-rates .s2-rates__title { margin: 0 0 8px; color: var(--s2-gold); font-size: 1rem; }
+.s2-rates__table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .s2-rates__table :is(th, td) { padding: 8px 12px; border: 1px solid var(--s2-edge); text-align: left; vertical-align: middle; }
 .s2-rates .s2-rates__table tr:last-child td { border-bottom: 1px solid var(--s2-edge); }
-.s2-rates__table thead th { color: var(--s2-quiet); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.s2-rates__table tbody th { color: #fff; font-weight: 600; }
+.s2-rates__table thead th { color: var(--s2-quiet); font-size: 0.75rem; }
+.s2-rates__table tbody th { color: var(--s2-strong); font-weight: 500; }
 .s2-rates__table td:last-child,
 .s2-rates__table thead th:last-child { text-align: right; }
-.s2-rates__part--wide td:nth-child(2) { color: #3ee07a; font-weight: 600; white-space: nowrap; }
-.s2-rates__part--wide td:nth-child(3) { color: var(--s2-quiet); font-size: 0.8rem; }
+.s2-rates__part--wide td:nth-child(2) { color: var(--s2-ok); font-weight: 600; white-space: nowrap; }
+.s2-rates__part--wide td:nth-child(3) { color: var(--s2-quiet); font-size: 0.875rem; }
 .s2-rates__part--wide :is(td, thead th):nth-child(3):last-child { text-align: left; }
 .s2-rates__part--wide td:nth-child(4) { white-space: nowrap; }
 .s2-rates__part--vip :is(td, thead th:not(:first-child)) { text-align: center; }
-.s2-rates__part--vip td:last-child { color: #3ee07a; font-weight: 600; }
-.s2-rates__table .s2-rates__group th { color: var(--s2-gold); background: rgb(255 255 255 / 3%); font-size: 0.78rem; }
+.s2-rates__part--vip td:last-child { color: var(--s2-ok); font-weight: 600; }
+.s2-rates__table .s2-rates__group th { color: var(--s2-ice); background: rgb(255 255 255 / 3%); font-size: 0.875rem; }
 
 /* On a phone the wide tables are lists: the name, then the labelled values. */
 @media (max-width: 640px) {
@@ -165,86 +170,56 @@ body {
 	background: #000;
 	image-rendering: pixelated;
 }
-.s2-mark--none { background: repeating-linear-gradient(45deg, #111a2c 0 4px, #0c1322 4px 8px); }
+.s2-mark--none { background: var(--s2-panel-2); }
 .s2-castle { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 10px; }
-.s2-castle .s2-mark { box-shadow: 0 0 18px rgb(212 32 42 / 35%); }
 .s2-box--castle .s2-note { text-align: center; }
 
 /* ---- Server status line --------------------------------------------------------------------- */
-.s2-status { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 0.85rem; }
-.s2-status__lamp { width: 10px; height: 10px; border-radius: 50%; background: #555; }
-.s2-status.is-online .s2-status__lamp { background: #3ee07a; box-shadow: 0 0 8px #3ee07a; }
-.s2-status.is-offline .s2-status__lamp { background: var(--s2-red); box-shadow: 0 0 8px var(--s2-red); }
-.s2-status__text { color: #fff; font-weight: 700; }
+.s2-status { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; font-size: 0.875rem; }
+.s2-status__lamp { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+.s2-status.is-online .s2-status__lamp { background: var(--s2-ok); }
+.s2-status.is-offline .s2-status__lamp { background: var(--s2-red); }
+.s2-status__text { color: var(--s2-strong); font-weight: 500; }
 .s2-status__players { margin-left: auto; color: var(--s2-quiet); }
 
 /* ---- VIP of the account --------------------------------------------------------------------- */
 .s2-vip {
 	margin: 0;
-	padding: 9px 12px;
+	padding: 8px 12px;
 	border: 1px solid var(--s2-edge);
 	border-radius: 4px;
 	background: var(--s2-panel);
-	font-size: 0.82rem;
+	font-size: 0.875rem;
 	text-align: center;
 }
-.s2-vip--active { border-color: #8a6a1c; color: var(--s2-gold); font-weight: 700; box-shadow: inset 0 0 14px rgb(240 201 106 / 15%); }
-.s2-vip a { color: var(--s2-red-hi); }
+.s2-vip--active { color: var(--s2-strong); font-weight: 500; }
+.s2-vip a { color: var(--s2-ice); }
 
-/* ---- Shortcut banners ----------------------------------------------------------------------- */
-.s2-shortcuts { display: grid; gap: 8px; }
-.s2-shortcut {
-	position: relative;
-	display: block;
-	overflow: hidden;
-	padding: 14px 16px;
-	border: 1px solid rgb(255 255 255 / 12%);
-	border-radius: 4px;
-	color: #fff;
-	text-decoration: none;
-	text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
-	transition: transform 0.15s, filter 0.15s;
-}
-.s2-shortcut::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / 14%) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat;
-	transition: background-position 0.5s;
-}
-.s2-shortcut:hover { transform: translateY(-1px); filter: brightness(1.12); }
-.s2-shortcut:hover::after { background-position: 150% 0; }
-.s2-shortcut b { display: block; font: 700 1.15rem/1.1 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; }
-.s2-shortcut small { display: block; margin-top: 3px; color: #fff; font-size: 0.75rem; font-weight: 600; }
-.s2-shortcut--download { background: linear-gradient(120deg, #4f8f1a, #a4c639); }
-.s2-shortcut--register { background: linear-gradient(120deg, #8e0f19, #e23a3a); }
-.s2-shortcut--vip { background: linear-gradient(120deg, #8a5a0b, #e3b341); }
-.s2-shortcut--coins { background: linear-gradient(120deg, #3b1f7a, #8a4fe0); }
+/* ---- Start: the download and the registration, then VIP and Moedas ---------------------------- */
+.s2-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.s2-shortcut { color: var(--s2-text); text-decoration: none; transition: background-color 0.15s var(--s2-ease), color 0.15s var(--s2-ease), transform 0.15s var(--s2-ease); }
+.s2-shortcut :is(b, small) { display: block; }
+.s2-shortcut b { color: var(--s2-strong); font-weight: 600; }
+.s2-shortcut small { color: inherit; font-size: 0.875rem; }
+.s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) { padding: 16px 20px; border-radius: 6px; background: var(--s2-panel-2); box-shadow: inset 0 0 0 1px var(--s2-edge-hi); }
+.s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) b { font-size: 1.125rem; line-height: 1.4; }
+.s2-shortcut--register:hover { background: #1d2633; }
+.s2-shortcut.s2-shortcut--download { background: var(--s2-red); box-shadow: none; color: #fff; clip-path: var(--s2-blade); }
+.s2-shortcut--download b { color: #fff; }
+.s2-shortcut.s2-shortcut--download:hover { background: var(--s2-red-hi); }
+.s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register):active { transform: scale(0.98); }
+/* Cut like the button, an outline around it would not show: it goes inside. */
+.s2-shortcut--download:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins) { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 4px 20px; font-size: 0.875rem; }
+.s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins) b { color: var(--s2-ice); font-weight: 500; }
+.s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins):hover b { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---- Top bar and hero ----------------------------------------------------------------------- */
+/* ---- Top bar --------------------------------------------------------------------------------- */
 .cls-topbar::before { background: rgb(6 10 18 / 88%); border-bottom: 1px solid var(--s2-edge); }
 .cls-nav .wp-block-navigation-item__content:hover,
 .cls-nav [aria-current="page"] { color: #fff; }
 .cls-nav .current-menu-item > .wp-block-navigation-item__content::after,
-.cls-nav [aria-current="page"]::after { background: var(--s2-red); box-shadow: 0 0 10px var(--s2-red); }
-
-.s2-hero {
-	position: relative;
-	min-height: 300px;
-	margin-top: 0 !important;
-	background: url(../../../openmu-classic/assets/img/login-knight.webp) 62% 22% / cover no-repeat;
-}
-.s2-hero::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, rgb(6 10 18 / 10%) 30%, var(--s2-bg) 100%), linear-gradient(90deg, rgb(6 10 18 / 70%), transparent 60%);
-	pointer-events: none;
-}
-.s2-hero__in { position: relative; z-index: 1; min-height: 300px; padding: 2rem 0 2.2rem; gap: 1.5rem; }
-.s2-hero__title { margin: 0; font: 700 clamp(2rem, 5vw, 3.4rem)/1 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
-.s2-hero__title a { color: #fff; text-decoration: none; }
-.s2-hero__tagline { margin: 0.4rem 0 0; color: var(--s2-gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; text-shadow: 0 1px 4px #000; }
+.cls-nav [aria-current="page"]::after { background: var(--s2-red); }
 
 /* ---- Countdown ------------------------------------------------------------------------------ */
 .s2-countdown {
@@ -255,57 +230,62 @@ body {
 	border-radius: 4px;
 	background: rgb(8 13 24 / 85%);
 	text-align: center;
-	box-shadow: 0 6px 24px rgb(0 0 0 / 55%);
 }
-.s2-countdown__title { color: #fff; font: 700 0.85rem/1 var(--cls-head); letter-spacing: 0.18em; text-transform: uppercase; }
+.s2-countdown__title { color: var(--s2-strong); font: 600 0.85rem/1 var(--cls-head); }
 .s2-countdown__cells { display: flex; gap: 6px; }
-.s2-countdown__cell { min-width: 54px; padding: 6px 4px; border-radius: 3px; background: linear-gradient(180deg, #1a2744, #0f1729); }
-.s2-countdown__cell b { display: block; color: #fff; font: 700 1.5rem/1 var(--cls-head); }
-.s2-countdown__cell small { color: var(--s2-quiet); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.s2-countdown__cell { min-width: 56px; padding: 8px 4px; border-radius: 4px; background: var(--s2-panel-2); }
+.s2-countdown__cell b { display: block; color: var(--s2-strong); font: 600 1.5rem/1 var(--cls-head); }
+.s2-countdown__cell small { color: var(--s2-quiet); font-size: 0.75rem; }
 .s2-countdown__date { color: var(--s2-quiet); font-size: 0.75rem; }
 
 /* ---- Portal --------------------------------------------------------------------------------- */
-.s2-page { padding-top: 0 !important; }
-.s2-portal { gap: 16px; }
-.s2-side { display: grid; gap: 14px; align-content: start; }
+/* With the 16px margin of the theme: 20px below the menu, the same as between the columns. */
+.cls-page { padding-top: 4px !important; }
+.cls-portal--two { grid-template-columns: 264px minmax(0, 1fr); gap: 20px; }
+.s2-portal { gap: 20px; }
+.s2-side { display: grid; gap: 16px; align-content: start; }
 .s2-side > * { margin: 0 !important; }
-.cls-portal--three.s2-portal { grid-template-columns: 260px minmax(0, 1fr) 270px; }
+.cls-portal--three.s2-portal { grid-template-columns: 264px minmax(0, 1fr) 280px; }
+.s2-portal > .s2-box--classes { grid-column: 1 / -1; }
 
 /* News */
 .cls-news .cls-post { padding-block: 12px; border-bottom: 1px solid rgb(255 255 255 / 6%); }
 .cls-news .wp-block-post-title a { color: #fff; }
-.cls-news .wp-block-post-title a:hover { color: var(--s2-red-hi); }
-.cls-tag a { background: var(--s2-red) !important; color: #fff !important; }
+.cls-news .wp-block-post-title a:hover { color: var(--s2-ice); }
+.cls-tag a { background: var(--s2-panel-2) !important; color: var(--s2-text) !important; }
+.s2-main .cls-news .wp-block-buttons { justify-content: flex-start; }
 
-/* Buttons: flat with a red edge instead of the stone sprite, for links and form buttons alike
- * (Entrar, Sair, Criar conta, Trocar senha, Mostrar...). */
+/* Buttons: a quiet raised surface instead of the stone sprite, for links and form buttons alike (Entrar, Sair, Trocar
+ * senha, Mostrar...); red only for the main action of a page. */
 :is(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .cls-btn,
 	input[type="submit"], button[type="submit"]) {
-	min-height: 34px;
-	padding: 0.45em 1.4em;
-	border: 1px solid var(--s2-red) !important;
-	border-radius: 3px !important;
-	background: linear-gradient(180deg, #1b2540, #0d1424) !important;
-	color: #fff !important;
-	font-weight: 600;
+	min-height: 40px;
+	padding: 8px 20px;
+	border: 1px solid var(--s2-edge-hi) !important;
+	border-radius: 6px !important;
+	background: var(--s2-panel-2) !important;
+	color: var(--s2-strong) !important;
+	font-size: 0.875rem;
+	font-weight: 500;
 	text-shadow: none;
-	box-shadow: 0 0 10px rgb(212 32 42 / 25%);
+	box-shadow: none;
 	cursor: pointer;
-	transition: background 0.15s, box-shadow 0.15s;
+	transition: background-color 0.15s var(--s2-ease), transform 0.15s var(--s2-ease);
 }
 :is(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .wp-block-file__button, .cls-btn,
-	input[type="submit"], button[type="submit"]):hover {
-	background: linear-gradient(180deg, #3a1420, #1d0b12) !important;
-	box-shadow: 0 0 14px rgb(212 32 42 / 45%);
-}
-:is(.wp-element-button, .wp-block-button__link, .cls-btn, input[type="submit"], button[type="submit"]):active { transform: translateY(1px); }
+	input[type="submit"], button[type="submit"]):hover { background: #1d2633 !important; }
+:is(.wp-element-button, .wp-block-button__link, .cls-btn, input[type="submit"], button[type="submit"]):active { transform: scale(0.98); }
+.s2-register .openmu-account__form button[type="submit"] { border-color: transparent !important; background: var(--s2-red) !important; color: #fff !important; }
+.s2-register .openmu-account__form button[type="submit"]:hover { background: var(--s2-red-hi) !important; }
 
 @media (max-width: 1100px) {
 	.cls-portal--three.s2-portal { grid-template-columns: 240px minmax(0, 1fr); }
 }
+@media (max-width: 860px) {
+	.cls-portal--two { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
 	.cls-portal--three.s2-portal { grid-template-columns: minmax(0, 1fr); }
-	.s2-hero__in { justify-content: center; text-align: center; }
 }
 
 /* Sidebar mini game boxes: one fixed mini game each, so no selector form. */
@@ -321,65 +301,54 @@ body {
 	background: linear-gradient(180deg, rgb(6 10 18 / 10%) 40%, rgb(6 10 18 / 95%)), url(../../../openmu-classic/assets/img/login-knight.webp) 62% 22% / cover no-repeat;
 }
 .s2-header__in { min-height: 300px; padding: 1.8rem 0 1.4rem; gap: 1.2rem; }
-.s2-header__title { margin: 0; font: 700 clamp(2rem, 5vw, 3.4rem)/1 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 2px 10px #000; }
+.s2-header__title { margin: 0; font: 600 clamp(2rem, 5vw, 3.4rem)/1 var(--cls-head); text-shadow: 0 2px 10px #000; }
 .s2-header__title a { color: #fff; text-decoration: none; }
-.s2-header__tagline { margin: 0.4rem 0 0; color: var(--s2-gold); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; text-shadow: 0 1px 4px #000; }
+.s2-header__tagline { margin: 0.4rem 0 0; color: var(--s2-ice); font-size: 0.875rem; text-shadow: 0 1px 4px #000; }
 .s2-header__side { display: grid; gap: 10px; justify-items: end; }
 .s2-header__side > * { margin: 0 !important; }
 
-.s2-menu { border-block: 1px solid var(--s2-edge); background: linear-gradient(180deg, #0f1729, #080d18); box-shadow: 0 6px 18px rgb(0 0 0 / 50%); }
-.s2-menu__in { min-height: 64px; gap: 1rem; }
-.s2-nav { flex: 1; }
-
-/* Status badge */
-.s2-badge {
-	display: grid;
-	min-width: 220px;
-	padding: 10px 16px;
-	border: 1px solid var(--s2-edge-hi);
-	border-radius: 4px;
-	background: rgb(8 13 24 / 85%);
-}
-.s2-badge__name { display: flex; align-items: center; gap: 8px; color: #fff; font: 700 0.85rem/1.2 var(--cls-head); letter-spacing: 0.08em; text-transform: uppercase; }
-.s2-badge__name i { width: 10px; height: 10px; border-radius: 50%; background: var(--s2-red); box-shadow: 0 0 8px var(--s2-red); }
-.s2-badge.is-online .s2-badge__name i { background: #3ee07a; box-shadow: 0 0 8px #3ee07a; }
-.s2-badge__players { color: var(--s2-quiet); font-size: 0.8rem; }
+.s2-menu { border-block: 1px solid var(--s2-edge); background: var(--s2-panel); }
+.s2-menu__in { min-height: 56px; gap: 1rem; }
+.s2-nav { flex: 0 1 auto; font: 600 0.9375rem/1 var(--cls-head); letter-spacing: 0; text-transform: none; }
+.s2-nav :is(.wp-block-navigation__container, .wp-block-page-list) { gap: 0; justify-content: center; }
+.s2-nav .wp-block-navigation-item.wp-block-navigation-item { border: 0; letter-spacing: 0; }
+.s2-nav :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link) { position: relative; padding: 20px 14px; color: var(--s2-text); }
+.s2-nav :is(a:hover, [aria-current="page"]) { color: var(--s2-gold); }
+.s2-nav .wp-block-navigation-item__content[aria-current="page"]::after { inset: auto 14px 8px; width: auto; height: 3px; border-radius: 0; background: var(--s2-red-hi); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 
 /* Classes */
-.s2-classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 10px; }
-.s2-class { margin: 0; text-align: center; }
-.s2-class img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: contain; filter: drop-shadow(0 6px 10px #000); transition: transform 0.2s; }
-.s2-class:hover img { transform: translateY(-4px); }
-.s2-class figcaption b { display: block; margin-top: 6px; color: #fff; font: 700 0.75rem/1.2 var(--cls-head); letter-spacing: 0.06em; text-transform: uppercase; }
-.s2-class figcaption span { display: block; margin-top: 3px; color: var(--s2-quiet); font-size: 0.7rem; line-height: 1.35; }
-.s2-main { display: grid; gap: 14px; align-content: start; }
+.s2-classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 20px; padding-bottom: 12px; }
+.s2-class { margin: 0; }
+.s2-class img { display: block; width: 100%; height: auto; aspect-ratio: 7 / 5; object-fit: contain; object-position: left bottom; }
+.s2-class figcaption b { display: block; margin-top: 12px; color: var(--s2-strong); font: 600 1rem/1.25 var(--cls-head); }
+.s2-class figcaption span { display: block; margin-top: 4px; color: var(--s2-text); font-size: 0.875rem; line-height: 1.45; }
+.s2-main { display: grid; gap: 16px; align-content: start; }
 .s2-main > * { margin: 0 !important; }
 @media (max-width: 760px) {
 	.s2-header__in { justify-content: center; text-align: center; }
 	.s2-header__side { justify-items: center; }
 }
 
-/* ---- Forms in the look of the site template: dark fields with a thin blue edge, small capital labels ---- */
+/* ---- Forms: dark fields with a thin edge ------------------------------------------------------ */
 :is(input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"],
 	input[type="number"], input[type="tel"], input[type="date"], input:not([type]), textarea, select) {
 	width: 100%;
 	box-sizing: border-box;
-	padding: 12px 15px;
-	border: 1px solid #28334c !important;
+	padding: 12px 16px;
+	border: 1px solid var(--s2-edge-hi) !important;
 	border-image: none !important;
-	border-radius: 5px;
-	background: #060b16 !important;
+	border-radius: 6px;
+	background: var(--s2-bg) !important;
 	box-shadow: none !important;
-	color: #c6e4f5;
-	font-size: 0.85rem;
+	color: var(--s2-strong);
+	font-size: 0.875rem;
 }
-:is(input, textarea, select):focus { border-color: #425173 !important; outline: 0; }
-:is(input, textarea)::placeholder { color: rgb(255 255 255 / 50%); }
+:is(input, textarea, select):focus { border-color: var(--s2-ice) !important; outline: 1px solid var(--s2-ice); outline-offset: 0; }
+:is(input, textarea)::placeholder { color: var(--s2-quiet); opacity: 1; }
 :is(.openmu-account, .openmu-armory, .openmu-minigame-ranking__filter) label {
-	color: #517a91;
-	font-size: 0.7rem;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	color: var(--s2-text);
+	font-size: 0.75rem;
+
 }
 
 /* Account page: each form is a block like the template's "info-block-item". */
@@ -387,67 +356,65 @@ body {
 .openmu-account__form {
 	display: block;
 	padding: 20px;
-	border: 1px solid #28334c;
-	border-radius: 5px;
-	background: #060b16;
+	border: 1px solid var(--s2-edge);
+	border-radius: 6px;
+	background: var(--s2-panel);
 }
 .openmu-account__form > p,
 .openmu-account__form .openmu-account__field { margin: 0 0 14px; }
 .openmu-account__form label { display: block; margin-bottom: 8px; }
 .openmu-account__form small,
 .openmu-account__form .description,
-.openmu-account__form [id$="-help"] { display: block; margin-top: 6px; color: #517a91; font-size: 0.72rem; }
+.openmu-account__form [id$="-help"] { display: block; margin-top: 6px; color: var(--s2-text); font-size: 0.75rem; }
 .openmu-account__form button[type="submit"] { width: 100%; margin-top: 6px; }
 .openmu-account__title,
 .openmu-account section > h3 {
 	margin: 0 0 18px;
 	padding-bottom: 10px;
-	border-bottom: 1px solid #28334c;
-	color: #fff1bb;
-	font: 700 0.95rem/1.2 var(--cls-head);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	border-bottom: 1px solid var(--s2-edge);
+	color: var(--s2-strong);
+	font: 600 0.95rem/1.2 var(--cls-head);
 	font-variant: normal;
 }
-.openmu-account__message { padding: 12px 16px; border: 1px solid #28334c; border-radius: 5px; background: rgb(6 11 22 / 70%); }
+.openmu-account__message { padding: 12px 16px; border: 1px solid var(--s2-edge); border-radius: 6px; background: var(--s2-panel); }
 
 /* ---- Download page: a card for each client ---------------------------------------------------- */
 .s2-icon { flex: none; }
 .s2-downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.s2-download { display: flex; flex-direction: column; padding: 20px; border: 1px solid #28334c; border-radius: 5px; background: #060b16; }
+.s2-download { display: flex; flex-direction: column; padding: 20px; border: 1px solid var(--s2-edge); border-radius: 6px; background: var(--s2-panel); }
 .s2-download--pc { order: -1; }
 .s2-download__head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-.s2-download__head .s2-icon { width: 44px; height: 44px; color: var(--s2-gold); }
-.s2-download__title { margin: 0; color: #fff1bb; font: 700 1.1rem/1.2 var(--cls-head); }
-.s2-download__needs { margin: 4px 0 0; color: #8fa3bd; font-size: 0.82rem; }
+.s2-download__head .s2-icon { width: 32px; height: 32px; color: var(--s2-text); }
+.s2-download__title { margin: 0; color: var(--s2-strong); font: 600 1.1rem/1.2 var(--cls-head); }
+.s2-download__needs { margin: 4px 0 0; color: var(--s2-text); font-size: 0.875rem; }
 .s2-download__button {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
 	gap: 2px 12px;
-	min-height: 54px;
+	min-height: 56px;
 	padding: 8px 16px;
-	border: 1px solid var(--s2-red);
-	border-radius: 3px;
-	background: linear-gradient(180deg, #a3121d, #5c0810);
-	box-shadow: 0 0 14px rgb(212 32 42 / 40%);
+	border-radius: 6px;
+	background: var(--s2-red);
+	clip-path: var(--s2-blade);
 	color: #fff !important;
-	font-size: 1.05rem;
-	font-weight: 700;
+	font-size: 1rem;
+	font-weight: 600;
 	text-decoration: none;
 }
-.s2-download__button:hover { filter: brightness(1.15); }
-.s2-download__button small { color: #ffdcd8; font-size: 0.82rem; font-weight: 400; }
-.s2-download__version { margin: 10px 0 0; color: #8fa3bd; font-size: 0.82rem; text-align: center; }
-.s2-download__steps { display: grid; gap: 10px; margin: 18px 0 0; padding: 18px 0 0 1.3em; border-top: 1px solid #28334c; line-height: 1.5; }
-.s2-download__steps li::marker { color: var(--s2-gold); font-weight: 700; }
+.s2-download__button:hover { background: var(--s2-red-hi); }
+.s2-download__button:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.s2-download__button small { color: #ffdcd8; font-size: 0.875rem; font-weight: 400; }
+.s2-download__version { margin: 10px 0 0; color: var(--s2-text); font-size: 0.875rem; text-align: center; }
+.s2-download__steps { display: grid; gap: 10px; margin: 18px 0 0; padding: 18px 0 0 1.3em; border-top: 1px solid var(--s2-edge); line-height: 1.5; }
+.s2-download__steps li::marker { color: var(--s2-ice); font-weight: 600; }
 .s2-downloads__note { margin: 16px 0 0; }
-.s2-downloads__note a { color: var(--s2-gold); }
+.s2-downloads__note a { color: var(--s2-ice); }
 
 /* The events page lists each game server under its name. */
 article .openmu-events .is-style-mu-window > .openmu-events__server-name { display: block; }
-body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-window__title { height: auto; margin: 0 0 6px; padding: 10px 0; border-bottom: 1px solid var(--s2-edge); background: none; box-shadow: none; color: var(--s2-gold); line-height: 1.3; text-align: left; }
+body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-window__title { height: auto; margin: 0 0 6px; padding: 10px 0; border-bottom: 1px solid var(--s2-edge); background: none; box-shadow: none; color: var(--s2-text); font: 500 0.875rem/1.3 var(--cls-body); letter-spacing: 0; text-align: left; text-transform: none; }
 body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-window__title::before { content: none; }
 
 /* The bar of the phone (phone.css). */
@@ -456,11 +423,23 @@ body .is-style-mu-window .is-style-mu-window > .openmu-events__server-name.mu-wi
 /* ---- The login, in the box at the top of the left column ------------------------------------- */
 .s2-login__form { display: grid; gap: 10px; }
 .s2-login__bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
-.s2-login__bottom a { color: #c6e4f5; font-size: 0.85rem; }
-.s2-login__bottom button { min-width: 96px; text-transform: uppercase; }
-.s2-login__message { margin: 0 0 12px; font-size: 0.85rem; line-height: 1.4; }
+.s2-login__bottom a { color: var(--s2-ice); font-size: 0.875rem; }
+.s2-login__bottom button { min-width: 96px; }
+.s2-login__message { margin: 0 0 12px; font-size: 0.875rem; line-height: 1.4; }
 .s2-login__message.is-error { color: #ff8a80; }
-.s2-login__message.is-ok { color: #4ade80; }
+.s2-login__message.is-ok { color: var(--s2-ok); }
 /* The registration alone on the page: one column, and its title is already the title of the window. */
 .s2-register .openmu-account__forms { grid-template-columns: minmax(0, 480px); justify-content: center; }
 .s2-register .openmu-account__form .openmu-account__title { display: none; }
+
+/* The names of the events are plain text; the colour of the parent marks item options. */
+.openmu-events .openmu-events__name { color: var(--s2-strong); font-weight: 500; }
+.openmu-events .openmu-events__time { color: var(--s2-text); }
+.openmu-events .openmu-events__in { color: var(--s2-quiet); font-size: 0.75rem; }
+.openmu-events__event { border-color: var(--s2-edge); }
+/* Two columns: the last line of each ends alike. */
+.s2-events .openmu-events__event:last-child { border-block-end: 1px solid var(--s2-edge); }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; }
+}

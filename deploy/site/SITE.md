@@ -7,7 +7,7 @@ login, cadastro e troca de senha com a conta do jogo), e com a nossa parte em `w
 
 - **tema MU Season 2 Dark** (`wordpress/themes/openmu-season2`), filho do OpenMU Classic: portal escuro de três
   colunas, com a contagem da inauguração no topo;
-- **plugin OpenMU Season 2** (`wordpress/plugins/openmu-season2`): Server info com as nossas rates e os totais,
+- **plugin OpenMU Season 2** (`wordpress/plugins/openmu-season2`): caixa Servidor com o estado e os totais,
   ranking de guilds com as marcas, Castle Siege, staff, VIP da conta e os botões Download, Registrar, VIP e Moedas.
   As rates, a data da inauguração e os links ficam em **Configurações > MU Season 2** no WordPress;
 - **tradução pt_BR** do tema e do plugin (`wordpress/i18n`, gerada com `build.py`), páginas em português e a

@@ -11,7 +11,7 @@ body { padding-bottom: calc(var(--s2-tabs-height) + env(safe-area-inset-bottom))
 .s2-header__in,
 .s2-skin .s2-header__in {
 	position: relative;
-	z-index: 1;
+	z-index: 2;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -20,20 +20,22 @@ body { padding-bottom: calc(var(--s2-tabs-height) + env(safe-area-inset-bottom))
 	min-height: 300px;
 	padding: 0 0 40px;
 }
-.s2-skin .s2-header__brand { position: static; }
 .s2-header__title,
-.s2-skin .s2-header__title { font-size: clamp(1.9rem, 9.5vw, 2.8rem); letter-spacing: 0.04em; white-space: nowrap; }
+.s2-skin .s2-header__title { font-size: clamp(1.9rem, 9.5vw, 2.8rem); white-space: nowrap; }
 .s2-header__side { justify-items: center; }
 .s2-skin .s2-countdown { position: static; }
+.s2-skin .s2-header__in:has(.s2-countdown) { padding-top: 24px; }
 
 /* The two heroes of the header art stand at its sides, out of a phone's screen: each half shows one of them. */
 body.s2-skin {
 	background:
-		linear-gradient(180deg, #050a14 300px, transparent 420px),
+		linear-gradient(180deg, var(--s2-bg) 300px, transparent 420px),
 		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-repeat.jpg) center repeat-y,
-		#050a14;
+		var(--s2-bg);
 }
+.s2-skin .s2-header { background: none; }
 .s2-skin .s2-header__top { overflow: hidden; }
+.s2-skin .s2-header__top > .s2-air { z-index: 1; }
 .s2-skin .s2-header__top::before,
 .s2-skin .s2-header__top::after {
 	content: "";
@@ -61,29 +63,9 @@ body.s2-skin {
 	position: absolute;
 	z-index: -1;
 	inset: 38% -12px 0;
-	background: linear-gradient(180deg, transparent, rgb(5 10 20 / 80%) 38%, #050a14 80%);
+	background: linear-gradient(180deg, transparent, rgb(7 10 16 / 80%) 38%, var(--s2-bg) 80%);
 }
 
-/* Brighter than on the wide art: here the title stands over a dark ground. */
-.s2-skin .s2-header__title a { background-image: linear-gradient(180deg, #fffaf0 15%, #f6d88c 55%, #d9a64a 85%); }
-
-/* The state of the server in one line. */
-.s2-badge,
-.s2-skin .s2-badge {
-	position: static;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	width: auto;
-	min-width: 0;
-	min-height: 0;
-	padding: 6px 14px;
-	border: 1px solid rgb(198 228 245 / 22%);
-	border-radius: 99px;
-	background: rgb(5 10 20 / 80%);
-}
-.s2-badge__name { font-size: 0; }
-.s2-badge__players { color: #dfe7f3; font-size: 0.85rem; }
 
 /* Only the ornament of the menu bar stays; the menu opens from the bar at the bottom. */
 .s2-menu { border: 0; }
@@ -97,44 +79,30 @@ body.s2-skin {
 	-webkit-mask: linear-gradient(90deg, transparent calc(50% - 195px), #000 calc(50% - 95px) calc(50% + 95px), transparent calc(50% + 195px)), linear-gradient(#000 60%, transparent);
 	-webkit-mask-composite: source-in;
 	mask: linear-gradient(90deg, transparent calc(50% - 195px), #000 calc(50% - 95px) calc(50% + 95px), transparent calc(50% + 195px)) intersect, linear-gradient(#000 60%, transparent);
+	/* The picture has a piece of the wide art's smoke behind the ornament: cut along the ornament's upper edge. */
+	clip-path: polygon(0 22px, calc(50% - 107px) 22px, calc(50% - 62px) 21px, calc(50% - 47px) 17px, calc(50% - 33px) 11px, calc(50% - 20px) 10px, calc(50% - 8px) 4px, calc(50% - 9px) 8px, calc(50% - 7px) 13px, calc(50% - 2px) 14px, calc(50% + 3px) 13px, calc(50% + 5px) 8px, calc(50% + 4px) 4px, calc(50% + 17px) 10px, calc(50% + 30px) 11px, calc(50% + 44px) 17px, calc(50% + 58px) 21px, calc(50% + 105px) 22px, 100% 22px, 100% 100%, 0 100%);
 }
-/* A mask would cut the open menu, which is inside. */
-.s2-skin .s2-menu:has(.is-menu-open) { -webkit-mask: none; mask: none; }
+/* The mask and the cut would hide the open menu, which is inside. */
+.s2-skin .s2-menu:has(.is-menu-open) { -webkit-mask: none; mask: none; clip-path: none; }
 .s2-nav .wp-block-navigation__responsive-container-open { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .s2-nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
 
-/* ---- The open menu: a list with the icons of the template ----------------------------------- */
-.s2-nav .wp-block-navigation__responsive-container.is-menu-open { padding: 16px 16px 24px; background: #050a14 !important; }
+/* ---- The open menu: a list in two columns -------------------------------------------------- */
+.s2-nav .wp-block-navigation__responsive-container.is-menu-open { padding: 16px 16px 24px; background: var(--s2-bg) !important; }
 .s2-nav .is-menu-open :is(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog) { max-width: none; margin: 0; }
 .s2-nav .is-menu-open .wp-block-navigation__responsive-container-close { top: 0; right: 0; width: 48px; height: 48px; color: #fff; }
 .s2-nav .is-menu-open .wp-block-navigation__responsive-container-content { align-items: stretch !important; padding-top: 56px !important; }
-.s2-nav .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) { display: grid !important; width: 100%; gap: 8px !important; }
+.s2-nav .is-menu-open :is(.wp-block-navigation__container, .wp-block-page-list) { display: grid !important; grid-template-columns: minmax(0, 1fr); justify-content: stretch !important; width: 100%; gap: 8px !important; }
 .s2-nav .is-menu-open .wp-block-page-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .s2-nav .is-menu-open .wp-block-pages-list__item.wp-block-navigation-item {
 	display: block;
 	width: auto;
 	padding: 0;
-	border: 1px solid #28334c;
-	border-radius: 5px;
+	border: 1px solid var(--s2-edge);
+	border-radius: 6px;
 	position: relative;
-	background: #0b121d !important;
+	background: var(--s2-panel) !important;
 }
-/* The icons again: WordPress clears the background of the items in the open menu. */
-.s2-skin .s2-nav .is-menu-open .wp-block-pages-list__item::before {
-	content: "";
-	position: absolute;
-	inset: 0 auto 0 8px;
-	width: 42px;
-	background: var(--s2-menu-icon) center / 42px 42px no-repeat;
-}
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 1) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-1.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 2) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-2.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 3) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-3.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 4) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-4.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 5) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-5.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 6) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-6.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 7) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-7.png); }
-.s2-nav .wp-block-pages-list__item:nth-child(8n + 8) { --s2-menu-icon: url(../../../../uploads/openmu-season2-skin/bb-images/menu-icon-8.png); }
 .s2-nav .is-menu-open .wp-block-pages-list__item__link.wp-block-navigation-item__content {
 	display: flex;
 	align-items: center;
@@ -142,10 +110,10 @@ body.s2-skin {
 	height: auto;
 	min-height: 60px;
 	padding: 0 10px 0 16px !important;
-	color: #dfe7f3;
-	font-size: 0.95rem;
+	color: var(--s2-strong);
+	font-size: 1rem;
+	letter-spacing: 0;
 }
-.s2-skin .s2-nav .is-menu-open .wp-block-pages-list__item__link.wp-block-navigation-item__content { padding-left: 58px !important; }
 .s2-nav .is-menu-open .current-menu-item { border-color: var(--s2-red) !important; }
 .s2-nav .is-menu-open .wp-block-navigation-item__content::after { content: none !important; }
 
@@ -158,9 +126,8 @@ body.s2-skin {
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	height: var(--s2-tabs-height);
 	padding-bottom: env(safe-area-inset-bottom);
-	border-top: 1px solid #2c3f66;
-	background: #080e1a;
-	box-shadow: 0 -8px 24px rgb(0 0 0 / 60%);
+	border-top: 1px solid var(--s2-edge);
+	background: var(--s2-panel);
 }
 .s2-tabs__item {
 	display: flex;
@@ -172,20 +139,20 @@ body.s2-skin {
 	padding: 0;
 	border: 0;
 	background: none;
-	color: #a9b8cd;
+	color: var(--s2-text);
 	font: 600 0.75rem/1 var(--cls-body, inherit);
 	text-decoration: none;
 	cursor: pointer;
 }
 .s2-tabs__item:is([aria-current], [aria-expanded="true"]) { color: var(--s2-gold); }
-.s2-tabs__item:focus-visible { outline: 2px solid var(--s2-gold); outline-offset: -4px; }
+.s2-tabs__item:focus-visible { outline: 2px solid var(--s2-ice); outline-offset: -4px; }
 /* The jewel in the middle. */
 .s2-tabs__item--download { justify-content: flex-end; padding-bottom: 11px; color: #fff; }
 .s2-tabs__item--download .s2-icon {
 	box-sizing: content-box;
 	margin-bottom: 5px;
 	padding: 11px;
-	background: linear-gradient(135deg, #ff5a4d, #a3121d 45%, #5c0810);
+	background: var(--s2-red);
 	clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 .s2-tabs__item--download { position: relative; }
@@ -195,18 +162,18 @@ body.s2-skin {
 main { isolation: isolate; }
 
 /* ---- Portal: one column, in the order of a visit -------------------------------------------- */
-.s2-skin .s2-page { padding-top: 12px !important; }
+.cls-page { padding-top: 16px !important; }
 .cls-portal--three.s2-portal,
 .s2-skin .cls-portal--three.s2-portal { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
 .s2-portal :is(.cls-portal__left, .cls-portal__right, .s2-side, .cls-main) { display: contents; }
 .s2-portal .s2-shortcuts { order: 1; }
 .s2-portal .s2-events { order: 2; }
-.s2-portal .cls-news { order: 3; }
-.s2-portal .s2-ranking { order: 4; }
-.s2-portal .s2-box--castle { order: 5; }
-.s2-portal .s2-box--guilds { order: 6; }
-.s2-portal .openmu-minigame-ranking { order: 7; }
-.s2-portal .s2-box--server { order: 8; }
+.s2-portal .s2-box--server { order: 3; }
+.s2-portal .cls-news { order: 4; }
+.s2-portal .s2-ranking { order: 5; }
+.s2-portal .s2-box--castle { order: 6; }
+.s2-portal .s2-box--guilds { order: 7; }
+.s2-portal .openmu-minigame-ranking { order: 8; }
 .s2-portal .s2-box--classes { order: 9; }
 .s2-portal .s2-box--staff { order: 10; }
 .s2-portal .cls-account { order: 11; }
@@ -227,42 +194,34 @@ main { isolation: isolate; }
 .s2-register .s2-login__bottom button { width: 100%; }
 
 /* ---- Boxes ---------------------------------------------------------------------------------- */
-.s2-skin .is-style-mu-window > .mu-window__title,
-.s2-skin .is-style-mu-window > :is(h2, h3, h4):first-child,
-.s2-skin .s2-box__title { height: 50px; font-size: 0.95rem; line-height: 50px; letter-spacing: 0.06em; }
-.s2-skin .is-style-mu-window > .mu-window__title::before,
-.s2-skin .is-style-mu-window > :is(h2, h3, h4):first-child::before,
-.s2-skin .s2-box__title::before { right: -8px; }
 .s2-table,
-.is-style-mu-window table { font-size: 0.95rem; }
+.is-style-mu-window table { font-size: 1rem; }
 .s2-table th,
-.is-style-mu-window th { font-size: 0.78rem; letter-spacing: 0.02em; }
+.is-style-mu-window th { font-size: 0.875rem; }
 .s2-table td,
 .is-style-mu-window td { padding-block: 10px; }
 .s2-sub,
-.s2-note { font-size: 0.85rem; }
+.s2-note { font-size: 0.875rem; }
 
-/* Shortcuts: two by two, each filled by the right part of its banner. */
-.s2-shortcuts,
-.s2-skin .s2-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.s2-skin .s2-shortcut {
-	height: 90px;
-	padding: 22px 0 0 14px;
-	border-radius: 4px;
-	background-position: right -27px top -31px;
-}
-.s2-skin .s2-shortcut:is(.s2-shortcut--register, .s2-shortcut--coins) { background-position: right -27px top -138px; }
-.s2-shortcut b,
-.s2-skin .s2-shortcut b { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; }
-.s2-shortcut small { font-size: 0.85rem; }
-.s2-shortcut :is(b, small) { position: relative; z-index: 1; }
-.s2-skin .s2-shortcut::after { content: ""; background: linear-gradient(90deg, rgb(0 0 0 / 75%), rgb(0 0 0 / 45%) 50%, transparent 85%); }
+/* The front page shows the same columns of the ranking as a narrow box. */
+.s2-main .openmu-ranking :is(th, td):is(:nth-child(3), :nth-child(6)) { display: none; }
+
+.s2-shortcuts { gap: 8px 10px; }
+.s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) { padding: 12px 16px; }
+.s2-skin .s2-nav .is-menu-open .wp-block-navigation-item { border-left: 1px solid var(--s2-edge); }
+.s2-skin .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) { min-height: 96px; }
+.s2-skin .s2-shortcut:is(.s2-shortcut--download, .s2-shortcut--register) b { font-size: 1.125rem; }
+/* The heroes smaller, and none behind the text of the two low buttons. */
+.s2-skin .s2-shortcut::before { width: 50%; background-size: 140px auto; background-position: right -18px bottom; opacity: 0.6; }
+.s2-skin .s2-shortcut--register::before { background-position: right -52px bottom; }
+.s2-skin .s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins)::before { content: none; }
+.s2-shortcut:is(.s2-shortcut--vip, .s2-shortcut--coins) { min-height: 44px; padding: 0 16px; align-content: center; }
 
 /* Classes: a strip to swipe. */
 .s2-classes { display: flex; gap: 12px; margin-inline: -14px; padding: 0 14px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 14px; }
 .s2-class { flex: 0 0 72%; scroll-snap-align: start; }
-.s2-class figcaption b { font-size: 0.95rem; }
-.s2-class figcaption span { color: #a9b8cd; font-size: 0.85rem; }
+.s2-class figcaption b { font-size: 1rem; }
+.s2-class figcaption span { color: var(--s2-text); font-size: 0.875rem; }
 
 /* ---- Rankings of the pages: the class and the guild go under the name ------------------------ */
 article .openmu-ranking table { display: block; }
@@ -274,11 +233,25 @@ article .openmu-ranking :is(th, td):nth-child(2) { grid-area: 1 / 2; }
 article .openmu-ranking :is(th, td):nth-child(4) { grid-area: 1 / 3; text-align: right; }
 article .openmu-ranking :is(th, td):nth-child(5) { grid-area: 1 / 4; text-align: right; }
 article .openmu-ranking th:is(:nth-child(3), :nth-child(6)) { display: none; }
-article .openmu-ranking td:nth-child(3) { grid-area: 2 / 2; color: #8fa3bd; font-size: 0.85rem; }
-article .openmu-ranking td:nth-child(6) { grid-area: 2 / 3 / auto / span 2; color: var(--s2-gold); font-size: 0.85rem; text-align: right; }
-article .openmu-ranking th { letter-spacing: 0; }
+article .openmu-ranking td:nth-child(3) { grid-area: 2 / 2; color: var(--s2-text); font-size: 0.875rem; }
+article .openmu-ranking td:nth-child(6) { grid-area: 2 / 3 / auto / span 2; color: var(--s2-ice); font-size: 0.875rem; text-align: right; }
+article .openmu-ranking th { }
 article .openmu-minigame-ranking td:nth-child(6)::before { content: "Partidas: "; }
 article .openmu-ranking td:nth-child(2) a { display: inline-flex; align-items: center; font-weight: 600; }
+
+/* The player's characters: name and class, level and resets, then the zen and the place under them. */
+.openmu-account__table :is(table, thead, tbody) { display: block; }
+.openmu-account__table tr { display: grid; grid-template-columns: minmax(0, 1fr) 72px 60px; align-items: center; padding-block: 8px; border-bottom: 1px solid rgb(255 255 255 / 7%); }
+.openmu-account__table :is(th, td) { min-width: 0; padding: 2px 4px; border: 0; }
+.openmu-account__table :is(th, td):nth-child(1) { grid-area: 1 / 1; }
+.openmu-account__table :is(th, td):nth-child(3) { grid-area: 1 / 2; }
+.openmu-account__table :is(th, td):nth-child(4) { grid-area: 1 / 3; }
+.openmu-account__table th:is(:nth-child(2), :nth-child(5), :nth-child(6)) { display: none; }
+.openmu-account__table td:is(:nth-child(2), :nth-child(5), :nth-child(6)) { color: var(--s2-text); font-size: 0.875rem; }
+.openmu-account__table td:nth-child(2) { grid-area: 2 / 1; }
+.openmu-account__table td:nth-child(5) { grid-area: 2 / 2 / auto / span 2; }
+.openmu-account__table td:nth-child(5)::after { content: " zen"; }
+.openmu-account__table td:nth-child(6) { grid-area: 3 / 1 / auto / span 3; }
 
 /* ---- Forms: fields a thumb can hit; 16 px keeps iOS from zooming in ------------------------- */
 :is(input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"],
@@ -286,7 +259,7 @@ article .openmu-ranking td:nth-child(2) a { display: inline-flex; align-items: c
 :is(.wp-element-button, .wp-block-button__link, .wp-block-search__button, .cls-btn, input[type="submit"], button[type="submit"]) { min-height: 48px; font-size: 1rem; }
 :is(.wp-block-button__link, .cls-btn) { display: inline-flex; align-items: center; justify-content: center; }
 :is(.openmu-account, .openmu-armory, .openmu-minigame-ranking__filter) label,
-.openmu-account__form :is(small, .description, [id$="-help"]) { color: #8fb0c4; font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
+.openmu-account__form :is(small, .description, [id$="-help"]) { color: var(--s2-text); font-size: 0.875rem; text-transform: none; }
 .openmu-account__form { padding: 16px; }
 
 /* ---- Downloads: this device first ----------------------------------------------------------- */
@@ -301,8 +274,6 @@ article .openmu-ranking td:nth-child(2) a { display: inline-flex; align-items: c
 	.s2-skin .s2-header__in { min-height: 170px; padding-bottom: 26px; }
 	.s2-skin .s2-header__top::before { background-position: -60px -90px; }
 	.s2-skin .s2-header__top::after { background-position: right -170px top -20px; }
-	.s2-shortcuts,
-	.s2-skin .s2-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 	.s2-class { flex-basis: 34%; }
 	.s2-downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.s2-nav .is-menu-open .wp-block-page-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }

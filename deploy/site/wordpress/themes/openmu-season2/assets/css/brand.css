@@ -2,10 +2,37 @@
    (functions.php). */
 .s2-header .s2-header__title { display: block; filter: none; line-height: 0; }
 .s2-header .s2-header__title a { display: inline-block; background: none; }
-.s2-logo { width: 380px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 16px rgb(0 0 0 / 85%)); }
+.s2-logo { width: 340px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 16px rgb(0 0 0 / 85%)); }
 @media (max-width: 760px) {
 	.s2-logo { width: 250px; }
 }
 @media (max-height: 500px) and (pointer: coarse) {
 	.s2-logo { width: 165px; }
 }
+
+/* ---- Light: the eyes of the skull light up in ice; a glint crosses the blades when the front page opens and under
+   the mouse. The places are those of the eyes in the logo's picture. */
+.s2-logo-light { position: relative; display: inline-block; }
+.s2-logo-light::before,
+.s2-logo-light::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; mix-blend-mode: screen; }
+.s2-logo-light::before {
+	background:
+		radial-gradient(circle at 44.6% 67.7%, #f2fbff 0, rgb(120 215 255 / 90%) 0.9%, rgb(40 150 230 / 45%) 2.4%, transparent 5%),
+		radial-gradient(circle at 55.8% 67.3%, #f2fbff 0, rgb(120 215 255 / 90%) 0.9%, rgb(40 150 230 / 45%) 2.4%, transparent 5%);
+	opacity: 0.7;
+	transition: opacity 0.3s var(--s2-ease);
+}
+.s2-header__title a:is(:hover, :focus-visible) .s2-logo-light::before { opacity: 1; }
+.s2-logo-light::after {
+	background: linear-gradient(105deg, transparent 46%, rgb(165 216 234 / 28%) 49.2%, rgb(235 248 255 / 75%) 50%, rgb(165 216 234 / 28%) 50.8%, transparent 54%) 130% 0 / 300% 100% no-repeat;
+	-webkit-mask: var(--s2-logo) center / 100% 100% no-repeat;
+	mask: var(--s2-logo) center / 100% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.home .s2-logo-light::before { animation: s2-eyes 1.4s 1.5s var(--s2-ease) backwards; }
+	.home .s2-logo-light::after { animation: s2-glint 1.3s 0.7s ease-in-out; }
+	.s2-header__title a:is(:hover, :focus-visible) .s2-logo-light::after { animation: s2-glint-again 1.1s ease-in-out; }
+}
+@keyframes s2-glint { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@keyframes s2-glint-again { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@keyframes s2-eyes { 0% { opacity: 0; } 35% { opacity: 1; } 50% { opacity: 0.35; } 70% { opacity: 1; } 100% { opacity: 0.7; } }

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: OpenMU Season 2
  * Description: Blocos do portal do servidor Season 2 (informações do servidor, ranking de guilds, Castle Siege, staff, VIP da conta, contagem da inauguração, atalhos, downloads e barra do celular) e avatares dos personagens. Usa a conexão do plugin OpenMU WP Connect.
- * Version: 0.5.0
+ * Version: 0.6.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Requires Plugins: openmu-wp-connect
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'OPENMU_SEASON2_VERSION', '0.5.0' );
+define( 'OPENMU_SEASON2_VERSION', '0.6.0' );
 define( 'OPENMU_SEASON2_OPTION', 'openmu_season2' );
 
 require_once __DIR__ . '/avatars.php';
@@ -154,7 +154,7 @@ function openmu_season2_render_server_info(): string {
 		$html .= '<tr><td>' . esc_html( $row[0] ) . '</td><td>' . esc_html( $row[1] ) . '</td></tr>';
 	}
 	$html .= '</tbody></table>';
-	return openmu_season2_box( 'Server info', $html, 's2-box--server' );
+	return openmu_season2_box( 'Servidor', $html, 's2-box--server' );
 }
 
 /**
@@ -274,13 +274,13 @@ function openmu_season2_render_countdown(): string {
 }
 
 /**
- * The four shortcut banners: Download, Registrar, VIP and Moedas.
+ * The start of the front page: the buttons Baixar o jogo and Criar conta, then VIP and Moedas.
  */
 function openmu_season2_render_shortcuts(): string {
 	$settings = openmu_season2_settings();
 	$items    = array(
-		array( 'download', 'Download', 'PC e Android', home_url( '/download/' ) ),
-		array( 'register', 'Registrar', 'Grátis para jogar', home_url( '/account/' ) ),
+		array( 'download', 'Baixar o jogo', 'PC e Android', home_url( '/download/' ) ),
+		array( 'register', 'Criar conta', 'Grátis para jogar', home_url( '/account/' ) ),
 		array( 'vip', 'VIP', 'Mais EXP e drop', home_url( $settings['vip_url'] ) ),
 		array( 'coins', 'Moedas', 'Em breve', home_url( $settings['coins_url'] ) ),
 	);
@@ -289,18 +289,6 @@ function openmu_season2_render_shortcuts(): string {
 		$html .= '<a class="s2-shortcut s2-shortcut--' . $item[0] . '" href="' . esc_url( $item[3] ) . '"><b>' . esc_html( $item[1] ) . '</b><small>' . esc_html( $item[2] ) . '</small></a>';
 	}
 	return $html . '</nav>';
-}
-
-/**
- * Status badge of the header: the name of the site, online or offline and the players in the game.
- */
-function openmu_season2_render_status_badge(): string {
-	$status  = openmu_season2_status();
-	$online  = is_array( $status ) && array_filter( (array) ( $status['servers'] ?? array() ), fn( $s ) => is_array( $s ) && ! empty( $s['isOnline'] ) );
-	$players = is_array( $status ) ? (int) ( $status['players'] ?? 0 ) : 0;
-	return '<div class="s2-badge ' . ( $online ? 'is-online' : 'is-offline' ) . '">'
-		. '<span class="s2-badge__name">' . esc_html( get_bloginfo( 'name' ) ) . '<i aria-hidden="true"></i></span>'
-		. '<span class="s2-badge__players">' . ( $online ? esc_html( sprintf( 'Online: %s', number_format_i18n( $players ) ) ) : 'Offline' ) . '</span></div>';
 }
 
 /**
@@ -343,7 +331,6 @@ function openmu_season2_register(): void {
 		'vip'           => 'openmu_season2_render_vip',
 		'countdown'     => 'openmu_season2_render_countdown',
 		'shortcuts'     => 'openmu_season2_render_shortcuts',
-		'status-badge'  => 'openmu_season2_render_status_badge',
 		'classes'       => 'openmu_season2_render_classes',
 		'server-rates'  => 'openmu_season2_render_server_rates',
 		'vip-benefits'  => 'openmu_season2_render_vip_benefits',
@@ -426,3 +413,25 @@ function openmu_season2_settings_screen(): void {
 	submit_button();
 	echo '</form></div>';
 }
+
+/**
+ * The game server names our own events in English; the site shows them in Portuguese.
+ *
+ * @param string $html  The rendered block.
+ * @param array  $block The block.
+ */
+function openmu_season2_translate_events( $html, $block ): string {
+	if ( false === strpos( (string) ( $block['blockName'] ?? '' ), 'event' ) ) {
+		return (string) $html;
+	}
+	return strtr(
+		(string) $html,
+		array(
+			'PvP event: survivor arena' => 'Arena de sobrevivência',
+			'PvP event: class arenas'   => 'Arena por classe',
+			'Automatic quiz'            => 'Quiz automático',
+			'Online lottery'            => 'Sorteio online',
+		)
+	);
+}
+add_filter( 'render_block', 'openmu_season2_translate_events', 10, 2 );

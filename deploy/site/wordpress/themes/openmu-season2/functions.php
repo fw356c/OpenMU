@@ -5,7 +5,7 @@
  *
  * Skin: when the images of the owner's licensed site template are in uploads/openmu-season2-skin (install-site.sh
  * puts them there from the template's zip; they are not part of this repository), skin.css dresses the page with
- * them: header art, menu icons, box titles, shortcut banners and the castle frame.
+ * them: header art with ice and embers in the air (header.js), box titles, buttons and the castle frame.
  *
  * @package OpenMU_Season2_Theme
  */
@@ -47,7 +47,8 @@ function openmu_season2_theme_logo( string $content, array $block ): string {
 	if ( '' === $logo || ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 's2-header__title' ) ) {
 		return $content;
 	}
-	$image = '<img class="s2-logo" src="' . esc_url( $logo ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" width="960" height="520" fetchpriority="high">';
+	// The span carries the light over the logo (brand.css), cut by the logo itself.
+	$image = '<span class="s2-logo-light" style="--s2-logo:url(' . esc_url( $logo ) . ')"><img class="s2-logo" src="' . esc_url( $logo ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" width="960" height="520" fetchpriority="high"></span>';
 	return (string) preg_replace_callback( '~(<a\b[^>]*>).*?(</a>)~s', static fn( array $m ): string => $m[1] . $image . $m[2], $content, 1 );
 }
 add_filter( 'render_block_core/site-title', 'openmu_season2_theme_logo', 10, 2 );
@@ -89,6 +90,7 @@ function openmu_season2_theme_assets(): void {
 	if ( openmu_season2_theme_has_skin() ) {
 		// skin.css finds the images relative to itself, in wp-content/uploads/openmu-season2-skin.
 		wp_enqueue_style( 'openmu-season2-skin', $uri . 'skin.css', array( 'openmu-season2-theme' ), $version );
+		wp_enqueue_script( 'openmu-season2-header', get_stylesheet_directory_uri() . '/assets/js/header.js', array(), $version, array( 'strategy' => 'defer' ) );
 	}
 	// After the skin: on a phone, held either way, the page has its own layout.
 	wp_enqueue_style( 'openmu-season2-phone', $uri . 'phone.css', array( 'openmu-season2-theme' ), $version, '(max-width: 760px), (max-height: 500px) and (pointer: coarse)' );
