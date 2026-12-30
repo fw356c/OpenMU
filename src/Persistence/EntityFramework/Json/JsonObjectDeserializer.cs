@@ -18,6 +18,7 @@ public class JsonObjectDeserializer : MUnique.OpenMU.Persistence.Json.JsonObject
     {
         base.BeforeDeserialize(options);
         options.Converters.Add(new IntervalAsTimeSpanJsonConverter());
+        options.Converters.Add(new UtcDateTimeJsonConverter());
         foreach (var converter in JsonConverterRegistry.Converters)
         {
             options.Converters.Add(converter);

@@ -473,6 +473,11 @@ internal class EntityFrameworkContextBase : IContext, IConfigurationEditContext
                     this._configurationEditTransaction = null;
                 }
             }
+            catch (DbUpdateException exception) when (exception.InnerException is ArgumentException && this.ConvertLocalTimesToUtc())
+            {
+                // One local time made every later save of the session fail, so all progress until logout was lost.
+                throw new DbUpdateConcurrencyException("Local times were converted to UTC; save again.", exception);
+            }
             catch (Exception exception) when (IsRejectedSave(exception))
             {
                 this.LogConcurrencyConflicts(exception);
@@ -508,6 +513,29 @@ internal class EntityFrameworkContextBase : IContext, IConfigurationEditContext
             sender = s;
             args = e;
         }
+    }
+
+    /// <summary>
+    /// Converts the local times of the changed entries to UTC, because the database accepts nothing else.
+    /// </summary>
+    /// <returns><c>true</c> if at least one was converted, so a new save can succeed.</returns>
+    private bool ConvertLocalTimesToUtc()
+    {
+        var converted = false;
+        foreach (var entry in this.Context.ChangeTracker.Entries().Where(e => e.State is EntityState.Added or EntityState.Modified).ToList())
+        {
+            foreach (var property in entry.Properties)
+            {
+                if (property.CurrentValue is DateTime { Kind: DateTimeKind.Local } localTime)
+                {
+                    this._logger.LogWarning("{EntityType}.{Property} is a local time, converting it to UTC.", entry.Metadata.ClrType.Name, property.Metadata.Name);
+                    property.CurrentValue = localTime.ToUniversalTime();
+                    converted = true;
+                }
+            }
+        }
+
+        return converted;
     }
 
     /// <summary>

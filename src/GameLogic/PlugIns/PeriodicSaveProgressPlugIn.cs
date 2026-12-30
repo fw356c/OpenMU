@@ -4,7 +4,9 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns;
 
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.PlugIns;
 
@@ -16,6 +18,17 @@ using MUnique.OpenMU.PlugIns;
 [Guid("CEBBD5BD-B0DF-4768-816D-AF8DF78888B2")]
 public class PeriodicSaveProgressPlugIn : IPeriodicTaskPlugIn, ISupportCustomConfiguration<PeriodicSaveProgressPlugInConfiguration>, ISupportDefaultCustomConfiguration
 {
+    /// <summary>
+    /// The number of failed saves in a row, after which the player is warned. A single one may have a passing reason,
+    /// like a short interruption of the database.
+    /// </summary>
+    private const int FailedSavesUntilWarning = 3;
+
+    /// <summary>
+    /// The number of failed saves in a row of each player.
+    /// </summary>
+    private readonly ConditionalWeakTable<Player, StrongBox<int>> _failedSaves = new();
+
     /// <summary>
     /// The time of the next save, for each game server: the plugin instance is shared by the game servers of a process.
     /// </summary>
@@ -49,6 +62,7 @@ public class PeriodicSaveProgressPlugIn : IPeriodicTaskPlugIn, ISupportCustomCon
                     if (player.PlayerState.CurrentState == PlayerState.EnteredWorld)
                     {
                         await player.SaveProgressAsync().ConfigureAwait(false);
+                        this._failedSaves.Remove(player);
                     }
                     else
                     {
@@ -58,6 +72,7 @@ public class PeriodicSaveProgressPlugIn : IPeriodicTaskPlugIn, ISupportCustomCon
                 catch (Exception ex)
                 {
                     player.Logger.LogError(ex, "Error when saving the progress periodically for player '{player}': {ex}", player, ex);
+                    await this.OnSaveFailedAsync(player).ConfigureAwait(false);
                 }
             }
 
@@ -79,6 +94,36 @@ public class PeriodicSaveProgressPlugIn : IPeriodicTaskPlugIn, ISupportCustomCon
     public object CreateDefaultConfig()
     {
         return CreateDefaultConfiguration();
+    }
+
+    /// <summary>
+    /// Counts a failed save of the player. After some in a row, it warns the player, and ends an offline session,
+    /// because nobody sees the warning there and the character would go on for hours without being saved.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    internal async ValueTask OnSaveFailedAsync(Player player)
+    {
+        if (++this._failedSaves.GetOrCreateValue(player).Value < FailedSavesUntilWarning)
+        {
+            return;
+        }
+
+        try
+        {
+            if (player is not OfflinePlayer)
+            {
+                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.ProgressNotSaved)).ConfigureAwait(false);
+            }
+            else if (player.Account is { IsBot: false, LoginName: { } loginName })
+            {
+                player.Logger.LogError("Ending the offline session of {LoginName}, because its progress can't be saved.", loginName);
+                await player.GameContext.OfflinePlayerManager.StopAsync(loginName).ConfigureAwait(false);
+            }
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogError(ex, "Error when handling the failed saves of player {Player}.", player);
+        }
     }
 
     private static PeriodicSaveProgressPlugInConfiguration CreateDefaultConfiguration()

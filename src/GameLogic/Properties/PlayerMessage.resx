@@ -1285,6 +1285,9 @@ Inventory Extensions: {18}</value>
   <data name="AutoResetTurnedOff" xml:space="preserve">
     <value>Automatic reset turned off.</value>
   </data>
+  <data name="ProgressNotSaved" xml:space="preserve">
+    <value>Your progress can't be saved at the moment. Stop playing and tell the administration, otherwise you may lose it.</value>
+  </data>
   <data name="AutoResetFailed" xml:space="preserve">
     <value>The automatic reset failed and was turned off.</value>
   </data>

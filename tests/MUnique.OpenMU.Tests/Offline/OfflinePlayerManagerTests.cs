@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Offline;
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Persistence;
 
 /// <summary>
@@ -93,6 +94,28 @@ public class OfflinePlayerManagerTests
         await manager.StopAsync(TestUserLoginName).ConfigureAwait(false);
 
         // Assert
+        Assert.That(manager.IsActive(TestUserLoginName), Is.False);
+    }
+
+    /// <summary>
+    /// Tests that an offline session ends when its progress can't be saved several times in a row, but not before.
+    /// </summary>
+    [Test]
+    public async ValueTask FailedSaves_EndOfflineSessionAsync()
+    {
+        var manager = this._gameContext.OfflinePlayerManager;
+        var realPlayer = await this.CreatePlayerWithPersistedAccountAsync().ConfigureAwait(false);
+        realPlayer.TryAddMoney(1_000_000);
+        realPlayer.Attributes![Stats.Level] = 100;
+        Assert.That(await manager.StartAsync(realPlayer, TestUserLoginName).ConfigureAwait(false), Is.True);
+        Assert.That(manager.TryGetPlayer(TestUserLoginName, out var offlinePlayer), Is.True);
+
+        var plugIn = new PeriodicSaveProgressPlugIn();
+        await plugIn.OnSaveFailedAsync(offlinePlayer!).ConfigureAwait(false);
+        await plugIn.OnSaveFailedAsync(offlinePlayer!).ConfigureAwait(false);
+        Assert.That(manager.IsActive(TestUserLoginName), Is.True);
+
+        await plugIn.OnSaveFailedAsync(offlinePlayer!).ConfigureAwait(false);
         Assert.That(manager.IsActive(TestUserLoginName), Is.False);
     }
 

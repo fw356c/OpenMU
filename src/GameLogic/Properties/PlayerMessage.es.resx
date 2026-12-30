@@ -1285,6 +1285,9 @@ Extensiones de inventario: {18}</value>
   <data name="AutoResetTurnedOff" xml:space="preserve">
     <value>Reset automático desactivado.</value>
   </data>
+  <data name="ProgressNotSaved" xml:space="preserve">
+    <value>Tu progreso no se está guardando. Deja de jugar y avisa a la administración, o podrías perderlo.</value>
+  </data>
   <data name="AutoResetFailed" xml:space="preserve">
     <value>El reset automático falló y fue desactivado.</value>
   </data>

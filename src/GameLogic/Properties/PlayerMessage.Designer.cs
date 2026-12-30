@@ -3485,6 +3485,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your progress can't be saved at the moment. Stop playing and tell the administration, otherwise you may lose it..
+        /// </summary>
+        public static string ProgressNotSaved {
+            get {
+                return ResourceManager.GetString("ProgressNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The automatic reset failed and was turned off..
         /// </summary>
         public static string AutoResetFailed {

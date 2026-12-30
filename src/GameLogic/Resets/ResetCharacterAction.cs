@@ -129,6 +129,7 @@ public class ResetCharacterAction
 
     private async ValueTask ApplyResetAsync(ResetConfiguration configuration, ResetProgression resetProgression)
     {
+        this._player.Logger.LogInformation("Player {Player} resets at level {Level}: reset {ResetCount}.", this._player, this._player.Level, resetProgression.NextResetCount);
         this._player.Attributes![Stats.Resets] = resetProgression.NextResetCount;
         this._player.Attributes![Stats.Level] = configuration.LevelAfterReset;
         this._player.SelectedCharacter!.Experience = GetExperienceForLevel(this._player.GameContext, configuration.LevelAfterReset);
