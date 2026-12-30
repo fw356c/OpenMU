@@ -17,8 +17,12 @@ body.s2-skin {
 /* The menu picture has 68 px of ornament (transparent around it) above its dark bar, so the menu is pulled up by
  * that much and the ornament sits on the art. */
 .s2-skin .s2-header { background: url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-top.jpg) center -56px no-repeat var(--s2-bg); }
-.s2-skin .s2-header__top { position: relative; background: none; }
+/* A layer of its own: what is inside never comes over the menu. */
+.s2-skin .s2-header__top { position: relative; isolation: isolate; background: none; }
 .s2-skin .s2-header__in { position: relative; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 12px; min-height: 375px; padding: 0 0 104px; box-sizing: border-box; }
+/* Ice and embers in the air of the art (header.js), under the logo. */
+.s2-skin .s2-header__top > .s2-air { position: absolute; z-index: 0; inset: 0; width: 100%; max-width: none; height: 100%; margin: 0 !important; pointer-events: none; }
+.s2-skin .s2-header__in { z-index: 2; }
 .s2-skin .s2-header__side { justify-items: center; }
 .s2-skin .s2-countdown { position: absolute; top: 24px; right: 0; }
 .s2-skin .s2-menu {

@@ -11,7 +11,7 @@ body { padding-bottom: calc(var(--s2-tabs-height) + env(safe-area-inset-bottom))
 .s2-header__in,
 .s2-skin .s2-header__in {
 	position: relative;
-	z-index: 1;
+	z-index: 2;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -34,6 +34,7 @@ body.s2-skin {
 }
 .s2-skin .s2-header { background: none; }
 .s2-skin .s2-header__top { overflow: hidden; }
+.s2-skin .s2-header__top > .s2-air { z-index: 1; }
 .s2-skin .s2-header__top::before,
 .s2-skin .s2-header__top::after {
 	content: "";

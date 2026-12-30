@@ -60,6 +60,8 @@ Skin: o instalador pega `SKIN_ZIP` ou o primeiro `~/darks*.zip` da VM do site, g
 
 - Cores e medidas nas variáveis do começo de `season2.css`: fundo neutro frio, vermelho só na ação principal da
   página, azul-gelo da logo nos links, dourado em posições de ranking, subtítulos e destaque do menu.
+- Movimento só no topo: gelo, brasas e a magia da mão (`assets/js/header.js`, só com o darks) e a luz da logo
+  (`brand.css`; as posições dos olhos são as da imagem da logo). Quem pede menos movimento no sistema vê tudo parado.
 - A garra do darks fica só nos quadros principais (centro da home, Classes e título das páginas).
 - O corte de lâmina (`--s2-blade`) fica só no botão principal e embaixo do item atual do menu.
 - Títulos sem maiúsculas forçadas nem espaçamento entre letras; sem brilhos e sem degradê em caixas e botões.
