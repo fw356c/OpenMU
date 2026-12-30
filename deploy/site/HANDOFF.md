@@ -37,7 +37,7 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
 │            + patch deploy/site/wordpress/patches/openmu-wp-connect-vip.patch (guarda isVip/vipUntil do login)
 └─ nossa parte: deploy/site/wordpress/   (o instalador faz sparse clone do branch season2)
    ├─ themes/openmu-season2/      tema filho "MU Season 2 Dark"
-   │   ├─ parts/header.html        topo: título, contagem, selo de status, barra de menu
+   │   ├─ parts/header.html        topo: título, contagem, barra de menu
    │   ├─ parts/sidebar-left.html  conta, VIP, guilds, BC/DS/CC
    │   ├─ parts/sidebar-right.html Servidor, Castle Siege, staff
    │   ├─ templates/front-page.html  centro: download/registro, eventos, resets, notícias; embaixo, as classes
@@ -46,7 +46,7 @@ WordPress (pt_BR) na VM do site, instalado/atualizado por deploy/site/install-si
    │   └─ functions.php            detecta a skin (uploads/openmu-season2-skin/bb-images) e põe body.s2-skin
    ├─ plugins/openmu-season2/      blocos dinâmicos (render em PHP, sem build):
    │     server-info, guild-ranking, castle-siege, staff, vip, countdown, shortcuts,
-   │     status-badge, classes, downloads (versões das Releases do MuMain), tab-bar; login-panel.php faz da caixa Conta o único login; Configurações > MU Season 2 (rates, inauguração, links)
+   │     classes, downloads (versões das Releases do MuMain), tab-bar; login-panel.php faz da caixa Conta o único login; Configurações > MU Season 2 (rates, inauguração, links)
    ├─ i18n/*.pt_BR.json + build.py → languages/{themes,plugins}/*.po/.mo (tradução do tema e do plugin nolt)
    └─ content/commands.html, download.html  (comandos da página Informações e página Download)
 ```

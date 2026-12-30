@@ -274,7 +274,7 @@ function openmu_season2_render_countdown(): string {
 }
 
 /**
- * The start of the front page: what the server is, the buttons Download and Registrar and the links VIP and Moedas.
+ * The start of the front page: the buttons Baixar o jogo and Criar conta, then VIP and Moedas.
  */
 function openmu_season2_render_shortcuts(): string {
 	$settings = openmu_season2_settings();
@@ -284,24 +284,11 @@ function openmu_season2_render_shortcuts(): string {
 		array( 'vip', 'VIP', 'Mais EXP e drop', home_url( $settings['vip_url'] ) ),
 		array( 'coins', 'Moedas', 'Em breve', home_url( $settings['coins_url'] ) ),
 	);
-	$html = '<section class="s2-start"><h1 class="s2-start__title">' . esc_html( sprintf( 'MU %s no PC e no Android, com a mesma conta', $settings['version'] ) ) . '</h1>'
-		. '<nav class="s2-shortcuts" aria-label="Atalhos">';
+	$html = '<nav class="s2-shortcuts" aria-label="Atalhos">';
 	foreach ( $items as $item ) {
 		$html .= '<a class="s2-shortcut s2-shortcut--' . $item[0] . '" href="' . esc_url( $item[3] ) . '"><b>' . esc_html( $item[1] ) . '</b><small>' . esc_html( $item[2] ) . '</small></a>';
 	}
-	return $html . '</nav></section>';
-}
-
-/**
- * Status badge of the header: the name of the site, online or offline and the players in the game.
- */
-function openmu_season2_render_status_badge(): string {
-	$status  = openmu_season2_status();
-	$online  = is_array( $status ) && array_filter( (array) ( $status['servers'] ?? array() ), fn( $s ) => is_array( $s ) && ! empty( $s['isOnline'] ) );
-	$players = is_array( $status ) ? (int) ( $status['players'] ?? 0 ) : 0;
-	return '<div class="s2-badge ' . ( $online ? 'is-online' : 'is-offline' ) . '">'
-		. '<span class="s2-badge__name">' . esc_html( get_bloginfo( 'name' ) ) . '<i aria-hidden="true"></i></span>'
-		. '<span class="s2-badge__players">' . ( $online ? esc_html( sprintf( 'Online: %s', number_format_i18n( $players ) ) ) : 'Offline' ) . '</span></div>';
+	return $html . '</nav>';
 }
 
 /**
@@ -344,7 +331,6 @@ function openmu_season2_register(): void {
 		'vip'           => 'openmu_season2_render_vip',
 		'countdown'     => 'openmu_season2_render_countdown',
 		'shortcuts'     => 'openmu_season2_render_shortcuts',
-		'status-badge'  => 'openmu_season2_render_status_badge',
 		'classes'       => 'openmu_season2_render_classes',
 		'server-rates'  => 'openmu_season2_render_server_rates',
 		'vip-benefits'  => 'openmu_season2_render_vip_benefits',

@@ -195,9 +195,7 @@ article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size:
 .s2-vip--active { color: var(--s2-strong); font-weight: 500; }
 .s2-vip a { color: var(--s2-ice); }
 
-/* ---- Start: what the server is, the download and the registration, then VIP and Moedas ------- */
-.s2-start { padding: 8px 0 12px; }
-.s2-start__title { max-width: 24em; margin: 0 0 20px; color: var(--s2-strong); font: 600 1.75rem/1.2 var(--cls-head); text-wrap: balance; }
+/* ---- Start: the download and the registration, then VIP and Moedas ---------------------------- */
 .s2-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .s2-shortcut { color: var(--s2-text); text-decoration: none; transition: background-color 0.15s var(--s2-ease), color 0.15s var(--s2-ease), transform 0.15s var(--s2-ease); }
 .s2-shortcut :is(b, small) { display: block; }
@@ -316,13 +314,6 @@ article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size:
 .s2-nav :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link) { position: relative; padding: 20px 14px; color: var(--s2-text); }
 .s2-nav :is(a:hover, [aria-current="page"]) { color: var(--s2-gold); }
 .s2-nav .wp-block-navigation-item__content[aria-current="page"]::after { inset: auto 14px 8px; width: auto; height: 3px; border-radius: 0; background: var(--s2-red-hi); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
-
-/* Status badge */
-.s2-badge { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 6px; background: rgb(7 10 16 / 82%); }
-.s2-badge__name { display: flex; font-size: 0; }
-.s2-badge__name i { width: 8px; height: 8px; border-radius: 50%; background: var(--s2-red-hi); }
-.s2-badge.is-online .s2-badge__name i { background: var(--s2-ok); }
-.s2-badge__players { color: var(--s2-strong); font-size: 0.875rem; line-height: 1.4; }
 
 /* Classes */
 .s2-classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 20px; padding-bottom: 12px; }
