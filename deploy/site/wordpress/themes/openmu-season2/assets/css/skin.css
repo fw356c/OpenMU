@@ -6,7 +6,7 @@
 body.s2-skin {
 	/* Under the menu goes on the glow of the header's art, below the feet of its heroes, and fades out. */
 	background:
-		linear-gradient(180deg, transparent 430px, var(--s2-bg) 920px) center top / 100% 926px no-repeat,
+		linear-gradient(180deg, rgb(7 10 16 / 55%) 430px, var(--s2-bg) 820px) center top / 100% 926px no-repeat,
 		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-top.jpg) center -97px no-repeat,
 		linear-gradient(180deg, var(--s2-bg), transparent) center bottom / 100% 805px no-repeat,
 		url(../../../../uploads/openmu-season2-skin/bb-images/body-bg-bottom.jpg) center bottom no-repeat,

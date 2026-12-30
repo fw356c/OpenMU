@@ -239,7 +239,8 @@ article.is-style-mu-window > h1.mu-window__title { padding-top: 24px; font-size:
 .s2-countdown__date { color: var(--s2-quiet); font-size: 0.75rem; }
 
 /* ---- Portal --------------------------------------------------------------------------------- */
-.cls-page { padding-top: 32px !important; }
+/* With the 16px margin of the theme: 20px below the menu, the same as between the columns. */
+.cls-page { padding-top: 4px !important; }
 .cls-portal--two { grid-template-columns: 264px minmax(0, 1fr); gap: 20px; }
 .s2-portal { gap: 20px; }
 .s2-side { display: grid; gap: 16px; align-content: start; }
