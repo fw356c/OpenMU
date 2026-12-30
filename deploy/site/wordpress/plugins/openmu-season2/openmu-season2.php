@@ -413,3 +413,25 @@ function openmu_season2_settings_screen(): void {
 	submit_button();
 	echo '</form></div>';
 }
+
+/**
+ * The game server names our own events in English; the site shows them in Portuguese.
+ *
+ * @param string $html  The rendered block.
+ * @param array  $block The block.
+ */
+function openmu_season2_translate_events( $html, $block ): string {
+	if ( false === strpos( (string) ( $block['blockName'] ?? '' ), 'event' ) ) {
+		return (string) $html;
+	}
+	return strtr(
+		(string) $html,
+		array(
+			'PvP event: survivor arena' => 'Arena de sobrevivência',
+			'PvP event: class arenas'   => 'Arena por classe',
+			'Automatic quiz'            => 'Quiz automático',
+			'Online lottery'            => 'Sorteio online',
+		)
+	);
+}
+add_filter( 'render_block', 'openmu_season2_translate_events', 10, 2 );

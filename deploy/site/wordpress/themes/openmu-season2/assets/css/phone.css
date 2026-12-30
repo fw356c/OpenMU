@@ -24,6 +24,7 @@ body { padding-bottom: calc(var(--s2-tabs-height) + env(safe-area-inset-bottom))
 .s2-skin .s2-header__title { font-size: clamp(1.9rem, 9.5vw, 2.8rem); white-space: nowrap; }
 .s2-header__side { justify-items: center; }
 .s2-skin .s2-countdown { position: static; }
+.s2-skin .s2-header__in:has(.s2-countdown) { padding-top: 24px; }
 
 /* The two heroes of the header art stand at its sides, out of a phone's screen: each half shows one of them. */
 body.s2-skin {
@@ -237,6 +238,20 @@ article .openmu-ranking td:nth-child(6) { grid-area: 2 / 3 / auto / span 2; colo
 article .openmu-ranking th { }
 article .openmu-minigame-ranking td:nth-child(6)::before { content: "Partidas: "; }
 article .openmu-ranking td:nth-child(2) a { display: inline-flex; align-items: center; font-weight: 600; }
+
+/* The player's characters: name and class, level and resets, then the zen and the place under them. */
+.openmu-account__table :is(table, thead, tbody) { display: block; }
+.openmu-account__table tr { display: grid; grid-template-columns: minmax(0, 1fr) 72px 60px; align-items: center; padding-block: 8px; border-bottom: 1px solid rgb(255 255 255 / 7%); }
+.openmu-account__table :is(th, td) { min-width: 0; padding: 2px 4px; border: 0; }
+.openmu-account__table :is(th, td):nth-child(1) { grid-area: 1 / 1; }
+.openmu-account__table :is(th, td):nth-child(3) { grid-area: 1 / 2; }
+.openmu-account__table :is(th, td):nth-child(4) { grid-area: 1 / 3; }
+.openmu-account__table th:is(:nth-child(2), :nth-child(5), :nth-child(6)) { display: none; }
+.openmu-account__table td:is(:nth-child(2), :nth-child(5), :nth-child(6)) { color: var(--s2-text); font-size: 0.875rem; }
+.openmu-account__table td:nth-child(2) { grid-area: 2 / 1; }
+.openmu-account__table td:nth-child(5) { grid-area: 2 / 2 / auto / span 2; }
+.openmu-account__table td:nth-child(5)::after { content: " zen"; }
+.openmu-account__table td:nth-child(6) { grid-area: 3 / 1 / auto / span 3; }
 
 /* ---- Forms: fields a thumb can hit; 16 px keeps iOS from zooming in ------------------------- */
 :is(input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"],

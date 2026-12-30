@@ -42,6 +42,18 @@
 .s2-avatar-panel__characters li { display: flex; flex-direction: column; align-items: center; gap: .3rem; font-size: .85em; }
 .s2-avatar-form label { display: block; margin-bottom: .25rem; }
 .s2-avatar-crop { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; margin: 1rem 0; }
+.s2-avatar-crop[hidden] { display: none; }
+.s2-avatar-form input[type="file"] { max-width: 100%; }
+.s2-avatar-form input[type="file"]::file-selector-button {
+	margin-inline-end: .75rem;
+	padding: .5rem 1rem;
+	border: 1px solid rgb(226 236 246 / 18%);
+	border-radius: 4px;
+	background: rgb(226 236 246 / 6%);
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
 .s2-avatar-crop__canvas {
 	width: 256px;
 	max-width: 100%;
