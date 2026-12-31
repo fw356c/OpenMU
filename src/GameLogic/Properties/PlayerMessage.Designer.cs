@@ -887,6 +887,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The battle begins in 1 second.
+        /// </summary>
+        public static string DuelBattleBeginsInOneSecond {
+            get {
+                return ResourceManager.GetString("DuelBattleBeginsInOneSecond", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The battle begins in {0} seconds.
         /// </summary>
         public static string DuelBattleBeginsInSecondsFormat {
@@ -1054,6 +1063,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string GuildChatMirrored {
             get {
                 return ResourceManager.GetString("GuildChatMirrored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You already belong to a guild..
+        /// </summary>
+        public static string GuildCreationAlreadyInGuild {
+            get {
+                return ResourceManager.GetString("GuildCreationAlreadyInGuild", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your level should be at least level {0}..
+        /// </summary>
+        public static string GuildCreationNeedsLevel {
+            get {
+                return ResourceManager.GetString("GuildCreationNeedsLevel", resourceCulture);
             }
         }
         
@@ -1360,6 +1387,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string ItemGroupNumberNotExists {
             get {
                 return ResourceManager.GetString("ItemGroupNumberNotExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} has expired and was removed..
+        /// </summary>
+        public static string ExpiredItemRemoved {
+            get {
+                return ResourceManager.GetString("ExpiredItemRemoved", resourceCulture);
             }
         }
         
@@ -2300,6 +2336,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to I have no quests for you..
+        /// </summary>
+        public static string NpcHasNoQuests {
+            get {
+                return ResourceManager.GetString("NpcHasNoQuests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Not a valid merchant NPC..
         /// </summary>
         public static string NpcIsNotMerchant {
@@ -2314,6 +2359,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string NpcNotFoundById {
             get {
                 return ResourceManager.GetString("NpcNotFoundById", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I have nothing to do for you. You solved all my quests already..
+        /// </summary>
+        public static string NpcQuestsAllSolved {
+            get {
+                return ResourceManager.GetString("NpcQuestsAllSolved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I have nothing to do for you. Come back with more power..
+        /// </summary>
+        public static string NpcQuestsNeedHigherLevel {
+            get {
+                return ResourceManager.GetString("NpcQuestsNeedHigherLevel", resourceCulture);
             }
         }
         
@@ -4246,6 +4309,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string ReloadedDrops {
             get {
                 return ResourceManager.GetString("ReloadedDrops", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changed monster spots: {0}..
+        /// </summary>
+        public static string ReloadedMonsterSpawns {
+            get {
+                return ResourceManager.GetString("ReloadedMonsterSpawns", resourceCulture);
             }
         }
         

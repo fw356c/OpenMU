@@ -24,19 +24,19 @@ public sealed class AdminWriteTools
     {
     }
 
-    /// <summary>Read merchant stores, drops or plugin configurations again from the database into the running game servers.</summary>
+    /// <summary>Read merchant stores, drops, monster spawns or plugin configurations again from the database into the running game servers.</summary>
     /// <param name="operations">The shared admin operations.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <param name="scope">MerchantStores, Drops or PlugIns.</param>
+    /// <param name="scope">MerchantStores, Drops, MonsterSpawns or PlugIns.</param>
     /// <returns>The safe operation result.</returns>
     [McpServerTool(Name = "configuration_reload", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = false, UseStructuredContent = true)]
-    [Description("Read merchant stores, drops or plugin configurations (e.g. event schedules) again from the database into the running game servers, without a restart.")]
+    [Description("Read merchant stores, drops, monster spawns or plugin configurations (e.g. event schedules) again from the database into the running game servers, without a restart.")]
     [Authorize(Roles = "Operator")]
     [ExposesOperation(typeof(ServerWriteOperations), nameof(ServerWriteOperations.ReloadConfigurationAsync))]
     public static ValueTask<JsonObject> ConfigurationReloadAsync(
         [FromServices] ServerWriteOperations operations,
         CancellationToken cancellationToken,
-        [Description("MerchantStores, Drops or PlugIns.")] ConfigurationReloadScope scope)
+        [Description("MerchantStores, Drops, MonsterSpawns or PlugIns.")] ConfigurationReloadScope scope)
         => AdminToolExecution.ExecuteAsync(() => operations.ReloadConfigurationAsync(scope, cancellationToken));
 
     /// <summary>Start a listener by its identifier and type from server_overview.</summary>

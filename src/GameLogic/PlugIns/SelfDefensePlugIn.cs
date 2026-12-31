@@ -124,6 +124,13 @@ public class SelfDefensePlugIn : IPeriodicTaskPlugIn, IAttackableGotHitPlugIn, I
 
     private async ValueTask EndSelfDefenseAsync(Player attacker, Player defender)
     {
+        if (attacker.SelectedCharacter is null || defender.SelectedCharacter is null)
+        {
+            // One of them left the game meanwhile, e.g. to the character selection: there is no name to show anymore,
+            // and nobody left to defend against.
+            return;
+        }
+
         await defender.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.SelfDefenseDiminishesFormat), defender.Name, attacker.Name).ConfigureAwait(false);
         await attacker.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.SelfDefenseDiminishesFormat), defender.Name, attacker.Name).ConfigureAwait(false);
     }

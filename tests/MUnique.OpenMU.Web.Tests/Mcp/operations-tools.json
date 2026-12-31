@@ -987,12 +987,13 @@
       "type": "object",
       "properties": {
         "scope": {
-          "description": "MerchantStores, Drops or PlugIns.",
+          "description": "MerchantStores, Drops, MonsterSpawns or PlugIns.",
           "type": "string",
           "enum": [
             "MerchantStores",
             "Drops",
-            "PlugIns"
+            "PlugIns",
+            "MonsterSpawns"
           ]
         }
       },

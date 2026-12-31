@@ -2728,6 +2728,9 @@
   <data name="ReloadDrops" xml:space="preserve">
     <value>Drops</value>
   </data>
+  <data name="ReloadMonsterSpawns" xml:space="preserve">
+    <value>Monster-Spots</value>
+  </data>
   <data name="ReloadPlugIns" xml:space="preserve">
     <value>Events und Plugins</value>
   </data>

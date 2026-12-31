@@ -693,6 +693,9 @@
   <data name="NotEnoughMoneyForReset" xml:space="preserve">
     <value>No tienes zen suficiente para el reset, se requieren {0} zen.</value>
   </data>
+  <data name="DuelBattleBeginsInOneSecond" xml:space="preserve">
+    <value>La batalla empieza en 1 segundo</value>
+  </data>
   <data name="DuelBattleBeginsInSecondsFormat" xml:space="preserve">
     <value>La batalla empieza en {0} segundos</value>
   </data>
@@ -1210,6 +1213,9 @@ Extensiones de inventario: {18}</value>
   <data name="SameItemAlreadyInUse" xml:space="preserve">
     <value>Ya estás usando un item del mismo tipo. Deja de usarlo primero y vuelve a intentarlo.</value>
   </data>
+  <data name="ExpiredItemRemoved" xml:space="preserve">
+    <value>{0} ha expirado y se ha eliminado.</value>
+  </data>
   <data name="ItemHasExpired" xml:space="preserve">
     <value>{0} ha expirado.</value>
   </data>
@@ -1508,7 +1514,7 @@ Extensiones de inventario: {18}</value>
     <value>¡{0} ganó {1} en la ruleta!</value>
   </data>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
-    <value>De esta página del baúl solo se pueden retirar objetos.</value>
+    <value>De esta página del baúl solo se pueden retirar objetos y zen.</value>
   </data>
   <data name="GemstoneRefineryResult" xml:space="preserve">
     <value>{0} de {1} gemas refinadas en Jewel of Harmony.</value>
@@ -1520,7 +1526,7 @@ Extensiones de inventario: {18}</value>
     <value>El leveo offline termina en {0} horas.</value>
   </data>
   <data name="ReloadUsage" xml:space="preserve">
-    <value>Uso: /reload lojas, drops, eventos o tudo.</value>
+    <value>Uso: /reload lojas, drops, mobs, eventos o tudo.</value>
   </data>
   <data name="ReloadNotSupported" xml:space="preserve">
     <value>Este servidor no puede recargar la configuración.</value>
@@ -1530,6 +1536,9 @@ Extensiones de inventario: {18}</value>
   </data>
   <data name="ReloadedDrops" xml:space="preserve">
     <value>Grupos de drop recargados: {0}.</value>
+  </data>
+  <data name="ReloadedMonsterSpawns" xml:space="preserve">
+    <value>Spots de monstruos cambiados: {0}.</value>
   </data>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Configuraciones de plugins y eventos cambiadas: {0}.</value>
@@ -1575,5 +1584,20 @@ Extensiones de inventario: {18}</value>
   </data>
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>Intercambio cancelado: no se pudieron transferir las monedas ofrecidas.</value>
+  </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>No tengo misiones para ti.</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>No tengo nada para ti. Vuelve cuando seas más fuerte.</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>No tengo nada más para ti. Ya completaste todas mis misiones.</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>Debes tener al menos nivel {0}.</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>Ya perteneces a un clan.</value>
   </data>
 </root>

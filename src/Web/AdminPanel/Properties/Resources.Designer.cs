@@ -8719,6 +8719,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Monster spots.
+        /// </summary>
+        public static string ReloadMonsterSpawns {
+            get {
+                return ResourceManager.GetString("ReloadMonsterSpawns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Events and plugins.
         /// </summary>
         public static string ReloadPlugIns {

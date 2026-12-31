@@ -28,9 +28,11 @@ public class UpdateVaultMoneyPlugIn : IUpdateVaultMoneyPlugIn
     /// <inheritdoc/>
     public async ValueTask UpdateVaultMoneyAsync(bool success)
     {
+        // Each page of the vault keeps its own zen, so it's the one of the opened page.
+        var vault = this._player.Vault?.ItemStorage ?? this._player.Account!.Vault!;
         await this._player.Connection.SendVaultMoneyUpdateAsync(
             success,
-            success ? (uint)this._player.Account!.Vault!.Money : 0,
+            success ? (uint)vault.Money : 0,
             success ? (uint)this._player.Money : 0)
             .ConfigureAwait(false);
     }

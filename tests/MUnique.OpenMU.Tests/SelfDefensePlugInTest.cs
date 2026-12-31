@@ -8,6 +8,8 @@ using Moq;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.DataModel.Configuration;
 
 /// <summary>
@@ -33,5 +35,34 @@ public class SelfDefensePlugInTest
         plugIn.AttackableGotHit(summonMock.Object, player, new HitInfo(1, 0, DamageAttributes.Undefined));
 
         Assert.That(player.GameContext.SelfDefenseState, Is.Empty);
+    }
+
+    /// <summary>
+    /// Ensures that the end of a self-defense is told with both names, and not at all when one of both left the game,
+    /// as there is no name to show anymore.
+    /// </summary>
+    /// <param name="defenderLeft">If set to <c>true</c>, the defender went back to the character selection.</param>
+    [TestCase(false)]
+    [TestCase(true)]
+    public async ValueTask EndIsOnlyToldWhileBothArePlayingAsync(bool defenderLeft)
+    {
+        var attacker = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var defender = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        attacker.SelectedCharacter!.Name = "Attacker";
+        defender.SelectedCharacter!.Name = "Defender";
+        var gameContext = (GameContext)attacker.GameContext;
+        gameContext.SelfDefenseState[(attacker, defender)] = DateTime.UtcNow.AddSeconds(-1);
+        if (defenderLeft)
+        {
+            await defender.SetSelectedCharacterAsync(null).ConfigureAwait(false);
+        }
+
+        await new SelfDefensePlugIn().ExecuteTaskAsync(gameContext).ConfigureAwait(false);
+
+        Assert.That(gameContext.SelfDefenseState, Is.Empty);
+        Mock.Get(attacker.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!).Verify(
+            p => p.ShowMessageAsync(It.Is<string>(m => m.Contains("Attacker") && m.Contains("Defender")), MessageType.BlueNormal),
+            defenderLeft ? Times.Never() : Times.Once());
+        Mock.Get(attacker.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!).VerifyNoOtherCalls();
     }
 }

@@ -276,7 +276,8 @@ public sealed class DuelRoom : AsyncDisposable
             for (int i = 5; i > 0; i--)
             {
                 var seconds = i;
-                await this.AllPlayers.ForEachAsync(p => p.ShowLocalizedGoldenMessageAsync(nameof(PlayerMessage.DuelBattleBeginsInSecondsFormat), seconds)).ConfigureAwait(false);
+                var message = seconds == 1 ? nameof(PlayerMessage.DuelBattleBeginsInOneSecond) : nameof(PlayerMessage.DuelBattleBeginsInSecondsFormat);
+                await this.AllPlayers.ForEachAsync(p => p.ShowLocalizedGoldenMessageAsync(message, seconds)).ConfigureAwait(false);
                 await Task.Delay(1000, cancellationToken).ConfigureAwait(false);
             }
 

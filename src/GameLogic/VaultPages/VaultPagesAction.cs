@@ -45,25 +45,16 @@ public static class VaultPagesAction
     }
 
     /// <summary>
-    /// Is called after the vault was opened at its first page: moves the zen of all pages to it and shows the pages.
+    /// Is called after the vault was opened at its first page: shows the pages.
     /// </summary>
     /// <param name="player">The player.</param>
     public static async ValueTask OnVaultOpenedAsync(Player player)
     {
         OpenedPages.AddOrUpdate(player, new StrongBox<byte>(1));
         if (GetConfiguration(player) is not { } configuration
-            || player.Account is not { Vault: { } firstPage } account)
+            || player.Account is not { Vault: not null })
         {
             return;
-        }
-
-        foreach (var page in account.VaultPages)
-        {
-            if (page.Storage is { Money: > 0 } storage)
-            {
-                firstPage.Money += storage.Money;
-                storage.Money = 0;
-            }
         }
 
         await ShowPagesAsync(player, configuration).ConfigureAwait(false);
@@ -91,8 +82,6 @@ public static class VaultPagesAction
         var targetStorage = pageNumber == 1 ? firstPage : GetOrCreatePage(player, account, pageNumber);
         if (!ReferenceEquals(targetStorage, openedVault.ItemStorage))
         {
-            targetStorage.Money += openedVault.ItemStorage.Money;
-            openedVault.ItemStorage.Money = 0;
             var size = account.IsVaultExtended ? InventoryConstants.WarehouseSize * 2 : InventoryConstants.WarehouseSize;
             player.Vault = new Storage(size, 0, 0, targetStorage, player.PutAsideWhenLoaded(player.SelectedCharacter!));
         }
@@ -119,16 +108,16 @@ public static class VaultPagesAction
     }
 
     /// <summary>
-    /// Gets the number of pages which can be opened: the usable ones and those above which still keep items.
+    /// Gets the number of pages which can be opened: the usable ones and those above which still keep items or zen.
     /// </summary>
     private static int GetPageCount(Player player, VaultPagesConfiguration configuration)
     {
-        var highestPageWithItems = player.Account?.VaultPages
-            .Where(p => p.Storage?.Items.Count > 0)
+        var highestUsedPage = player.Account?.VaultPages
+            .Where(p => p.Storage is { } storage && (storage.Items.Count > 0 || storage.Money > 0))
             .Select(p => (int)p.Number)
             .DefaultIfEmpty(1)
             .Max() ?? 1;
-        return Math.Min(byte.MaxValue, Math.Max(GetUsablePageCount(player, configuration), highestPageWithItems));
+        return Math.Min(byte.MaxValue, Math.Max(GetUsablePageCount(player, configuration), highestUsedPage));
     }
 
     private static ItemStorage GetOrCreatePage(Player player, Account account, byte pageNumber)

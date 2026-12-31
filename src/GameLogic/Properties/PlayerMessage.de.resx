@@ -693,6 +693,9 @@
   <data name="NotEnoughMoneyForReset" xml:space="preserve">
     <value>Sie haben nicht genug Geld für den Reset, benötigt werden {0} Zen.</value>
   </data>
+  <data name="DuelBattleBeginsInOneSecond" xml:space="preserve">
+    <value>Der Kampf beginnt in 1 Sekunde</value>
+  </data>
   <data name="DuelBattleBeginsInSecondsFormat" xml:space="preserve">
     <value>Der Kampf beginnt in {0} Sekunden</value>
   </data>
@@ -1051,6 +1054,9 @@ Inventarerweiterungen: {18}</value>
   <data name="CantDeleteCharacterWithUndeliverableWaitingItems" xml:space="preserve">
     <value>Ein Charakter, für den Gegenstände warten, deren Gegenstandsart es nicht mehr gibt, kann nicht gelöscht werden. Bitte wenden Sie sich an einen Admin.</value>
   </data>
+  <data name="ExpiredItemRemoved" xml:space="preserve">
+    <value>{0} ist abgelaufen und wurde entfernt.</value>
+  </data>
   <data name="ItemHasExpired" xml:space="preserve">
     <value>{0} ist abgelaufen.</value>
   </data>
@@ -1094,7 +1100,7 @@ Inventarerweiterungen: {18}</value>
     <value>{0} hat bei Moss dem Spieler einen seltenen Gegenstand gewonnen!</value>
   </data>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
-    <value>Von dieser Seite des Tresors können nur Gegenstände entnommen werden.</value>
+    <value>Von dieser Seite des Tresors können nur Gegenstände und Zen entnommen werden.</value>
   </data>
   <data name="GemstoneRefineryResult" xml:space="preserve">
     <value>{0} von {1} Edelsteinen wurden zu Juwelen der Harmonie veredelt.</value>
@@ -1106,7 +1112,7 @@ Inventarerweiterungen: {18}</value>
     <value>Das Offline-Leveln endet nach {0} Stunden.</value>
   </data>
   <data name="ReloadUsage" xml:space="preserve">
-    <value>Verwendung: /reload shops, drops, events oder all.</value>
+    <value>Verwendung: /reload shops, drops, mobs, events oder all.</value>
   </data>
   <data name="ReloadNotSupported" xml:space="preserve">
     <value>Dieser Server kann seine Konfiguration nicht neu laden.</value>
@@ -1116,6 +1122,9 @@ Inventarerweiterungen: {18}</value>
   </data>
   <data name="ReloadedDrops" xml:space="preserve">
     <value>Drop-Gruppen neu geladen: {0}.</value>
+  </data>
+  <data name="ReloadedMonsterSpawns" xml:space="preserve">
+    <value>Geänderte Monster-Spots: {0}.</value>
   </data>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Geänderte Plugin- und Event-Konfigurationen: {0}.</value>
@@ -1137,5 +1146,20 @@ Inventarerweiterungen: {18}</value>
   </data>
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>Handel abgebrochen: Die angebotenen Münzen konnten nicht übertragen werden.</value>
+  </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>Ich habe keine Quests für dich.</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>Ich habe nichts für dich zu tun. Komm wieder, wenn du stärker bist.</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>Ich habe nichts mehr für dich zu tun. Du hast bereits alle meine Quests gelöst.</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>Du musst mindestens Level {0} sein.</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>Du gehörst bereits einer Gilde an.</value>
   </data>
 </root>

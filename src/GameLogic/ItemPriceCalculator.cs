@@ -18,6 +18,12 @@ using MUnique.OpenMU.GameLogic.Attributes;
 /// </remarks>
 public class ItemPriceCalculator
 {
+    /// <summary>
+    /// The token price for which a merchant takes a time-limited item, like a start item. It has no value of its own,
+    /// because otherwise zen could be earned by creating characters and selling their start items.
+    /// </summary>
+    public const long TimeLimitedItemSellingPrice = 1;
+
     private const long MaximumPrice = 3_000_000_000;
     private const float DestroyedPetPenalty = 2.0f;
     private const float DestroyedItemPenalty = 1.4f;
@@ -51,7 +57,8 @@ public class ItemPriceCalculator
 
     /// <summary>
     /// Calculates the selling price of the item, which the player gets if he is selling an item to a merchant.
-    /// It's usually a third of the buying price, minus a durability factor.
+    /// It's usually a third of the buying price, minus a durability factor. A time-limited item which isn't only
+    /// sellable after its expiration has the <see cref="TimeLimitedItemSellingPrice"/>.
     /// </summary>
     /// <param name="item">The item.</param>
     /// <param name="durability">The current durability of the <paramref name="item"/>.</param>
@@ -59,6 +66,11 @@ public class ItemPriceCalculator
     public long CalculateSellingPrice(Item item, byte durability)
     {
         item.ThrowNotInitializedProperty(item.Definition is null, nameof(item.Definition));
+
+        if (item.IsTimeLimited() && item.Definition.IsSellableToNpc)
+        {
+            return TimeLimitedItemSellingPrice;
+        }
 
         var sellingPrice = CalculateBuyingPrice(item) / 3;
         if (item.Definition.PriceDefinition?.SellingPriceRounding == ItemPriceRounding.Tens)

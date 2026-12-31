@@ -41,6 +41,7 @@ internal sealed class ConfigurationReloader
     {
         ConfigurationReloadScope.MerchantStores => this.ReloadMerchantStoresAsync(null, cancellationToken),
         ConfigurationReloadScope.Drops => this.ReloadDropsAsync(cancellationToken),
+        ConfigurationReloadScope.MonsterSpawns => this.ReloadMonsterSpawnsAsync(cancellationToken),
         ConfigurationReloadScope.PlugIns => this.ReloadPlugInsAsync(cancellationToken),
         _ => throw new ArgumentOutOfRangeException(nameof(scope), scope, null),
     };
@@ -157,6 +158,108 @@ internal sealed class ConfigurationReloader
         }
 
         return count;
+    }
+
+    /// <summary>
+    /// Determines whether both spawn areas spawn the same.
+    /// </summary>
+    private static bool IsSameSpawn(DataModel.Configuration.MonsterSpawnArea left, DataModel.Configuration.MonsterSpawnArea right)
+        => Equals(left.MonsterDefinition, right.MonsterDefinition)
+           && Equals(left.GameMap, right.GameMap)
+           && left.X1 == right.X1
+           && left.Y1 == right.Y1
+           && left.X2 == right.X2
+           && left.Y2 == right.Y2
+           && left.Direction == right.Direction
+           && left.Quantity == right.Quantity
+           && left.SpawnTrigger == right.SpawnTrigger
+           && left.WaveNumber == right.WaveNumber
+           && left.MaximumHealthOverride == right.MaximumHealthOverride
+           && left.IsConfinedToArea == right.IsConfinedToArea;
+
+    /// <summary>
+    /// Reads the spawn areas again from the database. The NPCs of the changed and removed ones leave the maps of all
+    /// game servers, and the ones of the changed and new ones spawn; all others stay as they are.
+    /// </summary>
+    private async ValueTask<int> ReloadMonsterSpawnsAsync(CancellationToken cancellationToken)
+    {
+        if (await this.GetCachedGameConfigurationAsync(cancellationToken).ConfigureAwait(false) is not { } gameConfiguration)
+        {
+            return 0;
+        }
+
+        // Without the maps and monsters, which would be loaded once per spawn area, with the terrain of the map.
+        await using var context = new EntityDataContext();
+        var loadedAreas = await context.Set<MonsterSpawnArea>()
+            .AsNoTracking()
+            .ToListAsync(cancellationToken)
+            .ConfigureAwait(false);
+
+        var maps = gameConfiguration.Maps.ToDictionary(map => map.GetId());
+        var monsters = gameConfiguration.Monsters.ToDictionary(monster => monster.GetId());
+        var cachedAreas = gameConfiguration.Maps
+            .SelectMany(map => map.MonsterSpawns.Select(area => (Map: map, Area: area)))
+            .ToDictionary(entry => entry.Area.GetId());
+
+        var loadedIds = loadedAreas.Select(area => area.Id).ToHashSet();
+        var removed = cachedAreas.Where(entry => !loadedIds.Contains(entry.Key)).Select(entry => entry.Value).ToList();
+        foreach (var (map, area) in removed)
+        {
+            map.MonsterSpawns.Remove(area);
+            await this._changePublisher.ConfigurationRemovedAsync(area.GetType(), area.GetId()).ConfigureAwait(false);
+        }
+
+        var spawning = new List<DataModel.Configuration.MonsterSpawnArea>();
+        foreach (var loaded in loadedAreas)
+        {
+            if (loaded.GameMapId is not { } mapId
+                || loaded.MonsterDefinitionId is not { } monsterId
+                || !maps.TryGetValue(mapId, out var map)
+                || !monsters.TryGetValue(monsterId, out var monster))
+            {
+                // A map or monster which was added to the database since the start; the running servers don't know it.
+                continue;
+            }
+
+            loaded.GameMap = map;
+            loaded.MonsterDefinition = monster;
+            if (!cachedAreas.TryGetValue(loaded.Id, out var cached))
+            {
+                var newArea = loaded.Clone(gameConfiguration);
+                map.MonsterSpawns.Add(newArea);
+                spawning.Add(newArea);
+                continue;
+            }
+
+            if (IsSameSpawn(cached.Area, loaded))
+            {
+                continue;
+            }
+
+            await this._changePublisher.ConfigurationRemovedAsync(cached.Area.GetType(), loaded.Id).ConfigureAwait(false);
+            if (!ReferenceEquals(cached.Map, map))
+            {
+                cached.Map.MonsterSpawns.Remove(cached.Area);
+                map.MonsterSpawns.Add(cached.Area);
+            }
+
+            ((IAssignable)cached.Area).AssignValuesOf(loaded, gameConfiguration);
+            spawning.Add(cached.Area);
+        }
+
+        if (removed.Count + spawning.Count == 0)
+        {
+            return 0;
+        }
+
+        // So that later changes, e.g. of the admin panel, find the new spawn areas.
+        (this._contextProvider().RepositoryProvider as CacheAwareRepositoryProvider)?.RefreshConfigurationCaches();
+        foreach (var area in spawning)
+        {
+            await this._changePublisher.ConfigurationAddedAsync(area.GetType(), area.GetId(), area).ConfigureAwait(false);
+        }
+
+        return removed.Count + spawning.Count;
     }
 
     private async ValueTask<int> ReloadPlugInsAsync(CancellationToken cancellationToken)

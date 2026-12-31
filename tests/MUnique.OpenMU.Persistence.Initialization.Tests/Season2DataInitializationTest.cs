@@ -372,6 +372,25 @@ internal class Season2DataInitializationTest
     }
 
     /// <summary>
+    /// Tests that a database without the attribute of the daily reward gets it, once.
+    /// </summary>
+    [Test]
+    public void MissingStatsAreAdded()
+    {
+        using var context = this._contextProvider.CreateNewContext(this._gameConfiguration);
+        var attributes = this._gameConfiguration.Attributes;
+        var count = attributes.Count;
+        attributes.Remove(attributes.Single(a => a == Stats.DailyRewardLastClaimDay));
+
+        var update = new UpdateSeason2MissingStatsPlugIn();
+        update.AddMissingStats(context, this._gameConfiguration);
+        update.AddMissingStats(context, this._gameConfiguration);
+
+        Assert.That(attributes.Count(a => a == Stats.DailyRewardLastClaimDay), Is.EqualTo(1));
+        Assert.That(attributes, Has.Count.EqualTo(count));
+    }
+
+    /// <summary>
     /// Tests that monsters don't drop items of level 380 or more at random, while the bosses keep them, and that no
     /// ancient item gets lost by that.
     /// </summary>

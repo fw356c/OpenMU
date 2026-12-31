@@ -10,7 +10,7 @@ using MUnique.OpenMU.PlugIns;
 
 /// <summary>
 /// The chat command of game masters which reads parts of the configuration again from the database, without a restart:
-/// the merchant stores, the drops or the plugins (e.g. the schedules of the events), or all of them.
+/// the merchant stores, the drops, the monster spawns or the plugins (e.g. the schedules of the events), or all of them.
 /// </summary>
 [Guid("6E2B9D47-81C3-4F5A-B0E6-3A9C7D1F2E58")]
 [PlugIn]
@@ -36,8 +36,9 @@ public class ReloadChatCommandPlugIn : ChatCommandPlugInBase<ReloadChatCommandPl
     {
         "lojas" or "loja" or "shops" or "shop" => [ConfigurationReloadScope.MerchantStores],
         "drops" or "drop" => [ConfigurationReloadScope.Drops],
+        "mobs" or "mob" or "monstros" or "monsters" or "spots" or "spot" or "spawns" => [ConfigurationReloadScope.MonsterSpawns],
         "eventos" or "evento" or "events" or "event" or "plugins" => [ConfigurationReloadScope.PlugIns],
-        "tudo" or "all" => [ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.PlugIns],
+        "tudo" or "all" => [ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.MonsterSpawns, ConfigurationReloadScope.PlugIns],
         _ => [],
     };
 
@@ -65,6 +66,7 @@ public class ReloadChatCommandPlugIn : ChatCommandPlugInBase<ReloadChatCommandPl
             {
                 ConfigurationReloadScope.MerchantStores => nameof(PlayerMessage.ReloadedMerchantStores),
                 ConfigurationReloadScope.Drops => nameof(PlayerMessage.ReloadedDrops),
+                ConfigurationReloadScope.MonsterSpawns => nameof(PlayerMessage.ReloadedMonsterSpawns),
                 _ => nameof(PlayerMessage.ReloadedPlugIns),
             };
             await player.ShowLocalizedBlueMessageAsync(messageKey, count).ConfigureAwait(false);
@@ -77,7 +79,7 @@ public class ReloadChatCommandPlugIn : ChatCommandPlugInBase<ReloadChatCommandPl
     public class Arguments : ArgumentsBase
     {
         /// <summary>
-        /// Gets or sets what is reloaded: lojas, drops, eventos or tudo.
+        /// Gets or sets what is reloaded: lojas, drops, mobs, eventos or tudo.
         /// </summary>
         public string? Scope { get; set; }
     }

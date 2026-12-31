@@ -108,6 +108,52 @@ public class EvolutionQuestOfferTest
         Assert.That(player.GetQuest(OtherGroup, 1), Is.SameAs(quest));
     }
 
+    /// <summary>
+    /// Tests that a started quest stays available after the character left its level range and class,
+    /// and that it's then the only listed quest of its group.
+    /// </summary>
+    [Test]
+    public async ValueTask StartedQuestStaysAvailableOutsideOfItsLevelsAndClassAsync()
+    {
+        var (lordEmperor, darkLord) = CreateClasses();
+        var player = await CreatePlayerAtNpcAsync(lordEmperor).ConfigureAwait(false);
+        var quests = player.OpenedNpc!.Definition.Quests;
+        var quest = quests.Single(q => q.Group == OtherGroup);
+        quest.QualifiedCharacter = darkLord;
+        quest.MinimumCharacterLevel = 100;
+        quest.MaximumCharacterLevel = 200;
+        var questOfTheLevel = new BasicModel.QuestDefinition { Group = OtherGroup, Number = 5, StartingNumber = 4 };
+        quests.Add(questOfTheLevel);
+
+        Assert.That(player.GetListedQuestsOfOpenedNpc(), Is.EqualTo(new[] { questOfTheLevel }));
+        Assert.That(player.GetQuest(OtherGroup, 1), Is.Null);
+
+        player.SelectedCharacter!.QuestStates.Add(new BasicModel.CharacterQuestState { Group = OtherGroup, ActiveQuest = quest });
+
+        Assert.That(player.GetListedQuestsOfOpenedNpc(), Is.EqualTo(new[] { quest }));
+        Assert.That(player.GetQuest(OtherGroup, 1), Is.SameAs(quest));
+    }
+
+    /// <summary>
+    /// Tests that quests with the same start are listed once, and quests with different starts each.
+    /// </summary>
+    [Test]
+    public async ValueTask QuestsOfTheSameStartAreListedOnceAsync()
+    {
+        var (_, darkLord) = CreateClasses();
+        var player = await CreatePlayerAtNpcAsync(darkLord).ConfigureAwait(false);
+        var quests = player.OpenedNpc!.Definition.Quests;
+        quests.Clear();
+        for (short number = 50; number < 90; number++)
+        {
+            quests.Add(new BasicModel.QuestDefinition { Group = OtherGroup, StartingNumber = 48, Number = number });
+        }
+
+        quests.Add(new BasicModel.QuestDefinition { Group = OtherGroup, StartingNumber = 91, Number = 92 });
+
+        Assert.That(player.GetListedQuestsOfOpenedNpc().Select(q => q.StartingNumber), Is.EqualTo(new short[] { 48, 91 }));
+    }
+
     private static (CharacterClass LastClass, CharacterClass ClassBefore) CreateClasses()
     {
         var lordEmperor = new BasicModel.CharacterClass { Number = 17, IsActive = true };
