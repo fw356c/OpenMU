@@ -887,6 +887,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The battle begins in 1 second.
+        /// </summary>
+        public static string DuelBattleBeginsInOneSecond {
+            get {
+                return ResourceManager.GetString("DuelBattleBeginsInOneSecond", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The battle begins in {0} seconds.
         /// </summary>
         public static string DuelBattleBeginsInSecondsFormat {

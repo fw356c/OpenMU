@@ -693,6 +693,9 @@
   <data name="NotEnoughMoneyForReset" xml:space="preserve">
     <value>No tienes zen suficiente para el reset, se requieren {0} zen.</value>
   </data>
+  <data name="DuelBattleBeginsInOneSecond" xml:space="preserve">
+    <value>La batalla empieza en 1 segundo</value>
+  </data>
   <data name="DuelBattleBeginsInSecondsFormat" xml:space="preserve">
     <value>La batalla empieza en {0} segundos</value>
   </data>
