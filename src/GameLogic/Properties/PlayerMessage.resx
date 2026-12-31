@@ -1207,6 +1207,9 @@ Inventory Extensions: {18}</value>
   <data name="CantDeleteCharacterWithUndeliverableWaitingItems" xml:space="preserve">
     <value>Can't delete a character while items wait for it whose item type doesn't exist anymore. Please ask an admin.</value>
   </data>
+  <data name="ExpiredItemRemoved" xml:space="preserve">
+    <value>{0} has expired and was removed.</value>
+  </data>
   <data name="ItemHasExpired" xml:space="preserve">
     <value>{0} has expired.</value>
   </data>

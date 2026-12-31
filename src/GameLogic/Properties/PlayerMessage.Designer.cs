@@ -1373,6 +1373,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} has expired and was removed..
+        /// </summary>
+        public static string ExpiredItemRemoved {
+            get {
+                return ResourceManager.GetString("ExpiredItemRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} has expired..
         /// </summary>
         public static string ItemHasExpired {

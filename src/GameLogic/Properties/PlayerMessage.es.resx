@@ -1213,6 +1213,9 @@ Extensiones de inventario: {18}</value>
   <data name="SameItemAlreadyInUse" xml:space="preserve">
     <value>Ya estás usando un item del mismo tipo. Deja de usarlo primero y vuelve a intentarlo.</value>
   </data>
+  <data name="ExpiredItemRemoved" xml:space="preserve">
+    <value>{0} ha expirado y se ha eliminado.</value>
+  </data>
   <data name="ItemHasExpired" xml:space="preserve">
     <value>{0} ha expirado.</value>
   </data>

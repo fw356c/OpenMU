@@ -61,12 +61,44 @@ public class ItemExpirationPlugInTest
     {
         var player = await CreatePlayerAsync().ConfigureAwait(false);
         var healthWithoutPet = player.Attributes![Stats.MaximumHealth];
-        var pet = await EquipPetAsync(player, DateTime.UtcNow.AddDays(-1)).ConfigureAwait(false);
+        var pet = await EquipPetAsync(player, DateTime.UtcNow.AddHours(-1)).ConfigureAwait(false);
         Assert.That(player.Attributes[Stats.MaximumHealth], Is.EqualTo(healthWithoutPet));
 
         await new ItemExpirationPlugIn().ExecuteTaskAsync((GameContext)player.GameContext).ConfigureAwait(false);
 
         Mock.Get(player.ViewPlugIns.GetPlugIn<IItemUpgradedPlugIn>()!).Verify(v => v.ItemUpgradedAsync(pet), Times.Once);
+    }
+
+    /// <summary>
+    /// Tests that an expired item is only removed when its time to be sold is over, that the client and the player
+    /// are told, and that items without a time limit stay.
+    /// </summary>
+    /// <param name="expiredHours">The hours since the expiration.</param>
+    /// <param name="removeAfterHours">The configured hours until the removal; 0, if expired items stay.</param>
+    /// <param name="expectedRemoved">If set to <c>true</c>, the item is expected to be removed.</param>
+    [TestCase(23, 24, false)]
+    [TestCase(25, 24, true)]
+    [TestCase(1000, 0, false)]
+    public async Task ExpiredItemIsRemovedLaterAsync(int expiredHours, int removeAfterHours, bool expectedRemoved)
+    {
+        var player = await CreatePlayerAsync().ConfigureAwait(false);
+        var pet = await EquipPetAsync(player, DateTime.UtcNow.AddHours(-expiredHours)).ConfigureAwait(false);
+        var permanentItem = player.PersistenceContext.CreateNew<Item>();
+        permanentItem.Definition = pet.Definition;
+        permanentItem.Durability = 1;
+        await player.Inventory!.AddItemAsync(30, permanentItem).ConfigureAwait(false);
+        var plugIn = new ItemExpirationPlugIn
+        {
+            Configuration = new ItemExpirationConfiguration { CheckInterval = TimeSpan.Zero, RemoveAfter = removeAfterHours == 0 ? null : TimeSpan.FromHours(removeAfterHours) },
+        };
+
+        await plugIn.ExecuteTaskAsync((GameContext)player.GameContext).ConfigureAwait(false);
+        await plugIn.ExecuteTaskAsync((GameContext)player.GameContext).ConfigureAwait(false);
+
+        Assert.That(player.Inventory!.GetItem(InventoryConstants.PetSlot), expectedRemoved ? Is.Null : Is.SameAs(pet));
+        Assert.That(player.Inventory.Items, Does.Contain(permanentItem));
+        Mock.Get(player.ViewPlugIns.GetPlugIn<IItemRemovedPlugIn>()!).Verify(v => v.RemoveItemAsync(InventoryConstants.PetSlot), expectedRemoved ? Times.Once() : Times.Never());
+        Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!).Verify(v => v.ShowMessageAsync(It.Is<string>(m => m.Contains("Rented pet")), MessageType.BlueNormal), Times.Once);
     }
 
     /// <summary>

@@ -68,9 +68,10 @@ public class SellItemToNpcAction
     }
 
     /// <summary>
-    /// Determines whether the item can be sold to an NPC by its item definition. A time-limited item can only be
-    /// sold once it expired, and then also if its definition allows it only for expired items, like the items
-    /// rented in the cash shop.
+    /// Determines whether the item can be sold to an NPC by its item definition. An expired time-limited item
+    /// can also be sold if its definition allows it only for expired items, like the items rented in the cash shop.
+    /// The other time-limited items, like the start items, are sold for a token price at any time, see
+    /// <see cref="ItemPriceCalculator.TimeLimitedItemSellingPrice"/>.
     /// </summary>
     /// <param name="item">The item.</param>
     /// <returns><c>true</c>, if the item can be sold; otherwise, <c>false</c>.</returns>
@@ -81,12 +82,7 @@ public class SellItemToNpcAction
             return true;
         }
 
-        if (item.IsTimeLimited())
-        {
-            return item.IsExpired(DateTime.UtcNow) && (definition.IsSellableWhenExpired || definition.IsSellableToNpc);
-        }
-
-        return definition.IsSellableToNpc;
+        return definition.IsSellableToNpc || (definition.IsSellableWhenExpired && item.IsExpired(DateTime.UtcNow));
     }
 
     private async ValueTask<bool> SellItemAsync(Player player, Item item)

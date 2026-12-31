@@ -103,20 +103,23 @@ public class TimeLimitedItemRulesTests
     }
 
     /// <summary>
-    /// Verifies that the rules let a time-limited item be sold to an NPC only once it expired, and then also when its
-    /// definition allows it only for expired items. The refusal by the rules shows a message.
+    /// Verifies that a time-limited item can be sold to an NPC for the token price at any time, and an item whose
+    /// definition allows it only for expired items once it expired. The refusal by the rules shows a message.
     /// </summary>
     /// <param name="isExpired">If set to <c>true</c>, the item is expired.</param>
     /// <param name="isSellable">If set to <c>true</c>, the item is sellable to an NPC.</param>
     /// <param name="isSellableWhenExpired">If set to <c>true</c>, the item is sellable to an NPC once it expired.</param>
     /// <param name="expectedAllowed">If set to <c>true</c>, the rules are expected to allow the sale.</param>
-    [TestCase(false, true, true, false)]
+    [TestCase(false, true, true, true)]
+    [TestCase(false, true, false, true)]
+    [TestCase(false, false, true, false)]
     [TestCase(true, false, true, true)]
     [TestCase(true, true, false, true)]
     [TestCase(true, false, false, false)]
-    public async ValueTask TimeLimitedItemIsOnlySoldWhenExpiredAsync(bool isExpired, bool isSellable, bool isSellableWhenExpired, bool expectedAllowed)
+    public async ValueTask TimeLimitedItemIsSoldByItsRulesAsync(bool isExpired, bool isSellable, bool isSellableWhenExpired, bool expectedAllowed)
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.GameContext.Configuration.MaximumInventoryMoney = int.MaxValue;
         player.OpenedNpc = new NonPlayerCharacter(null!, new MonsterDefinition { MerchantStore = new Mock<ItemStorage>().Object }, null!);
         var item = CreateItem(isExpired ? DateTime.UtcNow.AddSeconds(-1) : DateTime.UtcNow.AddDays(1), definition =>
         {
@@ -126,6 +129,12 @@ public class TimeLimitedItemRulesTests
         await player.Inventory!.AddItemAsync(InventorySlot, item).ConfigureAwait(false);
 
         await new SellItemToNpcAction().SellItemAsync(player, InventorySlot).ConfigureAwait(false);
+
+        Assert.That(player.Inventory.GetItem(InventorySlot), expectedAllowed ? Is.Null : Is.SameAs(item));
+        if (isSellable)
+        {
+            Assert.That(player.Money, Is.EqualTo(ItemPriceCalculator.TimeLimitedItemSellingPrice));
+        }
 
         Mock.Get(player.ViewPlugIns.GetPlugIn<GameLogic.Views.IShowMessagePlugIn>()!)
             .Verify(v => v.ShowMessageAsync(It.IsAny<string>(), It.IsAny<Interfaces.MessageType>()), expectedAllowed ? Times.Never() : Times.Once());
