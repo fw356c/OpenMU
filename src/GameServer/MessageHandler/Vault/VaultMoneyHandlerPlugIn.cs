@@ -8,6 +8,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Properties;
+using MUnique.OpenMU.GameLogic.VaultPages;
 using MUnique.OpenMU.GameLogic.Views.Vault;
 using MUnique.OpenMU.Network.Packets.ClientToServer;
 using MUnique.OpenMU.PlugIns;
@@ -34,6 +35,12 @@ internal class VaultMoneyHandlerPlugIn : IPacketHandlerPlugIn
         switch (request.Direction)
         {
             case VaultMoveMoneyRequest.VaultMoneyMoveDirection.InventoryToVault:
+                if (VaultPagesAction.IsWithdrawOnly(player))
+                {
+                    await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.VaultPageWithdrawOnly)).ConfigureAwait(false);
+                    break;
+                }
+
                 player.TryDepositVaultMoney(request.Amount);
                 break;
             case VaultMoveMoneyRequest.VaultMoneyMoveDirection.VaultToInventory:

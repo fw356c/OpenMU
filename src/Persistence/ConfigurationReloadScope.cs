@@ -23,4 +23,9 @@ public enum ConfigurationReloadScope
     /// The plugin configurations, e.g. the schedules of the events.
     /// </summary>
     PlugIns,
+
+    /// <summary>
+    /// The spawn areas of the monsters and NPCs on the maps; only the changed ones spawn again.
+    /// </summary>
+    MonsterSpawns,
 }

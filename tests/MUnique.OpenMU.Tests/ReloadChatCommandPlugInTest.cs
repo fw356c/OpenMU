@@ -22,8 +22,10 @@ public class ReloadChatCommandPlugInTest
     [TestCase("Shops", new[] { ConfigurationReloadScope.MerchantStores })]
     [TestCase("drops", new[] { ConfigurationReloadScope.Drops })]
     [TestCase("eventos", new[] { ConfigurationReloadScope.PlugIns })]
-    [TestCase("tudo", new[] { ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.PlugIns })]
-    [TestCase("monstros", new ConfigurationReloadScope[0])]
+    [TestCase("tudo", new[] { ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.MonsterSpawns, ConfigurationReloadScope.PlugIns })]
+    [TestCase("mobs", new[] { ConfigurationReloadScope.MonsterSpawns })]
+    [TestCase("Spots", new[] { ConfigurationReloadScope.MonsterSpawns })]
+    [TestCase("nada", new ConfigurationReloadScope[0])]
     [TestCase(null, new ConfigurationReloadScope[0])]
     public void SelectsScopes(string? word, ConfigurationReloadScope[] expected)
     {

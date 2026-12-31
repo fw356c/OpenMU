@@ -1097,7 +1097,7 @@ Inventarerweiterungen: {18}</value>
     <value>{0} hat bei Moss dem Spieler einen seltenen Gegenstand gewonnen!</value>
   </data>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
-    <value>Von dieser Seite des Tresors können nur Gegenstände entnommen werden.</value>
+    <value>Von dieser Seite des Tresors können nur Gegenstände und Zen entnommen werden.</value>
   </data>
   <data name="GemstoneRefineryResult" xml:space="preserve">
     <value>{0} von {1} Edelsteinen wurden zu Juwelen der Harmonie veredelt.</value>
@@ -1109,7 +1109,7 @@ Inventarerweiterungen: {18}</value>
     <value>Das Offline-Leveln endet nach {0} Stunden.</value>
   </data>
   <data name="ReloadUsage" xml:space="preserve">
-    <value>Verwendung: /reload shops, drops, events oder all.</value>
+    <value>Verwendung: /reload shops, drops, mobs, events oder all.</value>
   </data>
   <data name="ReloadNotSupported" xml:space="preserve">
     <value>Dieser Server kann seine Konfiguration nicht neu laden.</value>
@@ -1119,6 +1119,9 @@ Inventarerweiterungen: {18}</value>
   </data>
   <data name="ReloadedDrops" xml:space="preserve">
     <value>Drop-Gruppen neu geladen: {0}.</value>
+  </data>
+  <data name="ReloadedMonsterSpawns" xml:space="preserve">
+    <value>Geänderte Monster-Spots: {0}.</value>
   </data>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Geänderte Plugin- und Event-Konfigurationen: {0}.</value>

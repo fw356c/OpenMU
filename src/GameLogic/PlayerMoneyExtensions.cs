@@ -4,6 +4,8 @@
 
 namespace MUnique.OpenMU.GameLogic;
 
+using MUnique.OpenMU.GameLogic.VaultPages;
+
 /// <summary>
 /// Extensions to move money between the inventory and the vault of a <see cref="Player"/>.
 /// </summary>
@@ -67,7 +69,7 @@ public static class PlayerMoneyExtensions
     /// <returns><c>True</c>, if the player inventory had enough money to move; Otherwise, <c>false</c>.</returns>
     public static bool TryDepositVaultMoney(this Player player, uint value)
     {
-        if (player.Vault is null)
+        if (player.Vault is null || VaultPagesAction.IsWithdrawOnly(player))
         {
             return false;
         }

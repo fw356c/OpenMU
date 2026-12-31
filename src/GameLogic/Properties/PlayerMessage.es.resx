@@ -1511,7 +1511,7 @@ Extensiones de inventario: {18}</value>
     <value>¡{0} ganó {1} en la ruleta!</value>
   </data>
   <data name="VaultPageWithdrawOnly" xml:space="preserve">
-    <value>De esta página del baúl solo se pueden retirar objetos.</value>
+    <value>De esta página del baúl solo se pueden retirar objetos y zen.</value>
   </data>
   <data name="GemstoneRefineryResult" xml:space="preserve">
     <value>{0} de {1} gemas refinadas en Jewel of Harmony.</value>
@@ -1523,7 +1523,7 @@ Extensiones de inventario: {18}</value>
     <value>El leveo offline termina en {0} horas.</value>
   </data>
   <data name="ReloadUsage" xml:space="preserve">
-    <value>Uso: /reload lojas, drops, eventos o tudo.</value>
+    <value>Uso: /reload lojas, drops, mobs, eventos o tudo.</value>
   </data>
   <data name="ReloadNotSupported" xml:space="preserve">
     <value>Este servidor no puede recargar la configuración.</value>
@@ -1533,6 +1533,9 @@ Extensiones de inventario: {18}</value>
   </data>
   <data name="ReloadedDrops" xml:space="preserve">
     <value>Grupos de drop recargados: {0}.</value>
+  </data>
+  <data name="ReloadedMonsterSpawns" xml:space="preserve">
+    <value>Spots de monstruos cambiados: {0}.</value>
   </data>
   <data name="ReloadedPlugIns" xml:space="preserve">
     <value>Configuraciones de plugins y eventos cambiadas: {0}.</value>

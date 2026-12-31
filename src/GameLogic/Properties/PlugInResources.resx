@@ -2903,7 +2903,7 @@
     <value>Chat command: /reload</value>
   </data>
   <data name="ReloadChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Reads the shops, drops or events (plugin configurations) again from the database without a restart, e.g. /reload lojas, /reload drops, /reload eventos or /reload tudo.</value>
+    <value>Reads the shops, drops, monster spots or events (plugin configurations) again from the database without a restart, e.g. /reload lojas, /reload drops, /reload mobs, /reload eventos or /reload tudo.</value>
   </data>
   <data name="CustomJewelConfiguration_SuccessRatePercentage_Caption" xml:space="preserve">
     <value>Success rate (%)</value>

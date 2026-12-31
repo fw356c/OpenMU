@@ -36,7 +36,8 @@ internal class RemoveNpcChatCommand : ChatCommandPlugInBase<IdCommandArgs>
             return;
         }
 
-        monster.Dispose();
+        // Disposing it asynchronously also takes it off the map; otherwise it would stay there as a ghost.
+        await monster.DisposeAsync().ConfigureAwait(false);
         await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NpcRemovedById), arguments.Id).ConfigureAwait(false);
     }
 }

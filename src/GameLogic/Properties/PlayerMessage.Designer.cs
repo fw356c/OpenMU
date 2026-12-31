@@ -4259,6 +4259,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Changed monster spots: {0}..
+        /// </summary>
+        public static string ReloadedMonsterSpawns {
+            get {
+                return ResourceManager.GetString("ReloadedMonsterSpawns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Changed plugin and event configurations: {0}..
         /// </summary>
         public static string ReloadedPlugIns {

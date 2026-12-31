@@ -15,8 +15,9 @@
     <div class="col-md-9">
         <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.MerchantStores))">@Resources.ReloadMerchantStores</button>
         <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.Drops))">@Resources.ReloadDrops</button>
+        <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.MonsterSpawns))">@Resources.ReloadMonsterSpawns</button>
         <button type="button" class="btn btn-secondary me-1" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.PlugIns))">@Resources.ReloadPlugIns</button>
-        <button type="button" class="btn btn-primary" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.PlugIns))">@Resources.ReloadAll</button>
+        <button type="button" class="btn btn-primary" disabled="@_isBusy" @onclick="@(() => this.ReloadAsync(ConfigurationReloadScope.MerchantStores, ConfigurationReloadScope.Drops, ConfigurationReloadScope.MonsterSpawns, ConfigurationReloadScope.PlugIns))">@Resources.ReloadAll</button>
         @if (_result is not null)
         {
             <span class="ms-2">@_result</span>

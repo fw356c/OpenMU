@@ -105,10 +105,14 @@ public class MapInitializer : IMapInitializer
         var newSpawnRegistration = this._configurationChangeMediator?.RegisterForNew<MonsterSpawnArea, GameMap>(createdMap, async (spawnArea, map) =>
         {
             if (!Equals(spawnArea.GameMap, map.Definition)
+                || spawnArea.SpawnTrigger is not SpawnTrigger.Automatic
                 || spawnArea.MonsterDefinition is not { IsActive: true })
             {
                 return;
             }
+
+            // The instance of the configuration of the map gets later changes; the one of an editor doesn't.
+            spawnArea = map.Definition.MonsterSpawns.FirstOrDefault(area => Equals(area, spawnArea)) ?? spawnArea;
 
             for (int i = 0; i < spawnArea.Quantity; i++)
             {
