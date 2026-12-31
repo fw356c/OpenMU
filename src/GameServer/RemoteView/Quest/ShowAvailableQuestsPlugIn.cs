@@ -39,7 +39,7 @@ public class ShowAvailableQuestsPlugIn : IShowAvailableQuestsPlugIn
             return;
         }
 
-        var totalQuests = this._player.GetAvailableQuestsOfOpenedNpc().ToList();
+        var totalQuests = this._player.GetListedQuestsOfOpenedNpc().ToList();
         var questCount = totalQuests.Count;
         int Write()
         {

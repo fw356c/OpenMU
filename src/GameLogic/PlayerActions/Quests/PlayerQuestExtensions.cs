@@ -45,7 +45,9 @@ public static class PlayerQuestExtensions
     {
         var possibleQuestsOfGroup = player.OpenedNpc?.Definition.Quests
                 .Where(q => q.Group == group && q.IsOfferedTo(player))
-                .Where(q => q.QualifiedCharacter is null || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass))
+                .Where(q => q.QualifiedCharacter is null
+                            || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass)
+                            || q.IsActiveQuestOf(player))
                 .Where(q => !q.EvolvesIntoInactiveClass(player))
                 .Where(q => !q.IsOfAnEvolutionAlreadyHad(player))
                 .OrderBy(q => q.Number);
@@ -55,6 +57,7 @@ public static class PlayerQuestExtensions
 
     /// <summary>
     /// Gets the available quests of the currently opened NPC depending on the players character class.
+    /// A quest which the player is doing stays available, also when its level range or class was left meanwhile.
     /// </summary>
     /// <param name="player">The player.</param>
     /// <returns>The available quests of the currently opened NPC depending on the players character class.</returns>
@@ -63,9 +66,11 @@ public static class PlayerQuestExtensions
         return player.OpenedNpc?.Definition.Quests
                    .Where(q => q.IsOfferedTo(player))
                    .Where(q => q.QualifiedCharacter is null
-                               || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass))
-                   .Where(q => q.MinimumCharacterLevel <= player.Level
-                               && (q.MaximumCharacterLevel == default || q.MaximumCharacterLevel >= player.Level))
+                               || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass)
+                               || q.IsActiveQuestOf(player))
+                   .Where(q => (q.MinimumCharacterLevel <= player.Level
+                                && (q.MaximumCharacterLevel == default || q.MaximumCharacterLevel >= player.Level))
+                               || q.IsActiveQuestOf(player))
                    .Where(q => !q.EvolvesIntoInactiveClass(player))
                    .Where(q => !q.IsOfAnEvolutionAlreadyHad(player))
                ?? Enumerable.Empty<QuestDefinition>();
@@ -81,7 +86,34 @@ public static class PlayerQuestExtensions
     public static bool IsOfferedTo(this QuestDefinition quest, Player player)
     {
         return (quest.IsActive && quest.HasAvailableRewards())
-               || Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest);
+               || quest.IsActiveQuestOf(player);
+    }
+
+    /// <summary>
+    /// Determines whether the player is doing the quest at the moment.
+    /// </summary>
+    /// <param name="quest">The quest.</param>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player is doing the quest; Otherwise, <c>false</c>.</returns>
+    public static bool IsActiveQuestOf(this QuestDefinition quest, Player player)
+    {
+        return Equals(player.GetQuestState(quest.Group)?.ActiveQuest, quest);
+    }
+
+    /// <summary>
+    /// Gets the quests which the currently opened NPC lists, one for each entry of the list:
+    /// quests with the same start (a random one of them is given) share an entry, and as long as
+    /// a quest of a group is active, it's the only one of its group.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The quests which the currently opened NPC lists.</returns>
+    public static IEnumerable<QuestDefinition> GetListedQuestsOfOpenedNpc(this Player player)
+    {
+        return player.GetAvailableQuestsOfOpenedNpc()
+            .GroupBy(q => q.Group)
+            .SelectMany(group => group.FirstOrDefault(q => q.IsActiveQuestOf(player)) is { } activeQuest
+                ? [activeQuest]
+                : group.DistinctBy(q => q.StartingNumber));
     }
 
     /// <summary>
