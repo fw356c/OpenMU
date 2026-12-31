@@ -1585,4 +1585,19 @@ Extensões de inventário: {18}</value>
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>Troca cancelada: as moedas oferecidas não puderam ser transferidas.</value>
   </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>Não tenho nenhuma quest para você.</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>Ainda não tenho nada para você. Volte quando estiver mais forte.</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>Não tenho mais nada para você. Você já concluiu todas as minhas quests.</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>Você precisa ser pelo menos nível {0}.</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>Você já faz parte de uma guilda.</value>
+  </data>
 </root>

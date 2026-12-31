@@ -1585,4 +1585,19 @@ Extensiones de inventario: {18}</value>
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>Intercambio cancelado: no se pudieron transferir las monedas ofrecidas.</value>
   </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>No tengo misiones para ti.</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>No tengo nada para ti. Vuelve cuando seas más fuerte.</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>No tengo nada más para ti. Ya completaste todas mis misiones.</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>Debes tener al menos nivel {0}.</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>Ya perteneces a un clan.</value>
+  </data>
 </root>

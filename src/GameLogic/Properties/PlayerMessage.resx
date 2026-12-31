@@ -1585,4 +1585,19 @@ Inventory Extensions: {18}</value>
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>Trade cancelled: the offered coins couldn't be transferred.</value>
   </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>I have no quests for you.</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>I have nothing to do for you. Come back with more power.</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>I have nothing to do for you. You solved all my quests already.</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>Your level should be at least level {0}.</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>You already belong to a guild.</value>
+  </data>
 </root>

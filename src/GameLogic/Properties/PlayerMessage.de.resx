@@ -1147,4 +1147,19 @@ Inventarerweiterungen: {18}</value>
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>Handel abgebrochen: Die angebotenen Münzen konnten nicht übertragen werden.</value>
   </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>Ich habe keine Quests für dich.</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>Ich habe nichts für dich zu tun. Komm wieder, wenn du stärker bist.</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>Ich habe nichts mehr für dich zu tun. Du hast bereits alle meine Quests gelöst.</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>Du musst mindestens Level {0} sein.</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>Du gehörst bereits einer Gilde an.</value>
+  </data>
 </root>

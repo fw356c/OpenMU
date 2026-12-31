@@ -22,6 +22,8 @@ using MUnique.OpenMU.Interfaces;
 /// </summary>
 public class TalkNpcAction
 {
+    private const int MinimumGuildCreationLevel = 100;
+
     /// <summary>
     /// Talks to the specified Monster.
     /// </summary>
@@ -74,6 +76,12 @@ public class TalkNpcAction
     /// client did the same), so the player would stay in the dialog state and couldn't talk to any other npc.
     /// </remarks>
     protected virtual bool AdvancePlayerState(NonPlayerCharacter npc) => npc.Definition.NpcWindow != NpcWindow.IllusionTemple;
+
+    private static ValueTask ShowMessageOfOpenedNpcAsync(Player player, string messageKey, params object?[] arguments)
+    {
+        var message = player.GetLocalizedMessage(messageKey, arguments);
+        return player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(p => p.ShowMessageOfObjectAsync(message, player.OpenedNpc!));
+    }
 
     private async ValueTask ShowDialogOfOpenedNpcAsync(Player player)
     {
@@ -179,7 +187,7 @@ public class TalkNpcAction
 
         if (!quests.Any())
         {
-            await player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(p => p.ShowMessageOfObjectAsync("I have no quests for you.", player.OpenedNpc)).ConfigureAwait(false);
+            await ShowMessageOfOpenedNpcAsync(player, nameof(PlayerMessage.NpcHasNoQuests)).ConfigureAwait(false);
             player.OpenedNpc = null;
             await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
             return;
@@ -187,9 +195,7 @@ public class TalkNpcAction
 
         if (quests.All(quest => quest.MinimumCharacterLevel > player.Level))
         {
-            await player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(p => p.ShowMessageOfObjectAsync(
-                "I have nothing to do for you. Come back with more power.",
-                player.OpenedNpc)).ConfigureAwait(false);
+            await ShowMessageOfOpenedNpcAsync(player, nameof(PlayerMessage.NpcQuestsNeedHigherLevel)).ConfigureAwait(false);
             player.OpenedNpc = null;
             await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
             return;
@@ -200,9 +206,7 @@ public class TalkNpcAction
         var questState = player.GetQuestState(questGroup ?? 0);
         if (questState?.LastFinishedQuest?.Number >= maxQuestNumber)
         {
-            await player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(p => p.ShowMessageOfObjectAsync(
-                "I have nothing to do for you. You solved all my quests already.",
-                player.OpenedNpc)).ConfigureAwait(false);
+            await ShowMessageOfOpenedNpcAsync(player, nameof(PlayerMessage.NpcQuestsAllSolved)).ConfigureAwait(false);
             player.OpenedNpc = null;
             await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
             return;
@@ -213,15 +217,15 @@ public class TalkNpcAction
 
     private async ValueTask<bool> IsPlayedAllowedToCreateGuildAsync(Player player)
     {
-        if (player.Level < 100)
+        if (player.Level < MinimumGuildCreationLevel)
         {
-            await player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(p => p.ShowMessageOfObjectAsync("Your level should be at least level 100", player.OpenedNpc!)).ConfigureAwait(false);
+            await ShowMessageOfOpenedNpcAsync(player, nameof(PlayerMessage.GuildCreationNeedsLevel), MinimumGuildCreationLevel).ConfigureAwait(false);
             return false;
         }
 
         if (player.GuildStatus != null)
         {
-            await player.InvokeViewPlugInAsync<IShowMessageOfObjectPlugIn>(p => p.ShowMessageOfObjectAsync("You already belong to a guild", player.OpenedNpc!)).ConfigureAwait(false);
+            await ShowMessageOfOpenedNpcAsync(player, nameof(PlayerMessage.GuildCreationAlreadyInGuild)).ConfigureAwait(false);
             return false;
         }
 

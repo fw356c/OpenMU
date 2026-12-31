@@ -1067,6 +1067,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You already belong to a guild..
+        /// </summary>
+        public static string GuildCreationAlreadyInGuild {
+            get {
+                return ResourceManager.GetString("GuildCreationAlreadyInGuild", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your level should be at least level {0}..
+        /// </summary>
+        public static string GuildCreationNeedsLevel {
+            get {
+                return ResourceManager.GetString("GuildCreationNeedsLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to [{0}] {1} has been disconnected..
         /// </summary>
         public static string GuildDisconnectResult {
@@ -2318,6 +2336,15 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to I have no quests for you..
+        /// </summary>
+        public static string NpcHasNoQuests {
+            get {
+                return ResourceManager.GetString("NpcHasNoQuests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Not a valid merchant NPC..
         /// </summary>
         public static string NpcIsNotMerchant {
@@ -2332,6 +2359,24 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string NpcNotFoundById {
             get {
                 return ResourceManager.GetString("NpcNotFoundById", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I have nothing to do for you. You solved all my quests already..
+        /// </summary>
+        public static string NpcQuestsAllSolved {
+            get {
+                return ResourceManager.GetString("NpcQuestsAllSolved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I have nothing to do for you. Come back with more power..
+        /// </summary>
+        public static string NpcQuestsNeedHigherLevel {
+            get {
+                return ResourceManager.GetString("NpcQuestsNeedHigherLevel", resourceCulture);
             }
         }
         

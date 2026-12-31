@@ -90,4 +90,19 @@
   <data name="TradeCoinsFailed" xml:space="preserve">
     <value>交易已取消：无法转移所提供的货币。</value>
   </data>
+  <data name="NpcHasNoQuests" xml:space="preserve">
+    <value>我没有任务可以给你。</value>
+  </data>
+  <data name="NpcQuestsNeedHigherLevel" xml:space="preserve">
+    <value>我现在没有事情交给你。变得更强后再来吧。</value>
+  </data>
+  <data name="NpcQuestsAllSolved" xml:space="preserve">
+    <value>我没有事情交给你了。你已经完成了我的所有任务。</value>
+  </data>
+  <data name="GuildCreationNeedsLevel" xml:space="preserve">
+    <value>你的等级至少需要达到 {0} 级。</value>
+  </data>
+  <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
+    <value>你已经加入了一个公会。</value>
+  </data>
 </root>
