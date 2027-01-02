@@ -10796,5 +10796,41 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("CastleHuntFeeFeaturePlugIn_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spot chat command.
+        /// </summary>
+        public static string SpotChatCommand_Name {
+            get {
+                return ResourceManager.GetString("SpotChatCommand_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Creates a monster spot at the position of the game master and saves it. 'junto' keeps the monsters close together, 'teste' doesn't save it..
+        /// </summary>
+        public static string SpotChatCommand_Description {
+            get {
+                return ResourceManager.GetString("SpotChatCommand_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete spot chat command.
+        /// </summary>
+        public static string DeleteSpotChatCommand_Name {
+            get {
+                return ResourceManager.GetString("DeleteSpotChatCommand_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deletes the monster spot at the position of the game master..
+        /// </summary>
+        public static string DeleteSpotChatCommand_Description {
+            get {
+                return ResourceManager.GetString("DeleteSpotChatCommand_Description", resourceCulture);
+            }
+        }
     }
 }

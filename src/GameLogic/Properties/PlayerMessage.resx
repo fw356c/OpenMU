@@ -1600,4 +1600,28 @@ Inventory Extensions: {18}</value>
   <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
     <value>You already belong to a guild.</value>
   </data>
+  <data name="SpotUsage" xml:space="preserve">
+    <value>Usage: /spot monster quantity (1 to {0}) [normal|junto] [teste]</value>
+  </data>
+  <data name="SpotNotPossibleHere" xml:space="preserve">
+    <value>A spot is not possible here: safe zone, event or no space.</value>
+  </data>
+  <data name="SpotCreated" xml:space="preserve">
+    <value>Spot created and saved: {0}x {1}.</value>
+  </data>
+  <data name="SpotTestCreated" xml:space="preserve">
+    <value>Test spot created, not saved: {0}x {1}.</value>
+  </data>
+  <data name="SpotNotSaved" xml:space="preserve">
+    <value>The change of the spot could not be saved.</value>
+  </data>
+  <data name="SpotNotFound" xml:space="preserve">
+    <value>No spot found here.</value>
+  </data>
+  <data name="SpotTestRemoved" xml:space="preserve">
+    <value>Test spot removed: {0}x {1}.</value>
+  </data>
+  <data name="SpotRemoved" xml:space="preserve">
+    <value>Spot deleted: {0}x {1} (monster {2}).</value>
+  </data>
 </root>

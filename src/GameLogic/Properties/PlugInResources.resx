@@ -2994,4 +2994,16 @@
   </data>
   <data name="BossFightFeaturePlugIn_Name" xml:space="preserve"><value>Boss fights</value></data>
   <data name="BossFightFeaturePlugIn_Description" xml:space="preserve"><value>Rules of the configured bosses: an area attack from time to time, the drop goes to the party which dealt the most damage, and a limit for the wear of armor and pets.</value></data>
+  <data name="SpotChatCommand_Name" xml:space="preserve">
+    <value>Spot chat command</value>
+  </data>
+  <data name="SpotChatCommand_Description" xml:space="preserve">
+    <value>Creates a monster spot at the position of the game master and saves it. 'junto' keeps the monsters close together, 'teste' doesn't save it.</value>
+  </data>
+  <data name="DeleteSpotChatCommand_Name" xml:space="preserve">
+    <value>Delete spot chat command</value>
+  </data>
+  <data name="DeleteSpotChatCommand_Description" xml:space="preserve">
+    <value>Deletes the monster spot at the position of the game master.</value>
+  </data>
 </root>

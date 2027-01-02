@@ -1162,4 +1162,28 @@ Inventarerweiterungen: {18}</value>
   <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
     <value>Du gehörst bereits einer Gilde an.</value>
   </data>
+  <data name="SpotUsage" xml:space="preserve">
+    <value>Verwendung: /spot Monster Anzahl (1 bis {0}) [normal|junto] [teste]</value>
+  </data>
+  <data name="SpotNotPossibleHere" xml:space="preserve">
+    <value>Hier ist kein Spot möglich: sichere Zone, Event oder kein Platz.</value>
+  </data>
+  <data name="SpotCreated" xml:space="preserve">
+    <value>Spot erstellt und gespeichert: {0}x {1}.</value>
+  </data>
+  <data name="SpotTestCreated" xml:space="preserve">
+    <value>Test-Spot erstellt, nicht gespeichert: {0}x {1}.</value>
+  </data>
+  <data name="SpotNotSaved" xml:space="preserve">
+    <value>Die Änderung des Spots konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="SpotNotFound" xml:space="preserve">
+    <value>Hier wurde kein Spot gefunden.</value>
+  </data>
+  <data name="SpotTestRemoved" xml:space="preserve">
+    <value>Test-Spot entfernt: {0}x {1}.</value>
+  </data>
+  <data name="SpotRemoved" xml:space="preserve">
+    <value>Spot gelöscht: {0}x {1} (Monster {2}).</value>
+  </data>
 </root>

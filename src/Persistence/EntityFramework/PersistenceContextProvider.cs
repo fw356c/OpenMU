@@ -15,7 +15,7 @@ using Npgsql;
 /// <summary>
 /// The persistence context provider for the persistence implemented with entity framework core.
 /// </summary>
-public class PersistenceContextProvider : IMigratableDatabaseContextProvider, IConfigurationReloader
+public class PersistenceContextProvider : IMigratableDatabaseContextProvider, IConfigurationReloader, IMonsterSpawnStore
 {
     private readonly ILoggerFactory _loggerFactory;
     private IConfigurationChangeListener? _changeListener;
@@ -254,6 +254,18 @@ public class PersistenceContextProvider : IMigratableDatabaseContextProvider, IC
         => this._changeListener is IConfigurationReloader reloader
             ? reloader.ReloadAsync(scope, cancellationToken)
             : ValueTask.FromResult(0);
+
+    /// <inheritdoc />
+    public ValueTask<bool> AddSpawnAreaAsync(DataModel.Configuration.MonsterSpawnArea spawnArea, CancellationToken cancellationToken = default)
+        => this._changeListener is IMonsterSpawnStore store
+            ? store.AddSpawnAreaAsync(spawnArea, cancellationToken)
+            : ValueTask.FromResult(false);
+
+    /// <inheritdoc />
+    public ValueTask<bool> RemoveSpawnAreaAsync(DataModel.Configuration.MonsterSpawnArea spawnArea, CancellationToken cancellationToken = default)
+        => this._changeListener is IMonsterSpawnStore store
+            ? store.RemoveSpawnAreaAsync(spawnArea, cancellationToken)
+            : ValueTask.FromResult(false);
 
     /// <inheritdoc/>
     public IContext CreateNewTypedContext(Type editType, bool useCache, DataModel.Configuration.GameConfiguration? gameConfiguration = null)

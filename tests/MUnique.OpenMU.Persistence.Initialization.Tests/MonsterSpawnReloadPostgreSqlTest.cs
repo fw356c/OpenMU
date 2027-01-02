@@ -177,10 +177,60 @@ internal class MonsterSpawnReloadPostgreSqlTest
         Assert.That(GetNpcs(map, spot.GetId()), Has.Count.EqualTo(6));
     }
 
+    /// <summary>
+    /// Tests that a spot which is created in the game spawns at once and is in the database, until it's deleted.
+    /// </summary>
+    [Test]
+    public async Task SpotOfTheGameIsSavedAndDeletedAsync()
+    {
+        using var configurationContext = this._contextProvider.CreateNewConfigurationContext();
+        var configuration = (await configurationContext.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+        var definition = configuration.Maps.First(map => map.Number == 3);
+        var map = await this.CreateRunningMapAsync(configuration, definition).ConfigureAwait(false);
+        var pattern = definition.MonsterSpawns.First(area => area.MonsterDefinition?.ObjectKind == NpcObjectKind.Monster);
+        var countBefore = GetNpcs(map).Count;
+        var spotsBefore = definition.MonsterSpawns.ToList();
+
+        var added = await this._contextProvider.AddSpawnAreaAsync(new MonsterSpawnArea
+        {
+            GameMap = definition,
+            MonsterDefinition = pattern.MonsterDefinition,
+            SpawnTrigger = SpawnTrigger.Automatic,
+            Quantity = 5,
+            X1 = pattern.X1,
+            Y1 = pattern.Y1,
+            X2 = pattern.X2,
+            Y2 = pattern.Y2,
+            IsConfinedToArea = true,
+        }).ConfigureAwait(false);
+
+        var spot = definition.MonsterSpawns.Except(spotsBefore).Single();
+        Assert.Multiple(() =>
+        {
+            Assert.That(added, Is.True);
+            Assert.That(spot.IsConfinedToArea, Is.True);
+            Assert.That(GetNpcs(map, spot.GetId()), Has.Count.EqualTo(5));
+            Assert.That(GetNpcs(map), Has.Count.EqualTo(countBefore + 5));
+        });
+        Assert.That(await this.CountSavedAsync(spot.GetId()).ConfigureAwait(false), Is.EqualTo(1));
+
+        Assert.That(await this._contextProvider.RemoveSpawnAreaAsync(spot).ConfigureAwait(false), Is.True);
+        Assert.That(GetNpcs(map), Has.Count.EqualTo(countBefore));
+        Assert.That(definition.MonsterSpawns, Is.EquivalentTo(spotsBefore));
+        Assert.That(await this.CountSavedAsync(spot.GetId()).ConfigureAwait(false), Is.Zero);
+    }
+
     private static IList<NonPlayerCharacter> GetNpcs(GameMap map, Guid? spawnAreaId = null)
         => map.GetNpcsInRange(new Point(128, 128), 256)
             .Where(npc => spawnAreaId is null || npc.SpawnArea.GetId() == spawnAreaId)
             .ToArray();
+
+    private async Task<int> CountSavedAsync(Guid spawnAreaId)
+    {
+        using var context = this._contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).Single();
+        return configuration.Maps.SelectMany(map => map.MonsterSpawns).Count(area => area.GetId() == spawnAreaId && area is { Quantity: 5, IsConfinedToArea: true });
+    }
 
     private async Task<GameMap> CreateRunningMapAsync(GameConfiguration configuration, GameMapDefinition definition)
     {

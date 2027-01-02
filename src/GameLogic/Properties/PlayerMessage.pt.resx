@@ -1600,4 +1600,28 @@ Extensões de inventário: {18}</value>
   <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
     <value>Você já faz parte de uma guilda.</value>
   </data>
+  <data name="SpotUsage" xml:space="preserve">
+    <value>Uso: /spot mob quantidade (1 a {0}) [normal|junto] [teste]</value>
+  </data>
+  <data name="SpotNotPossibleHere" xml:space="preserve">
+    <value>Não dá para criar spot aqui: área segura, evento ou sem espaço.</value>
+  </data>
+  <data name="SpotCreated" xml:space="preserve">
+    <value>Spot criado e salvo: {0}x {1}.</value>
+  </data>
+  <data name="SpotTestCreated" xml:space="preserve">
+    <value>Spot de teste criado, sem salvar: {0}x {1}.</value>
+  </data>
+  <data name="SpotNotSaved" xml:space="preserve">
+    <value>Não foi possível salvar a mudança do spot.</value>
+  </data>
+  <data name="SpotNotFound" xml:space="preserve">
+    <value>Nenhum spot encontrado aqui.</value>
+  </data>
+  <data name="SpotTestRemoved" xml:space="preserve">
+    <value>Spot de teste removido: {0}x {1}.</value>
+  </data>
+  <data name="SpotRemoved" xml:space="preserve">
+    <value>Spot apagado: {0}x {1} (mob {2}).</value>
+  </data>
 </root>

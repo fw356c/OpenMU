@@ -4428,5 +4428,77 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("TradeCoinsFailed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usage: /spot monster quantity (1 to {0}) [normal|junto] [teste].
+        /// </summary>
+        public static string SpotUsage {
+            get {
+                return ResourceManager.GetString("SpotUsage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A spot is not possible here: safe zone, event or no space..
+        /// </summary>
+        public static string SpotNotPossibleHere {
+            get {
+                return ResourceManager.GetString("SpotNotPossibleHere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spot created and saved: {0}x {1}..
+        /// </summary>
+        public static string SpotCreated {
+            get {
+                return ResourceManager.GetString("SpotCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Test spot created, not saved: {0}x {1}..
+        /// </summary>
+        public static string SpotTestCreated {
+            get {
+                return ResourceManager.GetString("SpotTestCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The change of the spot could not be saved..
+        /// </summary>
+        public static string SpotNotSaved {
+            get {
+                return ResourceManager.GetString("SpotNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No spot found here..
+        /// </summary>
+        public static string SpotNotFound {
+            get {
+                return ResourceManager.GetString("SpotNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Test spot removed: {0}x {1}..
+        /// </summary>
+        public static string SpotTestRemoved {
+            get {
+                return ResourceManager.GetString("SpotTestRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spot deleted: {0}x {1} (monster {2})..
+        /// </summary>
+        public static string SpotRemoved {
+            get {
+                return ResourceManager.GetString("SpotRemoved", resourceCulture);
+            }
+        }
     }
 }

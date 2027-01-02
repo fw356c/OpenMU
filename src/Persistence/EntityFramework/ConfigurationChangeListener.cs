@@ -16,7 +16,7 @@ using MUnique.OpenMU.Interfaces;
 /// Class which listens to changes within the <see cref="GameConfiguration"/>,
 /// updates the cached instances and publishes them to the <see cref="IConfigurationChangePublisher"/>.
 /// </summary>
-public class ConfigurationChangeListener : IConfigurationChangeListener, IConfigurationReloader
+public class ConfigurationChangeListener : IConfigurationChangeListener, IConfigurationReloader, IMonsterSpawnStore
 {
     private readonly Lazy<IPersistenceContextProvider> _contextProvider;
     private readonly IConfigurationChangePublisher _changePublisher;
@@ -37,6 +37,14 @@ public class ConfigurationChangeListener : IConfigurationChangeListener, IConfig
     /// <inheritdoc />
     public ValueTask<int> ReloadAsync(ConfigurationReloadScope scope, CancellationToken cancellationToken = default)
         => this._reloader.ReloadAsync(scope, cancellationToken);
+
+    /// <inheritdoc />
+    public ValueTask<bool> AddSpawnAreaAsync(MonsterSpawnArea spawnArea, CancellationToken cancellationToken = default)
+        => this._reloader.AddSpawnAreaAsync(spawnArea, cancellationToken);
+
+    /// <inheritdoc />
+    public ValueTask<bool> RemoveSpawnAreaAsync(MonsterSpawnArea spawnArea, CancellationToken cancellationToken = default)
+        => this._reloader.RemoveSpawnAreaAsync(spawnArea, cancellationToken);
 
     /// <inheritdoc />
     public async ValueTask ItemStoragesChangedAsync(IReadOnlyCollection<Guid> itemStorageIds)

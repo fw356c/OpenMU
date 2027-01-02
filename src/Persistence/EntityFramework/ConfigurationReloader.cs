@@ -21,6 +21,11 @@ internal sealed class ConfigurationReloader
     private readonly IConfigurationChangePublisher _changePublisher;
 
     /// <summary>
+    /// Two reloads at the same time would both add the same new spawn areas.
+    /// </summary>
+    private readonly SemaphoreSlim _monsterSpawnLock = new(1, 1);
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="ConfigurationReloader"/> class.
     /// </summary>
     /// <param name="contextProvider">The context provider of the cached configuration.</param>
@@ -94,6 +99,63 @@ internal sealed class ConfigurationReloader
         }
 
         return stores.Count;
+    }
+
+    /// <summary>
+    /// Saves a copy of the spawn area, and spawns its monsters on the running servers.
+    /// </summary>
+    /// <param name="spawnArea">The spawn area.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns><see langword="true"/>, if it was saved.</returns>
+    public async ValueTask<bool> AddSpawnAreaAsync(DataModel.Configuration.MonsterSpawnArea spawnArea, CancellationToken cancellationToken)
+    {
+        if (spawnArea.GameMap is not { } map || spawnArea.MonsterDefinition is not { } monster)
+        {
+            return false;
+        }
+
+        await using (var context = new EntityDataContext())
+        {
+            // Just the ids of the map and monster, so that the context doesn't track these objects of the running servers.
+            context.Add(new MonsterSpawnArea
+            {
+                GameMapId = map.GetId(),
+                MonsterDefinitionId = monster.GetId(),
+                X1 = spawnArea.X1,
+                Y1 = spawnArea.Y1,
+                X2 = spawnArea.X2,
+                Y2 = spawnArea.Y2,
+                Direction = spawnArea.Direction,
+                Quantity = spawnArea.Quantity,
+                SpawnTrigger = spawnArea.SpawnTrigger,
+                WaveNumber = spawnArea.WaveNumber,
+                MaximumHealthOverride = spawnArea.MaximumHealthOverride,
+                IsConfinedToArea = spawnArea.IsConfinedToArea,
+            });
+            await context.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        await this.ReloadMonsterSpawnsAsync(cancellationToken).ConfigureAwait(false);
+        return true;
+    }
+
+    /// <summary>
+    /// Deletes the spawn area, and removes its monsters from the maps of the running servers.
+    /// </summary>
+    /// <param name="spawnArea">The spawn area.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns><see langword="true"/>, if it was deleted.</returns>
+    public async ValueTask<bool> RemoveSpawnAreaAsync(DataModel.Configuration.MonsterSpawnArea spawnArea, CancellationToken cancellationToken)
+    {
+        var id = spawnArea.GetId();
+        int count;
+        await using (var context = new EntityDataContext())
+        {
+            count = await context.Set<MonsterSpawnArea>().Where(area => area.Id == id).ExecuteDeleteAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        await this.ReloadMonsterSpawnsAsync(cancellationToken).ConfigureAwait(false);
+        return count > 0;
     }
 
     /// <summary>
@@ -182,6 +244,19 @@ internal sealed class ConfigurationReloader
     /// game servers, and the ones of the changed and new ones spawn; all others stay as they are.
     /// </summary>
     private async ValueTask<int> ReloadMonsterSpawnsAsync(CancellationToken cancellationToken)
+    {
+        await this._monsterSpawnLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return await this.ReloadMonsterSpawnsCoreAsync(cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            this._monsterSpawnLock.Release();
+        }
+    }
+
+    private async ValueTask<int> ReloadMonsterSpawnsCoreAsync(CancellationToken cancellationToken)
     {
         if (await this.GetCachedGameConfigurationAsync(cancellationToken).ConfigureAwait(false) is not { } gameConfiguration)
         {

@@ -1600,4 +1600,28 @@ Extensiones de inventario: {18}</value>
   <data name="GuildCreationAlreadyInGuild" xml:space="preserve">
     <value>Ya perteneces a un clan.</value>
   </data>
+  <data name="SpotUsage" xml:space="preserve">
+    <value>Uso: /spot monstruo cantidad (1 a {0}) [normal|junto] [teste]</value>
+  </data>
+  <data name="SpotNotPossibleHere" xml:space="preserve">
+    <value>Aquí no se puede crear un spot: zona segura, evento o sin espacio.</value>
+  </data>
+  <data name="SpotCreated" xml:space="preserve">
+    <value>Spot creado y guardado: {0}x {1}.</value>
+  </data>
+  <data name="SpotTestCreated" xml:space="preserve">
+    <value>Spot de prueba creado, sin guardar: {0}x {1}.</value>
+  </data>
+  <data name="SpotNotSaved" xml:space="preserve">
+    <value>No se pudo guardar el cambio del spot.</value>
+  </data>
+  <data name="SpotNotFound" xml:space="preserve">
+    <value>No se encontró ningún spot aquí.</value>
+  </data>
+  <data name="SpotTestRemoved" xml:space="preserve">
+    <value>Spot de prueba eliminado: {0}x {1}.</value>
+  </data>
+  <data name="SpotRemoved" xml:space="preserve">
+    <value>Spot borrado: {0}x {1} (monstruo {2}).</value>
+  </data>
 </root>

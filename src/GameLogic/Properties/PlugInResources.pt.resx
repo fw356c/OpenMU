@@ -112,4 +112,16 @@
   <data name="DuelArenaFeaturePlugIn_Description" xml:space="preserve"><value>Ativo: os duelos acontecem na Duel Arena, com espectadores. Inativo: os jogadores duelam no lugar onde estão, como nas primeiras Seasons.</value></data>
   <data name="BossFightFeaturePlugIn_Name" xml:space="preserve"><value>Lutas contra bosses</value></data>
   <data name="BossFightFeaturePlugIn_Description" xml:space="preserve"><value>Regras dos bosses configurados: ataque em área de tempos em tempos, o drop vai para a party que mais causou dano, e um limite para o desgaste de armaduras e pets.</value></data>
+  <data name="SpotChatCommand_Name" xml:space="preserve">
+    <value>Comando de spot</value>
+  </data>
+  <data name="SpotChatCommand_Description" xml:space="preserve">
+    <value>Cria um spot de mobs na posição do GM e salva. 'junto' mantém os mobs juntinhos, 'teste' não salva.</value>
+  </data>
+  <data name="DeleteSpotChatCommand_Name" xml:space="preserve">
+    <value>Comando de apagar spot</value>
+  </data>
+  <data name="DeleteSpotChatCommand_Description" xml:space="preserve">
+    <value>Apaga o spot de mobs na posição do GM.</value>
+  </data>
 </root>
